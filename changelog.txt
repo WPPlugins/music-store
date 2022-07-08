@@ -1,5 +1,14 @@
 == Changelog ==
 
+= 1.0.241 =
+
+* Modifies the module that sanitizes the files' names.
+* Assign the ms-download-link class name to the downloads links.
+
+= 1.0.240 =
+
+* Corrects an issue with invalid characters when files for sale are hosted on cloud services such as DropBox.
+
 = 1.0.239 =
 
 * Implements additional validation rules.

@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads
 Requires at least: 3.5.0
 Tested up to: 6.0
-Stable tag: trunk
+Stable tag: 1.0.241
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -642,6 +642,11 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.241 =
+
+* Modifies the module that sanitizes the files' names.
+* Assign the ms-download-link class name to the downloads links.
+
 = 1.0.240 =
 
 * Corrects an issue with invalid characters when files for sale are hosted on cloud services such as DropBox.
@@ -672,8 +677,3 @@ A: The plugin allows searching by taxonomies.
 = 1.0.234 =
 
 * Upgrades the Square SDK version.
-
-= 1.0.233 =
-
-* Fixes an issue sorting the store's products.
-* Enables the products list shortcode in the free plugin version.

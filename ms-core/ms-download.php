@@ -182,11 +182,8 @@
         function ms_sanitize_file_name($filename)
         {
             $filename = urldecode($filename);
-            $filename_components = explode('.', $filename);
-            foreach($filename_components as $key => $val)
-                $filename_components[$key] = sanitize_title($val);
-            return implode('.', $filename_components);
-        }
+            return sanitize_file_name($filename);
+		}
     }
 
 	function ms_include_the_timeout()
@@ -342,7 +339,7 @@
 				foreach($urls as $url){
 					$download_link = ms_copy_download_links($url->link);
 					if( $download_link !== $url->link ) $download_link = MS_H_URL.'?ms-action=f-download'.( ( isset( $GLOBALS[MS_SESSION_NAME][ 'ms_user_email' ] ) ) ? '&ms_user_email='.$GLOBALS[MS_SESSION_NAME][ 'ms_user_email' ] : '' ).'&f='.$download_link.( ( !empty( $_REQUEST[ 'purchase_id' ] ) ) ?  '&purchase_id='.sanitize_key($_REQUEST[ 'purchase_id' ]) : '' );
-					$download_links_str .= '<div> <a href="'.esc_url($download_link).'">'.music_store_strip_tags($url->title).'</a></div>';
+					$download_links_str .= '<div> <a class="ms-download-link" href="'.esc_url($download_link).'">'.music_store_strip_tags($url->title).'</a></div>';
 				}
 
 				if(empty($download_links_str)){
