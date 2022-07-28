@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: music-store\n"
-"POT-Creation-Date: 2022-05-06 17:44+0200\n"
-"PO-Revision-Date: 2022-05-06 17:44+0200\n"
+"POT-Creation-Date: 2022-07-28 16:58+0200\n"
+"PO-Revision-Date: 2022-07-28 16:58+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.1.1\n"
 "X-Poedit-KeywordsList: __;gettext;gettext_noop;_e\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -124,37 +124,37 @@ msgstr ""
 msgid "Expiration"
 msgstr "Duur"
 
-#: ../ms-addons/square.addon.php:542 ../ms-addons/square.addon.php:549
+#: ../ms-addons/square.addon.php:545 ../ms-addons/square.addon.php:552
 msgid "Failed to process credit card. Error message"
 msgstr ""
 
-#: ../ms-addons/square.addon.php:543 ../ms-addons/square.addon.php:550
+#: ../ms-addons/square.addon.php:546 ../ms-addons/square.addon.php:553
 msgid ""
 "Please <a href=\"javascript:window.history.back();\">go back and try again</"
 "a>"
 msgstr ""
 
-#: ../ms-core/ms-download.php:191
+#: ../ms-core/ms-download.php:200
 #, fuzzy
 #| msgid "Music Store Collections"
 msgid "Music Store broken link notification"
 msgstr "Music Store Collecties"
 
-#: ../ms-core/ms-download.php:206
+#: ../ms-core/ms-download.php:215
 #, fuzzy
 #| msgid "The store is processing the purchase. You will be redirected in"
 msgid "The store should be processing the purchase. You will be redirected in"
 msgstr "De winkel is de verwerking van de aankoop. U wordt doorgestuurd in"
 
-#: ../ms-core/ms-download.php:313
+#: ../ms-core/ms-download.php:322
 msgid "The product is no longer available in our Music Store"
 msgstr "Het product is niet langer beschikbaar in onze Music Store"
 
-#: ../ms-core/ms-download.php:318
+#: ../ms-core/ms-download.php:327
 msgid "The product is not valid"
 msgstr "Het product is niet geldig"
 
-#: ../ms-core/ms-download.php:337
+#: ../ms-core/ms-download.php:346
 msgid "The list of purchased products is empty"
 msgstr "De lijst van gekochte producten is leeg"
 
@@ -166,268 +166,75 @@ msgstr ""
 msgid "License for regular purchases"
 msgstr ""
 
-#: ../ms-core/ms-song.php:143
+#: ../ms-core/ms-song.php:158
 msgid "Album(s)"
 msgstr "Album ( s)"
 
-#: ../ms-core/ms-song.php:144
+#: ../ms-core/ms-song.php:159
 msgid "Genre(s)"
 msgstr "Genre ( s)"
 
-#: ../ms-core/ms-song.php:145
+#: ../ms-core/ms-song.php:160
 msgid "Duration"
 msgstr "Duur"
 
-#: ../ms-core/ms-song.php:146
+#: ../ms-core/ms-song.php:161
 msgid "Year"
 msgstr "Jaar"
 
-#: ../ms-core/ms-song.php:147
+#: ../ms-core/ms-song.php:162
 msgid "ISRC"
 msgstr ""
 
-#: ../ms-core/ms-song.php:148
+#: ../ms-core/ms-song.php:163
 msgid "Description"
 msgstr "Beschrijving"
 
-#: ../ms-core/ms-song.php:149
+#: ../ms-core/ms-song.php:164
 msgid "More Info"
 msgstr "Meer Info"
 
-#: ../ms-core/ms-song.php:150
+#: ../ms-core/ms-song.php:165
 msgid "Go to the store page"
 msgstr "Ga naar de winkel pagina"
 
-#: ../ms-core/ms-song.php:151
+#: ../ms-core/ms-song.php:166
 msgid "Get back"
 msgstr "Get back"
 
-#: ../ms-core/ms-song.php:152
+#: ../ms-core/ms-song.php:167
 msgid "popularity"
 msgstr "populariteit"
 
-#: ../ms-core/ms-song.php:153
+#: ../ms-core/ms-song.php:168
 msgid "Price"
 msgstr "Prijs"
 
-#: ../ms-core/ms-song.php:241 ../music-store.php:651 ../music-store.php:3475
+#: ../ms-core/ms-song.php:258 ../music-store.php:651 ../music-store.php:3475
 #, fuzzy
 #| msgid "Download link"
 msgid "Download"
 msgstr "Download link"
 
-#: ../ms-core/ms-song.php:241
+#: ../ms-core/ms-song.php:258
 msgid "License"
 msgstr ""
 
-#: ../ms-core/ms-song.php:337
+#: ../ms-core/ms-song.php:357
 #, fuzzy
 #| msgid "Insert a Product"
 msgid "Related Products"
 msgstr "Steek een product"
 
-#: ../ms-core/ms-song.php:424
-msgid "Sales price:"
-msgstr "Vraagprijs:"
-
-#: ../ms-core/ms-song.php:438
-#, fuzzy
-#| msgid "Sales price:"
-msgid "Sales price (Exclusively):"
-msgstr "Vraagprijs:"
-
-#: ../ms-core/ms-song.php:448
-msgid ""
-"The exclusive sales are available only in the commercial version of the "
-"plugin"
-msgstr ""
-
-#: ../ms-core/ms-song.php:454
-msgid "Sell as a single:"
-msgstr "Verkoop als één :"
-
-#: ../ms-core/ms-song.php:462
-msgid "Audio file for sale:"
-msgstr "Audio bestand te koop :"
-
-#: ../ms-core/ms-song.php:465 ../ms-core/ms-song.php:473
-#: ../ms-core/ms-song.php:536 ../music-store.php:1741
-msgid "File path/URL"
-msgstr "Bestand pad / URL"
-
-#: ../ms-core/ms-song.php:465 ../ms-core/ms-song.php:473
-#: ../ms-core/ms-song.php:536 ../music-store.php:1742
-msgid "Upload a file"
-msgstr "Een bestand uploaden"
-
-#: ../ms-core/ms-song.php:470
-msgid "Audio file for demo:"
-msgstr "Audio bestand voor demo :"
-
-#: ../ms-core/ms-song.php:475
-msgid "Protect the file"
-msgstr "Bescherm het bestand"
-
-#: ../ms-core/ms-song.php:475
-msgid ""
-"The protection of audio files is only available for commercial version of "
-"plugin"
-msgstr ""
-
-#: ../ms-core/ms-song.php:476
-msgid ""
-"For MIDI files, the protection option is not available, the audio file would "
-"be played completely."
-msgstr ""
-
-#: ../ms-core/ms-song.php:481
-msgid "Artist:"
-msgstr "Artist :"
-
-#: ../ms-core/ms-song.php:491
-msgid "Select an Artist"
-msgstr "Kies een Artist"
-
-#: ../ms-core/ms-song.php:499
-msgid "Enter a new artist"
-msgstr "Voer een nieuwe artiest"
-
-#: ../ms-core/ms-song.php:500
-msgid "Add artist"
-msgstr "Artist toevoegen"
-
-#: ../ms-core/ms-song.php:501
-msgid "Select an Artist from the list or enter new one"
-msgstr "Kies een kunstenaar uit de lijst of voer nieuwe"
-
-#: ../ms-core/ms-song.php:507
-msgid "Album including the song:"
-msgstr "Album waaronder het lied :"
-
-#: ../ms-core/ms-song.php:516
-msgid "Select an Album"
-msgstr "Kies een album"
-
-#: ../ms-core/ms-song.php:525
-msgid "Enter a new album"
-msgstr "Voer een nieuw album"
-
-#: ../ms-core/ms-song.php:526
-msgid "Add album"
-msgstr "Album toevoegen"
-
-#: ../ms-core/ms-song.php:527
-msgid "Select an Album from the list or enter new one"
-msgstr "Kies een album uit de lijst of voer nieuwe"
-
-#: ../ms-core/ms-song.php:533
-msgid "Cover:"
-msgstr "Cover :"
-
-#: ../ms-core/ms-song.php:541
-msgid "Duration:"
-msgstr "Duur"
-
-#: ../ms-core/ms-song.php:544
-msgid "For example 00:00"
-msgstr "Bijvoorbeeld 00:00"
-
-#: ../ms-core/ms-song.php:549
-msgid "Publication Year:"
-msgstr "Publicatie jaar :"
-
-#: ../ms-core/ms-song.php:552
-msgid "For example 1999"
-msgstr "Bijvoorbeeld 1999"
-
-#: ../ms-core/ms-song.php:557
-msgid "ISRC:"
-msgstr ""
-
-#: ../ms-core/ms-song.php:560
-msgid "Format: CC-XXX-YY-NNNNN"
-msgstr ""
-
-#: ../ms-core/ms-song.php:565
-msgid "Additional information:"
-msgstr "Extra informatie :"
-
-#: ../ms-core/ms-song.php:568
-msgid "Page URL"
-msgstr "Pagina URL"
-
-#: ../ms-core/ms-song.php:568
-msgid "Different webpage with additional information"
-msgstr "Verschillende webpagina met extra informatie"
-
-#: ../ms-core/ms-song.php:588 ../music-store.php:2009
-msgid "The discounts are only available for commercial version of plugin"
-msgstr ""
-
-#: ../ms-core/ms-song.php:589 ../music-store.php:2011
-msgid "Scheduled Discounts"
-msgstr "Geplande Korting"
-
-#: ../ms-core/ms-song.php:592
-msgid "New price in "
-msgstr "Nieuwe prijs in"
-
-#: ../ms-core/ms-song.php:593 ../music-store.php:2017
-msgid "Valid from dd/mm/yyyy"
-msgstr "Geldig van dd / mm / yyyy"
-
-#: ../ms-core/ms-song.php:594 ../music-store.php:2018
-msgid "Valid to dd/mm/yyyy"
-msgstr "Geldig tot : dd / mm / yyyy"
-
-#: ../ms-core/ms-song.php:595 ../ms-core/ms-song.php:614
-#: ../music-store.php:2019 ../music-store.php:2042
-msgid "Promotional text"
-msgstr "Promotie tekst"
-
-#: ../ms-core/ms-song.php:596 ../music-store.php:2020
-msgid "Status"
-msgstr "Status"
-
-#: ../ms-core/ms-song.php:602
-msgid "New price (*)"
-msgstr "Nieuwe prijs ( * )"
-
-#: ../ms-core/ms-song.php:606 ../music-store.php:2034
-msgid "Valid from (dd/mm/yyyy)"
-msgstr "Geldig van ( dd / mm / yyyy )"
-
-#: ../ms-core/ms-song.php:610 ../music-store.php:2038
-msgid "Valid to (dd/mm/yyyy)"
-msgstr "Geldig tot ( dd / mm / yyyy )"
-
-#: ../ms-core/ms-song.php:617 ../music-store.php:2045
-msgid "Add/Update Discount"
-msgstr "Toevoegen / bijwerken Korting"
-
-#: ../ms-core/ms-song.php:652
-msgid "Invalid file type for selling."
-msgstr ""
-
-#: ../ms-core/ms-song.php:657
-#, fuzzy
-#| msgid "Audio file for demo:"
-msgid "Invalid file type for demo."
-msgstr "Audio bestand voor demo :"
-
-#: ../ms-core/ms-song.php:662 ../music-store.php:1453
-msgid "Invalid file type for cover."
-msgstr ""
-
-#: ../ms-core/ms-song.php:788
+#: ../ms-core/ms-song.php:817
 msgid "Song Id"
 msgstr "Song Id"
 
-#: ../ms-core/ms-song.php:789
+#: ../ms-core/ms-song.php:818
 msgid "Song Name"
 msgstr "Song Name"
 
-#: ../ms-core/ms-song.php:790 ../ms-page-builder/elementor/elementor.pb.php:79
+#: ../ms-core/ms-song.php:819 ../ms-page-builder/elementor/elementor.pb.php:79
 #: ../ms-page-builder/elementor/elementor.pb.php:363
 #: ../ms-page-builder/ms-page-builders.php:95 ../music-store.php:1099
 #: ../music-store.php:1101 ../music-store.php:1109 ../music-store.php:1282
@@ -435,7 +242,7 @@ msgstr "Song Name"
 msgid "Artists"
 msgstr "Kunstenaars"
 
-#: ../ms-core/ms-song.php:791 ../ms-page-builder/elementor/elementor.pb.php:89
+#: ../ms-core/ms-song.php:820 ../ms-page-builder/elementor/elementor.pb.php:89
 #: ../ms-page-builder/elementor/elementor.pb.php:372
 #: ../ms-page-builder/ms-page-builders.php:96 ../music-store.php:1127
 #: ../music-store.php:1129 ../music-store.php:1137 ../music-store.php:1283
@@ -443,7 +250,7 @@ msgstr "Kunstenaars"
 msgid "Albums"
 msgstr "Albums"
 
-#: ../ms-core/ms-song.php:792 ../ms-page-builder/elementor/elementor.pb.php:69
+#: ../ms-core/ms-song.php:821 ../ms-page-builder/elementor/elementor.pb.php:69
 #: ../ms-page-builder/elementor/elementor.pb.php:354
 #: ../ms-page-builder/ms-page-builders.php:94 ../music-store.php:1071
 #: ../music-store.php:1073 ../music-store.php:1081 ../music-store.php:1281
@@ -451,19 +258,19 @@ msgstr "Albums"
 msgid "Genres"
 msgstr "Genres"
 
-#: ../ms-core/ms-song.php:793 ../music-store.php:3344
+#: ../ms-core/ms-song.php:822 ../music-store.php:3344
 msgid "Popularity"
 msgstr "Populariteit"
 
-#: ../ms-core/ms-song.php:794
+#: ../ms-core/ms-song.php:823
 msgid "Plays"
 msgstr "Plays"
 
-#: ../ms-core/ms-song.php:795
+#: ../ms-core/ms-song.php:824
 msgid "Purchases"
 msgstr "Aankopen"
 
-#: ../ms-core/ms-song.php:796 ../music-store.php:2312 ../music-store.php:2443
+#: ../ms-core/ms-song.php:825 ../music-store.php:2312 ../music-store.php:2443
 msgid "Date"
 msgstr "Datum"
 
@@ -1268,6 +1075,10 @@ msgstr "Artist toevoegen"
 msgid "View Cart"
 msgstr ""
 
+#: ../music-store.php:1453
+msgid "Invalid file type for cover."
+msgstr ""
+
 #: ../music-store.php:1534 ../music-store.php:1543
 msgid "Settings Updated"
 msgstr "Instellingen bijgewerkt"
@@ -1440,6 +1251,14 @@ msgstr "Store pagina config"
 #: ../music-store.php:1739
 msgid "Default cover image"
 msgstr ""
+
+#: ../music-store.php:1741
+msgid "File path/URL"
+msgstr "Bestand pad / URL"
+
+#: ../music-store.php:1742
+msgid "Upload a file"
+msgstr "Een bestand uploaden"
 
 #: ../music-store.php:1744
 msgid "Cover to display when products do not have an associated image"
@@ -1757,9 +1576,17 @@ msgstr ""
 msgid "Discount Settings"
 msgstr "Korting Settings"
 
+#: ../music-store.php:2009
+msgid "The discounts are only available for commercial version of plugin"
+msgstr ""
+
 #: ../music-store.php:2010
 msgid "Display discount promotions in the music store page"
 msgstr "Weergave kortingsacties in de muziekwinkel pagina"
+
+#: ../music-store.php:2011
+msgid "Scheduled Discounts"
+msgstr "Geplande Korting"
 
 #: ../music-store.php:2015
 msgid "Percent of discount"
@@ -1769,6 +1596,22 @@ msgstr "Het percentage van de korting"
 msgid "In Sales over than ... "
 msgstr "In De omzet over dan ..."
 
+#: ../music-store.php:2017
+msgid "Valid from dd/mm/yyyy"
+msgstr "Geldig van dd / mm / yyyy"
+
+#: ../music-store.php:2018
+msgid "Valid to dd/mm/yyyy"
+msgstr "Geldig tot : dd / mm / yyyy"
+
+#: ../music-store.php:2019 ../music-store.php:2042
+msgid "Promotional text"
+msgstr "Promotie tekst"
+
+#: ../music-store.php:2020
+msgid "Status"
+msgstr "Status"
+
 #: ../music-store.php:2026
 msgid "Percent of discount (*)"
 msgstr "Het percentage van de korting ( * )"
@@ -1776,6 +1619,18 @@ msgstr "Het percentage van de korting ( * )"
 #: ../music-store.php:2030
 msgid "Valid for sales over than (*)"
 msgstr "Geldig voor verkoop over dan ( * )"
+
+#: ../music-store.php:2034
+msgid "Valid from (dd/mm/yyyy)"
+msgstr "Geldig van ( dd / mm / yyyy )"
+
+#: ../music-store.php:2038
+msgid "Valid to (dd/mm/yyyy)"
+msgstr "Geldig tot ( dd / mm / yyyy )"
+
+#: ../music-store.php:2045
+msgid "Add/Update Discount"
+msgstr "Toevoegen / bijwerken Korting"
 
 #: ../music-store.php:2055
 msgid "Notification Settings"
@@ -2225,6 +2080,91 @@ msgstr "Steek een lijst producten"
 #: ../music-store.php:3649
 msgid "Insert a sales counter"
 msgstr "Steek een toonbank"
+
+#~ msgid "Sales price:"
+#~ msgstr "Vraagprijs:"
+
+#, fuzzy
+#~| msgid "Sales price:"
+#~ msgid "Sales price (Exclusively):"
+#~ msgstr "Vraagprijs:"
+
+#~ msgid "Sell as a single:"
+#~ msgstr "Verkoop als één :"
+
+#~ msgid "Audio file for sale:"
+#~ msgstr "Audio bestand te koop :"
+
+#~ msgid "Audio file for demo:"
+#~ msgstr "Audio bestand voor demo :"
+
+#~ msgid "Protect the file"
+#~ msgstr "Bescherm het bestand"
+
+#~ msgid "Artist:"
+#~ msgstr "Artist :"
+
+#~ msgid "Select an Artist"
+#~ msgstr "Kies een Artist"
+
+#~ msgid "Enter a new artist"
+#~ msgstr "Voer een nieuwe artiest"
+
+#~ msgid "Add artist"
+#~ msgstr "Artist toevoegen"
+
+#~ msgid "Select an Artist from the list or enter new one"
+#~ msgstr "Kies een kunstenaar uit de lijst of voer nieuwe"
+
+#~ msgid "Album including the song:"
+#~ msgstr "Album waaronder het lied :"
+
+#~ msgid "Select an Album"
+#~ msgstr "Kies een album"
+
+#~ msgid "Enter a new album"
+#~ msgstr "Voer een nieuw album"
+
+#~ msgid "Add album"
+#~ msgstr "Album toevoegen"
+
+#~ msgid "Select an Album from the list or enter new one"
+#~ msgstr "Kies een album uit de lijst of voer nieuwe"
+
+#~ msgid "Cover:"
+#~ msgstr "Cover :"
+
+#~ msgid "Duration:"
+#~ msgstr "Duur"
+
+#~ msgid "For example 00:00"
+#~ msgstr "Bijvoorbeeld 00:00"
+
+#~ msgid "Publication Year:"
+#~ msgstr "Publicatie jaar :"
+
+#~ msgid "For example 1999"
+#~ msgstr "Bijvoorbeeld 1999"
+
+#~ msgid "Additional information:"
+#~ msgstr "Extra informatie :"
+
+#~ msgid "Page URL"
+#~ msgstr "Pagina URL"
+
+#~ msgid "Different webpage with additional information"
+#~ msgstr "Verschillende webpagina met extra informatie"
+
+#~ msgid "New price in "
+#~ msgstr "Nieuwe prijs in"
+
+#~ msgid "New price (*)"
+#~ msgstr "Nieuwe prijs ( * )"
+
+#, fuzzy
+#~| msgid "Audio file for demo:"
+#~ msgid "Invalid file type for demo."
+#~ msgstr "Audio bestand voor demo :"
 
 #, fuzzy
 #~| msgid "Purchases"

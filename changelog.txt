@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.0.242 =
+
+* Improves the plugin code and internationalization.
+* Modifies the coupons management module to allow configuring one-time use coupons (Professional plugin version).
+
 = 1.0.241 =
 
 * Modifies the module that sanitizes the files' names.

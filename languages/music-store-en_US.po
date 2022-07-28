@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: music-store\n"
-"POT-Creation-Date: 2022-05-06 17:44+0200\n"
-"PO-Revision-Date: 2022-05-06 17:44+0200\n"
+"POT-Creation-Date: 2022-07-28 16:58+0200\n"
+"PO-Revision-Date: 2022-07-28 16:58+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.1.1\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;esc_attr_e;gettext;gettext_noop\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -128,37 +128,37 @@ msgstr ""
 msgid "Expiration"
 msgstr "Duration"
 
-#: ms-addons/square.addon.php:542 ms-addons/square.addon.php:549
+#: ms-addons/square.addon.php:545 ms-addons/square.addon.php:552
 msgid "Failed to process credit card. Error message"
 msgstr ""
 
-#: ms-addons/square.addon.php:543 ms-addons/square.addon.php:550
+#: ms-addons/square.addon.php:546 ms-addons/square.addon.php:553
 msgid ""
 "Please <a href=\"javascript:window.history.back();\">go back and try again</"
 "a>"
 msgstr ""
 
-#: ms-core/ms-download.php:191
+#: ms-core/ms-download.php:200
 #, fuzzy
 #| msgid "Music Store Collections"
 msgid "Music Store broken link notification"
 msgstr "Music Store Collections"
 
-#: ms-core/ms-download.php:206
+#: ms-core/ms-download.php:215
 #, fuzzy
 #| msgid "The store is processing the purchase. You will be redirected in"
 msgid "The store should be processing the purchase. You will be redirected in"
 msgstr "The store is processing the purchase. You will be redirected in"
 
-#: ms-core/ms-download.php:313
+#: ms-core/ms-download.php:322
 msgid "The product is no longer available in our Music Store"
 msgstr "The product is no longer available in our Music Store"
 
-#: ms-core/ms-download.php:318
+#: ms-core/ms-download.php:327
 msgid "The product is not valid"
 msgstr "The product is not valid"
 
-#: ms-core/ms-download.php:337
+#: ms-core/ms-download.php:346
 msgid "The list of purchased products is empty"
 msgstr "The list of purchased products is empty"
 
@@ -170,268 +170,77 @@ msgstr "License for exclusive purchases"
 msgid "License for regular purchases"
 msgstr "License for regular purchases"
 
-#: ms-core/ms-song.php:143
+#: ms-core/ms-song.php:158
 msgid "Album(s)"
 msgstr "Album(s)"
 
-#: ms-core/ms-song.php:144
+#: ms-core/ms-song.php:159
 msgid "Genre(s)"
 msgstr "Genre(s)"
 
-#: ms-core/ms-song.php:145
+#: ms-core/ms-song.php:160
 msgid "Duration"
 msgstr "Duration"
 
-#: ms-core/ms-song.php:146
+#: ms-core/ms-song.php:161
 msgid "Year"
 msgstr "Year"
 
-#: ms-core/ms-song.php:147
+#: ms-core/ms-song.php:162
 msgid "ISRC"
 msgstr "ISRC"
 
-#: ms-core/ms-song.php:148
+#: ms-core/ms-song.php:163
 msgid "Description"
 msgstr "Description"
 
-#: ms-core/ms-song.php:149
+#: ms-core/ms-song.php:164
 msgid "More Info"
 msgstr "More Info"
 
-#: ms-core/ms-song.php:150
+#: ms-core/ms-song.php:165
 msgid "Go to the store page"
 msgstr "Go to the store page"
 
-#: ms-core/ms-song.php:151
+#: ms-core/ms-song.php:166
 msgid "Get back"
 msgstr "Get back"
 
-#: ms-core/ms-song.php:152
+#: ms-core/ms-song.php:167
 msgid "popularity"
 msgstr "popularity"
 
-#: ms-core/ms-song.php:153
+#: ms-core/ms-song.php:168
 msgid "Price"
 msgstr "Price"
 
-#: ms-core/ms-song.php:241 music-store.php:651 music-store.php:3475
+#: ms-core/ms-song.php:258 music-store.php:651 music-store.php:3475
 msgid "Download"
 msgstr "Download"
 
-#: ms-core/ms-song.php:241
+#: ms-core/ms-song.php:258
 msgid "License"
 msgstr "License"
 
-#: ms-core/ms-song.php:337
+#: ms-core/ms-song.php:357
 #, fuzzy
 #| msgid "Select a product"
 msgid "Related Products"
 msgstr "Select a product"
 
-#: ms-core/ms-song.php:424
-msgid "Sales price:"
-msgstr "Sales price:"
-
-#: ms-core/ms-song.php:438
-msgid "Sales price (Exclusively):"
-msgstr "Sales price (Exclusively):"
-
-#: ms-core/ms-song.php:448
-msgid ""
-"The exclusive sales are available only in the commercial version of the "
-"plugin"
-msgstr ""
-"The exclusive sales are available only in the commercial version of the "
-"plugin"
-
-#: ms-core/ms-song.php:454
-msgid "Sell as a single:"
-msgstr "Sell as a single:"
-
-#: ms-core/ms-song.php:462
-msgid "Audio file for sale:"
-msgstr "Audio file for sale:"
-
-#: ms-core/ms-song.php:465 ms-core/ms-song.php:473 ms-core/ms-song.php:536
-#: music-store.php:1741
-msgid "File path/URL"
-msgstr "File path/URL"
-
-#: ms-core/ms-song.php:465 ms-core/ms-song.php:473 ms-core/ms-song.php:536
-#: music-store.php:1742
-msgid "Upload a file"
-msgstr "Upload a file"
-
-#: ms-core/ms-song.php:470
-msgid "Audio file for demo:"
-msgstr "Audio file for demo:"
-
-#: ms-core/ms-song.php:475
-msgid "Protect the file"
-msgstr "Protect the file"
-
-#: ms-core/ms-song.php:475
-msgid ""
-"The protection of audio files is only available for commercial version of "
-"plugin"
-msgstr ""
-"The protection of audio files is only available for commercial version of "
-"plugin"
-
-#: ms-core/ms-song.php:476
-msgid ""
-"For MIDI files, the protection option is not available, the audio file would "
-"be played completely."
-msgstr ""
-"For MIDI files, the protection option is not available, the audio file would "
-"be played completely."
-
-#: ms-core/ms-song.php:481
-msgid "Artist:"
-msgstr "Artist:"
-
-#: ms-core/ms-song.php:491
-msgid "Select an Artist"
-msgstr "Select an Artist"
-
-#: ms-core/ms-song.php:499
-msgid "Enter a new artist"
-msgstr "Enter a new artist"
-
-#: ms-core/ms-song.php:500
-msgid "Add artist"
-msgstr "Add artist"
-
-#: ms-core/ms-song.php:501
-msgid "Select an Artist from the list or enter new one"
-msgstr "Select an Artist from the list or enter new one"
-
-#: ms-core/ms-song.php:507
-msgid "Album including the song:"
-msgstr "Album including the song:"
-
-#: ms-core/ms-song.php:516
-msgid "Select an Album"
-msgstr "Select an Album"
-
-#: ms-core/ms-song.php:525
-msgid "Enter a new album"
-msgstr "Enter a new album"
-
-#: ms-core/ms-song.php:526
-msgid "Add album"
-msgstr "Add album"
-
-#: ms-core/ms-song.php:527
-msgid "Select an Album from the list or enter new one"
-msgstr "Select an Album from the list or enter new one"
-
-#: ms-core/ms-song.php:533
-msgid "Cover:"
-msgstr "Cover:"
-
-#: ms-core/ms-song.php:541
-msgid "Duration:"
-msgstr "Duration:"
-
-#: ms-core/ms-song.php:544
-msgid "For example 00:00"
-msgstr "For example 00:00"
-
-#: ms-core/ms-song.php:549
-msgid "Publication Year:"
-msgstr "Publication Year:"
-
-#: ms-core/ms-song.php:552
-msgid "For example 1999"
-msgstr "For example 1999"
-
-#: ms-core/ms-song.php:557
-msgid "ISRC:"
-msgstr "ISRC:"
-
-#: ms-core/ms-song.php:560
-msgid "Format: CC-XXX-YY-NNNNN"
-msgstr "Format: CC-XXX-YY-NNNNN"
-
-#: ms-core/ms-song.php:565
-msgid "Additional information:"
-msgstr "Additional information:"
-
-#: ms-core/ms-song.php:568
-msgid "Page URL"
-msgstr "Page URL"
-
-#: ms-core/ms-song.php:568
-msgid "Different webpage with additional information"
-msgstr "Different webpage with additional information"
-
-#: ms-core/ms-song.php:588 music-store.php:2009
-msgid "The discounts are only available for commercial version of plugin"
-msgstr "The discounts are only available for commercial version of plugin"
-
-#: ms-core/ms-song.php:589 music-store.php:2011
-msgid "Scheduled Discounts"
-msgstr "Scheduled Discounts"
-
-#: ms-core/ms-song.php:592
-msgid "New price in "
-msgstr "New price in "
-
-#: ms-core/ms-song.php:593 music-store.php:2017
-msgid "Valid from dd/mm/yyyy"
-msgstr "Valid from dd/mm/yyyy"
-
-#: ms-core/ms-song.php:594 music-store.php:2018
-msgid "Valid to dd/mm/yyyy"
-msgstr "Valid to dd/mm/yyyy"
-
-#: ms-core/ms-song.php:595 ms-core/ms-song.php:614 music-store.php:2019
-#: music-store.php:2042
-msgid "Promotional text"
-msgstr "Promotional text"
-
-#: ms-core/ms-song.php:596 music-store.php:2020
-msgid "Status"
-msgstr "Status"
-
-#: ms-core/ms-song.php:602
-msgid "New price (*)"
-msgstr "New price (*)"
-
-#: ms-core/ms-song.php:606 music-store.php:2034
-msgid "Valid from (dd/mm/yyyy)"
-msgstr "Valid from (dd/mm/yyyy)"
-
-#: ms-core/ms-song.php:610 music-store.php:2038
-msgid "Valid to (dd/mm/yyyy)"
-msgstr "Valid to (dd/mm/yyyy)"
-
-#: ms-core/ms-song.php:617 music-store.php:2045
+#: ms-core/ms-song.php:645 music-store.php:2045
 msgid "Add/Update Discount"
 msgstr "Add/Update Discount"
 
-#: ms-core/ms-song.php:652
-msgid "Invalid file type for selling."
-msgstr "Invalid file type for selling."
-
-#: ms-core/ms-song.php:657
-msgid "Invalid file type for demo."
-msgstr "Invalid file type for demo."
-
-#: ms-core/ms-song.php:662 music-store.php:1453
-msgid "Invalid file type for cover."
-msgstr "Invalid file type for cover."
-
-#: ms-core/ms-song.php:788
+#: ms-core/ms-song.php:817
 msgid "Song Id"
 msgstr "Song Id"
 
-#: ms-core/ms-song.php:789
+#: ms-core/ms-song.php:818
 msgid "Song Name"
 msgstr "Song Name"
 
-#: ms-core/ms-song.php:790 ms-page-builder/elementor/elementor.pb.php:79
+#: ms-core/ms-song.php:819 ms-page-builder/elementor/elementor.pb.php:79
 #: ms-page-builder/elementor/elementor.pb.php:363
 #: ms-page-builder/ms-page-builders.php:95 music-store.php:1099
 #: music-store.php:1101 music-store.php:1109 music-store.php:1282
@@ -439,7 +248,7 @@ msgstr "Song Name"
 msgid "Artists"
 msgstr "Artists"
 
-#: ms-core/ms-song.php:791 ms-page-builder/elementor/elementor.pb.php:89
+#: ms-core/ms-song.php:820 ms-page-builder/elementor/elementor.pb.php:89
 #: ms-page-builder/elementor/elementor.pb.php:372
 #: ms-page-builder/ms-page-builders.php:96 music-store.php:1127
 #: music-store.php:1129 music-store.php:1137 music-store.php:1283
@@ -447,7 +256,7 @@ msgstr "Artists"
 msgid "Albums"
 msgstr "Albums"
 
-#: ms-core/ms-song.php:792 ms-page-builder/elementor/elementor.pb.php:69
+#: ms-core/ms-song.php:821 ms-page-builder/elementor/elementor.pb.php:69
 #: ms-page-builder/elementor/elementor.pb.php:354
 #: ms-page-builder/ms-page-builders.php:94 music-store.php:1071
 #: music-store.php:1073 music-store.php:1081 music-store.php:1281
@@ -455,19 +264,19 @@ msgstr "Albums"
 msgid "Genres"
 msgstr "Genres"
 
-#: ms-core/ms-song.php:793 music-store.php:3344
+#: ms-core/ms-song.php:822 music-store.php:3344
 msgid "Popularity"
 msgstr "Popularity"
 
-#: ms-core/ms-song.php:794
+#: ms-core/ms-song.php:823
 msgid "Plays"
 msgstr "Plays"
 
-#: ms-core/ms-song.php:795
+#: ms-core/ms-song.php:824
 msgid "Purchases"
 msgstr "Purchases"
 
-#: ms-core/ms-song.php:796 music-store.php:2312 music-store.php:2443
+#: ms-core/ms-song.php:825 music-store.php:2312 music-store.php:2443
 msgid "Date"
 msgstr "Date"
 
@@ -1266,6 +1075,10 @@ msgstr "Add artist"
 msgid "View Cart"
 msgstr ""
 
+#: music-store.php:1453
+msgid "Invalid file type for cover."
+msgstr "Invalid file type for cover."
+
 #: music-store.php:1534 music-store.php:1543
 msgid "Settings Updated"
 msgstr "Settings Updated"
@@ -1429,6 +1242,14 @@ msgstr "Store page config"
 #: music-store.php:1739
 msgid "Default cover image"
 msgstr ""
+
+#: music-store.php:1741
+msgid "File path/URL"
+msgstr "File path/URL"
+
+#: music-store.php:1742
+msgid "Upload a file"
+msgstr "Upload a file"
 
 #: music-store.php:1744
 msgid "Cover to display when products do not have an associated image"
@@ -1773,9 +1594,17 @@ msgstr ""
 msgid "Discount Settings"
 msgstr "Discount Settings"
 
+#: music-store.php:2009
+msgid "The discounts are only available for commercial version of plugin"
+msgstr "The discounts are only available for commercial version of plugin"
+
 #: music-store.php:2010
 msgid "Display discount promotions in the music store page"
 msgstr "Display discount promotions in the music store page"
+
+#: music-store.php:2011
+msgid "Scheduled Discounts"
+msgstr "Scheduled Discounts"
 
 #: music-store.php:2015
 msgid "Percent of discount"
@@ -1785,6 +1614,22 @@ msgstr "Percent of discount"
 msgid "In Sales over than ... "
 msgstr "In Sales over than ... "
 
+#: music-store.php:2017
+msgid "Valid from dd/mm/yyyy"
+msgstr "Valid from dd/mm/yyyy"
+
+#: music-store.php:2018
+msgid "Valid to dd/mm/yyyy"
+msgstr "Valid to dd/mm/yyyy"
+
+#: music-store.php:2019 music-store.php:2042
+msgid "Promotional text"
+msgstr "Promotional text"
+
+#: music-store.php:2020
+msgid "Status"
+msgstr "Status"
+
 #: music-store.php:2026
 msgid "Percent of discount (*)"
 msgstr "Percent of discount (*)"
@@ -1792,6 +1637,14 @@ msgstr "Percent of discount (*)"
 #: music-store.php:2030
 msgid "Valid for sales over than (*)"
 msgstr "Valid for sales over than (*)"
+
+#: music-store.php:2034
+msgid "Valid from (dd/mm/yyyy)"
+msgstr "Valid from (dd/mm/yyyy)"
+
+#: music-store.php:2038
+msgid "Valid to (dd/mm/yyyy)"
+msgstr "Valid to (dd/mm/yyyy)"
 
 #: music-store.php:2055
 msgid "Notification Settings"
@@ -2230,6 +2083,117 @@ msgstr "Select a product"
 #| msgid "Select a product"
 msgid "Insert a sales counter"
 msgstr "Select a product"
+
+#~ msgid "Sales price:"
+#~ msgstr "Sales price:"
+
+#~ msgid "Sales price (Exclusively):"
+#~ msgstr "Sales price (Exclusively):"
+
+#~ msgid ""
+#~ "The exclusive sales are available only in the commercial version of the "
+#~ "plugin"
+#~ msgstr ""
+#~ "The exclusive sales are available only in the commercial version of the "
+#~ "plugin"
+
+#~ msgid "Sell as a single:"
+#~ msgstr "Sell as a single:"
+
+#~ msgid "Audio file for sale:"
+#~ msgstr "Audio file for sale:"
+
+#~ msgid "Audio file for demo:"
+#~ msgstr "Audio file for demo:"
+
+#~ msgid "Protect the file"
+#~ msgstr "Protect the file"
+
+#~ msgid ""
+#~ "The protection of audio files is only available for commercial version of "
+#~ "plugin"
+#~ msgstr ""
+#~ "The protection of audio files is only available for commercial version of "
+#~ "plugin"
+
+#~ msgid ""
+#~ "For MIDI files, the protection option is not available, the audio file "
+#~ "would be played completely."
+#~ msgstr ""
+#~ "For MIDI files, the protection option is not available, the audio file "
+#~ "would be played completely."
+
+#~ msgid "Artist:"
+#~ msgstr "Artist:"
+
+#~ msgid "Select an Artist"
+#~ msgstr "Select an Artist"
+
+#~ msgid "Enter a new artist"
+#~ msgstr "Enter a new artist"
+
+#~ msgid "Add artist"
+#~ msgstr "Add artist"
+
+#~ msgid "Select an Artist from the list or enter new one"
+#~ msgstr "Select an Artist from the list or enter new one"
+
+#~ msgid "Album including the song:"
+#~ msgstr "Album including the song:"
+
+#~ msgid "Select an Album"
+#~ msgstr "Select an Album"
+
+#~ msgid "Enter a new album"
+#~ msgstr "Enter a new album"
+
+#~ msgid "Add album"
+#~ msgstr "Add album"
+
+#~ msgid "Select an Album from the list or enter new one"
+#~ msgstr "Select an Album from the list or enter new one"
+
+#~ msgid "Cover:"
+#~ msgstr "Cover:"
+
+#~ msgid "Duration:"
+#~ msgstr "Duration:"
+
+#~ msgid "For example 00:00"
+#~ msgstr "For example 00:00"
+
+#~ msgid "Publication Year:"
+#~ msgstr "Publication Year:"
+
+#~ msgid "For example 1999"
+#~ msgstr "For example 1999"
+
+#~ msgid "ISRC:"
+#~ msgstr "ISRC:"
+
+#~ msgid "Format: CC-XXX-YY-NNNNN"
+#~ msgstr "Format: CC-XXX-YY-NNNNN"
+
+#~ msgid "Additional information:"
+#~ msgstr "Additional information:"
+
+#~ msgid "Page URL"
+#~ msgstr "Page URL"
+
+#~ msgid "Different webpage with additional information"
+#~ msgstr "Different webpage with additional information"
+
+#~ msgid "New price in "
+#~ msgstr "New price in "
+
+#~ msgid "New price (*)"
+#~ msgstr "New price (*)"
+
+#~ msgid "Invalid file type for selling."
+#~ msgstr "Invalid file type for selling."
+
+#~ msgid "Invalid file type for demo."
+#~ msgstr "Invalid file type for demo."
 
 #, fuzzy
 #~| msgid "Purchases"

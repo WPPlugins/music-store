@@ -180,12 +180,15 @@ if(!class_exists('MUSIC_STORE_PAYPAL_ADDON'))
 				)
 				{
 					$coupon = $wpdb->get_row(
-						$wpdb->prepare("SELECT * FROM ".$wpdb->prefix.MSDB_COUPON." WHERE coupon=%s", $ipn_parameters['ms_coupon_code'])
+						$wpdb->prepare("SELECT * FROM ".$wpdb->prefix.MSDB_COUPON." WHERE coupon=%s AND (onetime=0 OR times=0)", $ipn_parameters['ms_coupon_code'])
 					);
 
 					if(!empty($coupon))
 					{
 						$percent = $coupon->discount;
+						$wpdb->query(
+							$wpdb->prepare("UPDATE ".$wpdb->prefix.MSDB_COUPON." SET times=times+1 WHERE coupon=%s", $ipn_parameters['ms_coupon_code'])
+						);
 						$discount_note = ' - Coupon code: '.$coupon->coupon.' discount: '.$percent.'%';
 					}
 				}
