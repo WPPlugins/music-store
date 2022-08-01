@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads
 Requires at least: 3.5.0
 Tested up to: 6.0
-Stable tag: 1.0.242
+Stable tag: 1.0.243
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -642,6 +642,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.243 =
+
+* Fixes an issue showing the songs and collections links in their corresponding admin sections.
+
 = 1.0.242 =
 
 * Improves the plugin code and internationalization.
@@ -678,7 +682,3 @@ A: The plugin allows searching by taxonomies.
 = 1.0.235 =
 
 * Modifies functions deprecated in the latest Elementor update.
-
-= 1.0.234 =
-
-* Upgrades the Square SDK version.

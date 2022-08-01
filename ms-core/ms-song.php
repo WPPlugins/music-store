@@ -812,7 +812,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 		* @return array
 		*/
 		public static function columns( $columns ) {
-			return array(
+			$song_columns = array(
 				'cb'         => '<input type="checkbox" />',
 				'id'         => __( 'Song Id', 'music-store' ),
 				'title'      => __( 'Song Name', 'music-store' ),
@@ -824,6 +824,11 @@ if ( ! class_exists( 'MSSong' ) ) {
 				'purchases'  => __( 'Purchases', 'music-store' ),
 				'date'       => __( 'Date', 'music-store' ),
 			);
+			if ( wp_is_mobile() ) {
+				unset( $song_columns['id'] );
+			}
+
+			return $song_columns;
 		} // End columns
 
 		/*
