@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: music-store\n"
-"POT-Creation-Date: 2022-07-28 16:58+0200\n"
-"PO-Revision-Date: 2022-07-28 16:58+0200\n"
+"POT-Creation-Date: 2022-08-24 20:12+0200\n"
+"PO-Revision-Date: 2022-08-24 20:12+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: nl\n"
@@ -36,7 +36,6 @@ msgid ""
 msgstr ""
 
 #: ../ms-addons/mollie.addon.php:75 ../ms-addons/square.addon.php:93
-#: ../ms-core/ms-wizard.php:47
 msgid "Payment Gateway"
 msgstr ""
 
@@ -134,37 +133,25 @@ msgid ""
 "a>"
 msgstr ""
 
-#: ../ms-core/ms-download.php:200
+#: ../ms-core/ms-download.php:199
 #, fuzzy
 #| msgid "Music Store Collections"
 msgid "Music Store broken link notification"
 msgstr "Music Store Collecties"
 
-#: ../ms-core/ms-download.php:215
+#: ../ms-core/ms-download.php:214
 #, fuzzy
 #| msgid "The store is processing the purchase. You will be redirected in"
 msgid "The store should be processing the purchase. You will be redirected in"
 msgstr "De winkel is de verwerking van de aankoop. U wordt doorgestuurd in"
 
-#: ../ms-core/ms-download.php:322
+#: ../ms-core/ms-download.php:325
 msgid "The product is no longer available in our Music Store"
 msgstr "Het product is niet langer beschikbaar in onze Music Store"
 
-#: ../ms-core/ms-download.php:327
-msgid "The product is not valid"
-msgstr "Het product is niet geldig"
-
-#: ../ms-core/ms-download.php:346
+#: ../ms-core/ms-download.php:352
 msgid "The list of purchased products is empty"
 msgstr "De lijst van gekochte producten is leeg"
-
-#: ../ms-core/ms-functions.php:361
-msgid "License for exclusive purchases"
-msgstr ""
-
-#: ../ms-core/ms-functions.php:368
-msgid "License for regular purchases"
-msgstr ""
 
 #: ../ms-core/ms-song.php:158
 msgid "Album(s)"
@@ -274,29 +261,11 @@ msgstr "Aankopen"
 msgid "Date"
 msgstr "Datum"
 
-#: ../ms-core/ms-templates.php:10
-msgid "Customizing the Products Templates"
-msgstr ""
-
 #: ../ms-core/ms-templates.php:21
 msgid "Default Templates Reloaded"
 msgstr ""
 
-#: ../ms-core/ms-templates.php:32
-#, fuzzy
-#| msgid "Settings Updated"
-msgid "Templates Updated"
-msgstr "Instellingen bijgewerkt"
-
-#: ../ms-core/ms-templates.php:41
-msgid ""
-"This section is accessible only by website administrators. Please, be "
-"careful when editing the templates. If editing the templates breaks the "
-"products or store pages, first try disabling the custom templates or reload "
-"the default ones."
-msgstr ""
-
-#: ../ms-core/ms-templates.php:44
+#: ../ms-core/ms-templates.php:49
 msgid ""
 "If have been associated custom fields to the songs, they can be displayed in "
 "the pages of products and store. For example, if has been associated to the "
@@ -306,160 +275,9 @@ msgid ""
 "&lt;/label&gt;{my_field}&lt;/div&gt;<br>&lt;/tpl ifset=\"my_field\"&gt;"
 msgstr ""
 
-#: ../ms-core/ms-templates.php:101
-msgid "Using custom templates"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:103
-msgid "Help?"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:106
-#, fuzzy
-#| msgid "Songs for Sale"
-msgid "Song Templates"
-msgstr "Songs for Sale"
-
-#: ../ms-core/ms-templates.php:108
-msgid "Template used on the songs pages"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:116
-msgid "Template used by the songs on the shop pages"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:124
-msgid ""
-"Template used by the songs on the archive pages (like gender, artist, album "
-"pages)"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:131
-#, fuzzy
-#| msgid "Update Genre"
-msgid "Update"
-msgstr "Update Genre"
-
-#: ../ms-core/ms-templates.php:132
-msgid "Reload Default Templates"
-msgstr ""
-
-#: ../ms-core/ms-templates.php:142
+#: ../ms-core/ms-templates.php:150
 msgid "Do you really want to reload the default templates?"
 msgstr ""
-
-#: ../ms-core/ms-widgets.php:59 ../ms-core/ms-widgets.php:128
-#: ../ms-core/ms-widgets.php:206 ../ms-core/ms-widgets.php:279
-msgid "Title:"
-msgstr "Titel:"
-
-#: ../ms-core/ms-widgets.php:62 ../music-store.php:2812
-#, fuzzy
-#| msgid "Select the type of list:"
-msgid "Select the type of list:"
-msgstr "Selecteer het type lijst :"
-
-#: ../ms-core/ms-widgets.php:71 ../music-store.php:2813
-#, fuzzy
-#| msgid "Enter the number of products to show:"
-msgid "Enter the number of products to show:"
-msgstr "Geef het aantal producten te laten zien :"
-
-#: ../ms-core/ms-widgets.php:76 ../music-store.php:2814
-#, fuzzy
-#| msgid "Enter the number of products to show:"
-msgid "Enter the number of columns:"
-msgstr "Geef het aantal producten te laten zien :"
-
-#: ../ms-core/ms-widgets.php:131
-#, fuzzy
-#| msgid "Enter the product ID:"
-msgid "Enter the product ID:"
-msgstr "Voer de product- ID:"
-
-#: ../ms-core/ms-widgets.php:209 ../music-store.php:2844
-#, fuzzy
-#| msgid "Select the numbers design:"
-msgid "Select the numbers design:"
-msgstr "Kies het ontwerp nummers :"
-
-#: ../ms-core/ms-widgets.php:216 ../music-store.php:2845
-msgid "Enter minimum length of counter:"
-msgstr "Geef minimale lengte van teller:"
-
-#: ../ms-core/ms-widgets.php:248
-msgid "Logout"
-msgstr ""
-
-#: ../ms-core/ms-widgets.php:281
-#, fuzzy
-#| msgid "Go to the store page"
-msgid "Enter the URL to the store page:"
-msgstr "Ga naar de winkel pagina"
-
-#: ../ms-core/ms-wizard.php:31
-#, fuzzy
-#| msgid "Music Store Collections"
-msgid "Music Store Wizard Completed"
-msgstr "Music Store Collecties"
-
-#: ../ms-core/ms-wizard.php:44
-#, fuzzy
-#| msgid "Music Store Songs"
-msgid "Music Store Wizard"
-msgstr "Music Store Songs"
-
-#: ../ms-core/ms-wizard.php:47
-msgid "Step 1 of 2"
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:52
-#, fuzzy
-#| msgid "Type the email address used to purchase our products"
-msgid "Enter the email address associated to your PayPal account"
-msgstr "Typ het e-mailadres gebruikt om onze producten te kopen"
-
-#: ../ms-core/ms-wizard.php:55
-msgid "Email address"
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:56
-msgid "Leave in blank if you want distribute your songs for free."
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:64
-msgid "Step 2 of 2"
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:64
-#, fuzzy
-#| msgid "Store page config"
-msgid "Store Page"
-msgstr "Store pagina config"
-
-#: ../ms-core/ms-wizard.php:68
-msgid "Enter the shop page's title"
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:71
-msgid "Leave in blank if you want to configure the shop's page after."
-msgstr ""
-
-#: ../ms-core/ms-wizard.php:75
-#, fuzzy
-#| msgid "Items per page"
-msgid "Products per page"
-msgstr "Items per pagina"
-
-#: ../ms-core/ms-wizard.php:79 ../ms-page-builder/elementor/elementor.pb.php:58
-#: ../ms-page-builder/elementor/elementor.pb.php:334
-#: ../ms-page-builder/ms-page-builders.php:93
-#: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:39
-#: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:28
-#, fuzzy
-#| msgid "Enter the number of columns:"
-msgid "Number of columns"
-msgstr "Geef het aantal kolommen :"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:8
 #: ../ms-page-builder/beaverbuilder/ms/ms.pb.php:9
@@ -517,6 +335,16 @@ msgstr "Voer de product- ID:"
 #: ../ms-page-builder/ms-page-builders.php:114
 msgid "Enter the id of products to exclude from the store, separated by comma."
 msgstr ""
+
+#: ../ms-page-builder/elementor/elementor.pb.php:58
+#: ../ms-page-builder/elementor/elementor.pb.php:334
+#: ../ms-page-builder/ms-page-builders.php:93
+#: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:39
+#: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:28
+#, fuzzy
+#| msgid "Enter the number of columns:"
+msgid "Number of columns"
+msgstr "Geef het aantal kolommen :"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:62
 #: ../ms-page-builder/ms-page-builders.php:107
@@ -1914,11 +1742,39 @@ msgstr ""
 msgid "Insert a Products List"
 msgstr "Steek een Producten Lijst"
 
+#: ../music-store.php:2812
+#, fuzzy
+#| msgid "Select the type of list:"
+msgid "Select the type of list:"
+msgstr "Selecteer het type lijst :"
+
+#: ../music-store.php:2813
+#, fuzzy
+#| msgid "Enter the number of products to show:"
+msgid "Enter the number of products to show:"
+msgstr "Geef het aantal producten te laten zien :"
+
+#: ../music-store.php:2814
+#, fuzzy
+#| msgid "Enter the number of products to show:"
+msgid "Enter the number of columns:"
+msgstr "Geef het aantal producten te laten zien :"
+
 #: ../music-store.php:2843
 #, fuzzy
 #| msgid "Insert a sales counter"
 msgid "Insert the sales counter"
 msgstr "Steek een toonbank"
+
+#: ../music-store.php:2844
+#, fuzzy
+#| msgid "Select the numbers design:"
+msgid "Select the numbers design:"
+msgstr "Kies het ontwerp nummers :"
+
+#: ../music-store.php:2845
+msgid "Enter minimum length of counter:"
+msgstr "Geef minimale lengte van teller:"
 
 #: ../music-store.php:2865 ../music-store.php:3642
 msgid "Insert Music Store"
@@ -2080,6 +1936,62 @@ msgstr "Steek een lijst producten"
 #: ../music-store.php:3649
 msgid "Insert a sales counter"
 msgstr "Steek een toonbank"
+
+#~ msgid "The product is not valid"
+#~ msgstr "Het product is niet geldig"
+
+#, fuzzy
+#~| msgid "Settings Updated"
+#~ msgid "Templates Updated"
+#~ msgstr "Instellingen bijgewerkt"
+
+#, fuzzy
+#~| msgid "Songs for Sale"
+#~ msgid "Song Templates"
+#~ msgstr "Songs for Sale"
+
+#, fuzzy
+#~| msgid "Update Genre"
+#~ msgid "Update"
+#~ msgstr "Update Genre"
+
+#~ msgid "Title:"
+#~ msgstr "Titel:"
+
+#, fuzzy
+#~| msgid "Enter the product ID:"
+#~ msgid "Enter the product ID:"
+#~ msgstr "Voer de product- ID:"
+
+#, fuzzy
+#~| msgid "Go to the store page"
+#~ msgid "Enter the URL to the store page:"
+#~ msgstr "Ga naar de winkel pagina"
+
+#, fuzzy
+#~| msgid "Music Store Collections"
+#~ msgid "Music Store Wizard Completed"
+#~ msgstr "Music Store Collecties"
+
+#, fuzzy
+#~| msgid "Music Store Songs"
+#~ msgid "Music Store Wizard"
+#~ msgstr "Music Store Songs"
+
+#, fuzzy
+#~| msgid "Type the email address used to purchase our products"
+#~ msgid "Enter the email address associated to your PayPal account"
+#~ msgstr "Typ het e-mailadres gebruikt om onze producten te kopen"
+
+#, fuzzy
+#~| msgid "Store page config"
+#~ msgid "Store Page"
+#~ msgstr "Store pagina config"
+
+#, fuzzy
+#~| msgid "Items per page"
+#~ msgid "Products per page"
+#~ msgstr "Items per pagina"
 
 #~ msgid "Sales price:"
 #~ msgstr "Vraagprijs:"

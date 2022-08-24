@@ -865,5 +865,3 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 	}//end class
 } // Class exists check
-
-?>

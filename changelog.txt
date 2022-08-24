@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.244 =
+
+* Improves the plugin code and its performance.
+
 = 1.0.243 =
 
 * Fixes an issue showing the songs and collections links in their corresponding admin sections.
