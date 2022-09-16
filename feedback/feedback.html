@@ -6,6 +6,7 @@
 			</style>
       		<h3><strong>If you have a moment, please let us know why you are deactivating:</strong></h3>
 			<form id="cp_feedback_form{{plugin_slug}}">
+				<?php wp_nonce_field( 'music-store-feedback', '_wpnonce' ); ?>
 				<div class="cp-feedback-reason-block">
 					<label>
 						<input type="radio" name="answer" value="download-link-issue">

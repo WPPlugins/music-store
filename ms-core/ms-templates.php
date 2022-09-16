@@ -24,19 +24,19 @@ if ( isset( $_POST['ms_templates'] ) && wp_verify_nonce( sanitize_text_field( wp
 		update_option( 'ms_custom_templates_active', ( isset( $_POST['ms_custom_templates_active'] ) ) ? 1 : 0 );
 		$allowed_tags['tpl'] = array( 'ifset' => true );
 		if ( ! empty( $_POST['song_single_tpl'] ) ) {
-			update_option( 'song_single.tpl.html', sanitize_text_field( wp_unslash( $_POST['song_single_tpl'] ) ) );
+			update_option( 'song_single.tpl.html', wp_unslash( $_POST['song_single_tpl'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		}
 		if ( ! empty( $_POST['song_multiple_tpl'] ) ) {
-			update_option( 'song_multiple.tpl.html', sanitize_text_field( wp_unslash( $_POST['song_multiple_tpl'] ) ) );
+			update_option( 'song_multiple.tpl.html', wp_unslash( $_POST['song_multiple_tpl'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		}
 		if ( ! empty( $_POST['song_tpl'] ) ) {
-			update_option( 'song.tpl.html', sanitize_text_field( wp_unslash( $_POST['song_tpl'] ) ) );
+			update_option( 'song.tpl.html', wp_unslash( $_POST['song_tpl'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		}
 
 		$message = esc_html__( 'Templates Updated', 'music-store' );
 	}
 	?>
-	<div class="updated" style="margin:5px 0;"><strong><?php print $message; ?></strong></div>
+	<div class="updated" style="margin:5px 0;"><strong><?php print wp_kses_post( $message ); ?></strong></div>
 	<?php
 }
 
@@ -45,10 +45,12 @@ if ( isset( $_POST['ms_templates'] ) && wp_verify_nonce( sanitize_text_field( wp
 		<?php esc_html_e( 'This section is accessible only by website administrators. Please, be careful when editing the templates. If editing the templates breaks the products or store pages, first try disabling the custom templates or reload the default ones.', 'music-store' ); ?>
 	</p>
 	<p style="border:1px solid #E6DB55;margin-bottom:10px;padding:5px;background-color: #FFFFE0;">
-	<?php _e(
-		'If have been associated custom fields to the songs, they can be displayed in the pages of products and store. For example, if has been associated to the song the custom field: my_field, it is possible to include a block similar to the following one, as part of the template structure:<br><br>
+	<?php print wp_kses_post(
+		__(
+			'If have been associated custom fields to the songs, they can be displayed in the pages of products and store. For example, if has been associated to the song the custom field: my_field, it is possible to include a block similar to the following one, as part of the template structure:<br><br>
 	&lt;tpl ifset="my_field"&gt;<br>&lt;div&gt;&lt;label&gt;The label text:&lt;/label&gt;{my_field}&lt;/div&gt;<br>&lt;/tpl ifset="my_field"&gt;',
-		'music-store'
+			'music-store'
+		)
 	); ?>
 	</p>
 	<div id="cff_templates_help" style="display:none;position:fixed;width:400px;height:400px;right: 40px; top: 40px; z-index: 9999; background-color:white; border:1px solid #DADADA;">

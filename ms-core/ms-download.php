@@ -243,9 +243,9 @@ function ms_check_download_permissions() {
 				music_store_setError( 'Please, go to the download page, and enter the email address used in products purchasing' );
 				return false;
 			}
-			$data = $wpdb->get_row( $wpdb->prepare( 'SELECT CASE WHEN checking_date IS NULL THEN DATEDIFF(NOW(), date) ELSE DATEDIFF(NOW(), checking_date) END AS days, downloads, id FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s AND email=%s ORDER BY checking_date DESC, date DESC', array( sanitize_key( $_REQUEST['purchase_id'] ), $GLOBALS[ MS_SESSION_NAME ]['ms_user_email'] ) ) );
+			$data = $wpdb->get_row( $wpdb->prepare( 'SELECT CASE WHEN checking_date IS NULL THEN DATEDIFF(NOW(), date) ELSE DATEDIFF(NOW(), checking_date) END AS days, downloads, id FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s AND email=%s ORDER BY checking_date DESC, date DESC', array( sanitize_key( $_REQUEST['purchase_id'] ), $GLOBALS[ MS_SESSION_NAME ]['ms_user_email'] ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		} else {
-			$data = $wpdb->get_row( $wpdb->prepare( 'SELECT CASE WHEN checking_date IS NULL THEN DATEDIFF(NOW(), date) ELSE DATEDIFF(NOW(), checking_date) END AS days, downloads, id FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s ORDER BY checking_date DESC, date DESC', array( sanitize_key( $_REQUEST['purchase_id'] ) ) ) );
+			$data = $wpdb->get_row( $wpdb->prepare( 'SELECT CASE WHEN checking_date IS NULL THEN DATEDIFF(NOW(), date) ELSE DATEDIFF(NOW(), checking_date) END AS days, downloads, id FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s ORDER BY checking_date DESC, date DESC', array( sanitize_key( $_REQUEST['purchase_id'] ) ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 	} else {
 		music_store_setError( 'Anonymous User' );
@@ -265,7 +265,7 @@ function ms_check_download_permissions() {
 
 	if ( isset( $_REQUEST['f'] ) && ! isset( $GLOBALS[ MS_SESSION_NAME ]['cpms_donwloads'] ) ) {
 		$GLOBALS[ MS_SESSION_NAME ]['cpms_donwloads'] = true;
-		$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_PURCHASE . ' SET downloads=downloads+1 WHERE id=%d', $data->id ) );
+		$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_PURCHASE . ' SET downloads=downloads+1 WHERE id=%d', $data->id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	return true;
@@ -311,7 +311,7 @@ function ms_generate_downloads() {
 
 	if ( ms_check_download_permissions() ) {
 		if ( isset( $_GET['purchase_id'] ) ) {
-			$purchase = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s', sanitize_key( $_GET['purchase_id'] ) ) );
+			$purchase = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . MSDB_PURCHASE . ' WHERE purchase_id=%s', sanitize_key( wp_unslash( $_GET['purchase_id'] ) ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 
 		$download_links_str = '';
@@ -374,7 +374,7 @@ function ms_browser_output( $file, $name ) {
 		$h = fopen( $file, 'rb' );
 		if ( $h ) {
 			while ( ! feof( $h ) ) {
-				echo fread( $h, 1024 * 8 );
+				echo fread( $h, 1024 * 8 ); // @codingStandardsIgnoreLine
 				if ( ! $music_store_settings['ms_troubleshoot_no_ob'] ) {
 					@ob_flush();
 					flush();

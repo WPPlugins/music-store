@@ -2,7 +2,7 @@
 global $music_store_settings;
 if ( isset( $_POST['ms_wizard'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ms_wizard'] ) ), plugin_basename( __FILE__ ) ) ) {
 	$ms_paypal_email = ( ! empty( $_POST['ms_paypal_email'] ) ) ? sanitize_text_field( wp_unslash( $_POST['ms_paypal_email'] ) ) : '';
-	$ms_items_page   = ( ! empty( $_POST['ms_items_page'] ) && is_numeric( $_POST['ms_items_page'] ) && 0 < ( $ms_items_page = intval( $_POST['ms_items_page'] ) ) ) ? $ms_items_page : 10;
+	$ms_items_page   = ( ! empty( $_POST['ms_items_page'] ) && is_numeric( $_POST['ms_items_page'] ) && 0 < ( $ms_items_page = intval( $_POST['ms_items_page'] ) ) ) ? $ms_items_page : 10; // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 
 	$music_store_settings['ms_paypal_email'] = $ms_paypal_email;
 	$music_store_settings['ms_items_page']   = $ms_items_page;
@@ -10,10 +10,10 @@ if ( isset( $_POST['ms_wizard'] ) && wp_verify_nonce( sanitize_text_field( wp_un
 	update_option( 'ms_paypal_email', $ms_paypal_email );
 	update_option( 'ms_items_page', $ms_items_page );
 
-	$columns               = ( ! empty( $_POST['ms_columns'] ) && is_numeric( $_POST['ms_columns'] ) && 0 < ( $columns = intval( $_POST['ms_columns'] ) ) ) ? $columns : 1;
+	$columns               = ( ! empty( $_POST['ms_columns'] ) && is_numeric( $_POST['ms_columns'] ) && 0 < ( $columns = intval( $_POST['ms_columns'] ) ) ) ? $columns : 1; // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 	$music_store_shortcode = '[music_store columns="' . $columns . '"]';
 
-	if ( ! empty( $_POST['ms_shop_page_title'] ) && ( $ms_shop_page_title = sanitize_text_field( wp_unslash( $_POST['ms_shop_page_title'] ) ) ) ) {
+	if ( ! empty( $_POST['ms_shop_page_title'] ) && ( $ms_shop_page_title = sanitize_text_field( wp_unslash( $_POST['ms_shop_page_title'] ) ) ) ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 		$page_id                              = wp_insert_post(
 			array(
 				'comment_status' => 'closed',

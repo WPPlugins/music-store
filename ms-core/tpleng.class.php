@@ -236,7 +236,7 @@ class music_store_tpleng {
 					$this->_write_file( $file_name, $object );
 					break;
 				default:
-					echo( $object );
+					echo( $object ); // @codingStandardsIgnoreLine
 
 			} // switch
 
@@ -463,7 +463,7 @@ class music_store_tpleng {
 	// ------------------------------------------------------------------------
 	public function _error( $text, $type ) {
 		if ( $this->debug ) {
-			echo( "\n<br><code><font color='#FF9000' size='2'>music_store_tpleng $type :: $text</font></code><br>\n" );
+			echo wp_kses_post( "\n<br><code><font color='#FF9000' size='2'>music_store_tpleng $type :: $text</font></code><br>\n" );
 		}
 		if ( strtolower( $type ) == 'fatal' ) {
 			exit(); }

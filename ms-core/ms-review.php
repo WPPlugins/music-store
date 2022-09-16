@@ -27,8 +27,7 @@ if ( ! class_exists( 'MS_REVIEW' ) ) {
 				$ip = ms_getIP();
 				$wpdb->query(
 					$wpdb->prepare(
-						'INSERT INTO ' . $wpdb->prefix . MSDB_REVIEWS .
-						' (product, ip, review) VALUES(%d, %s, %d) ON DUPLICATE KEY UPDATE review=%d',
+						'INSERT INTO ' . $wpdb->prefix . MSDB_REVIEWS . ' (product, ip, review) VALUES(%d, %s, %d) ON DUPLICATE KEY UPDATE review=%d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 						$id,
 						$ip,
 						$review,
@@ -46,8 +45,7 @@ if ( ! class_exists( 'MS_REVIEW' ) ) {
 			global $wpdb;
 			return $wpdb->get_row(
 				$wpdb->prepare(
-					'SELECT FLOOR(AVG(review)) as average, COUNT(review) as votes FROM ' . $wpdb->prefix . MSDB_REVIEWS .
-					' WHERE product=%d',
+					'SELECT FLOOR(AVG(review)) as average, COUNT(review) as votes FROM ' . $wpdb->prefix . MSDB_REVIEWS . ' WHERE product=%d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 					$id
 				),
 				ARRAY_A

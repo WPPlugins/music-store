@@ -17,7 +17,7 @@ class MSProductListWidget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		extract( $args );
+		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
 		$title = apply_filters( 'widget_title', $instance['title'] );
 
 		$defaults   = array(
@@ -36,12 +36,12 @@ class MSProductListWidget extends WP_Widget {
 			'columns' => $columns,
 			'number'  => $number,
 		);
-		echo $before_widget;
+		echo wp_kses_post( $before_widget );
 		if ( $title ) {
-			echo $before_title . $title . $after_title;
+			echo wp_kses_post( $before_title . $title . $after_title );
 		}
-		echo $GLOBALS['music_store']->load_product_list( $atts );
-		echo $after_widget;
+		echo $GLOBALS['music_store']->load_product_list( $atts ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo wp_kses_post( $after_widget );
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -113,7 +113,7 @@ class MSProductWidget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		extract( $args );
+		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
 		$title = apply_filters( 'widget_title', $instance['title'] );
 
 		$defaults   = array( 'product_id' => '' );
@@ -122,12 +122,12 @@ class MSProductWidget extends WP_Widget {
 		$product_id = $instance_p['product_id'];
 
 		$atts = array( 'id' => $product_id );
-		echo $before_widget;
+		echo wp_kses_post( $before_widget );
 		if ( $title ) {
-			echo $before_title . $title . $after_title;
+			echo wp_kses_post( $before_title . $title . $after_title );
 		}
-		echo $GLOBALS['music_store']->load_product( $atts );
-		echo $after_widget;
+		echo $GLOBALS['music_store']->load_product( $atts ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo wp_kses_post( $after_widget );
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -175,7 +175,7 @@ class MSSalesCounterWidget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		extract( $args );
+		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
 		$title = apply_filters( 'widget_title', $instance['title'] );
 
 		$style      = $instance['style'];
@@ -185,12 +185,12 @@ class MSSalesCounterWidget extends WP_Widget {
 			'style'      => $style,
 			'min_length' => $min_length,
 		);
-		echo $before_widget;
+		echo wp_kses_post( $before_widget );
 		if ( $title ) {
-			echo $before_title . $title . $after_title;
+			echo wp_kses_post( $before_title . $title . $after_title );
 		}
-		echo $GLOBALS['music_store']->sales_counter( $atts );
-		echo $after_widget;
+		echo $GLOBALS['music_store']->sales_counter( $atts ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo wp_kses_post( $after_widget );
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -243,7 +243,7 @@ class MSSalesCounterWidget extends WP_Widget {
 		<p>
 			<label for="<?php print esc_attr( $this->get_field_id( 'style' ) ); ?>"><?php esc_html_e( 'Select the numbers design:', 'music-store' ); ?><br />
 				<select style="width:100%;" id="<?php print esc_attr( $this->get_field_id( 'style' ) ); ?>" name="<?php print esc_attr( $this->get_field_name( 'style' ) ); ?>">
-					<?php echo $digit_design; ?>
+					<?php echo $digit_design; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</select>
 			</label>
 		</p>
@@ -271,12 +271,12 @@ class MSLoginFormWidget extends WP_Widget {
 	public function widget( $args, $instance ) {
 		$user_obj = wp_get_current_user();
 
-		extract( $args );
-		echo $before_widget;
+		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+		echo wp_kses_post( $before_widget );
 		$title     = apply_filters( 'widget_title', $instance['title'] );
 		$store_url = $instance['store_url'];
 		if ( $title ) {
-			echo $before_title . $title . $after_title;
+			echo wp_kses_post( $before_title . $title . $after_title );
 		}
 
 		if ( $user_obj->ID ) {
@@ -287,7 +287,7 @@ class MSLoginFormWidget extends WP_Widget {
 			wp_login_form( array( 'redirect' => $store_url ) );
 		}
 
-		echo $after_widget;
+		echo wp_kses_post( $after_widget );
 	}
 
 	public function update( $new_instance, $old_instance ) {

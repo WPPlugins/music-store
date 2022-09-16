@@ -11,8 +11,8 @@ function ms_make_seed() {
 }
 
 
-if ( isset( $_POST['ms_product_id'] ) && isset( $_POST['ms_product_type'] ) ) {
-	$obj = new MSSong( @intval( $_POST['ms_product_id'] ) );
+if ( isset( $_POST['ms_product_id'] ) && isset( $_POST['ms_product_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	$obj = new MSSong( @intval( $_POST['ms_product_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	if ( isset( $obj->ID ) ) {
 		$amount = apply_filters( 'musicstore_final_price', $obj->price );
 		if ( $amount > 0 ) {
@@ -53,7 +53,7 @@ if ( isset( $_POST['ms_product_id'] ) && isset( $_POST['ms_product_type'] ) ) {
 			$GLOBALS[ MS_SESSION_NAME ]['download_for_free'] = array();
 
 			// Check if it is a registered user
-			$current_user       = wp_get_current_user();
+			$current_user       = wp_get_current_user(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			$current_user_email = '';
 			if ( 0 !== $current_user->ID ) {
 				$current_user_email = $current_user->user_email;

@@ -31,7 +31,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 			if ( empty( $data ) ) {
 				// Read general data
-				$data = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . MSDB_POST_DATA . ' WHERE id=%d', array( $id ) ) );
+				$data = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . MSDB_POST_DATA . ' WHERE id=%d', array( $id ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				if ( $data ) {
 					$this->song_data = (array) $data;
 				}
@@ -66,7 +66,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 				case 'cover':
 					if ( ! empty( $this->song_data[ $name ] ) ) {
 						return $this->get_file_url( $this->song_data[ $name ] );
-					} elseif ( ( $thumbnail = get_the_post_thumbnail_url( $this->id, 'medium' ) ) !== false ) {
+					} elseif ( false !== ( $thumbnail = get_the_post_thumbnail_url( $this->id, 'medium' ) ) ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 						return $thumbnail;
 					} else {
 						return null;
@@ -404,7 +404,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 		public static function save_permalink() {
 			if ( isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'update-permalink' ) && isset( $_POST['ms_song_permalink'] ) ) {
-				$permalink = music_store_sanitize_permalink( wp_unslash( $_POST['ms_song_permalink'] ) );
+				$permalink = music_store_sanitize_permalink( wp_unslash( $_POST['ms_song_permalink'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 				if ( empty( $permalink ) ) {
 					$permalink = 'ms_song';
 				}
@@ -421,7 +421,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 			global $wpdb, $post, $music_store_settings;
 
 			$query = 'SELECT * FROM ' . $wpdb->prefix . MSDB_POST_DATA . " as data WHERE data.id = {$post->ID};";
-			$data  = $wpdb->get_row( $query );
+			$data  = $wpdb->get_row( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
 			$artist_post_list = wp_get_object_terms( $post->ID, 'ms_artist', array( 'orderby' => 'term_order' ) );
 			$artist_list      = get_terms(
@@ -444,7 +444,8 @@ if ( ! class_exists( 'MSSong' ) ) {
 			wp_nonce_field( plugin_basename( __FILE__ ), 'ms_song_box_content_nonce' );
 			$currency = $music_store_settings['ms_paypal_currency'];
 			if ( ! empty( $GLOBALS[ MS_SESSION_NAME ]['ms_errors'] ) ) {
-				echo '<div class="music-store-error-mssg">' . implode( '<br>', music_store_strip_tags( $GLOBALS[ MS_SESSION_NAME ]['ms_errors'] ) ) . '</div>';
+				echo '<div class="music-store-error-mssg">' . implode( '<br>', music_store_strip_tags( $GLOBALS[ MS_SESSION_NAME ]['ms_errors'] ) ) // @codingStandardsIgnoreLine
+				. '</div>';
 				unset( $GLOBALS[ MS_SESSION_NAME ]['ms_errors'] );
 			}
 			echo '
@@ -617,7 +618,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 			<h4><?php esc_html_e( 'Scheduled Discounts', 'music-store' ); ?></h4>
 			<table class="form-table ms_discount_table" style="border:1px dotted #dfdfdf;">
 				<tr>
-					<td style="font-weight:bold;"><?php esc_html_e( 'New price in ' . $currency, 'music-store' ); ?></td>
+					<td style="font-weight:bold;"><?php esc_html_e( 'New price in ' . $currency, 'music-store' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText ?></td>
 					<td style="font-weight:bold;"><?php esc_html_e( 'Valid from dd/mm/yyyy', 'music-store' ); ?></td>
 					<td style="font-weight:bold;"><?php esc_html_e( 'Valid to dd/mm/yyyy', 'music-store' ); ?></td>
 					<td style="font-weight:bold;"><?php esc_html_e( 'Promotional text', 'music-store' ); ?></td>
@@ -711,7 +712,11 @@ if ( ! class_exists( 'MSSong' ) ) {
 			);
 			$format = array( '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s' );
 			$table  = $wpdb->prefix . MSDB_POST_DATA;
-			if ( 0 < $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $table WHERE id=%d;", $id ) ) ) {
+			if (
+				0 < $wpdb->get_var(
+					$wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE id=%d;", $id ) // phpcs:ignore WordPress.DB.PreparedSQL
+				)
+			) {
 				// Set an update query
 				$wpdb->update(
 					$table,
@@ -740,7 +745,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 			if ( isset( $_POST['ms_artist'] ) ) {
 				if ( is_array( $_POST['ms_artist'] ) ) {
 					$term_order = 0;
-					foreach ( $_POST['ms_artist'] as $artist ) {
+					foreach ( $_POST['ms_artist'] as $artist ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 						$artist           = sanitize_text_field( wp_unslash( $artist ) );
 						$term_taxonomy_id = wp_set_object_terms( $id, $artist, 'ms_artist', true );
 						$wpdb->update(
@@ -764,18 +769,18 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 			if ( isset( $_POST['ms_artist_new'] ) ) {
 				if ( is_array( $_POST['ms_artist_new'] ) ) {
-					$_POST['ms_artist_new'] = array_map( 'wp_unslash', $_POST['ms_artist_new'] );
-					$_POST['ms_artist_new'] = array_map( 'sanitize_text_field', $_POST['ms_artist_new'] );
+					$_POST['ms_artist_new'] = array_map( 'wp_unslash', $_POST['ms_artist_new'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+					$_POST['ms_artist_new'] = array_map( 'sanitize_text_field', $_POST['ms_artist_new'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 				} else {
-					$_POST['ms_artist_new'] = sanitize_text_field( wp_unslash( $_POST['ms_artist_new'] ) );
+					$_POST['ms_artist_new'] = sanitize_text_field( wp_unslash( $_POST['ms_artist_new'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 				}
-				wp_set_object_terms( $id, $_POST['ms_artist_new'], 'ms_artist', true );
+				wp_set_object_terms( $id, $_POST['ms_artist_new'], 'ms_artist', true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			}
 
 			// Set the album list
 			if ( isset( $_POST['ms_album'] ) ) {
 				$term_order = 0;
-				foreach ( $_POST['ms_album'] as $album ) {
+				foreach ( $_POST['ms_album'] as $album ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 					$album            = sanitize_text_field( wp_unslash( $album ) );
 					$term_taxonomy_id = wp_set_object_terms( $id, $album, 'ms_album', true );
 					$wpdb->update(
@@ -796,12 +801,12 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 			if ( isset( $_POST['ms_album_new'] ) ) {
 				if ( is_array( $_POST['ms_album_new'] ) ) {
-					$_POST['ms_album_new'] = array_map( 'wp_unslash', $_POST['ms_album_new'] );
-					$_POST['ms_album_new'] = array_map( 'sanitize_text_field', $_POST['ms_album_new'] );
+					$_POST['ms_album_new'] = array_map( 'wp_unslash', $_POST['ms_album_new'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+					$_POST['ms_album_new'] = array_map( 'sanitize_text_field', $_POST['ms_album_new'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 				} else {
 					$_POST['ms_album_new'] = sanitize_text_field( wp_unslash( $_POST['ms_album_new'] ) );
 				}
-				wp_set_object_terms( $id, $_POST['ms_album_new'], 'ms_album', true );
+				wp_set_object_terms( $id, $_POST['ms_album_new'], 'ms_album', true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			}
 
 		} // End save_data

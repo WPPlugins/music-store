@@ -9,8 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 Plugin::$instance->elements_manager->add_category(
 	'music-store-cat',
 	array(
-		'title'=>'Music Store',
-		'icon' => 'fa fa-plug'
+		'title' => 'Music Store',
+		'icon'  => 'fa fa-plug',
 	),
 	2 // position
 );

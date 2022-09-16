@@ -7,7 +7,7 @@ if ( ! defined( 'MS_H_URL' ) ) {
 $ms_errors = array();
 function music_store_setError( $error_text ) {
 	global $ms_errors;
-	$ms_errors[] = __( $error_text, 'music-store' );
+	$ms_errors[] = __( $error_text, 'music-store' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
 }
 
 function music_store_sanitize_permalink( $value ) {
@@ -39,12 +39,12 @@ function music_store_strip_tags( $vs, $esc_html = false ) {
 	if ( is_array( $vs ) ) {
 		foreach ( $vs as $i => $v ) {
 			if ( is_string( $v ) ) {
-				$v        = strip_tags( $v, $allowed_tags );
+				$v        = strip_tags( wp_unslash( $v ), $allowed_tags );
 				$vs[ $i ] = ( $esc_html ) ? esc_html( $v ) : $v;
 			}
 		}
 	} elseif ( is_string( $vs ) ) {
-		$vs = strip_tags( $vs, $allowed_tags );
+		$vs = strip_tags( wp_unslash( $vs ), $allowed_tags );
 		if ( $esc_html ) {
 			$vs = esc_html( $vs );
 		}
@@ -113,7 +113,7 @@ function music_store_check_memory( $files = array() ) {
 
 	foreach ( $files as $file ) {
 		$memory_available = $m - memory_get_usage( true );
-		if ( ( $relative_path = music_store_is_local( $file ) ) !== false ) {
+		if ( ( $relative_path = music_store_is_local( $file ) ) !== false ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 			$required += filesize( $relative_path );
 			if ( $required >= $memory_available - 100 ) {
 				return false;
@@ -171,7 +171,7 @@ if ( ! function_exists( 'music_store_copy' ) ) {
 	function music_store_copy( $from, $to ) {
 		try {
 			if ( ! file_exists( $to ) ) {
-				if ( ( $path = music_store_is_local( $from ) ) !== false ) {
+				if ( ( $path = music_store_is_local( $from ) ) !== false ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 					if ( filesize( $path ) < 104857600 ) {
 						return copy( $path, $to );
 					}
@@ -303,7 +303,7 @@ function music_store_getFromPayPalData( $fieldsArr, $selectAdd = '', $from = '',
 
 	$query = $_select . ' ' . $_from . ' ' . $_where . ' ' . $_groupBy . ' ' . $_orderBy;
 
-	$result = $wpdb->get_results( $query );
+	$result = $wpdb->get_results( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
 	if ( ! empty( $result ) ) {
 		switch ( $returnAs ) {
