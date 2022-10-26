@@ -81,8 +81,8 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 					<form action="https://www.<?php print( ( $music_store_settings['ms_paypal_sandbox'] ) ? 'sandbox.' : '' ); ?>paypal.com/cgi-bin/webscr" name="ppform<?php print esc_attr( $randval ); ?>" method="post">
 					<input type="hidden" name="charset" value="utf-8" />
 					<input type="hidden" name="business" value="<?php print esc_attr( $ms_paypal_email ); ?>" />
-					<input type="hidden" name="item_name" value="<?php print esc_attr( $item_name ); ?>" />
-					<input type="hidden" name="item_number" value="Item Number <?php print esc_attr( $item_number ); ?>" />
+					<input type="hidden" name="item_name" value="<?php print esc_attr( sanitize_text_field( $item_name ) ); ?>" />
+					<input type="hidden" name="item_number" value="Item Number <?php print esc_attr( sanitize_text_field( $item_number ) ); ?>" />
 					<input type="hidden" name="amount" value="<?php print esc_attr( $amount ); ?>" />
 					<input type="hidden" name="currency_code" value="<?php print esc_attr( $currency ); ?>" />
 					<input type="hidden" name="lc" value="<?php print esc_attr( $language ); ?>" />

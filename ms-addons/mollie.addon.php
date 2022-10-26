@@ -210,7 +210,7 @@ if ( ! class_exists( 'MUSIC_STORE_MOLLIE_ADDON' ) ) {
 								'currency' => $currency,
 							),
 
-							'description' => $item_name,
+							'description' => sanitize_text_field( $item_name ),
 
 							'redirectUrl' => $returnurl . '&purchase_id=' . $purchase_id,
 

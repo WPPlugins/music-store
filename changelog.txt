@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.246 =
+
+* Fixes a minor issue in the integration with the payment gateways.
+
 = 1.0.245 =
 
 * Improves the plugin code and fixes some issues in the templates section.

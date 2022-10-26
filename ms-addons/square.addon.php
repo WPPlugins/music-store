@@ -292,7 +292,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 					'amount'    => $amount,
 					'baseurl'   => $baseurl,
 					'returnurl' => $returnurl,
-					'name'      => $item_name,
+					'name'      => sanitize_text_field( $item_name ),
 					'notifyurl' => apply_filters( 'musicstore_notify_url', $baseurl . '|pid=' . $products_id . '|purchase_id=' . $purchase_id . '|rtn_act=purchased_product_music_store' . $coupon_code . $buyer ),
 				);
 

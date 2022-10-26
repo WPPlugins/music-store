@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads
 Requires at least: 3.5.0
-Tested up to: 6.0
-Stable tag: 1.0.245
+Tested up to: 6.1
+Stable tag: 1.0.246
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -642,6 +642,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.246 =
+
+* Fixes a minor issue in the integration with the payment gateways.
+
 = 1.0.245 =
 
 * Improves the plugin code and fixes some issues in the templates section.
@@ -676,8 +680,3 @@ A: The plugin allows searching by taxonomies.
 
 * Includes a new option in the store's settings to disable the download links from the downloads page.
 * Modifies the [music_store_purchased_list] shortcode to support attributes like no_cover, no_link, no_player.
-
-= 1.0.237 =
-
-* Enable the different skins in the free plugin version.
-* Improves the store design.
