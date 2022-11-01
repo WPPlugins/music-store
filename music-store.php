@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.0.246
+Version: 1.0.247
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.0.246';
+		public static $version = '1.0.247';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -131,6 +131,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			$this->_load_settings(); // Load the global settings to prevent read them in each section of website
 			add_action( 'after_setup_theme', array( &$this, 'after_setup_theme' ), 1 );
+			add_action('plugins_loaded', array( $this, 'plugins_loaded' ) );
 			add_action( 'init', array( &$this, 'init' ), 1 );
 			add_action( 'admin_init', array( &$this, 'admin_init' ), 1 );
 			add_action( 'widgets_init', array( &$this, '_load_widgets' ) );
@@ -160,6 +161,16 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		} // End __constructor
 
 		/** INITIALIZE PLUGIN FOR PUBLIC WordPress AND ADMIN SECTION **/
+
+		public function plugins_loaded() {
+
+			global $music_store_settings;
+
+			if ( $music_store_settings['ms_woocommerce_integration'] && class_exists( 'WooCommerce' ) ) {
+				require_once dirname( __FILE__ ) . '/ms-core/ms-woocommerce/ms-woocommerce.php';
+			}
+
+		} // End plugins_loaded
 
 		public function after_setup_theme() {
 			// I18n
@@ -767,6 +778,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			global $music_store_settings;
 
 			$music_store_settings = array(
+				'ms_woocommerce_integration'           => get_option( 'ms_woocommerce_integration', 0 ),
 				'ms_main_page'                         => stripcslashes( get_option( 'ms_main_page', MS_MAIN_PAGE ) ),
 				'ms_prevent_cache'                     => get_option( 'ms_prevent_cache', 1 ),
 				'ms_filter_by_genre'                   => get_option( 'ms_filter_by_genre', MS_FILTER_BY_GENRE ),
@@ -827,6 +839,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_troubleshoot_no_dl'                => get_option( 'ms_troubleshoot_no_dl' ),
 				'ms_troubleshoot_email_address'        => get_option( 'ms_troubleshoot_email_address', '' ),
 			);
+
 		} // End _load_settings
 
 		// Updates the "FROM" and "TO" emails in the global settings.
@@ -1427,6 +1440,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			if ( isset( $_POST['ms_settings'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ms_settings'] ) ), plugin_basename( __FILE__ ) ) ) {
 				update_option( 'ms_main_page', isset( $_POST['ms_main_page'] ) ? esc_url_raw( wp_unslash( $_POST['ms_main_page'] ) ) : '' );
+				update_option( 'ms_woocommerce_integration', ( isset( $_POST['ms_woocommerce_integration'] ) ? 1 : 0 ) );
 				update_option( 'ms_prevent_cache', ( isset( $_POST['ms_prevent_cache'] ) ? 1 : 0 ) );
 				update_option( 'ms_filter_by_genre', ( ( isset( $_POST['ms_filter_by_genre'] ) ) ? true : false ) );
 				update_option( 'ms_filter_by_artist', ( ( isset( $_POST['ms_filter_by_artist'] ) ) ? true : false ) );
@@ -1571,16 +1585,36 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$this->_update_settings(); // Updates the notification emails.
 					$player_style = $music_store_settings['ms_player_style'];
 					?>
-					<form method="post" action="<?php echo esc_attr( admin_url( 'admin.php?page=music-store-menu-settings&tab=settings' ) ); ?>">
+					<form method="post" action="<?php echo esc_attr( admin_url( 'admin.php?page=music-store-menu-settings&tab=settings' ) ); ?>" class="music-store-settings">
 						<input type="hidden" name="tab" value="settings" />
 						<!-- STORE CONFIG -->
-						<div class="postbox">
+						<div class="postbox ms-woocommerce-integration">
 							<h3 class='hndle' style="padding:5px;"><span><?php esc_html_e( 'Store page config', 'music-store' ); ?></span></h3>
 							<div class="inside">
 								<?php
 								do_action( 'musicstore_before_store_page_settings' );
 								?>
 								<table class="form-table">
+									<?php
+									if ( class_exists( 'WooCommerce' ) ):
+									?>
+									<tr valign="top">
+										<th><?php esc_html_e('Integrate into WooCommerce', 'music-store'); ?></th>
+										<td>
+											<input type="checkbox" name="ms_woocommerce_integration" <?php
+												if ( class_exists( 'WooCommerce' ) && $music_store_settings['ms_woocommerce_integration'] ) {
+													echo 'CHECKED';
+												}
+											?> /> <b>(<?php esc_html_e( 'Experimental feature',  'music-store' ); ?>)</b>
+											<br />
+											<p style="border:1px solid #E6DB55; margin-bottom:10px; padding:5px; background-color:#FFFFE0;"><?php
+											esc_html_e('Checking the WooCommerce integration checkbox would disable discounts, coupons, payment gateways, shopping cart, add-ons, notification emails and any other features of the Music Store plugin involved in the purchase process and communication with the buyer.  Since in this case all these functionalities would fall on WooCommerce. The Music Store would be restricted only to generate and display the products.', 'music-store' );
+											?></p>
+										</td>
+									</tr>
+									<?php
+									endif;
+									?>
 									<tr valign="top">
 										<th><?php esc_html_e( 'URL of store page', 'music-store' ); ?></th>
 										<td>
@@ -1747,7 +1781,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						</div>
 
 						<!-- PRODUCT PAGES CONFIG -->
-						<div class="postbox product-data">
+						<div class="postbox product-data  ms-woocommerce-integration">
 							<h3 class='hndle' style="padding:5px;"><span><?php esc_html_e( 'Product config', 'music-store' ); ?></span></h3>
 							<div class="inside">
 								<?php
@@ -2178,7 +2212,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						</div>
 
 						<!-- TROUBLESHOOT AREA -->
-						<div class="postbox" style="border: 1px solid #FF0000; background-color: rgba(255,0,0,0.1);">
+						<div class="postbox ms-woocommerce-integration" style="border: 1px solid #FF0000; background-color: rgba(255,0,0,0.1);">
 							<h3 class='hndle' style="padding:5px;"><span><?php esc_html_e( 'Troubleshoot Area', 'music-store' ); ?></span></h3>
 							<div class="inside">
 								<?php

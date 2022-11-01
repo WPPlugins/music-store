@@ -126,6 +126,30 @@ if ( ! class_exists( 'MSSong' ) ) {
 			return $url;
 		} // End get_file_url
 
+		public function get_audio_tag( $mode, &$player_style ) {
+			global $music_store_settings;
+			$demo = $this->demo;
+
+			if ( ! empty( $demo ) ) {
+				$player_style = $music_store_settings['ms_player_style'];
+				$demo         = apply_filters( 'musicstore_demo_url', $demo, $this->file, $this->id );
+				return apply_filters( 'musicstore_song_audio_tag', '<audio ' . ( 'single' == $mode ? 'style="width:100%;"' : '' ) . ' class="' . esc_attr( $player_style ) . '" preload="none" data-product="' . $this->ID . '"><source src="' . $demo . '" type="audio/' . music_store_get_type( $demo ) . '" /></audio>', $this->id );
+			}
+
+			return '';
+		} // End get_audio_tag
+
+		public function get_price() {
+			global $music_store_settings;
+			$price = ! empty( $this->price ) ? $this->price : 0;
+
+			if ( empty( $music_store_settings['ms_woocommerce_integration'] ) ) {
+				$price = music_store_apply_taxes( $price );
+			}
+
+			return max( floatval( $price ), 0 );
+		} // End get_price
+
 		public function display_content( $mode, $tpl_engine, $output = 'echo' ) {
 			global $music_store_settings;
 
@@ -219,8 +243,8 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 			if ( ! empty( $this->file ) ) {
 				if ( $paypal_enabled && ! empty( $this->price ) ) {
-					$price             = music_store_apply_taxes( $this->price );
-					$song_arr['price'] = ( ( ! empty( $currency_symbol ) ) ? $currency_symbol . sprintf( '%.2f', $price ) : sprintf( '%.2f', $price ) . $music_store_settings['ms_paypal_currency'] );
+					$_price = $this->get_price();
+					$song_arr['price'] = ! empty( $currency_symbol ) ? $currency_symbol . sprintf( '%.2f', $_price ) : sprintf( '%.2f', $_price ) . $music_store_settings['ms_paypal_currency'];
 					if (
 						false == $music_store_settings['ms_buy_button_for_registered_only'] ||
 						is_user_logged_in()
@@ -261,14 +285,9 @@ if ( ! class_exists( 'MSSong' ) ) {
 				}
 			}
 
-			$demo = $this->demo;
-			if ( ! empty( $demo ) ) {
-				$player_style             = $music_store_settings['ms_player_style'];
+			$song_arr['demo'] = $this->get_audio_tag( $mode, $player_style );
+			if ( ! empty( $song_arr['demo'] ) ) {
 				$song_arr['player_style'] = $player_style;
-				$demo                     = apply_filters( 'musicstore_demo_url', $demo, $this->file, $this->id );
-				$song_arr['demo']         = apply_filters( 'musicstore_song_audio_tag', '<audio ' . ( 'single' == $mode ? 'style="width:100%;"' : '' ) . ' class="' . esc_attr( $player_style ) . '" preload="none" data-product="' . $this->ID . '"><source src="' . $demo . '" type="audio/' . music_store_get_type( $demo ) . '" /></audio>', $this->id );
-			} else {
-				$song_arr['demo'] = '';
 			}
 
 			if ( 'store' == $mode || 'multiple' == $mode ) {

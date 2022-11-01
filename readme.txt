@@ -1,20 +1,21 @@
 === Music Store - WordPress eCommerce ===
 Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
-Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads
+Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.1
-Stable tag: 1.0.246
+Stable tag: 1.0.247
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. Implements the integration with PayPal, Square Up, iDeal - Mollie.
+Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. Implements the integration with PayPal, Square Up, iDeal - Mollie. The Music Store alternatively allows selling its products via the WooCommerce cart.
 
 == Description ==
 
 Music Store - WordPress ecommerce features:
 
 ♪ Allows selling audio files via PayPal, Square Up, iDeal - Mollie.  Payments are SCA ready (Strong Customer Authentication), compatible with the new Payment services (PSD 2) - Directive (EU)
+♪ Allows selling the Music Store products via **WooCommerce cart** (Experimental feature)
 ♪ Allows a custom setup of the online store
 ♪ Includes an audio player that supports formats: OGA, MP3, WAV, WMA
 ♪ Includes multiple layouts for the Music Store
@@ -22,7 +23,7 @@ Music Store - WordPress ecommerce features:
 ♪ Supports all most popular web browsers and mobile devices
 ♪ Includes a module to track sales statistics
 
-Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal, Square Up, and iDeal - Mollie offer.
+Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal, Square Up, and iDeal - Mollie offer. The Music Store alternatively allows selling its products via the WooCommerce cart.
 
 Music Store - WordPress ecommerce protects your audio files, preventing them from being downloaded without permission.
 
@@ -131,6 +132,10 @@ Music Store - WordPress ecommerce can be set up via the menu: "Settings / Music 
 **Settings Interface**
 
 The setup interface  includes the following fields:
+
+*   Integrate into WooCommerce (Experimental feature): By ticking the checkbox the plugin will sell its products via WooCommerce cart.
+
+The Integrate into WooCommerce option disables discounts, coupons, payment gateways, native shopping cart, add-ons, notification emails and any other features of the Music Store plugin involved in the purchase process and communication with buyers. Since in this case all these functionalities would fall on WooCommerce. The Music Store would be restricted only to generate and display the products.
 
 *   Music Store URL: Enter the URL of the webpage where the Music Store is inserted. The URL of the store will be used to return from the product page to the store page.
 
@@ -642,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.247 =
+
+* Implements the integration with WooCommerce.
+
 = 1.0.246 =
 
 * Fixes a minor issue in the integration with the payment gateways.
@@ -675,8 +684,3 @@ A: The plugin allows searching by taxonomies.
 = 1.0.239 =
 
 * Implements additional validation rules.
-
-= 1.0.238 =
-
-* Includes a new option in the store's settings to disable the download links from the downloads page.
-* Modifies the [music_store_purchased_list] shortcode to support attributes like no_cover, no_link, no_player.

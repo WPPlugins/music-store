@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.247 =
+
+* Implements the integration with WooCommerce.
+
 = 1.0.246 =
 
 * Fixes a minor issue in the integration with the payment gateways.

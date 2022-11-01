@@ -322,7 +322,13 @@
 			$( '#ms_layout_thumbnail' ).html( ( typeof thumbnail_url != 'undefined' ) ? '<img src="'+thumbnail_url+'" title="'+e.text()+'" />' : '' );
 		}
 	);
-
+	$( document ).on( 'change', '[name="ms_woocommerce_integration"]', function(){
+		if ( this.checked ) {
+			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 0.5, 'pointer-events': 'none'} ).find(':input').attr('readonly', true );
+		} else {
+			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 1, 'pointer-events': 'auto'} ).find(':input').removeAttr('readonly', true );
+		}
+	} );
 	try
 	{
 		$( '#ms_artist_list' ).sortable({cancel:''});
@@ -330,4 +336,5 @@
 	}
 	catch(err)
 	{}
+	$( '[name="ms_woocommerce_integration"]' ).change();
 });
