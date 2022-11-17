@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.0.247
+Version: 1.0.248
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.0.247';
+		public static $version = '1.0.248';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -1599,8 +1599,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									if ( class_exists( 'WooCommerce' ) ):
 									?>
 									<tr valign="top">
-										<th><?php esc_html_e('Integrate into WooCommerce', 'music-store'); ?></th>
-										<td>
+										<th style="border:2px solid purple;border-right:0;padding:10px;"><?php esc_html_e('Integrate into WooCommerce', MS_TEXT_DOMAIN); ?></th>
+										<td style="border:2px solid purple;border-left:0;padding:10px;">
 											<input type="checkbox" name="ms_woocommerce_integration" <?php
 												if ( class_exists( 'WooCommerce' ) && $music_store_settings['ms_woocommerce_integration'] ) {
 													echo 'CHECKED';
