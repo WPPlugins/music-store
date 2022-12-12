@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.1
-Stable tag: 1.0.248
+Stable tag: 1.0.249
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.249 =
+
+* Improves store settings.
+
 = 1.0.248 =
 
 * Modifies the WooCommerce integration.
@@ -680,7 +684,3 @@ A: The plugin allows searching by taxonomies.
 
 * Modifies the module that sanitizes the files' names.
 * Assign the ms-download-link class name to the downloads links.
-
-= 1.0.240 =
-
-* Corrects an issue with invalid characters when files for sale are hosted on cloud services such as DropBox.

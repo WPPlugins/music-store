@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.249 =
+
+* Improves store settings.
+
 = 1.0.248 =
 
 * Modifies the WooCommerce integration.

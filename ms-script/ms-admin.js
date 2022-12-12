@@ -281,6 +281,10 @@
 		f[0].submit();
 	};
 
+	function ms_display_alert() {
+		alert( 'As long as the WooCommerce integration is enabled, this section will remain disabled.' );
+	}
+
 	// Main application
 	jQuery('.product-data').bind('click', function(evt){
 		if($(evt.target).hasClass('button_for_upload')){
@@ -325,7 +329,11 @@
 	$( document ).on( 'change', '[name="ms_woocommerce_integration"]', function(){
 		if ( this.checked ) {
 			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 0.5, 'pointer-events': 'none'} ).find(':input').attr('readonly', true );
+			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').wrap('<div class="ms-no-woocommerce-integration-wrapper"></div>');
+			$(document).on('click', '.ms-no-woocommerce-integration-wrapper', ms_display_alert);
 		} else {
+			$(document).off('click', '.ms-no-woocommerce-integration-wrapper', ms_display_alert);
+			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').unwrap('.ms-no-woocommerce-integration-wrapper');
 			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 1, 'pointer-events': 'auto'} ).find(':input').removeAttr('readonly', true );
 		}
 	} );
