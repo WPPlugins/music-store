@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.1
-Stable tag: 1.0.249
+Stable tag: 1.0.250
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.0.250 =
+
+* Modifies the register post type to hide the description from the archive page.
+
 = 1.0.249 =
 
 * Improves store settings.
@@ -679,8 +683,3 @@ A: The plugin allows searching by taxonomies.
 
 * Improves the plugin code and internationalization.
 * Modifies the coupons management module to allow configuring one-time use coupons (Professional plugin version).
-
-= 1.0.241 =
-
-* Modifies the module that sanitizes the files' names.
-* Assign the ms-download-link class name to the downloads links.

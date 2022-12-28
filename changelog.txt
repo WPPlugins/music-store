@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.250 =
+
+* Modifies the register post type to hide the description from the archive page.
+
 = 1.0.249 =
 
 * Improves store settings.
