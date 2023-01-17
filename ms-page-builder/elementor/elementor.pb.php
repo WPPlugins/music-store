@@ -605,8 +605,8 @@ class Elementor_Music_Store_Counter_Widget extends Widget_Base {
 } // End Elementor_Music_Store_Counter_Widget
 
 // Register the widgets
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Music_Store_Widget() );
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Music_Store_Product_Widget() );
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Music_Store_Products_List_Widget() );
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Music_Store_Purchased_List() );
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Music_Store_Counter_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Music_Store_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Music_Store_Product_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Music_Store_Products_List_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Music_Store_Purchased_List() );
+Plugin::instance()->widgets_manager->register( new Elementor_Music_Store_Counter_Widget() );

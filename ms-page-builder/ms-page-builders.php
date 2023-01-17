@@ -28,7 +28,7 @@ if ( ! class_exists( 'MS_PAGE_BUILDERS' ) ) {
 			add_action( 'enqueue_block_editor_assets', array( $instance, 'gutenberg_editor' ) );
 
 			// Elementor
-			add_action( 'elementor/widgets/widgets_registered', array( $instance, 'elementor_editor' ) );
+			add_action( 'elementor/widgets/register', array( $instance, 'elementor_editor' ) );
 			add_action( 'elementor/elements/categories_registered', array( $instance, 'elementor_editor_category' ) );
 
 			// Beaver builder
