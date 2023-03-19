@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.252 =
+
+* Clear session variables when editing the Music Store page.
+
 = 1.0.251 =
 
 * Modifies the integration with Elementor to ensure compatibility with the latest version of Elementor.

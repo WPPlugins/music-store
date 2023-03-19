@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.0.251
+Version: 1.0.252
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.0.251';
+		public static $version = '1.0.252';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -192,6 +192,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			global $music_store_settings;
 
 			$this->user_id = get_current_user_id();
+
+			add_action('save_post', array(&$this, 'save_data'), 10, 3);
 
 			if ( ! is_admin() ) {
 				global $wpdb;
@@ -732,7 +734,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				add_meta_box( 'ms_song_metabox_emulate_purchase', __( 'Manual Purchase', 'music-store' ), array( &$this, 'metabox_manual_purchase' ), 'ms_song', 'side', 'low' );
 			}
 
-			add_action( 'save_post', array( &$this, 'save_data' ), 10, 3 );
+			// add_action( 'save_post', array( &$this, 'save_data' ), 10, 3 );
 
 			add_meta_box( 'ms_song_metabox_discount', __( 'Programming Discounts', 'music-store' ), array( &$this, 'metabox_discount' ), 'ms_song', 'normal', 'high' );
 
@@ -1229,8 +1231,17 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		 * @return void
 		 */
 		public function save_data( $post_id, $post, $update ) {
-			if ( isset( $post->post_type ) && 'ms_song' == $post->post_type ) {
-				MSSong::save_data( $post );
+			if ( $post ) {
+				if ( isset( $post->post_type ) && 'ms_song' == $post->post_type ) {
+					MSSong::save_data( $post );
+				} elseif ( preg_match( '/\[\s*music_store\s*/i', $post->post_content ) ) {
+					if (
+						defined( 'MS_SESSION_NAME' ) &&
+						! empty( $GLOBALS[MS_SESSION_NAME] )
+					) {
+						unset( $GLOBALS[MS_SESSION_NAME][ 'ms_page_' . $post_id ] );
+					}
+				}
 			}
 		} // End save_data
 
