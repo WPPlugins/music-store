@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.253 =
+
+* Modifies the banner module.
+
 = 1.0.252 =
 
 * Clear session variables when editing the Music Store page.

@@ -15,6 +15,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 			return;
 		}
 
+		if( ! function_exists( 'get_current_screen' ) ) { return; }
 		$screen = get_current_screen();
 		if ( 'post' == $screen->post_type || 'page' == $screen->post_type ) {
 			return;
