@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.0.253
+Version: 1.0.254
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.0.253';
+		public static $version = '1.0.254';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -574,7 +574,6 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							$the_content .= $_download_links;
 						}
 					} else {
-						$the_content = preg_replace( '/\{download\-links\-here\}/', '', $the_content );
 						$error       = (!empty($_REQUEST['error_mssg'])) ? $_REQUEST['error_mssg'] : ''; // @codingStandardsIgnoreLine
 						if ( is_array( $error ) ) {
 							foreach ( $error as $error_key => $error_message ) {
@@ -598,26 +597,27 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							is_user_logged_in()
 						) {
 							if ( $music_store_settings['ms_safe_download'] ) {
-								$the_content .= '
-                                    <form action="' . esc_url( $dlurl ) . '" method="POST" >
-                                        <div style="text-align:center;">
-                                            <div>
-                                                ' . esc_html__( 'Type the email address used to purchase our products', 'music-store' ) . '
-                                            </div>
-                                            <div>
-                                                <input type="text" name="ms_user_email" /> <input type="submit" value="Get Products" />
-                                            </div>
-                                        </div>
-                                    </form>
-                                ';
+								$_email_form = '
+									<form action="'.esc_url($dlurl).'" method="POST" >
+										<div style="text-align:center;">
+											<div>
+												'.__( 'Type the email address used to purchase our products', MS_TEXT_DOMAIN ).'
+											</div>
+											<div>
+												<input type="text" name="ms_user_email" /> <input type="submit" value="Get Products" />
+											</div>
+										</div>
+									</form>
+								';
+								if(preg_match('/\{download\-links\-here\}/', $the_content, $matches))
+									$the_content = str_replace($matches[0],$_email_form,$the_content);
+								else $the_content .= $_email_form;
 							}
 						} else {
-							$the_content .= wp_login_form(
-								array(
-									'echo'     => false,
-									'redirect' => $dlurl,
-								)
-							);
+							$_login_form = wp_login_form(array('echo'=>false, 'redirect' => $dlurl));
+							if(preg_match('/\{download\-links\-here\}/', $the_content, $matches))
+								$the_content = str_replace($matches[0],$_login_form,$the_content);
+							else $the_content .= $_login_form;
 						}
 					}
 				}
