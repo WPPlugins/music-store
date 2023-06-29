@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.0 =
+
+* Implements the Export/Import store settings module.
+
 = 1.0.254 =
 
 * Allows you to change the position of the login form or the form for entering the buyer's email address on the download page.

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.0.254
+Version: 1.1.0
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,13 +110,14 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.0.254';
+		public static $version = '1.1.0';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
 		private $layout           = array();
 		private $user_id;
 		private $user_purchases;
+		private $settings_importer;
 
 		/**
 		 * MusicStore constructor
@@ -130,6 +131,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$this->user_purchases = array();
 
 			$this->_load_settings(); // Load the global settings to prevent read them in each section of website
+
 			add_action( 'after_setup_theme', array( &$this, 'after_setup_theme' ), 1 );
 			add_action('plugins_loaded', array( $this, 'plugins_loaded' ) );
 			add_action( 'init', array( &$this, 'init' ), 1 );
@@ -190,6 +192,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		public function init() {
 
 			global $music_store_settings;
+
+			// Export, Import store settings
+			require_once MS_FILE_PATH.'/ms-core/ms-store-importer.php';
+			$this->settings_importer = new MusicStoreImporter( $music_store_settings, $this );
 
 			$this->user_id = get_current_user_id();
 
@@ -777,7 +783,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		 * @access private
 		 * @return void
 		 */
-		private function _load_settings() {
+		public function _load_settings() {
 			global $music_store_settings;
 
 			$music_store_settings = array(
@@ -1350,6 +1356,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				}
 			}
 			echo '</h2>';
+			$this->settings_importer->print_message();
 			echo '<h1>' . $h1 . '</h1>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		} // End settings_tabs
 
@@ -1597,6 +1604,17 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$this->_update_settings(); // Updates the notification emails.
 					$player_style = $music_store_settings['ms_player_style'];
 					?>
+					<div style="text-align:right;margin-bottom:15px;margin-bottom:15px;">
+						<form method="post" action="<?php echo admin_url('admin.php?page=music-store-menu-settings&tab=settings'); ?>" style="display:inline-block; vertical-align:middle;">
+							<?php wp_nonce_field( 'music-store-export-settings', 'ms_export_settings' ); ?>
+							<button type="submit" class="button-secondary"><?php esc_html_e( 'Export Store Settings', 'music-store' ); ?></button>
+						</form>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+						<form method="post" action="<?php echo admin_url('admin.php?page=music-store-menu-settings&tab=settings'); ?>" style="display:inline-block; vertical-align:middle;" enctype="multipart/form-data">
+							<?php wp_nonce_field( 'music-store-import-settings', 'ms_import_settings' ); ?>
+							<input type="file" name="ms-store-settings-file">
+							<button type="submit" class="button-secondary"><?php esc_html_e( 'Import Store Settings', 'music-store' ); ?></button>
+						</form>
+					</div>
 					<form method="post" action="<?php echo esc_attr( admin_url( 'admin.php?page=music-store-menu-settings&tab=settings' ) ); ?>" class="music-store-settings">
 						<input type="hidden" name="tab" value="settings" />
 						<!-- STORE CONFIG -->
