@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
-Tested up to: 6.2
-Stable tag: 1.1.0
+Tested up to: 6.3
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,7 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.1 =
 = 1.1.0 =
 
 * Implements the Export/Import store settings module.
@@ -686,7 +687,3 @@ A: The plugin allows searching by taxonomies.
 = 1.0.246 =
 
 * Fixes a minor issue in the integration with the payment gateways.
-
-= 1.0.245 =
-
-* Improves the plugin code and fixes some issues in the templates section.

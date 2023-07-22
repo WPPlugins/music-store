@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.0
+Version: 1.1.1
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.0';
+		public static $version = '1.1.1';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -192,10 +192,6 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		public function init() {
 
 			global $music_store_settings;
-
-			// Export, Import store settings
-			require_once MS_FILE_PATH.'/ms-core/ms-store-importer.php';
-			$this->settings_importer = new MusicStoreImporter( $music_store_settings, $this );
 
 			$this->user_id = get_current_user_id();
 
@@ -691,7 +687,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		 * @return void
 		 */
 		public function admin_init() {
-			global $wpdb;
+			global $wpdb, $music_store_settings;
 
 			if (
 				( $ms_current_version = get_option( 'music_store_version_number' ) ) == false || // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
@@ -700,6 +696,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'music_store_version_number', self::$version );
 				$this->_create_db_structure();
 			}
+
+			// Export, Import store settings
+			require_once MS_FILE_PATH.'/ms-core/ms-store-importer.php';
+			$this->settings_importer = new MusicStoreImporter( $music_store_settings, $this );
 
 			if ( isset( $_REQUEST['ms-action'] ) && 'paypal-data' == $_REQUEST['ms-action'] ) {
 				if ( isset( $_REQUEST['data'] ) && isset( $_REQUEST['from'] ) && isset( $_REQUEST['to'] ) ) {
