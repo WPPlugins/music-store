@@ -7,7 +7,7 @@ if ( ! defined( 'MS_H_URL' ) ) {
 
 function ms_make_seed() {
 	list($usec, $sec) = explode( ' ', microtime() );
-	return (float) $sec + ( (float) $usec * 100000 );
+	return intval( (float) $sec + ( (float) $usec * 1000000 ) );
 }
 
 

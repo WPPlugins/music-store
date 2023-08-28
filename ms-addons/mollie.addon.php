@@ -427,7 +427,7 @@ if ( ! class_exists( 'MUSIC_STORE_MOLLIE_ADDON' ) ) {
 
 		private function _make_seed() {
 			 list($usec, $sec) = explode( ' ', microtime() );
-			return (float) $sec + ( (float) $usec * 100000 );
+			return intval( (float) $sec + ( (float) $usec * 1000000 ) );
 		} // End _make_seed
 
 		private function _set_license( $license_type ) {
