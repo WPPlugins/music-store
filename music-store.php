@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.2
+Version: 1.1.3
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.2';
+		public static $version = '1.1.3';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -1917,14 +1917,14 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<th scope="row" style="border-top:2px solid purple;border-left:2px solid purple;border-bottom:2px solid purple;padding-left:10px;"><?php esc_html_e( 'Enable Paypal Payments?', 'music-store' ); ?></th>
 										<td style="border-top:2px solid purple;border-right:2px solid purple;border-bottom:2px solid purple; padding-right:10px;"><input type="checkbox" name="ms_paypal_enabled" value="1" <?php if ( $music_store_settings['ms_paypal_enabled'] ) {
 																																																								echo 'checked';
-																																																							} ?> /><br><i>Remember to enable the IPN (Instant Payments Notification) in the PayPal account (use the URL to your home page in the process): <a href="https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNSetup/#id089EG030E5Z" target="_blank">How to enable the IPN?</a></i></td>
+																																																							} ?> /><br><i>Remember to enable the IPN (Instant Payments Notification) in the PayPal account (use the URL to your home page in the process): <a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#link-settingupipnnotificationsonpaypal" target="_blank">How to enable the IPN?</a></i></td>
 									</tr>
 
 									<tr valign="top">
 										<th scope="row"><?php esc_html_e( 'Use Paypal Sandbox', 'music-store' ); ?></th>
 										<td><input type="checkbox" name="ms_paypal_sandbox" value="1" <?php if ( $music_store_settings['ms_paypal_sandbox'] ) {
 																											echo 'checked';
-																									  } ?> /><br><i>The PayPal Sandbox account and the PayPal account are independent, remember to enable the IPN in the PayPal Sandbox account too: <a href="https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNSetup/#id089EG030E5Z" target="_blank">How to enable the IPN?</a></i></td>
+																									  } ?> /><br><i>The PayPal Sandbox account and the PayPal account are independent, remember to enable the IPN in the PayPal Sandbox account too: <a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#link-settingupipnnotificationsonpaypal" target="_blank">How to enable the IPN?</a></i></td>
 									</tr>
 
 									<tr valign="top">
@@ -2068,10 +2068,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 												<div class="ms-troubleshoot-area" style="display:none;">
 													<h3>An user has paid for a product but has not received the download link</h3>
 													<p><b>Possible causes:</b></p>
-													<p><span style="font-size:1.3em;">*</span> The Instant Payment Notification (IPN) is not enabled in your PayPal account, in whose case the website won't notified about the payments. Please, visit the following link: <a href="https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNSetup/#id089EG030E5Z" target="_blank">How to enable the IPN?</a>. PayPal needs the URL to the IPN Script in your website, however, you simply should enter the URL to the home page, because the store will send the correct URL to the IPN Script.</p>
+													<p><span style="font-size:1.3em;">*</span> The Instant Payment Notification (IPN) is not enabled in your PayPal account, in whose case the website won't notified about the payments. Please, visit the following link: <a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#link-settingupipnnotificationsonpaypal" target="_blank">How to enable the IPN?</a>. PayPal needs the URL to the IPN Script in your website, however, you simply should enter the URL to the home page, because the store will send the correct URL to the IPN Script.</p>
 													<p><span style="font-size:1.3em;">*</span> The status of the payment is different to "Completed". If the payment status is different to "Completed" the Music Store won't generate the download link, or send the notification emails, to protect the sellers against frauds. PayPal will contact to the store even if the payment is "Pending" or has "Failed".</p>
 													<p><b>But if the IPN is enabled, how can be detected the cause of issue?</b></p>
-													<p>In this case you should check the IPN history (<a href="https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNOperations/" target="_blank">CLICK HERE</a>) for checking all variables that your PayPal account has sent to your website, and pays special attention to the "payment_status" variable (<a href="https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNandPDTVariables/#id091EB04C0HS" target="_blank">CLICK HERE</a>)</p>
+													<p>In this case you should check the IPN history (<a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNOperations/#link-viewipnmessagesanddetails" target="_blank">CLICK HERE</a>) for checking all variables that your PayPal account has sent to your website, and pays special attention to the "payment_status" variable (<a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNOperations/#link-viewipnmessagesanddetails" target="_blank">CLICK HERE</a>)</p>
 													<p><b>The IPN is enabled, and the status of the payment in the PayPal account is "Completed", the purchase has been registered in the sales reports of the Music Store (the menu option in your WordPress: "Music Store/Sales Report") but the buyer has not received the notification email. What is the cause?</b></p>
 													<p><span style="font-size:1.3em;">*</span> Enter an email address belonging to your website's domain through the attribute: "Notification "from" email" in the store's settings ( accessible from the menu option: "Music Store/Store Settings"). The email services (like AOL, YAHOO, MSN, etc.) check the email addresses in the "Sender" header of the emails, and if they do not belong to the websites that send the emails, can be classified as spam or even worst, as "Phishing" emails.</p>
 													<p><span style="font-size:1.3em;">*</span> The email address in the "From" attribute belongs to the store's domain, but the buyer is not receiving the notification email. In this case you should ask the hosting provider the accesses to the SMTP server (all hosting providers include one), and install any of the plugin for SMTP connection distributed for free through the WordPress directory.</p>

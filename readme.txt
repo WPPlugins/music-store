@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.3
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.3 =
+
+* Modifies the URLs to the IPN documentation.
+
 = 1.1.2 =
 
 * Fixes deprecated notices with the latest PHP version.
@@ -659,35 +663,3 @@ A: The plugin allows searching by taxonomies.
 = 1.0.254 =
 
 * Allows you to change the position of the login form or the form for entering the buyer's email address on the download page.
-
-= 1.0.253 =
-
-* Modifies the banner module.
-
-= 1.0.252 =
-
-* Clear session variables when editing the Music Store page.
-
-= 1.0.251 =
-
-* Modifies the integration with Elementor to ensure compatibility with the latest version of Elementor.
-
-= 1.0.250 =
-
-* Modifies the register post type to hide the description from the archive page.
-
-= 1.0.249 =
-
-* Improves store settings.
-
-= 1.0.248 =
-
-* Modifies the WooCommerce integration.
-
-= 1.0.247 =
-
-* Implements the integration with WooCommerce.
-
-= 1.0.246 =
-
-* Fixes a minor issue in the integration with the payment gateways.
