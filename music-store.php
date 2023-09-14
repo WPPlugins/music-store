@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.3
+Version: 1.1.4
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.3';
+		public static $version = '1.1.4';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -616,7 +616,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 								else $the_content .= $_email_form;
 							}
 						} else {
-							$_login_form = wp_login_form(array('echo'=>false, 'redirect' => $dlurl));
+							$_login_form = $this->_login_form( $dlurl );
 							if(preg_match('/\{download\-links\-here\}/', $the_content, $matches))
 								$the_content = str_replace($matches[0],$_login_form,$the_content);
 							else $the_content .= $_login_form;
@@ -874,6 +874,25 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				}
 			}
 		} // End _update_settings
+
+		private function _login_form( $redirect_to = '' ) {
+			if ( empty( $redirect_to ) ) {
+				global $wp;
+				$redirect_to = home_url( add_query_arg( array(), $wp->request ) );
+			}
+
+			return preg_replace(
+				'/<\/form>/i',
+				wp_register( '<div>', '</div>', false ) . '</form>',
+				wp_login_form(
+					array(
+						'echo' => false,
+						'redirect' => $redirect_to,
+						'form_id' => 'ms-login-form'
+					)
+				)
+			);
+		} // End _login_form
 
 		/** MANAGE DATABASES FOR ADITIONAL POST DATA **/
 
@@ -3656,6 +3675,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				} else {
 					$products_list .= '<p style="text-align:center;">' . __( 'The list of purchased products is empty.', 'music-store' ) . '</p>';
 				}
+            } else { // Display login dialog
+				$products_list = $this->_login_form();
 			}
 
 			return $products_list;

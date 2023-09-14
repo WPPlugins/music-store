@@ -267,3 +267,12 @@ input.ms-variable-price-box{max-width:100%;min-width:80px;padding:2px 5px;overfl
 .music-store-purchased-item *{font-size:14px;}
 .music-store-purchased-item .ms-player *{font-size:11px;}
 .music-store-purchased-item .music-store-purchased-item-title *{font-size:18px;}
+
+/** LOGIN FORM **/
+
+#ms-login-form{max-width: 50%;}
+#ms-login-form label{display: block; width: 100%; clear: both;}
+#ms-login-form input[type="text"],
+#ms-login-form input[type="password"]{height: 40px; padding: 5px; line-height: 20px; width: 100%; box-sizing: border-box;}
+#ms-login-form [type="submit"]{background: black; color: white; border: 0; padding: 10px 20px; border-radius: 5px; }
+#ms-login-form [type="submit"]:hover{ background: #333;	}

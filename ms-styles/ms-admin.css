@@ -14,3 +14,25 @@
 .ms-sales-report-actions input{width: 170px;text-align: center;margin-bottom: 5px !important;padding-left: 0 !important;padding-right: 0 !important;}
 .cp-blink-me {animation: cp_blinker 2s linear infinite;text-transform: uppercase;}
 @keyframes cp_blinker{50% {opacity: 0;}}
+[name="ms-store-settings-file"]{color: #0071a1;}
+[name="ms-store-settings-file"]::file-selector-button{
+	color: #0071a1;
+    border-color: #0071a1;
+    background: #f3f5f6;
+    vertical-align: top;
+	display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 2.15384615;
+    min-height: 30px;
+    margin: 0;
+    padding: 0 10px;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    -webkit-appearance: none;
+    border-radius: 3px;
+    white-space: nowrap;
+    box-sizing: border-box;
+	margin-right:10px;
+}
