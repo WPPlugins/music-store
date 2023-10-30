@@ -150,8 +150,12 @@ if ( ! class_exists( 'MSSong' ) ) {
 			return max( floatval( $price ), 0 );
 		} // End get_price
 
-		public function display_content( $mode, $tpl_engine, $output = 'echo' ) {
+		public function display_content( $mode, $tpl_engine, $output = 'echo', $args = [] ) {
 			global $music_store_settings;
+
+			$auxiliary = function( $attr ) use ($args) {
+				return ! ( isset( $args[ $attr ] ) && $args[ $attr ] );
+			};
 
 			$currency_symbol = $music_store_settings['ms_paypal_currency_symbol'];
 			$ms_main_page    = esc_url( music_store_complete_url( $music_store_settings['ms_main_page'] ) );
@@ -163,7 +167,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 				'id'                => $this->id,
 				'title'             => apply_filters( 'musicstore_song_title', $this->post_title, $this->id ),
 				'link'              => esc_url( music_store_complete_url( get_permalink( $this->id ) ) ),
-				'popularity'        => ( $music_store_settings['ms_popularity'] ) ? ( ( $reviews ) ? @intval( $reviews['average'] ) : 0 ) : null,
+				'popularity'        => ( $music_store_settings['ms_popularity']  && $auxiliary( 'no_popularity' ) ) ? ( ( $reviews ) ? @intval( $reviews['average'] ) : 0 ) : null,
 				'votes'             => apply_filters( 'musicstore_song_votes', ( $reviews ) ? @intval( $reviews['votes'] ) : 0, $this->id ),
 				'cover'             => null,
 				'alt'               => esc_attr( $this->post_title ),
@@ -194,9 +198,9 @@ if ( ! class_exists( 'MSSong' ) ) {
 
 			$taxonomies = array();
 
-			if ( ! empty( $this->cover ) ) {
+			if ( ! empty( $this->cover ) && $auxiliary( 'no_cover' ) ) {
 				$song_arr['cover'] = apply_filters( 'musicstore_song_cover_url', esc_url( $this->cover ), $this->id );
-			} elseif ( ! empty( $music_store_settings['ms_pp_default_cover'] ) ) {
+			} elseif ( ! empty( $music_store_settings['ms_pp_default_cover'] ) && $auxiliary( 'no_cover' ) ) {
 				$song_arr['cover'] = esc_url( $music_store_settings['ms_pp_default_cover'] );
 			}
 			if ( $this->time ) {
@@ -220,7 +224,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 				$song_arr['facebook_app_id'] = $music_store_settings['ms_facebook_app_id'];
 			}
 
-			if ( count( $this->artist ) ) {
+			if ( count( $this->artist ) && $auxiliary( 'no_artist' ) ) {
 				$taxonomies['artist']    = array();
 				$song_arr['has_artists'] = true;
 				$artists                 = array();
@@ -308,7 +312,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 					$song_arr['description'] = apply_filters( 'musicstore_song_content', '<p>' . preg_replace( '/[\n\r]+/', '</p><p>', $this->post_content ) . '</p>', $this->id );
 				}
 
-				if ( count( $this->genre ) ) {
+				if ( count( $this->genre ) && $auxiliary( 'no_genre' ) ) {
 					$taxonomies['genre']    = array();
 					$song_arr['has_genres'] = true;
 					$genres                 = array();
@@ -323,7 +327,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 					$tpl_engine->set_loop( 'genres', $genres );
 				}
 
-				if ( count( $this->album ) ) {
+				if ( count( $this->album ) && $auxiliary( 'no_album' ) ) {
 					$taxonomies['album']    = array();
 					$song_arr['has_albums'] = true;
 					$albums                 = array();

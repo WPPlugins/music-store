@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
-Tested up to: 6.3
-Stable tag: 1.1.4
+Tested up to: 6.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -646,6 +646,10 @@ A: The plugin allows searching by taxonomies.
 19. Customize Templates Section
 
 == Changelog ==
+
+= 1.1.5 =
+
+* Implements new attributes in the music_store, music_store_product, and music_store_product_list shortcodes for hiding covers, artists, albums, popularity, and genres.
 
 = 1.1.4 =
 

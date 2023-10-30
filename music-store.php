@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.4
+Version: 1.1.5
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.4';
+		public static $version = '1.1.5';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -3159,6 +3159,12 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					array(
 						'id'     => '',
 						'layout' => 'store',
+						/* SHOW/HIDE ELEMENTS */
+						'no_cover' 		=> 0,
+						'no_popularity'	=> 0,
+						'no_artist'		=> 0,
+						'no_album'		=> 0,
+						'no_genre'		=> 0
 					),
 					$atts
 				)
@@ -3175,7 +3181,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					if ( isset( $obj ) ) {
 						$tpl    = new music_store_tpleng( MS_FILE_PATH . '/ms-templates/', 'comment' );
 						$layout = ( in_array( $layout, array( 'store', 'single', 'multiple' ) ) ) ? $layout : 'store';
-						$r      = $obj->display_content( $layout, $tpl, 'return' );
+						$r      = $obj->display_content( $layout, $tpl, 'return', [
+							'no_cover' 		=> $no_cover,
+							'no_popularity'	=> $no_popularity,
+							'no_artist'		=> $no_artist,
+							'no_album'		=> $no_album,
+							'no_genre'		=> $no_genre
+						] );
 					}
 				}
 			}
@@ -3253,6 +3265,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'album'   => 'all',
 						'columns' => 1,
 						'exclude' => '',
+
+						/* SHOW/HIDE ELEMENTS */
+						'no_cover' 		=> 0,
+						'no_popularity'	=> 0,
+						'no_artist'		=> 0,
+						'no_album'		=> 0,
+						'no_genre'		=> 0
 					),
 					$atts
 				)
@@ -3461,7 +3480,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$item_counter = 0;
 			foreach ( $results as $result ) {
 				$obj          = new MSSong( $result->ID, (array) $result );
-				$music_store .= "<div style='width:{$width}%;' data-width='{$width}%' class='music-store-item'>" . $obj->display_content( 'store', $tpl, 'return' ) . '</div>';
+				$music_store .= "<div style='width:{$width}%;' data-width='{$width}%' class='music-store-item'>" . $obj->display_content( 'store', $tpl, 'return', [
+					'no_cover' 		=> $no_cover,
+					'no_popularity' 	=> $no_popularity,
+					'no_artist'		=> $no_artist,
+					'no_album'		=> $no_album,
+					'no_genre'		=> $no_genre
+				] ) . '</div>';
 				$item_counter++;
 				if ( 0 == $item_counter % $columns ) {
 					$music_store .= "<div class='clearer'></div>";
@@ -3699,6 +3724,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'number'        => 3,
 						'exclude'       => '',
 						'tax_connector' => 'AND',
+
+						/* SHOW/HIDE ELEMENTS */
+						'no_cover' 		=> 0,
+						'no_popularity'	=> 0,
+						'no_artist'		=> 0,
+						'no_album'		=> 0,
+						'no_genre'		=> 0
 					),
 					$atts
 				)
@@ -3785,7 +3817,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				while ( $results->have_posts() ) {
 					$results->the_post();
 					$obj            = new MSSong( $results->post->ID );
-					$products_list .= "<div style='width:{$width}%;' class='music-store-item'>" . $obj->display_content( 'store', $tpl, 'return' ) . '</div>';
+					$products_list .= "<div style='width:{$width}%;' class='music-store-item'>" . $obj->display_content( 'store', $tpl, 'return', [
+						'no_cover' 		=> $no_cover,
+						'no_popularity'	=> $no_popularity,
+						'no_artist'		=> $no_artist,
+						'no_album'		=> $no_album,
+						'no_genre'		=> $no_genre
+					] ) . '</div>';
 					$item_counter++;
 					if ( 0 == $item_counter % $columns ) {
 						$products_list .= "<div style='clear:both;'></div>";

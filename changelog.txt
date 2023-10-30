@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.5 =
+
+* Implements new attributes in the music_store, music_store_product, and music_store_product_list shortcodes for hiding covers, artists, albums, popularity, and genres.
+
 = 1.1.4 =
 
 * Modifies the [music_store_purchased_list] shortcode to display a login dialog if the visitor is not registered.
