@@ -12,7 +12,7 @@ function ms_make_seed() {
 
 
 if ( isset( $_POST['ms_product_id'] ) && isset( $_POST['ms_product_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-	$obj = new MSSong( @intval( $_POST['ms_product_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	$obj = new MSSong( is_numeric( $_POST['ms_product_id'] ) ? intval( $_POST['ms_product_id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification
 	if ( isset( $obj->ID ) ) {
 		$amount = apply_filters( 'musicstore_final_price', $obj->price );
 		if ( $amount > 0 ) {

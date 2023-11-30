@@ -327,7 +327,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 							$purchase_id = isset( $ipn_parameters['purchase_id'] ) ? $ipn_parameters['purchase_id'] : 0;
 							$product_id  = isset( $ipn_parameters['pid'] ) ? $ipn_parameters['pid'] : 0;
 							// If the buyer_id is empty the result would be 0
-							$GLOBALS['buyer_id'] = @intval( $ipn_parameters['buyer_id'] );
+							$GLOBALS['buyer_id'] = ( ! empty( $ipn_parameters['buyer_id'] ) && is_numeric( $ipn_parameters['buyer_id'] ) ) ? intval( $ipn_parameters['buyer_id'] ) : 0;
 
 							$products = array();
 							if ( ! empty( $music_store_settings['ms_paypal_shopping_cart'] ) ) {

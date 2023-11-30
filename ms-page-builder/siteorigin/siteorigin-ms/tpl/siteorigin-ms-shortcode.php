@@ -18,7 +18,7 @@ if ( ! empty( $exclude ) ) {
 	$shortcode .= ' exclude="' . esc_attr( $exclude ) . '"';
 }
 
-$columns = max( 1, @intval( $columns ) );
+$columns = is_numeric( $columns ) ? max( 1, intval( $columns ) ) : 1;
 if ( ! empty( $columns ) ) {
 	$shortcode .= ' columns="' . esc_attr( $columns ) . '"';
 }

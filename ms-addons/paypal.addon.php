@@ -143,7 +143,7 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 				$purchase_id = $ipn_parameters['purchase_id'];
 
 				// If the buyer_id is empty the result would be 0
-				$GLOBALS['buyer_id'] = @intval( $ipn_parameters['buyer_id'] );
+				$GLOBALS['buyer_id'] = ( ! empty( $ipn_parameters['buyer_id'] ) && is_numeric( $ipn_parameters['buyer_id'] ) ) ? intval( $ipn_parameters['buyer_id'] ) : 0;
 
 				$item_name = ( ! empty( $_POST['item_name'] ) ) ? sanitize_text_field( wp_unslash( $_POST['item_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 				// $item_number 		= (!empty($_POST['item_number'])) ? $_POST['item_number'] : '';

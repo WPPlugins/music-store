@@ -103,8 +103,8 @@ class Elementor_Music_Store_Widget extends Widget_Base {
 			$attr .= ' exclude="' . esc_attr( $exclude ) . '"';
 		}
 
-		$columns = trim( $settings['columns'] );
-		$columns = max( 1, @intval( $columns ) );
+		$columns = ! empty( $settings['columns'] ) ? trim( $settings['columns'] ) : 1;
+		$columns = is_numeric( $columns ) ? max( 1, intval( $columns ) ) : 1;
 		if ( ! empty( $columns ) ) {
 			$attr .= ' columns="' . esc_attr( $columns ) . '"';
 		}
@@ -369,13 +369,14 @@ class Elementor_Music_Store_Products_List_Widget extends Widget_Base {
 
 		$attr .= ' products="all"';
 
-		$number = @intval( trim( $settings['number'] ) );
+		$number = ! empty( $settings['number'] ) ? trim( $settings['number'] ) : 0;
+		$number = is_numeric( $number ) ? intval( $number ) : 0;
 		if ( ! empty( $number ) ) {
 			$attr .= ' number="' . esc_attr( $number ) . '"';
 		}
 
 		$columns = trim( $settings['columns'] );
-		$columns = max( 1, @intval( $columns ) );
+		$columns = is_numeric( $columns ) ? max( 1, intval( $columns ) ) : 1;
 		if ( ! empty( $columns ) ) {
 			$attr .= ' columns="' . esc_attr( $columns ) . '"';
 		}
@@ -567,7 +568,8 @@ class Elementor_Music_Store_Counter_Widget extends Widget_Base {
 			$attr .= ' style="digits"';
 		}
 
-		$digits = @intval( trim( $settings['digits'] ) );
+		$digits = ! empty( $settings['digits'] ) ? trim( $settings['digits'] ) : 0;
+		$digits = is_numeric( $digits ) ? intval( $digits ) : 0;
 		if ( ! empty( $digits ) ) {
 			$attr .= ' min_length="' . esc_attr( $digits ) . '"';
 		}

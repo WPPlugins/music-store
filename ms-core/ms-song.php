@@ -167,8 +167,8 @@ if ( ! class_exists( 'MSSong' ) ) {
 				'id'                => $this->id,
 				'title'             => apply_filters( 'musicstore_song_title', $this->post_title, $this->id ),
 				'link'              => esc_url( music_store_complete_url( get_permalink( $this->id ) ) ),
-				'popularity'        => ( $music_store_settings['ms_popularity']  && $auxiliary( 'no_popularity' ) ) ? ( ( $reviews ) ? @intval( $reviews['average'] ) : 0 ) : null,
-				'votes'             => apply_filters( 'musicstore_song_votes', ( $reviews ) ? @intval( $reviews['votes'] ) : 0, $this->id ),
+				'popularity'        => ( $music_store_settings['ms_popularity']  && $auxiliary( 'no_popularity' ) ) ? ( ( $reviews && ! empty( $reviews['average'] ) && is_numeric( $reviews['average'] ) ) ? intval( $reviews['average'] ) : 0 ) : null,
+				'votes'             => apply_filters( 'musicstore_song_votes', ( $reviews && ! empty( $reviews['votes'] ) && is_numeric( $reviews['votes'] ) ) ? intval( $reviews['votes'] ) : 0, $this->id ),
 				'cover'             => null,
 				'alt'               => esc_attr( $this->post_title ),
 				'social'            => null,
@@ -207,7 +207,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 				$song_arr['time'] = apply_filters( 'musicstore_song_time', strip_tags( html_entity_decode( $this->time ) ), $this->id );
 			}
 			if ( $this->year ) {
-				$song_arr['year'] = apply_filters( 'musicstore_song_year', @intval( $this->year ), $this->id );
+				$song_arr['year'] = apply_filters( 'musicstore_song_year', ( is_numeric( $this->year ) ? intval( $this->year ) : 0 ), $this->id );
 			}
 			if ( $this->isrc ) {
 				$song_arr['isrc'] = apply_filters( 'musicstore_song_isrc', strip_tags( html_entity_decode( $this->isrc ) ), $this->id );

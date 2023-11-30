@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.5
+Version: 1.1.6
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.5';
+		public static $version = '1.1.6';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -211,7 +211,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							if ( ! empty( $_REQUEST['id'] ) ) {
 								global $wpdb;
 								$mssg = __( 'Product distributed for free', 'music-store' );
-								$id   = @intval( $_REQUEST['id'] );
+								$id   = ( ! empty( $_REQUEST['id'] ) && is_numeric( $_REQUEST['id'] ) ) ? intval( $_REQUEST['id'] ) : 0;
 								$data = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . MSDB_POST_DATA . ' WHERE id=%d', array( $id ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 								if ( ! empty( $data ) ) {
 									// Check if the payment gateway is enabled
@@ -1505,7 +1505,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 				update_option( 'ms_pp_related_products_number', ( empty( $_POST['ms_pp_related_products_number'] ) || ! is_numeric( $_POST['ms_pp_related_products_number'] ) || 0 == ( $ms_pp_related_products_number = intval( $_POST['ms_pp_related_products_number'] ) ) ) ? 3 : $ms_pp_related_products_number ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 
-				update_option( 'ms_pp_related_products_columns', ( empty( $_POST['ms_pp_related_products_columns'] ) || is_numeric( $_POST['ms_pp_related_products_columns'] ) || 0 == ( $ms_pp_related_products_columns = intval( $_POST['ms_pp_related_products_columns'] ) ) ) ? 3 : $ms_pp_related_products_columns ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
+				update_option( 'ms_pp_related_products_columns', ( empty( $_POST['ms_pp_related_products_columns'] ) || ! is_numeric( $_POST['ms_pp_related_products_columns'] ) || 0 == ( $ms_pp_related_products_columns = intval( $_POST['ms_pp_related_products_columns'] ) ) ) ? 3 : $ms_pp_related_products_columns ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 
 				update_option(
 					'ms_pp_related_products_by',
@@ -1560,8 +1560,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'ms_notification_to_seller_subject', isset( $_POST['ms_notification_to_seller_subject'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_seller_subject'] ) ) : '' );
 				update_option( 'ms_notification_to_seller_message', isset( $_POST['ms_notification_to_seller_message'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_seller_message'] ) ) : '' );
 				update_option( 'ms_disable_download_links', ( ( isset( $_POST['ms_disable_download_links'] ) ) ? true : false ) );
-				update_option( 'ms_old_download_link', isset( $_POST['ms_old_download_link'] ) && is_numeric( $_POST['ms_old_download_link'] ) ? intval( $_POST['ms_old_download_link'] ) : 0 );
-				update_option( 'ms_downloads_number', isset( $_POST['ms_downloads_number'] ) && is_numeric( $_POST['ms_downloads_number'] ) ? intval( $_POST['ms_downloads_number'] ) : '' );
+				update_option( 'ms_old_download_link', ( isset( $_POST['ms_old_download_link'] ) && is_numeric( $_POST['ms_old_download_link'] ) ) ? intval( $_POST['ms_old_download_link'] ) : 0 );
+				update_option( 'ms_downloads_number', ( isset( $_POST['ms_downloads_number'] ) && is_numeric( $_POST['ms_downloads_number'] ) ) ? intval( $_POST['ms_downloads_number'] ) : '' );
 				update_option( 'ms_safe_download', ( ( isset( $_POST['ms_safe_download'] ) ) ? true : false ) );
 				update_option( 'ms_play_all', ( ( isset( $_POST['ms_play_all'] ) ) ? 1 : 0 ) );
 				update_option( 'ms_social_buttons', ( ( isset( $_POST['ms_social_buttons'] ) ) ? true : false ) );
@@ -2339,7 +2339,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 												}
 
 												// Updates the number of purchases
-												$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', @intval( $_POST['new_entry_product'] ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+												$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', ( ( ! empty( $_POST['new_entry_product'] ) && is_numeric( $_POST['new_entry_product'] ) ) ? intval( $_POST['new_entry_product'] ) : 0 ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
 												$message .= '<li>' . esc_html__( 'New entry added to the sales report', 'music-store' ) . '</li>';
 											} else {
@@ -2574,7 +2574,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 													);
 
 													if ( $all_products ) {
-														$manual_product_id = isset( $_GET['ms-product-id'] ) ? @intval( $_GET['ms-product-id'] ) : 0;
+														$manual_product_id = ! empty( $_GET['ms-product-id'] ) && is_numeric( $_GET['ms-product-id'] ) ? intval( $_GET['ms-product-id'] ) : 0;
 														foreach ( $all_products as $product ) {
 															print '<option value="' . esc_attr( $product['ID'] ) . '" ' . ( $manual_product_id == $product['ID'] ? 'SELECTED' : '' ) . '>' . esc_html( '(' . $product['ID'] . ') ' . $product['post_title'] ) . '</option>';
 														}
@@ -3170,7 +3170,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				)
 			);
 			$r  = '';
-			$id = @intval( trim( $id ) );
+			$id = trim( $id );
+			$id = is_numeric( $id ) ? intval( $id ) : 0;
 			if ( ! empty( $id ) ) {
 				$p = get_post( $id );
 				if ( ! empty( $p ) ) {
@@ -3210,7 +3211,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$atts
 				)
 			);
-			$min_length = @intval( trim( $min_length ) );
+			$min_length = trim( $min_length );
+			$min_length = is_numeric( $min_length ) ? intval( $min_length ) : 0;
 			$r          = '';
 
 			$_select = 'SELECT SUM(purchases)';
@@ -3427,8 +3429,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				if ( isset( $_REQUEST['filter_by_type'] ) || isset( $_REQUEST['filter_by_genre'] ) || isset( $_REQUEST['filter_by_artist'] ) ) {
 					$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] = 0;
 				}
-				if ( isset( $_GET['page_number'] ) ) {
-					$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] = @intval( $_GET['page_number'] );
+				if ( isset( $_GET['page_number'] ) && is_numeric( $_GET['page_number'] ) ) {
+					$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] = intval( $_GET['page_number'] );
 				}
 				if ( ! isset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] ) ) {
 					$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] = 0;
@@ -3642,14 +3644,16 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 						if (
 							! empty( $music_store_settings['ms_old_download_link'] ) &&
-							@intval( $music_store_settings['ms_old_download_link'] ) < $days_interval
+							is_numeric( $music_store_settings['ms_old_download_link'] ) &&
+							intval( $music_store_settings['ms_old_download_link'] ) < $days_interval
 						) {
 							$expired = true;
 						}
 
 						if (
 							! empty( $music_store_settings['ms_downloads_number'] ) &&
-							@intval( $music_store_settings['ms_downloads_number'] ) <= $row->downloads
+							is_numeric( $music_store_settings['ms_downloads_number'] ) &&
+							intval( $music_store_settings['ms_downloads_number'] ) <= $row->downloads
 						) {
 							$expired = true;
 						}
@@ -3658,7 +3662,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						$products_list .= '<div class="music-store-purchased-item music-store-song"><div class="left-column">';
 
 						// Cover
-						if ( empty( $atts ) || empty( $atts['no_cover'] ) || 0 == @intval( $atts['no_cover'] ) ) {
+						if ( empty( $atts ) || empty( $atts['no_cover'] ) || ! is_numeric( $atts['no_cover'] ) || 0 == intval( $atts['no_cover'] ) ) {
 							$cover = ! empty( $obj->cover ) ? $obj->cover : ( ! empty( $music_store_settings['ms_pp_default_cover'] ) ? $music_store_settings['ms_pp_default_cover'] : '' );
 							if ( ! empty( $cover ) ) {
 								$products_list .= '<div class="music-store-purchased-item-cover"><a href="' . $product_link . '" target="_blank"><img src="' . esc_attr( $cover ) . '" /></a></div>';
@@ -3674,7 +3678,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						$products_list .= '<div class="music-store-purchased-item-title"><a href="' . $product_link . '" target="_blank">' . $obj->post_title . '</a></div>';
 
 						// Music player
-						if ( ! $expired && ( empty( $atts ) || empty( $atts['no_player'] ) || 0 == @intval( $atts['no_player'] ) ) ) {
+						if ( ! $expired && ( empty( $atts ) || empty( $atts['no_player'] ) || ! is_numeric( $atts['no_player'] ) || 0 == intval( $atts['no_player'] ) ) ) {
 							$player_style = esc_attr( $music_store_settings['ms_player_style'] );
 
 							if ( isset( $obj->file ) ) {
@@ -3690,7 +3694,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						// Payment information
 						$products_list .= '<div class="music-store-purchased-item-paid"><span class="label">' . __( 'Paid', 'music-store' ) . ':</span> ' . $music_store_settings['ms_paypal_currency_symbol'] . number_format( $row->amount, 2 ) . ' ' . $music_store_settings['ms_paypal_currency'] . '</div>';
 
-						if ( empty( $atts ) || empty( $atts['no_link'] ) || 0 == @intval( $atts['no_link'] ) ) {
+						if ( empty( $atts ) || empty( $atts['no_link'] ) || ! is_numeric( $atts['no_link'] ) || 0 == intval( $atts['no_link'] ) ) {
 							$products_list .= '<div class="music-store-purchased-item-download-link"><span class="label">' . __( 'Download', 'music-store' ) . ':</span> <b>' . ( $expired ? __( 'Expired link', 'music-store' ) : '<a href="' . esc_url( $dlurl . 'ms-action=download&purchase_id=' . $row->purchase_id ) . '" target="_blank">' . __( 'Click Here', 'music-store' ) . '</a>' ) . '</b></div>';
 						}
 
@@ -3741,8 +3745,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$genre         = $this->_sanitizeAttr( $genre );
 			$artist        = $this->_sanitizeAttr( $artist );
 			$album         = $this->_sanitizeAttr( $album );
-			$columns       = @intval( trim( $columns ) );
-			$number        = @intval( trim( $number ) );
+			$columns       = trim( $columns );
+			$columns       = is_numeric( $columns ) ? intval( $columns ) : 0;
+			$number        = trim( $number );
+			$number        = is_numeric( $number ) ? intval( $number ) : 0;
 
 			$args = array(
 				'post_type'      => array( 'ms_song' ),

@@ -17,12 +17,12 @@ if ( ! empty( $product_type ) && 'all' != $product_type ) {
 	$shortcode .= ' products="' . esc_attr( $product_type ) . '"';
 }
 
-$number = MAX( 1, @intval( $number ) );
+$number = is_numeric( $number ) ? MAX( 1, intval( $number ) ) : 1;
 if ( ! empty( $number ) ) {
 	$shortcode .= ' number="' . esc_attr( $number ) . '"';
 }
 
-$columns = max( 1, @intval( $columns ) );
+$columns = is_numeric( $columns ) ? max( 1, intval( $columns ) ) : 1;
 if ( ! empty( $columns ) ) {
 	$shortcode .= ' columns="' . esc_attr( $columns ) . '"';
 }

@@ -18,7 +18,7 @@ class MSProductListWidget extends WP_Widget {
 
 	public function widget( $args, $instance ) {
 		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
-		$title = apply_filters( 'widget_title', $instance['title'] );
+		$title = apply_filters( 'widget_title', ( ! empty( $instance['title'] ) ? $instance['title'] : '' ) );
 
 		$defaults   = array(
 			'list_type' => 'top_rated',
@@ -48,9 +48,9 @@ class MSProductListWidget extends WP_Widget {
 		$instance = $old_instance;
 
 		/* Strip tags (if needed) and update the widget settings. */
-		$instance['title']     = strip_tags( $new_instance['title'] );
-		$instance['columns']   = max( @intval( $new_instance['columns'] ), 1 );
-		$instance['number']    = max( @intval( $new_instance['number'] ), 1 );
+		$instance['title']     = ! empty( $new_instance['title'] ) ? strip_tags( $new_instance['title'] ) : '';
+		$instance['columns']   = ( ! empty( $new_instance['columns'] ) && is_numeric( $new_instance['columns'] ) ) ? max( intval( $new_instance['columns'] ), 1 ) : 1;
+		$instance['number']    = ( ! empty( $new_instance['number'] ) && is_numeric( $new_instance['number'] ) ) ? max( intval( $new_instance['number'] ), 1 ) : 1;
 		$instance['list_type'] = $new_instance['list_type'];
 
 		return $instance;
@@ -114,7 +114,7 @@ class MSProductWidget extends WP_Widget {
 
 	public function widget( $args, $instance ) {
 		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
-		$title = apply_filters( 'widget_title', $instance['title'] );
+		$title = apply_filters( 'widget_title', ( ! empty( $instance['title'] ) ? $instance['title'] : '' ) );
 
 		$defaults   = array( 'product_id' => '' );
 		$instance_p = wp_parse_args( (array) $instance, $defaults );
@@ -176,10 +176,10 @@ class MSSalesCounterWidget extends WP_Widget {
 
 	public function widget( $args, $instance ) {
 		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
-		$title = apply_filters( 'widget_title', $instance['title'] );
+		$title = apply_filters( 'widget_title', ( ! empty( $instance['title'] ) ? $instance['title'] : '' ) );
 
 		$style      = $instance['style'];
-		$min_length = ( isset( $instance['min_length'] ) ) ? max( @intval( $instance['min_length'] ), 1 ) : 1;
+		$min_length = ( ! empty( $instance['min_length'] ) && is_numeric( $instance['min_length'] ) ) ? max( intval( $instance['min_length'] ), 1 ) : 1;
 
 		$atts = array(
 			'style'      => $style,
@@ -196,8 +196,8 @@ class MSSalesCounterWidget extends WP_Widget {
 	public function update( $new_instance, $old_instance ) {
 		$instance = $old_instance;
 		/* Strip tags (if needed) and update the widget settings. */
-		$instance['title']      = strip_tags( $new_instance['title'] );
-		$instance['min_length'] = max( @intval( $new_instance['min_length'] ), 1 );
+		$instance['title']      = ! empty( $new_instance['title'] ) ? strip_tags( $new_instance['title'] ) : '';
+		$instance['min_length'] = ( ! empty( $new_instance['min_length'] ) && is_numeric( $new_instance['min_length'] ) ) ? max( intval( $new_instance['min_length'] ), 1 ) : 1;
 		$instance['style']      = $new_instance['style'];
 
 		return $instance;
@@ -273,7 +273,7 @@ class MSLoginFormWidget extends WP_Widget {
 
 		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
 		echo wp_kses_post( $before_widget );
-		$title     = apply_filters( 'widget_title', $instance['title'] );
+		$title     = apply_filters( 'widget_title', ( ! empty( $instance['title'] ) ? $instance['title'] : '' ) );
 		$store_url = $instance['store_url'];
 		if ( $title ) {
 			echo wp_kses_post( $before_title . $title . $after_title );
