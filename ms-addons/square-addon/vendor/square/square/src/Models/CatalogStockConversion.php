@@ -46,13 +46,12 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Returns Stockable Item Variation Id.
-     *
-     * References to the stockable [CatalogItemVariation]($m/CatalogItemVariation)
+     * References to the stockable [CatalogItemVariation](entity:CatalogItemVariation)
      * for this stock conversion. Selling, receiving or recounting the non-stockable
      * `CatalogItemVariation`
      * defined with a stock conversion results in adjustments of this stockable `CatalogItemVariation`.
      * This immutable field must reference a stockable `CatalogItemVariation`
-     * that shares the parent [CatalogItem]($m/CatalogItem) of the converted `CatalogItemVariation.`
+     * that shares the parent [CatalogItem](entity:CatalogItem) of the converted `CatalogItemVariation.`
      */
     public function getStockableItemVariationId(): string
     {
@@ -61,13 +60,12 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Sets Stockable Item Variation Id.
-     *
-     * References to the stockable [CatalogItemVariation]($m/CatalogItemVariation)
+     * References to the stockable [CatalogItemVariation](entity:CatalogItemVariation)
      * for this stock conversion. Selling, receiving or recounting the non-stockable
      * `CatalogItemVariation`
      * defined with a stock conversion results in adjustments of this stockable `CatalogItemVariation`.
      * This immutable field must reference a stockable `CatalogItemVariation`
-     * that shares the parent [CatalogItem]($m/CatalogItem) of the converted `CatalogItemVariation.`
+     * that shares the parent [CatalogItem](entity:CatalogItem) of the converted `CatalogItemVariation.`
      *
      * @required
      * @maps stockable_item_variation_id
@@ -79,7 +77,6 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Returns Stockable Quantity.
-     *
      * The quantity of the stockable item variation (as identified by `stockable_item_variation_id`)
      * equivalent to the non-stockable item variation quantity (as specified in `nonstockable_quantity`)
      * as defined by this stock conversion.  It accepts a decimal number in a string format that can take
@@ -92,7 +89,6 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Sets Stockable Quantity.
-     *
      * The quantity of the stockable item variation (as identified by `stockable_item_variation_id`)
      * equivalent to the non-stockable item variation quantity (as specified in `nonstockable_quantity`)
      * as defined by this stock conversion.  It accepts a decimal number in a string format that can take
@@ -108,9 +104,8 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Returns Nonstockable Quantity.
-     *
-     * The converted equivalent quantity of the non-stockable
-     * [CatalogItemVariation]($m/CatalogItemVariation)
+     * The converted equivalent quantity of the non-stockable [CatalogItemVariation](entity:
+     * CatalogItemVariation)
      * in its measurement unit. The `stockable_quantity` value and this `nonstockable_quantity` value
      * together
      * define the conversion ratio between stockable item variation and the non-stockable item variation.
@@ -125,9 +120,8 @@ class CatalogStockConversion implements \JsonSerializable
 
     /**
      * Sets Nonstockable Quantity.
-     *
-     * The converted equivalent quantity of the non-stockable
-     * [CatalogItemVariation]($m/CatalogItemVariation)
+     * The converted equivalent quantity of the non-stockable [CatalogItemVariation](entity:
+     * CatalogItemVariation)
      * in its measurement unit. The `stockable_quantity` value and this `nonstockable_quantity` value
      * together
      * define the conversion ratio between stockable item variation and the non-stockable item variation.

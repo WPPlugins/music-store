@@ -36,9 +36,8 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
-     * The Unique ID. For more information, see [Idempotency](https://developer.squareup.com/docs/working-
-     * with-apis/idempotency).
+     * A unique key identifying the request. For more information, see [Idempotency](https://developer.
+     * squareup.com/docs/working-with-apis/idempotency).
      */
     public function getIdempotencyKey(): string
     {
@@ -47,9 +46,8 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
-     * The Unique ID. For more information, see [Idempotency](https://developer.squareup.com/docs/working-
-     * with-apis/idempotency).
+     * A unique key identifying the request. For more information, see [Idempotency](https://developer.
+     * squareup.com/docs/working-with-apis/idempotency).
      *
      * @required
      * @maps idempotency_key
@@ -61,7 +59,6 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Evidence Type.
-     *
      * The type of the dispute evidence.
      */
     public function getEvidenceType(): ?string
@@ -71,7 +68,6 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Sets Evidence Type.
-     *
      * The type of the dispute evidence.
      *
      * @maps evidence_type
@@ -83,7 +79,6 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Content Type.
-     *
      * The MIME type of the uploaded file.
      * The type can be image/heic, image/heif, image/jpeg, application/pdf, image/png, or image/tiff.
      */
@@ -94,7 +89,6 @@ class CreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Sets Content Type.
-     *
      * The MIME type of the uploaded file.
      * The type can be image/heic, image/heif, image/jpeg, application/pdf, image/png, or image/tiff.
      *

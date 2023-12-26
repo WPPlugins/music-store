@@ -9,71 +9,87 @@ use stdClass;
 class ListBookingsRequest implements \JsonSerializable
 {
     /**
-     * @var int|null
+     * @var array
      */
-    private $limit;
+    private $limit = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cursor;
+    private $cursor = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $teamMemberId;
+    private $customerId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $teamMemberId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $startAtMin;
+    private $locationId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $startAtMax;
+    private $startAtMin = [];
+
+    /**
+     * @var array
+     */
+    private $startAtMax = [];
 
     /**
      * Returns Limit.
-     *
      * The maximum number of results per page to return in a paged response.
      */
     public function getLimit(): ?int
     {
-        return $this->limit;
+        if (count($this->limit) == 0) {
+            return null;
+        }
+        return $this->limit['value'];
     }
 
     /**
      * Sets Limit.
-     *
      * The maximum number of results per page to return in a paged response.
      *
      * @maps limit
      */
     public function setLimit(?int $limit): void
     {
-        $this->limit = $limit;
+        $this->limit['value'] = $limit;
+    }
+
+    /**
+     * Unsets Limit.
+     * The maximum number of results per page to return in a paged response.
+     */
+    public function unsetLimit(): void
+    {
+        $this->limit = [];
     }
 
     /**
      * Returns Cursor.
-     *
      * The pagination cursor from the preceding response to return the next page of the results. Do not set
      * this when retrieving the first page of the results.
      */
     public function getCursor(): ?string
     {
-        return $this->cursor;
+        if (count($this->cursor) == 0) {
+            return null;
+        }
+        return $this->cursor['value'];
     }
 
     /**
      * Sets Cursor.
-     *
      * The pagination cursor from the preceding response to return the next page of the results. Do not set
      * this when retrieving the first page of the results.
      *
@@ -81,23 +97,69 @@ class ListBookingsRequest implements \JsonSerializable
      */
     public function setCursor(?string $cursor): void
     {
-        $this->cursor = $cursor;
+        $this->cursor['value'] = $cursor;
+    }
+
+    /**
+     * Unsets Cursor.
+     * The pagination cursor from the preceding response to return the next page of the results. Do not set
+     * this when retrieving the first page of the results.
+     */
+    public function unsetCursor(): void
+    {
+        $this->cursor = [];
+    }
+
+    /**
+     * Returns Customer Id.
+     * The [customer](entity:Customer) for whom to retrieve bookings. If this is not set, bookings for all
+     * customers are retrieved.
+     */
+    public function getCustomerId(): ?string
+    {
+        if (count($this->customerId) == 0) {
+            return null;
+        }
+        return $this->customerId['value'];
+    }
+
+    /**
+     * Sets Customer Id.
+     * The [customer](entity:Customer) for whom to retrieve bookings. If this is not set, bookings for all
+     * customers are retrieved.
+     *
+     * @maps customer_id
+     */
+    public function setCustomerId(?string $customerId): void
+    {
+        $this->customerId['value'] = $customerId;
+    }
+
+    /**
+     * Unsets Customer Id.
+     * The [customer](entity:Customer) for whom to retrieve bookings. If this is not set, bookings for all
+     * customers are retrieved.
+     */
+    public function unsetCustomerId(): void
+    {
+        $this->customerId = [];
     }
 
     /**
      * Returns Team Member Id.
-     *
      * The team member for whom to retrieve bookings. If this is not set, bookings of all members are
      * retrieved.
      */
     public function getTeamMemberId(): ?string
     {
-        return $this->teamMemberId;
+        if (count($this->teamMemberId) == 0) {
+            return null;
+        }
+        return $this->teamMemberId['value'];
     }
 
     /**
      * Sets Team Member Id.
-     *
      * The team member for whom to retrieve bookings. If this is not set, bookings of all members are
      * retrieved.
      *
@@ -105,23 +167,34 @@ class ListBookingsRequest implements \JsonSerializable
      */
     public function setTeamMemberId(?string $teamMemberId): void
     {
-        $this->teamMemberId = $teamMemberId;
+        $this->teamMemberId['value'] = $teamMemberId;
+    }
+
+    /**
+     * Unsets Team Member Id.
+     * The team member for whom to retrieve bookings. If this is not set, bookings of all members are
+     * retrieved.
+     */
+    public function unsetTeamMemberId(): void
+    {
+        $this->teamMemberId = [];
     }
 
     /**
      * Returns Location Id.
-     *
      * The location for which to retrieve bookings. If this is not set, all locations' bookings are
      * retrieved.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * The location for which to retrieve bookings. If this is not set, all locations' bookings are
      * retrieved.
      *
@@ -129,23 +202,34 @@ class ListBookingsRequest implements \JsonSerializable
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The location for which to retrieve bookings. If this is not set, all locations' bookings are
+     * retrieved.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Start at Min.
-     *
      * The RFC 3339 timestamp specifying the earliest of the start time. If this is not set, the current
      * time is used.
      */
     public function getStartAtMin(): ?string
     {
-        return $this->startAtMin;
+        if (count($this->startAtMin) == 0) {
+            return null;
+        }
+        return $this->startAtMin['value'];
     }
 
     /**
      * Sets Start at Min.
-     *
      * The RFC 3339 timestamp specifying the earliest of the start time. If this is not set, the current
      * time is used.
      *
@@ -153,23 +237,34 @@ class ListBookingsRequest implements \JsonSerializable
      */
     public function setStartAtMin(?string $startAtMin): void
     {
-        $this->startAtMin = $startAtMin;
+        $this->startAtMin['value'] = $startAtMin;
+    }
+
+    /**
+     * Unsets Start at Min.
+     * The RFC 3339 timestamp specifying the earliest of the start time. If this is not set, the current
+     * time is used.
+     */
+    public function unsetStartAtMin(): void
+    {
+        $this->startAtMin = [];
     }
 
     /**
      * Returns Start at Max.
-     *
      * The RFC 3339 timestamp specifying the latest of the start time. If this is not set, the time of 31
      * days after `start_at_min` is used.
      */
     public function getStartAtMax(): ?string
     {
-        return $this->startAtMax;
+        if (count($this->startAtMax) == 0) {
+            return null;
+        }
+        return $this->startAtMax['value'];
     }
 
     /**
      * Sets Start at Max.
-     *
      * The RFC 3339 timestamp specifying the latest of the start time. If this is not set, the time of 31
      * days after `start_at_min` is used.
      *
@@ -177,7 +272,17 @@ class ListBookingsRequest implements \JsonSerializable
      */
     public function setStartAtMax(?string $startAtMax): void
     {
-        $this->startAtMax = $startAtMax;
+        $this->startAtMax['value'] = $startAtMax;
+    }
+
+    /**
+     * Unsets Start at Max.
+     * The RFC 3339 timestamp specifying the latest of the start time. If this is not set, the time of 31
+     * days after `start_at_min` is used.
+     */
+    public function unsetStartAtMax(): void
+    {
+        $this->startAtMax = [];
     }
 
     /**
@@ -192,23 +297,26 @@ class ListBookingsRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->limit)) {
-            $json['limit']          = $this->limit;
+        if (!empty($this->limit)) {
+            $json['limit']          = $this->limit['value'];
         }
-        if (isset($this->cursor)) {
-            $json['cursor']         = $this->cursor;
+        if (!empty($this->cursor)) {
+            $json['cursor']         = $this->cursor['value'];
         }
-        if (isset($this->teamMemberId)) {
-            $json['team_member_id'] = $this->teamMemberId;
+        if (!empty($this->customerId)) {
+            $json['customer_id']    = $this->customerId['value'];
         }
-        if (isset($this->locationId)) {
-            $json['location_id']    = $this->locationId;
+        if (!empty($this->teamMemberId)) {
+            $json['team_member_id'] = $this->teamMemberId['value'];
         }
-        if (isset($this->startAtMin)) {
-            $json['start_at_min']   = $this->startAtMin;
+        if (!empty($this->locationId)) {
+            $json['location_id']    = $this->locationId['value'];
         }
-        if (isset($this->startAtMax)) {
-            $json['start_at_max']   = $this->startAtMax;
+        if (!empty($this->startAtMin)) {
+            $json['start_at_min']   = $this->startAtMin['value'];
+        }
+        if (!empty($this->startAtMax)) {
+            $json['start_at_max']   = $this->startAtMax['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

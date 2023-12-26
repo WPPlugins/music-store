@@ -9,9 +9,9 @@ use stdClass;
 class V1Money implements \JsonSerializable
 {
     /**
-     * @var int|null
+     * @var array
      */
-    private $amount;
+    private $amount = [];
 
     /**
      * @var string|null
@@ -20,18 +20,19 @@ class V1Money implements \JsonSerializable
 
     /**
      * Returns Amount.
-     *
      * Amount in the lowest denominated value of this Currency. E.g. in USD
      * these are cents, in JPY they are Yen (which do not have a 'cent' concept).
      */
     public function getAmount(): ?int
     {
-        return $this->amount;
+        if (count($this->amount) == 0) {
+            return null;
+        }
+        return $this->amount['value'];
     }
 
     /**
      * Sets Amount.
-     *
      * Amount in the lowest denominated value of this Currency. E.g. in USD
      * these are cents, in JPY they are Yen (which do not have a 'cent' concept).
      *
@@ -39,12 +40,21 @@ class V1Money implements \JsonSerializable
      */
     public function setAmount(?int $amount): void
     {
-        $this->amount = $amount;
+        $this->amount['value'] = $amount;
+    }
+
+    /**
+     * Unsets Amount.
+     * Amount in the lowest denominated value of this Currency. E.g. in USD
+     * these are cents, in JPY they are Yen (which do not have a 'cent' concept).
+     */
+    public function unsetAmount(): void
+    {
+        $this->amount = [];
     }
 
     /**
      * Returns Currency Code.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      */
@@ -55,7 +65,6 @@ class V1Money implements \JsonSerializable
 
     /**
      * Sets Currency Code.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      *
@@ -78,8 +87,8 @@ class V1Money implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->amount)) {
-            $json['amount']        = $this->amount;
+        if (!empty($this->amount)) {
+            $json['amount']        = $this->amount['value'];
         }
         if (isset($this->currencyCode)) {
             $json['currency_code'] = $this->currencyCode;

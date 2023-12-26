@@ -20,8 +20,9 @@ class RetrieveEmployeeResponse implements \JsonSerializable
 
     /**
      * Returns Employee.
-     *
      * An employee object that is used by the external API.
+     *
+     * DEPRECATED at version 2020-08-26. Replaced by [TeamMember](entity:TeamMember).
      */
     public function getEmployee(): ?Employee
     {
@@ -30,8 +31,9 @@ class RetrieveEmployeeResponse implements \JsonSerializable
 
     /**
      * Sets Employee.
-     *
      * An employee object that is used by the external API.
+     *
+     * DEPRECATED at version 2020-08-26. Replaced by [TeamMember](entity:TeamMember).
      *
      * @maps employee
      */
@@ -42,7 +44,6 @@ class RetrieveEmployeeResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -54,7 +55,6 @@ class RetrieveEmployeeResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors

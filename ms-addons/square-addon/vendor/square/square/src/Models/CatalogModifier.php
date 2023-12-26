@@ -7,14 +7,15 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * A modifier applicable to items at the time of sale.
+ * A modifier applicable to items at the time of sale. An example of a modifier is a Cheese add-on to a
+ * Burger item.
  */
 class CatalogModifier implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var Money|null
@@ -22,29 +23,40 @@ class CatalogModifier implements \JsonSerializable
     private $priceMoney;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $ordinal;
+    private $ordinal = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $modifierListId;
+    private $modifierListId = [];
+
+    /**
+     * @var array
+     */
+    private $locationOverrides = [];
+
+    /**
+     * @var array
+     */
+    private $imageId = [];
 
     /**
      * Returns Name.
-     *
      * The modifier name.  This is a searchable attribute for use in applicable query filters, and its
      * value length is of Unicode code points.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The modifier name.  This is a searchable attribute for use in applicable query filters, and its
      * value length is of Unicode code points.
      *
@@ -52,12 +64,21 @@ class CatalogModifier implements \JsonSerializable
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The modifier name.  This is a searchable attribute for use in applicable query filters, and its
+     * value length is of Unicode code points.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -73,7 +94,6 @@ class CatalogModifier implements \JsonSerializable
 
     /**
      * Sets Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -91,46 +111,140 @@ class CatalogModifier implements \JsonSerializable
 
     /**
      * Returns Ordinal.
-     *
      * Determines where this `CatalogModifier` appears in the `CatalogModifierList`.
      */
     public function getOrdinal(): ?int
     {
-        return $this->ordinal;
+        if (count($this->ordinal) == 0) {
+            return null;
+        }
+        return $this->ordinal['value'];
     }
 
     /**
      * Sets Ordinal.
-     *
      * Determines where this `CatalogModifier` appears in the `CatalogModifierList`.
      *
      * @maps ordinal
      */
     public function setOrdinal(?int $ordinal): void
     {
-        $this->ordinal = $ordinal;
+        $this->ordinal['value'] = $ordinal;
+    }
+
+    /**
+     * Unsets Ordinal.
+     * Determines where this `CatalogModifier` appears in the `CatalogModifierList`.
+     */
+    public function unsetOrdinal(): void
+    {
+        $this->ordinal = [];
     }
 
     /**
      * Returns Modifier List Id.
-     *
      * The ID of the `CatalogModifierList` associated with this modifier.
      */
     public function getModifierListId(): ?string
     {
-        return $this->modifierListId;
+        if (count($this->modifierListId) == 0) {
+            return null;
+        }
+        return $this->modifierListId['value'];
     }
 
     /**
      * Sets Modifier List Id.
-     *
      * The ID of the `CatalogModifierList` associated with this modifier.
      *
      * @maps modifier_list_id
      */
     public function setModifierListId(?string $modifierListId): void
     {
-        $this->modifierListId = $modifierListId;
+        $this->modifierListId['value'] = $modifierListId;
+    }
+
+    /**
+     * Unsets Modifier List Id.
+     * The ID of the `CatalogModifierList` associated with this modifier.
+     */
+    public function unsetModifierListId(): void
+    {
+        $this->modifierListId = [];
+    }
+
+    /**
+     * Returns Location Overrides.
+     * Location-specific price overrides.
+     *
+     * @return ModifierLocationOverrides[]|null
+     */
+    public function getLocationOverrides(): ?array
+    {
+        if (count($this->locationOverrides) == 0) {
+            return null;
+        }
+        return $this->locationOverrides['value'];
+    }
+
+    /**
+     * Sets Location Overrides.
+     * Location-specific price overrides.
+     *
+     * @maps location_overrides
+     *
+     * @param ModifierLocationOverrides[]|null $locationOverrides
+     */
+    public function setLocationOverrides(?array $locationOverrides): void
+    {
+        $this->locationOverrides['value'] = $locationOverrides;
+    }
+
+    /**
+     * Unsets Location Overrides.
+     * Location-specific price overrides.
+     */
+    public function unsetLocationOverrides(): void
+    {
+        $this->locationOverrides = [];
+    }
+
+    /**
+     * Returns Image Id.
+     * The ID of the image associated with this `CatalogModifier` instance.
+     * Currently this image is not displayed by Square, but is free to be displayed in 3rd party
+     * applications.
+     */
+    public function getImageId(): ?string
+    {
+        if (count($this->imageId) == 0) {
+            return null;
+        }
+        return $this->imageId['value'];
+    }
+
+    /**
+     * Sets Image Id.
+     * The ID of the image associated with this `CatalogModifier` instance.
+     * Currently this image is not displayed by Square, but is free to be displayed in 3rd party
+     * applications.
+     *
+     * @maps image_id
+     */
+    public function setImageId(?string $imageId): void
+    {
+        $this->imageId['value'] = $imageId;
+    }
+
+    /**
+     * Unsets Image Id.
+     * The ID of the image associated with this `CatalogModifier` instance.
+     * Currently this image is not displayed by Square, but is free to be displayed in 3rd party
+     * applications.
+     */
+    public function unsetImageId(): void
+    {
+        $this->imageId = [];
     }
 
     /**
@@ -145,17 +259,23 @@ class CatalogModifier implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->name)) {
-            $json['name']             = $this->name;
+        if (!empty($this->name)) {
+            $json['name']               = $this->name['value'];
         }
         if (isset($this->priceMoney)) {
-            $json['price_money']      = $this->priceMoney;
+            $json['price_money']        = $this->priceMoney;
         }
-        if (isset($this->ordinal)) {
-            $json['ordinal']          = $this->ordinal;
+        if (!empty($this->ordinal)) {
+            $json['ordinal']            = $this->ordinal['value'];
         }
-        if (isset($this->modifierListId)) {
-            $json['modifier_list_id'] = $this->modifierListId;
+        if (!empty($this->modifierListId)) {
+            $json['modifier_list_id']   = $this->modifierListId['value'];
+        }
+        if (!empty($this->locationOverrides)) {
+            $json['location_overrides'] = $this->locationOverrides['value'];
+        }
+        if (!empty($this->imageId)) {
+            $json['image_id']           = $this->imageId['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

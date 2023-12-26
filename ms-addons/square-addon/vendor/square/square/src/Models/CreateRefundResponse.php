@@ -8,7 +8,7 @@ use stdClass;
 
 /**
  * Defines the fields that are included in the response body of
- * a request to the [CreateRefund]($e/Transactions/CreateRefund) endpoint.
+ * a request to the [CreateRefund](api-endpoint:Transactions-CreateRefund) endpoint.
  *
  * One of `errors` or `refund` is present in a given response (never both).
  */
@@ -26,7 +26,6 @@ class CreateRefundResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -38,7 +37,6 @@ class CreateRefundResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -52,7 +50,6 @@ class CreateRefundResponse implements \JsonSerializable
 
     /**
      * Returns Refund.
-     *
      * Represents a refund processed for a Square transaction.
      */
     public function getRefund(): ?Refund
@@ -62,7 +59,6 @@ class CreateRefundResponse implements \JsonSerializable
 
     /**
      * Sets Refund.
-     *
      * Represents a refund processed for a Square transaction.
      *
      * @maps refund

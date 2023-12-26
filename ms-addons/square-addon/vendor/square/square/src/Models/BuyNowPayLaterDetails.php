@@ -12,9 +12,9 @@ use stdClass;
 class BuyNowPayLaterDetails implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $brand;
+    private $brand = [];
 
     /**
      * @var AfterpayDetails|null
@@ -22,32 +22,47 @@ class BuyNowPayLaterDetails implements \JsonSerializable
     private $afterpayDetails;
 
     /**
+     * @var ClearpayDetails|null
+     */
+    private $clearpayDetails;
+
+    /**
      * Returns Brand.
-     *
      * The brand used for the Buy Now Pay Later payment.
-     * The brand can be `AFTERPAY` or `UNKNOWN`.
+     * The brand can be `AFTERPAY`, `CLEARPAY` or `UNKNOWN`.
      */
     public function getBrand(): ?string
     {
-        return $this->brand;
+        if (count($this->brand) == 0) {
+            return null;
+        }
+        return $this->brand['value'];
     }
 
     /**
      * Sets Brand.
-     *
      * The brand used for the Buy Now Pay Later payment.
-     * The brand can be `AFTERPAY` or `UNKNOWN`.
+     * The brand can be `AFTERPAY`, `CLEARPAY` or `UNKNOWN`.
      *
      * @maps brand
      */
     public function setBrand(?string $brand): void
     {
-        $this->brand = $brand;
+        $this->brand['value'] = $brand;
+    }
+
+    /**
+     * Unsets Brand.
+     * The brand used for the Buy Now Pay Later payment.
+     * The brand can be `AFTERPAY`, `CLEARPAY` or `UNKNOWN`.
+     */
+    public function unsetBrand(): void
+    {
+        $this->brand = [];
     }
 
     /**
      * Returns Afterpay Details.
-     *
      * Additional details about Afterpay payments.
      */
     public function getAfterpayDetails(): ?AfterpayDetails
@@ -57,7 +72,6 @@ class BuyNowPayLaterDetails implements \JsonSerializable
 
     /**
      * Sets Afterpay Details.
-     *
      * Additional details about Afterpay payments.
      *
      * @maps afterpay_details
@@ -65,6 +79,26 @@ class BuyNowPayLaterDetails implements \JsonSerializable
     public function setAfterpayDetails(?AfterpayDetails $afterpayDetails): void
     {
         $this->afterpayDetails = $afterpayDetails;
+    }
+
+    /**
+     * Returns Clearpay Details.
+     * Additional details about Clearpay payments.
+     */
+    public function getClearpayDetails(): ?ClearpayDetails
+    {
+        return $this->clearpayDetails;
+    }
+
+    /**
+     * Sets Clearpay Details.
+     * Additional details about Clearpay payments.
+     *
+     * @maps clearpay_details
+     */
+    public function setClearpayDetails(?ClearpayDetails $clearpayDetails): void
+    {
+        $this->clearpayDetails = $clearpayDetails;
     }
 
     /**
@@ -79,11 +113,14 @@ class BuyNowPayLaterDetails implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->brand)) {
-            $json['brand']            = $this->brand;
+        if (!empty($this->brand)) {
+            $json['brand']            = $this->brand['value'];
         }
         if (isset($this->afterpayDetails)) {
             $json['afterpay_details'] = $this->afterpayDetails;
+        }
+        if (isset($this->clearpayDetails)) {
+            $json['clearpay_details'] = $this->clearpayDetails;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

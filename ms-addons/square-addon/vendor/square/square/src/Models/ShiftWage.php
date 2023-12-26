@@ -12,9 +12,9 @@ use stdClass;
 class ShiftWage implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $title;
+    private $title = [];
 
     /**
      * @var Money|null
@@ -22,32 +22,49 @@ class ShiftWage implements \JsonSerializable
     private $hourlyRate;
 
     /**
+     * @var string|null
+     */
+    private $jobId;
+
+    /**
+     * @var array
+     */
+    private $tipEligible = [];
+
+    /**
      * Returns Title.
-     *
-     * The name of the job performed during this shift. Square
-     * labor-reporting UIs might group shifts together by title.
+     * The name of the job performed during this shift.
      */
     public function getTitle(): ?string
     {
-        return $this->title;
+        if (count($this->title) == 0) {
+            return null;
+        }
+        return $this->title['value'];
     }
 
     /**
      * Sets Title.
-     *
-     * The name of the job performed during this shift. Square
-     * labor-reporting UIs might group shifts together by title.
+     * The name of the job performed during this shift.
      *
      * @maps title
      */
     public function setTitle(?string $title): void
     {
-        $this->title = $title;
+        $this->title['value'] = $title;
+    }
+
+    /**
+     * Unsets Title.
+     * The name of the job performed during this shift.
+     */
+    public function unsetTitle(): void
+    {
+        $this->title = [];
     }
 
     /**
      * Returns Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -63,7 +80,6 @@ class ShiftWage implements \JsonSerializable
 
     /**
      * Sets Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -80,6 +96,60 @@ class ShiftWage implements \JsonSerializable
     }
 
     /**
+     * Returns Job Id.
+     * The id of the job performed during this shift. Square
+     * labor-reporting UIs might group shifts together by id. This cannot be used to retrieve the job.
+     */
+    public function getJobId(): ?string
+    {
+        return $this->jobId;
+    }
+
+    /**
+     * Sets Job Id.
+     * The id of the job performed during this shift. Square
+     * labor-reporting UIs might group shifts together by id. This cannot be used to retrieve the job.
+     *
+     * @maps job_id
+     */
+    public function setJobId(?string $jobId): void
+    {
+        $this->jobId = $jobId;
+    }
+
+    /**
+     * Returns Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     */
+    public function getTipEligible(): ?bool
+    {
+        if (count($this->tipEligible) == 0) {
+            return null;
+        }
+        return $this->tipEligible['value'];
+    }
+
+    /**
+     * Sets Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     *
+     * @maps tip_eligible
+     */
+    public function setTipEligible(?bool $tipEligible): void
+    {
+        $this->tipEligible['value'] = $tipEligible;
+    }
+
+    /**
+     * Unsets Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     */
+    public function unsetTipEligible(): void
+    {
+        $this->tipEligible = [];
+    }
+
+    /**
      * Encode this object to JSON
      *
      * @param bool $asArrayWhenEmpty Whether to serialize this model as an array whenever no fields
@@ -91,11 +161,17 @@ class ShiftWage implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->title)) {
-            $json['title']       = $this->title;
+        if (!empty($this->title)) {
+            $json['title']        = $this->title['value'];
         }
         if (isset($this->hourlyRate)) {
-            $json['hourly_rate'] = $this->hourlyRate;
+            $json['hourly_rate']  = $this->hourlyRate;
+        }
+        if (isset($this->jobId)) {
+            $json['job_id']       = $this->jobId;
+        }
+        if (!empty($this->tipEligible)) {
+            $json['tip_eligible'] = $this->tipEligible['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

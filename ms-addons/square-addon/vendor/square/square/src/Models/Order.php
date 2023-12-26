@@ -27,9 +27,9 @@ class Order implements \JsonSerializable
     private $locationId;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
      * @var OrderSource|null
@@ -37,34 +37,34 @@ class Order implements \JsonSerializable
     private $source;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $customerId;
+    private $customerId = [];
 
     /**
-     * @var OrderLineItem[]|null
+     * @var array
      */
-    private $lineItems;
+    private $lineItems = [];
 
     /**
-     * @var OrderLineItemTax[]|null
+     * @var array
      */
-    private $taxes;
+    private $taxes = [];
 
     /**
-     * @var OrderLineItemDiscount[]|null
+     * @var array
      */
-    private $discounts;
+    private $discounts = [];
 
     /**
-     * @var OrderServiceCharge[]|null
+     * @var array
      */
-    private $serviceCharges;
+    private $serviceCharges = [];
 
     /**
-     * @var OrderFulfillment[]|null
+     * @var array
      */
-    private $fulfillments;
+    private $fulfillments = [];
 
     /**
      * @var OrderReturn[]|null
@@ -97,9 +97,9 @@ class Order implements \JsonSerializable
     private $refunds;
 
     /**
-     * @var array<string,string>|null
+     * @var array
      */
-    private $metadata;
+    private $metadata = [];
 
     /**
      * @var string|null
@@ -152,9 +152,9 @@ class Order implements \JsonSerializable
     private $totalServiceChargeMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $ticketName;
+    private $ticketName = [];
 
     /**
      * @var OrderPricingOptions|null
@@ -167,6 +167,11 @@ class Order implements \JsonSerializable
     private $rewards;
 
     /**
+     * @var Money|null
+     */
+    private $netAmountDueMoney;
+
+    /**
      * @param string $locationId
      */
     public function __construct(string $locationId)
@@ -176,7 +181,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The order's unique ID.
      */
     public function getId(): ?string
@@ -186,7 +190,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The order's unique ID.
      *
      * @maps id
@@ -198,7 +201,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The ID of the seller location that this order is associated with.
      */
     public function getLocationId(): string
@@ -208,7 +210,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
      * The ID of the seller location that this order is associated with.
      *
      * @required
@@ -221,18 +222,19 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Reference Id.
-     *
      * A client-specified ID to associate an entity in another system
      * with this order.
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
-     *
      * A client-specified ID to associate an entity in another system
      * with this order.
      *
@@ -240,12 +242,21 @@ class Order implements \JsonSerializable
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * A client-specified ID to associate an entity in another system
+     * with this order.
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Source.
-     *
      * Represents the origination details of an order.
      */
     public function getSource(): ?OrderSource
@@ -255,7 +266,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * Represents the origination details of an order.
      *
      * @maps source
@@ -267,55 +277,64 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Customer Id.
-     *
      * The ID of the [customer]($m/Customer) associated with the order.
      *
-     * __IMPORTANT:__ You should specify a `customer_id` if you want the corresponding payment
-     * transactions
-     * to be explicitly linked to the customer in the Seller Dashboard. If this field is omitted, the
-     * `customer_id` assigned to any underlying `Payment` objects is ignored and might result in the
-     * creation of new [instant profiles](https://developer.squareup.com/docs/customers-api/what-it-
-     * does#instant-profiles).
+     * You should specify a `customer_id` on the order (or the payment) to ensure that transactions
+     * are reliably linked to customers. Omitting this field might result in the creation of new
+     * [instant profiles](https://developer.squareup.com/docs/customers-api/what-it-does#instant-profiles).
      */
     public function getCustomerId(): ?string
     {
-        return $this->customerId;
+        if (count($this->customerId) == 0) {
+            return null;
+        }
+        return $this->customerId['value'];
     }
 
     /**
      * Sets Customer Id.
-     *
      * The ID of the [customer]($m/Customer) associated with the order.
      *
-     * __IMPORTANT:__ You should specify a `customer_id` if you want the corresponding payment
-     * transactions
-     * to be explicitly linked to the customer in the Seller Dashboard. If this field is omitted, the
-     * `customer_id` assigned to any underlying `Payment` objects is ignored and might result in the
-     * creation of new [instant profiles](https://developer.squareup.com/docs/customers-api/what-it-
-     * does#instant-profiles).
+     * You should specify a `customer_id` on the order (or the payment) to ensure that transactions
+     * are reliably linked to customers. Omitting this field might result in the creation of new
+     * [instant profiles](https://developer.squareup.com/docs/customers-api/what-it-does#instant-profiles).
      *
      * @maps customer_id
      */
     public function setCustomerId(?string $customerId): void
     {
-        $this->customerId = $customerId;
+        $this->customerId['value'] = $customerId;
+    }
+
+    /**
+     * Unsets Customer Id.
+     * The ID of the [customer]($m/Customer) associated with the order.
+     *
+     * You should specify a `customer_id` on the order (or the payment) to ensure that transactions
+     * are reliably linked to customers. Omitting this field might result in the creation of new
+     * [instant profiles](https://developer.squareup.com/docs/customers-api/what-it-does#instant-profiles).
+     */
+    public function unsetCustomerId(): void
+    {
+        $this->customerId = [];
     }
 
     /**
      * Returns Line Items.
-     *
      * The line items included in the order.
      *
      * @return OrderLineItem[]|null
      */
     public function getLineItems(): ?array
     {
-        return $this->lineItems;
+        if (count($this->lineItems) == 0) {
+            return null;
+        }
+        return $this->lineItems['value'];
     }
 
     /**
      * Sets Line Items.
-     *
      * The line items included in the order.
      *
      * @maps line_items
@@ -324,12 +343,20 @@ class Order implements \JsonSerializable
      */
     public function setLineItems(?array $lineItems): void
     {
-        $this->lineItems = $lineItems;
+        $this->lineItems['value'] = $lineItems;
+    }
+
+    /**
+     * Unsets Line Items.
+     * The line items included in the order.
+     */
+    public function unsetLineItems(): void
+    {
+        $this->lineItems = [];
     }
 
     /**
      * Returns Taxes.
-     *
      * The list of all taxes associated with the order.
      *
      * Taxes can be scoped to either `ORDER` or `LINE_ITEM`. For taxes with `LINE_ITEM` scope, an
@@ -346,12 +373,14 @@ class Order implements \JsonSerializable
      */
     public function getTaxes(): ?array
     {
-        return $this->taxes;
+        if (count($this->taxes) == 0) {
+            return null;
+        }
+        return $this->taxes['value'];
     }
 
     /**
      * Sets Taxes.
-     *
      * The list of all taxes associated with the order.
      *
      * Taxes can be scoped to either `ORDER` or `LINE_ITEM`. For taxes with `LINE_ITEM` scope, an
@@ -370,12 +399,30 @@ class Order implements \JsonSerializable
      */
     public function setTaxes(?array $taxes): void
     {
-        $this->taxes = $taxes;
+        $this->taxes['value'] = $taxes;
+    }
+
+    /**
+     * Unsets Taxes.
+     * The list of all taxes associated with the order.
+     *
+     * Taxes can be scoped to either `ORDER` or `LINE_ITEM`. For taxes with `LINE_ITEM` scope, an
+     * `OrderLineItemAppliedTax` must be added to each line item that the tax applies to. For taxes
+     * with `ORDER` scope, the server generates an `OrderLineItemAppliedTax` for every line item.
+     *
+     * On reads, each tax in the list includes the total amount of that tax applied to the order.
+     *
+     * __IMPORTANT__: If `LINE_ITEM` scope is set on any taxes in this field, using the deprecated
+     * `line_items.taxes` field results in an error. Use `line_items.applied_taxes`
+     * instead.
+     */
+    public function unsetTaxes(): void
+    {
+        $this->taxes = [];
     }
 
     /**
      * Returns Discounts.
-     *
      * The list of all discounts associated with the order.
      *
      * Discounts can be scoped to either `ORDER` or `LINE_ITEM`. For discounts scoped to `LINE_ITEM`,
@@ -391,12 +438,14 @@ class Order implements \JsonSerializable
      */
     public function getDiscounts(): ?array
     {
-        return $this->discounts;
+        if (count($this->discounts) == 0) {
+            return null;
+        }
+        return $this->discounts['value'];
     }
 
     /**
      * Sets Discounts.
-     *
      * The list of all discounts associated with the order.
      *
      * Discounts can be scoped to either `ORDER` or `LINE_ITEM`. For discounts scoped to `LINE_ITEM`,
@@ -414,24 +463,43 @@ class Order implements \JsonSerializable
      */
     public function setDiscounts(?array $discounts): void
     {
-        $this->discounts = $discounts;
+        $this->discounts['value'] = $discounts;
+    }
+
+    /**
+     * Unsets Discounts.
+     * The list of all discounts associated with the order.
+     *
+     * Discounts can be scoped to either `ORDER` or `LINE_ITEM`. For discounts scoped to `LINE_ITEM`,
+     * an `OrderLineItemAppliedDiscount` must be added to each line item that the discount applies to.
+     * For discounts with `ORDER` scope, the server generates an `OrderLineItemAppliedDiscount`
+     * for every line item.
+     *
+     * __IMPORTANT__: If `LINE_ITEM` scope is set on any discounts in this field, using the deprecated
+     * `line_items.discounts` field results in an error. Use `line_items.applied_discounts`
+     * instead.
+     */
+    public function unsetDiscounts(): void
+    {
+        $this->discounts = [];
     }
 
     /**
      * Returns Service Charges.
-     *
      * A list of service charges applied to the order.
      *
      * @return OrderServiceCharge[]|null
      */
     public function getServiceCharges(): ?array
     {
-        return $this->serviceCharges;
+        if (count($this->serviceCharges) == 0) {
+            return null;
+        }
+        return $this->serviceCharges['value'];
     }
 
     /**
      * Sets Service Charges.
-     *
      * A list of service charges applied to the order.
      *
      * @maps service_charges
@@ -440,27 +508,37 @@ class Order implements \JsonSerializable
      */
     public function setServiceCharges(?array $serviceCharges): void
     {
-        $this->serviceCharges = $serviceCharges;
+        $this->serviceCharges['value'] = $serviceCharges;
+    }
+
+    /**
+     * Unsets Service Charges.
+     * A list of service charges applied to the order.
+     */
+    public function unsetServiceCharges(): void
+    {
+        $this->serviceCharges = [];
     }
 
     /**
      * Returns Fulfillments.
-     *
      * Details about order fulfillment.
      *
      * Orders can only be created with at most one fulfillment. However, orders returned
      * by the API might contain multiple fulfillments.
      *
-     * @return OrderFulfillment[]|null
+     * @return Fulfillment[]|null
      */
     public function getFulfillments(): ?array
     {
-        return $this->fulfillments;
+        if (count($this->fulfillments) == 0) {
+            return null;
+        }
+        return $this->fulfillments['value'];
     }
 
     /**
      * Sets Fulfillments.
-     *
      * Details about order fulfillment.
      *
      * Orders can only be created with at most one fulfillment. However, orders returned
@@ -468,16 +546,27 @@ class Order implements \JsonSerializable
      *
      * @maps fulfillments
      *
-     * @param OrderFulfillment[]|null $fulfillments
+     * @param Fulfillment[]|null $fulfillments
      */
     public function setFulfillments(?array $fulfillments): void
     {
-        $this->fulfillments = $fulfillments;
+        $this->fulfillments['value'] = $fulfillments;
+    }
+
+    /**
+     * Unsets Fulfillments.
+     * Details about order fulfillment.
+     *
+     * Orders can only be created with at most one fulfillment. However, orders returned
+     * by the API might contain multiple fulfillments.
+     */
+    public function unsetFulfillments(): void
+    {
+        $this->fulfillments = [];
     }
 
     /**
      * Returns Returns.
-     *
      * A collection of items from sale orders being returned in this one. Normally part of an
      * itemized return or exchange. There is exactly one `Return` object per sale `Order` being
      * referenced.
@@ -491,7 +580,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Returns.
-     *
      * A collection of items from sale orders being returned in this one. Normally part of an
      * itemized return or exchange. There is exactly one `Return` object per sale `Order` being
      * referenced.
@@ -507,7 +595,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Return Amounts.
-     *
      * A collection of various money amounts.
      */
     public function getReturnAmounts(): ?OrderMoneyAmounts
@@ -517,7 +604,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Return Amounts.
-     *
      * A collection of various money amounts.
      *
      * @maps return_amounts
@@ -529,7 +615,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Net Amounts.
-     *
      * A collection of various money amounts.
      */
     public function getNetAmounts(): ?OrderMoneyAmounts
@@ -539,7 +624,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Net Amounts.
-     *
      * A collection of various money amounts.
      *
      * @maps net_amounts
@@ -551,7 +635,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Rounding Adjustment.
-     *
      * A rounding adjustment of the money being returned. Commonly used to apply cash rounding
      * when the minimum unit of the account is smaller than the lowest physical denomination of the
      * currency.
@@ -563,7 +646,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Rounding Adjustment.
-     *
      * A rounding adjustment of the money being returned. Commonly used to apply cash rounding
      * when the minimum unit of the account is smaller than the lowest physical denomination of the
      * currency.
@@ -577,7 +659,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Tenders.
-     *
      * The tenders that were used to pay for the order.
      *
      * @return Tender[]|null
@@ -589,7 +670,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Tenders.
-     *
      * The tenders that were used to pay for the order.
      *
      * @maps tenders
@@ -603,7 +683,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Refunds.
-     *
      * The refunds that are part of this order.
      *
      * @return Refund[]|null
@@ -615,7 +694,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Refunds.
-     *
      * The refunds that are part of this order.
      *
      * @maps refunds
@@ -629,7 +707,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Metadata.
-     *
      * Application-defined data attached to this order. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -653,12 +730,14 @@ class Order implements \JsonSerializable
      */
     public function getMetadata(): ?array
     {
-        return $this->metadata;
+        if (count($this->metadata) == 0) {
+            return null;
+        }
+        return $this->metadata['value'];
     }
 
     /**
      * Sets Metadata.
-     *
      * Application-defined data attached to this order. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -684,12 +763,37 @@ class Order implements \JsonSerializable
      */
     public function setMetadata(?array $metadata): void
     {
-        $this->metadata = $metadata;
+        $this->metadata['value'] = $metadata;
+    }
+
+    /**
+     * Unsets Metadata.
+     * Application-defined data attached to this order. Metadata fields are intended
+     * to store descriptive references or associations with an entity in another system or store brief
+     * information about the object. Square does not process this field; it only stores and returns it
+     * in relevant API calls. Do not use metadata to store any sensitive information (such as personally
+     * identifiable information or card details).
+     *
+     * Keys written by applications must be 60 characters or less and must be in the character set
+     * `[a-zA-Z0-9_-]`. Entries can also include metadata generated by Square. These keys are prefixed
+     * with a namespace, separated from the key with a ':' character.
+     *
+     * Values have a maximum length of 255 characters.
+     *
+     * An application can have up to 10 entries per metadata field.
+     *
+     * Entries written by applications are private and can only be read or modified by the same
+     * application.
+     *
+     * For more information, see  [Metadata](https://developer.squareup.com/docs/build-basics/metadata).
+     */
+    public function unsetMetadata(): void
+    {
+        $this->metadata = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The timestamp for when the order was created, in RFC 3339 format (for example, "2016-09-04T23:59:33.
      * 123Z").
      */
@@ -700,7 +804,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp for when the order was created, in RFC 3339 format (for example, "2016-09-04T23:59:33.
      * 123Z").
      *
@@ -713,7 +816,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp for when the order was last updated, in RFC 3339 format (for example, "2016-09-04T23:
      * 59:33.123Z").
      */
@@ -724,7 +826,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp for when the order was last updated, in RFC 3339 format (for example, "2016-09-04T23:
      * 59:33.123Z").
      *
@@ -737,9 +838,8 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Closed At.
-     *
-     * The timestamp for when the order reached a terminal [state]($m/OrderState), in RFC 3339 format (for
-     * example "2016-09-04T23:59:33.123Z").
+     * The timestamp for when the order reached a terminal [state](entity:OrderState), in RFC 3339 format
+     * (for example "2016-09-04T23:59:33.123Z").
      */
     public function getClosedAt(): ?string
     {
@@ -748,9 +848,8 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Closed At.
-     *
-     * The timestamp for when the order reached a terminal [state]($m/OrderState), in RFC 3339 format (for
-     * example "2016-09-04T23:59:33.123Z").
+     * The timestamp for when the order reached a terminal [state](entity:OrderState), in RFC 3339 format
+     * (for example "2016-09-04T23:59:33.123Z").
      *
      * @maps closed_at
      */
@@ -761,7 +860,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns State.
-     *
      * The state of the order.
      */
     public function getState(): ?string
@@ -771,7 +869,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets State.
-     *
      * The state of the order.
      *
      * @maps state
@@ -783,13 +880,12 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * The version number, which is incremented each time an update is committed to the order.
      * Orders not created through the API do not include a version number and
      * therefore cannot be updated.
      *
      * [Read more about working with versions](https://developer.squareup.com/docs/orders-api/manage-
-     * orders#update-orders).
+     * orders/update-orders).
      */
     public function getVersion(): ?int
     {
@@ -798,13 +894,12 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The version number, which is incremented each time an update is committed to the order.
      * Orders not created through the API do not include a version number and
      * therefore cannot be updated.
      *
      * [Read more about working with versions](https://developer.squareup.com/docs/orders-api/manage-
-     * orders#update-orders).
+     * orders/update-orders).
      *
      * @maps version
      */
@@ -815,7 +910,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -831,7 +925,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -849,7 +942,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -865,7 +957,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -883,7 +974,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Total Discount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -899,7 +989,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Total Discount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -917,7 +1006,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Total Tip Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -933,7 +1021,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Total Tip Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -951,7 +1038,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Total Service Charge Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -967,7 +1053,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Total Service Charge Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -985,37 +1070,41 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Ticket Name.
-     *
-     * A short-term identifier for the order (such as a customer first name, table number, or
-     * auto-generated order number that resets daily). For orders created in Square Point of Sale, the
-     * `ticket_name` is
-     * printed on in-person tickets and stubs. It converts to the `kitchen_printing.name` field in the
-     * bill cart feature details.
+     * A short-term identifier for the order (such as a customer first name,
+     * table number, or auto-generated order number that resets daily).
      */
     public function getTicketName(): ?string
     {
-        return $this->ticketName;
+        if (count($this->ticketName) == 0) {
+            return null;
+        }
+        return $this->ticketName['value'];
     }
 
     /**
      * Sets Ticket Name.
-     *
-     * A short-term identifier for the order (such as a customer first name, table number, or
-     * auto-generated order number that resets daily). For orders created in Square Point of Sale, the
-     * `ticket_name` is
-     * printed on in-person tickets and stubs. It converts to the `kitchen_printing.name` field in the
-     * bill cart feature details.
+     * A short-term identifier for the order (such as a customer first name,
+     * table number, or auto-generated order number that resets daily).
      *
      * @maps ticket_name
      */
     public function setTicketName(?string $ticketName): void
     {
-        $this->ticketName = $ticketName;
+        $this->ticketName['value'] = $ticketName;
+    }
+
+    /**
+     * Unsets Ticket Name.
+     * A short-term identifier for the order (such as a customer first name,
+     * table number, or auto-generated order number that resets daily).
+     */
+    public function unsetTicketName(): void
+    {
+        $this->ticketName = [];
     }
 
     /**
      * Returns Pricing Options.
-     *
      * Pricing options for an order. The options affect how the order's price is calculated.
      * They can be used, for example, to apply automatic price adjustments that are based on preconfigured
      * [pricing rules]($m/CatalogPricingRule).
@@ -1027,7 +1116,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Pricing Options.
-     *
      * Pricing options for an order. The options affect how the order's price is calculated.
      * They can be used, for example, to apply automatic price adjustments that are based on preconfigured
      * [pricing rules]($m/CatalogPricingRule).
@@ -1041,7 +1129,6 @@ class Order implements \JsonSerializable
 
     /**
      * Returns Rewards.
-     *
      * A set-like list of Rewards that have been added to the Order.
      *
      * @return OrderReward[]|null
@@ -1053,7 +1140,6 @@ class Order implements \JsonSerializable
 
     /**
      * Sets Rewards.
-     *
      * A set-like list of Rewards that have been added to the Order.
      *
      * @maps rewards
@@ -1063,6 +1149,38 @@ class Order implements \JsonSerializable
     public function setRewards(?array $rewards): void
     {
         $this->rewards = $rewards;
+    }
+
+    /**
+     * Returns Net Amount Due Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     */
+    public function getNetAmountDueMoney(): ?Money
+    {
+        return $this->netAmountDueMoney;
+    }
+
+    /**
+     * Sets Net Amount Due Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     *
+     * @maps net_amount_due_money
+     */
+    public function setNetAmountDueMoney(?Money $netAmountDueMoney): void
+    {
+        $this->netAmountDueMoney = $netAmountDueMoney;
     }
 
     /**
@@ -1081,29 +1199,29 @@ class Order implements \JsonSerializable
             $json['id']                         = $this->id;
         }
         $json['location_id']                    = $this->locationId;
-        if (isset($this->referenceId)) {
-            $json['reference_id']               = $this->referenceId;
+        if (!empty($this->referenceId)) {
+            $json['reference_id']               = $this->referenceId['value'];
         }
         if (isset($this->source)) {
             $json['source']                     = $this->source;
         }
-        if (isset($this->customerId)) {
-            $json['customer_id']                = $this->customerId;
+        if (!empty($this->customerId)) {
+            $json['customer_id']                = $this->customerId['value'];
         }
-        if (isset($this->lineItems)) {
-            $json['line_items']                 = $this->lineItems;
+        if (!empty($this->lineItems)) {
+            $json['line_items']                 = $this->lineItems['value'];
         }
-        if (isset($this->taxes)) {
-            $json['taxes']                      = $this->taxes;
+        if (!empty($this->taxes)) {
+            $json['taxes']                      = $this->taxes['value'];
         }
-        if (isset($this->discounts)) {
-            $json['discounts']                  = $this->discounts;
+        if (!empty($this->discounts)) {
+            $json['discounts']                  = $this->discounts['value'];
         }
-        if (isset($this->serviceCharges)) {
-            $json['service_charges']            = $this->serviceCharges;
+        if (!empty($this->serviceCharges)) {
+            $json['service_charges']            = $this->serviceCharges['value'];
         }
-        if (isset($this->fulfillments)) {
-            $json['fulfillments']               = $this->fulfillments;
+        if (!empty($this->fulfillments)) {
+            $json['fulfillments']               = $this->fulfillments['value'];
         }
         if (isset($this->returns)) {
             $json['returns']                    = $this->returns;
@@ -1123,8 +1241,8 @@ class Order implements \JsonSerializable
         if (isset($this->refunds)) {
             $json['refunds']                    = $this->refunds;
         }
-        if (isset($this->metadata)) {
-            $json['metadata']                   = $this->metadata;
+        if (!empty($this->metadata)) {
+            $json['metadata']                   = $this->metadata['value'];
         }
         if (isset($this->createdAt)) {
             $json['created_at']                 = $this->createdAt;
@@ -1156,14 +1274,17 @@ class Order implements \JsonSerializable
         if (isset($this->totalServiceChargeMoney)) {
             $json['total_service_charge_money'] = $this->totalServiceChargeMoney;
         }
-        if (isset($this->ticketName)) {
-            $json['ticket_name']                = $this->ticketName;
+        if (!empty($this->ticketName)) {
+            $json['ticket_name']                = $this->ticketName['value'];
         }
         if (isset($this->pricingOptions)) {
             $json['pricing_options']            = $this->pricingOptions;
         }
         if (isset($this->rewards)) {
             $json['rewards']                    = $this->rewards;
+        }
+        if (isset($this->netAmountDueMoney)) {
+            $json['net_amount_due_money']       = $this->netAmountDueMoney;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

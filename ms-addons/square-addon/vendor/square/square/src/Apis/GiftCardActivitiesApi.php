@@ -4,25 +4,17 @@ declare(strict_types=1);
 
 namespace Square\Apis;
 
-use Square\Exceptions\ApiException;
-use Square\ApiHelper;
-use Square\ConfigurationInterface;
-use Square\Models;
+use Core\Request\Parameters\BodyParam;
+use Core\Request\Parameters\HeaderParam;
+use Core\Request\Parameters\QueryParam;
+use CoreInterfaces\Core\Request\RequestMethod;
 use Square\Http\ApiResponse;
-use Square\Http\HttpRequest;
-use Square\Http\HttpResponse;
-use Square\Http\HttpMethod;
-use Square\Http\HttpContext;
-use Square\Http\HttpCallBack;
-use Unirest\Request;
+use Square\Models\CreateGiftCardActivityRequest;
+use Square\Models\CreateGiftCardActivityResponse;
+use Square\Models\ListGiftCardActivitiesResponse;
 
 class GiftCardActivitiesApi extends BaseApi
 {
-    public function __construct(ConfigurationInterface $config, array $authManagers, ?HttpCallBack $httpCallBack)
-    {
-        parent::__construct($config, $authManagers, $httpCallBack);
-    }
-
     /**
      * Lists gift card activities. By default, you get gift card activities for all
      * gift cards in the seller's account. You can optionally specify query parameters to
@@ -34,7 +26,7 @@ class GiftCardActivitiesApi extends BaseApi
      *        to the specified gift card. Otherwise, the endpoint returns all gift card activities
      *        for
      *        the seller.
-     * @param string|null $type If a [type]($m/GiftCardActivityType) is provided, the endpoint
+     * @param string|null $type If a [type](entity:GiftCardActivityType) is provided, the endpoint
      *        returns gift card activities of the specified type.
      *        Otherwise, the endpoint returns all types of gift card activities.
      * @param string|null $locationId If a location ID is provided, the endpoint returns gift card
@@ -61,8 +53,6 @@ class GiftCardActivitiesApi extends BaseApi
      *        - `DESC` - Newest to oldest (default).
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function listGiftCardActivities(
         ?string $giftCardId = null,
@@ -74,143 +64,44 @@ class GiftCardActivitiesApi extends BaseApi
         ?string $cursor = null,
         ?string $sortOrder = null
     ): ApiResponse {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/gift-cards/activities';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/gift-cards/activities')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('gift_card_id', $giftCardId),
+                QueryParam::init('type', $type),
+                QueryParam::init('location_id', $locationId),
+                QueryParam::init('begin_time', $beginTime),
+                QueryParam::init('end_time', $endTime),
+                QueryParam::init('limit', $limit),
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('sort_order', $sortOrder)
+            );
 
-        //process optional query parameters
-        ApiHelper::appendUrlWithQueryParameters($_queryBuilder, [
-            'gift_card_id' => $giftCardId,
-            'type'         => $type,
-            'location_id'  => $locationId,
-            'begin_time'   => $beginTime,
-            'end_time'     => $endTime,
-            'limit'        => $limit,
-            'cursor'       => $cursor,
-            'sort_order'   => $sortOrder,
-        ]);
+        $_resHandler = $this->responseHandler()->type(ListGiftCardActivitiesResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'ListGiftCardActivitiesResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
-     * Creates a gift card activity. For more information, see
-     * [GiftCardActivity](https://developer.squareup.com/docs/gift-cards/using-gift-cards-
-     * api#giftcardactivity) and
-     * [Using activated gift cards](https://developer.squareup.com/docs/gift-cards/using-gift-cards-
-     * api#using-activated-gift-cards).
+     * Creates a gift card activity to manage the balance or state of a [gift card]($m/GiftCard).
+     * For example, you create an `ACTIVATE` activity to activate a gift card with an initial balance
+     * before the gift card can be used.
      *
-     * @param Models\CreateGiftCardActivityRequest $body An object containing the fields to POST for
-     *        the request.
+     * @param CreateGiftCardActivityRequest $body An object containing the fields to POST for the
+     *        request.
      *
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function createGiftCardActivity(Models\CreateGiftCardActivityRequest $body): ApiResponse
+    public function createGiftCardActivity(CreateGiftCardActivityRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/gift-cards/activities';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/gift-cards/activities')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()->type(CreateGiftCardActivityResponse::class)->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'CreateGiftCardActivityResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 }

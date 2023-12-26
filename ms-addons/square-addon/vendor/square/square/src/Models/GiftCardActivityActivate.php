@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Describes a gift card activity of the ACTIVATE type.
+ * Represents details about an `ACTIVATE` [gift card activity type]($m/GiftCardActivityType).
  */
 class GiftCardActivityActivate implements \JsonSerializable
 {
@@ -17,28 +17,27 @@ class GiftCardActivityActivate implements \JsonSerializable
     private $amountMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $orderId;
+    private $orderId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $lineItemUid;
+    private $lineItemUid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $buyerPaymentInstrumentIds;
+    private $buyerPaymentInstrumentIds = [];
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -54,7 +53,6 @@ class GiftCardActivityActivate implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -72,100 +70,160 @@ class GiftCardActivityActivate implements \JsonSerializable
 
     /**
      * Returns Order Id.
+     * The ID of the [order](entity:Order) that contains the `GIFT_CARD` line item.
      *
-     * The ID of the order associated with the activity.
-     * This is required if your application uses the Square Orders API.
+     * Applications that use the Square Orders API to process orders must specify the order ID
+     * [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      */
     public function getOrderId(): ?string
     {
-        return $this->orderId;
+        if (count($this->orderId) == 0) {
+            return null;
+        }
+        return $this->orderId['value'];
     }
 
     /**
      * Sets Order Id.
+     * The ID of the [order](entity:Order) that contains the `GIFT_CARD` line item.
      *
-     * The ID of the order associated with the activity.
-     * This is required if your application uses the Square Orders API.
+     * Applications that use the Square Orders API to process orders must specify the order ID
+     * [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      *
      * @maps order_id
      */
     public function setOrderId(?string $orderId): void
     {
-        $this->orderId = $orderId;
+        $this->orderId['value'] = $orderId;
+    }
+
+    /**
+     * Unsets Order Id.
+     * The ID of the [order](entity:Order) that contains the `GIFT_CARD` line item.
+     *
+     * Applications that use the Square Orders API to process orders must specify the order ID
+     * [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
+     */
+    public function unsetOrderId(): void
+    {
+        $this->orderId = [];
     }
 
     /**
      * Returns Line Item Uid.
+     * The UID of the `GIFT_CARD` line item in the order that represents the gift card purchase.
      *
-     * The `line_item_uid` of the gift card line item in an order.
-     * This is required if your application uses the Square Orders API.
+     * Applications that use the Square Orders API to process orders must specify the line item UID
+     * in the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      */
     public function getLineItemUid(): ?string
     {
-        return $this->lineItemUid;
+        if (count($this->lineItemUid) == 0) {
+            return null;
+        }
+        return $this->lineItemUid['value'];
     }
 
     /**
      * Sets Line Item Uid.
+     * The UID of the `GIFT_CARD` line item in the order that represents the gift card purchase.
      *
-     * The `line_item_uid` of the gift card line item in an order.
-     * This is required if your application uses the Square Orders API.
+     * Applications that use the Square Orders API to process orders must specify the line item UID
+     * in the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      *
      * @maps line_item_uid
      */
     public function setLineItemUid(?string $lineItemUid): void
     {
-        $this->lineItemUid = $lineItemUid;
+        $this->lineItemUid['value'] = $lineItemUid;
+    }
+
+    /**
+     * Unsets Line Item Uid.
+     * The UID of the `GIFT_CARD` line item in the order that represents the gift card purchase.
+     *
+     * Applications that use the Square Orders API to process orders must specify the line item UID
+     * in the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
+     */
+    public function unsetLineItemUid(): void
+    {
+        $this->lineItemUid = [];
     }
 
     /**
      * Returns Reference Id.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
      *
-     * If your application does not use the Square Orders API, you can optionally use this field
-     * to associate the gift card activity with a client-side entity.
+     * Applications that use a custom order processing system can use this field to track information
+     * related to an order or payment.
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
      *
-     * If your application does not use the Square Orders API, you can optionally use this field
-     * to associate the gift card activity with a client-side entity.
+     * Applications that use a custom order processing system can use this field to track information
+     * related to an order or payment.
      *
      * @maps reference_id
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
+     *
+     * Applications that use a custom order processing system can use this field to track information
+     * related to an order or payment.
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Buyer Payment Instrument Ids.
+     * The payment instrument IDs used to process the gift card purchase, such as a credit card ID
+     * or bank account ID.
      *
-     * Required if your application does not use the Square Orders API.
-     * This is a list of client-provided payment instrument IDs.
+     * Applications that use a custom order processing system must specify payment instrument IDs in
+     * the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      * Square uses this information to perform compliance checks.
-     * If you use the Square Orders API, Square has the necessary instrument IDs to perform necessary
-     * compliance checks.
+     *
+     * For applications that use the Square Orders API to process payments, Square has the necessary
+     * instrument IDs to perform compliance checks.
      *
      * @return string[]|null
      */
     public function getBuyerPaymentInstrumentIds(): ?array
     {
-        return $this->buyerPaymentInstrumentIds;
+        if (count($this->buyerPaymentInstrumentIds) == 0) {
+            return null;
+        }
+        return $this->buyerPaymentInstrumentIds['value'];
     }
 
     /**
      * Sets Buyer Payment Instrument Ids.
+     * The payment instrument IDs used to process the gift card purchase, such as a credit card ID
+     * or bank account ID.
      *
-     * Required if your application does not use the Square Orders API.
-     * This is a list of client-provided payment instrument IDs.
+     * Applications that use a custom order processing system must specify payment instrument IDs in
+     * the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
      * Square uses this information to perform compliance checks.
-     * If you use the Square Orders API, Square has the necessary instrument IDs to perform necessary
-     * compliance checks.
+     *
+     * For applications that use the Square Orders API to process payments, Square has the necessary
+     * instrument IDs to perform compliance checks.
      *
      * @maps buyer_payment_instrument_ids
      *
@@ -173,7 +231,24 @@ class GiftCardActivityActivate implements \JsonSerializable
      */
     public function setBuyerPaymentInstrumentIds(?array $buyerPaymentInstrumentIds): void
     {
-        $this->buyerPaymentInstrumentIds = $buyerPaymentInstrumentIds;
+        $this->buyerPaymentInstrumentIds['value'] = $buyerPaymentInstrumentIds;
+    }
+
+    /**
+     * Unsets Buyer Payment Instrument Ids.
+     * The payment instrument IDs used to process the gift card purchase, such as a credit card ID
+     * or bank account ID.
+     *
+     * Applications that use a custom order processing system must specify payment instrument IDs in
+     * the [CreateGiftCardActivity](api-endpoint:GiftCardActivities-CreateGiftCardActivity) request.
+     * Square uses this information to perform compliance checks.
+     *
+     * For applications that use the Square Orders API to process payments, Square has the necessary
+     * instrument IDs to perform compliance checks.
+     */
+    public function unsetBuyerPaymentInstrumentIds(): void
+    {
+        $this->buyerPaymentInstrumentIds = [];
     }
 
     /**
@@ -191,17 +266,17 @@ class GiftCardActivityActivate implements \JsonSerializable
         if (isset($this->amountMoney)) {
             $json['amount_money']                 = $this->amountMoney;
         }
-        if (isset($this->orderId)) {
-            $json['order_id']                     = $this->orderId;
+        if (!empty($this->orderId)) {
+            $json['order_id']                     = $this->orderId['value'];
         }
-        if (isset($this->lineItemUid)) {
-            $json['line_item_uid']                = $this->lineItemUid;
+        if (!empty($this->lineItemUid)) {
+            $json['line_item_uid']                = $this->lineItemUid['value'];
         }
-        if (isset($this->referenceId)) {
-            $json['reference_id']                 = $this->referenceId;
+        if (!empty($this->referenceId)) {
+            $json['reference_id']                 = $this->referenceId['value'];
         }
-        if (isset($this->buyerPaymentInstrumentIds)) {
-            $json['buyer_payment_instrument_ids'] = $this->buyerPaymentInstrumentIds;
+        if (!empty($this->buyerPaymentInstrumentIds)) {
+            $json['buyer_payment_instrument_ids'] = $this->buyerPaymentInstrumentIds['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

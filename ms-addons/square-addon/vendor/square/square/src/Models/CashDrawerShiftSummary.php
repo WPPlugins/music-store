@@ -25,24 +25,24 @@ class CashDrawerShiftSummary implements \JsonSerializable
     private $state;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $openedAt;
+    private $openedAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endedAt;
+    private $endedAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $closedAt;
+    private $closedAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $description;
+    private $description = [];
 
     /**
      * @var Money|null
@@ -60,8 +60,22 @@ class CashDrawerShiftSummary implements \JsonSerializable
     private $closedCashMoney;
 
     /**
+     * @var string|null
+     */
+    private $createdAt;
+
+    /**
+     * @var string|null
+     */
+    private $updatedAt;
+
+    /**
+     * @var string|null
+     */
+    private $locationId;
+
+    /**
      * Returns Id.
-     *
      * The shift unique ID.
      */
     public function getId(): ?string
@@ -71,7 +85,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The shift unique ID.
      *
      * @maps id
@@ -83,7 +96,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Returns State.
-     *
      * The current state of a cash drawer shift.
      */
     public function getState(): ?string
@@ -93,7 +105,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Sets State.
-     *
      * The current state of a cash drawer shift.
      *
      * @maps state
@@ -105,95 +116,134 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Returns Opened At.
-     *
      * The shift start time in ISO 8601 format.
      */
     public function getOpenedAt(): ?string
     {
-        return $this->openedAt;
+        if (count($this->openedAt) == 0) {
+            return null;
+        }
+        return $this->openedAt['value'];
     }
 
     /**
      * Sets Opened At.
-     *
      * The shift start time in ISO 8601 format.
      *
      * @maps opened_at
      */
     public function setOpenedAt(?string $openedAt): void
     {
-        $this->openedAt = $openedAt;
+        $this->openedAt['value'] = $openedAt;
+    }
+
+    /**
+     * Unsets Opened At.
+     * The shift start time in ISO 8601 format.
+     */
+    public function unsetOpenedAt(): void
+    {
+        $this->openedAt = [];
     }
 
     /**
      * Returns Ended At.
-     *
      * The shift end time in ISO 8601 format.
      */
     public function getEndedAt(): ?string
     {
-        return $this->endedAt;
+        if (count($this->endedAt) == 0) {
+            return null;
+        }
+        return $this->endedAt['value'];
     }
 
     /**
      * Sets Ended At.
-     *
      * The shift end time in ISO 8601 format.
      *
      * @maps ended_at
      */
     public function setEndedAt(?string $endedAt): void
     {
-        $this->endedAt = $endedAt;
+        $this->endedAt['value'] = $endedAt;
+    }
+
+    /**
+     * Unsets Ended At.
+     * The shift end time in ISO 8601 format.
+     */
+    public function unsetEndedAt(): void
+    {
+        $this->endedAt = [];
     }
 
     /**
      * Returns Closed At.
-     *
      * The shift close time in ISO 8601 format.
      */
     public function getClosedAt(): ?string
     {
-        return $this->closedAt;
+        if (count($this->closedAt) == 0) {
+            return null;
+        }
+        return $this->closedAt['value'];
     }
 
     /**
      * Sets Closed At.
-     *
      * The shift close time in ISO 8601 format.
      *
      * @maps closed_at
      */
     public function setClosedAt(?string $closedAt): void
     {
-        $this->closedAt = $closedAt;
+        $this->closedAt['value'] = $closedAt;
+    }
+
+    /**
+     * Unsets Closed At.
+     * The shift close time in ISO 8601 format.
+     */
+    public function unsetClosedAt(): void
+    {
+        $this->closedAt = [];
     }
 
     /**
      * Returns Description.
-     *
      * An employee free-text description of a cash drawer shift.
      */
     public function getDescription(): ?string
     {
-        return $this->description;
+        if (count($this->description) == 0) {
+            return null;
+        }
+        return $this->description['value'];
     }
 
     /**
      * Sets Description.
-     *
      * An employee free-text description of a cash drawer shift.
      *
      * @maps description
      */
     public function setDescription(?string $description): void
     {
-        $this->description = $description;
+        $this->description['value'] = $description;
+    }
+
+    /**
+     * Unsets Description.
+     * An employee free-text description of a cash drawer shift.
+     */
+    public function unsetDescription(): void
+    {
+        $this->description = [];
     }
 
     /**
      * Returns Opened Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -209,7 +259,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Sets Opened Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -227,7 +276,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Returns Expected Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -243,7 +291,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Sets Expected Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -261,7 +308,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Returns Closed Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -277,7 +323,6 @@ class CashDrawerShiftSummary implements \JsonSerializable
 
     /**
      * Sets Closed Cash Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -291,6 +336,66 @@ class CashDrawerShiftSummary implements \JsonSerializable
     public function setClosedCashMoney(?Money $closedCashMoney): void
     {
         $this->closedCashMoney = $closedCashMoney;
+    }
+
+    /**
+     * Returns Created At.
+     * The shift start time in RFC 3339 format.
+     */
+    public function getCreatedAt(): ?string
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * Sets Created At.
+     * The shift start time in RFC 3339 format.
+     *
+     * @maps created_at
+     */
+    public function setCreatedAt(?string $createdAt): void
+    {
+        $this->createdAt = $createdAt;
+    }
+
+    /**
+     * Returns Updated At.
+     * The shift updated at time in RFC 3339 format.
+     */
+    public function getUpdatedAt(): ?string
+    {
+        return $this->updatedAt;
+    }
+
+    /**
+     * Sets Updated At.
+     * The shift updated at time in RFC 3339 format.
+     *
+     * @maps updated_at
+     */
+    public function setUpdatedAt(?string $updatedAt): void
+    {
+        $this->updatedAt = $updatedAt;
+    }
+
+    /**
+     * Returns Location Id.
+     * The ID of the location the cash drawer shift belongs to.
+     */
+    public function getLocationId(): ?string
+    {
+        return $this->locationId;
+    }
+
+    /**
+     * Sets Location Id.
+     * The ID of the location the cash drawer shift belongs to.
+     *
+     * @maps location_id
+     */
+    public function setLocationId(?string $locationId): void
+    {
+        $this->locationId = $locationId;
     }
 
     /**
@@ -311,17 +416,17 @@ class CashDrawerShiftSummary implements \JsonSerializable
         if (isset($this->state)) {
             $json['state']               = $this->state;
         }
-        if (isset($this->openedAt)) {
-            $json['opened_at']           = $this->openedAt;
+        if (!empty($this->openedAt)) {
+            $json['opened_at']           = $this->openedAt['value'];
         }
-        if (isset($this->endedAt)) {
-            $json['ended_at']            = $this->endedAt;
+        if (!empty($this->endedAt)) {
+            $json['ended_at']            = $this->endedAt['value'];
         }
-        if (isset($this->closedAt)) {
-            $json['closed_at']           = $this->closedAt;
+        if (!empty($this->closedAt)) {
+            $json['closed_at']           = $this->closedAt['value'];
         }
-        if (isset($this->description)) {
-            $json['description']         = $this->description;
+        if (!empty($this->description)) {
+            $json['description']         = $this->description['value'];
         }
         if (isset($this->openedCashMoney)) {
             $json['opened_cash_money']   = $this->openedCashMoney;
@@ -331,6 +436,15 @@ class CashDrawerShiftSummary implements \JsonSerializable
         }
         if (isset($this->closedCashMoney)) {
             $json['closed_cash_money']   = $this->closedCashMoney;
+        }
+        if (isset($this->createdAt)) {
+            $json['created_at']          = $this->createdAt;
+        }
+        if (isset($this->updatedAt)) {
+            $json['updated_at']          = $this->updatedAt;
+        }
+        if (isset($this->locationId)) {
+            $json['location_id']         = $this->locationId;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -44,10 +44,15 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
     private $limit;
 
     /**
+     * @var bool|null
+     */
+    private $includeCategoryPathToRoot;
+
+    /**
      * Returns Cursor.
-     *
      * The pagination cursor returned in the previous response. Leave unset for an initial request.
-     * See [Pagination](https://developer.squareup.com/docs/basics/api101/pagination) for more information.
+     * See [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination)
+     * for more information.
      */
     public function getCursor(): ?string
     {
@@ -56,9 +61,9 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * The pagination cursor returned in the previous response. Leave unset for an initial request.
-     * See [Pagination](https://developer.squareup.com/docs/basics/api101/pagination) for more information.
+     * See [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination)
+     * for more information.
      *
      * @maps cursor
      */
@@ -69,7 +74,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Object Types.
-     *
      * The desired set of object types to appear in the search results.
      *
      * If this is unspecified, the operation returns objects of all the top level types at the version
@@ -77,9 +81,15 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
      * are not included in the defaults.
      *
      * At the current API version the default object types are:
-     * ITEM, CATEGORY, TAX, DISCOUNT, MODIFIER_LIST, DINING_OPTION, TAX_EXEMPTION,
-     * SERVICE_CHARGE, PRICING_RULE, PRODUCT_SET, TIME_PERIOD, MEASUREMENT_UNIT,
+     * ITEM, CATEGORY, TAX, DISCOUNT, MODIFIER_LIST,
+     * PRICING_RULE, PRODUCT_SET, TIME_PERIOD, MEASUREMENT_UNIT,
      * SUBSCRIPTION_PLAN, ITEM_OPTION, CUSTOM_ATTRIBUTE_DEFINITION, QUICK_AMOUNT_SETTINGS.
+     *
+     * Note that if you wish for the query to return objects belonging to nested types (i.e., COMPONENT,
+     * IMAGE,
+     * ITEM_OPTION_VAL, ITEM_VARIATION, or MODIFIER), you must explicitly include all the types of
+     * interest
+     * in this field.
      *
      * @return string[]|null
      */
@@ -90,7 +100,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Object Types.
-     *
      * The desired set of object types to appear in the search results.
      *
      * If this is unspecified, the operation returns objects of all the top level types at the version
@@ -98,9 +107,15 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
      * are not included in the defaults.
      *
      * At the current API version the default object types are:
-     * ITEM, CATEGORY, TAX, DISCOUNT, MODIFIER_LIST, DINING_OPTION, TAX_EXEMPTION,
-     * SERVICE_CHARGE, PRICING_RULE, PRODUCT_SET, TIME_PERIOD, MEASUREMENT_UNIT,
+     * ITEM, CATEGORY, TAX, DISCOUNT, MODIFIER_LIST,
+     * PRICING_RULE, PRODUCT_SET, TIME_PERIOD, MEASUREMENT_UNIT,
      * SUBSCRIPTION_PLAN, ITEM_OPTION, CUSTOM_ATTRIBUTE_DEFINITION, QUICK_AMOUNT_SETTINGS.
+     *
+     * Note that if you wish for the query to return objects belonging to nested types (i.e., COMPONENT,
+     * IMAGE,
+     * ITEM_OPTION_VAL, ITEM_VARIATION, or MODIFIER), you must explicitly include all the types of
+     * interest
+     * in this field.
      *
      * @maps object_types
      *
@@ -113,7 +128,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Include Deleted Objects.
-     *
      * If `true`, deleted objects will be included in the results. Deleted objects will have their
      * `is_deleted` field set to `true`.
      */
@@ -124,7 +138,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Include Deleted Objects.
-     *
      * If `true`, deleted objects will be included in the results. Deleted objects will have their
      * `is_deleted` field set to `true`.
      *
@@ -137,7 +150,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Include Related Objects.
-     *
      * If `true`, the response will include additional objects that are related to the
      * requested objects. Related objects are objects that are referenced by object ID by the objects
      * in the response. This is helpful if the objects are being fetched for immediate display to a user.
@@ -161,7 +173,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Include Related Objects.
-     *
      * If `true`, the response will include additional objects that are related to the
      * requested objects. Related objects are objects that are referenced by object ID by the objects
      * in the response. This is helpful if the objects are being fetched for immediate display to a user.
@@ -187,7 +198,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Begin Time.
-     *
      * Return objects modified after this [timestamp](https://developer.squareup.com/docs/build-
      * basics/working-with-dates), in RFC 3339
      * format, e.g., `2016-09-04T23:59:33.123Z`. The timestamp is exclusive - objects with a
@@ -200,7 +210,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Begin Time.
-     *
      * Return objects modified after this [timestamp](https://developer.squareup.com/docs/build-
      * basics/working-with-dates), in RFC 3339
      * format, e.g., `2016-09-04T23:59:33.123Z`. The timestamp is exclusive - objects with a
@@ -215,7 +224,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Query.
-     *
      * A query composed of one or more different types of filters to narrow the scope of targeted objects
      * when calling the `SearchCatalogObjects` endpoint.
      *
@@ -227,15 +235,16 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
      * - [range_query]($m/CatalogQueryRange)
      * - [sorted_attribute_query]($m/CatalogQuerySortedAttribute)
      * - [text_query]($m/CatalogQueryText)
+     *
      * All other query types cannot be combined with any others.
      *
      * When a query filter is based on an attribute, the attribute must be searchable.
      * Searchable attributes are listed as follows, along their parent types that can be searched for with
      * applicable query filters.
      *
-     * * Searchable attribute and objects queryable by searchable attributes **
+     * Searchable attribute and objects queryable by searchable attributes:
      * - `name`:  `CatalogItem`, `CatalogItemVariation`, `CatalogCategory`, `CatalogTax`, `CatalogDiscount`,
-     * `CatalogModifier`, 'CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
+     * `CatalogModifier`, `CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
      * - `description`: `CatalogItem`, `CatalogItemOptionValue`
      * - `abbreviation`: `CatalogItem`
      * - `upc`: `CatalogItemVariation`
@@ -254,7 +263,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Query.
-     *
      * A query composed of one or more different types of filters to narrow the scope of targeted objects
      * when calling the `SearchCatalogObjects` endpoint.
      *
@@ -266,15 +274,16 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
      * - [range_query]($m/CatalogQueryRange)
      * - [sorted_attribute_query]($m/CatalogQuerySortedAttribute)
      * - [text_query]($m/CatalogQueryText)
+     *
      * All other query types cannot be combined with any others.
      *
      * When a query filter is based on an attribute, the attribute must be searchable.
      * Searchable attributes are listed as follows, along their parent types that can be searched for with
      * applicable query filters.
      *
-     * * Searchable attribute and objects queryable by searchable attributes **
+     * Searchable attribute and objects queryable by searchable attributes:
      * - `name`:  `CatalogItem`, `CatalogItemVariation`, `CatalogCategory`, `CatalogTax`, `CatalogDiscount`,
-     * `CatalogModifier`, 'CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
+     * `CatalogModifier`, `CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
      * - `description`: `CatalogItem`, `CatalogItemOptionValue`
      * - `abbreviation`: `CatalogItem`
      * - `upc`: `CatalogItemVariation`
@@ -295,7 +304,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Limit.
-     *
      * A limit on the number of results to be returned in a single page. The limit is advisory -
      * the implementation may return more or fewer results. If the supplied limit is negative, zero, or
      * is higher than the maximum limit of 1,000, it will be ignored.
@@ -307,7 +315,6 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Limit.
-     *
      * A limit on the number of results to be returned in a single page. The limit is advisory -
      * the implementation may return more or fewer results. If the supplied limit is negative, zero, or
      * is higher than the maximum limit of 1,000, it will be ignored.
@@ -317,6 +324,38 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
     public function setLimit(?int $limit): void
     {
         $this->limit = $limit;
+    }
+
+    /**
+     * Returns Include Category Path to Root.
+     * Specifies whether or not to include the `path_to_root` list for each returned category instance. The
+     * `path_to_root` list consists
+     * of `CategoryPathToRootNode` objects and specifies the path that starts with the immediate parent
+     * category of the returned category
+     * and ends with its root category. If the returned category is a top-level category, the
+     * `path_to_root` list is empty and is not returned
+     * in the response payload.
+     */
+    public function getIncludeCategoryPathToRoot(): ?bool
+    {
+        return $this->includeCategoryPathToRoot;
+    }
+
+    /**
+     * Sets Include Category Path to Root.
+     * Specifies whether or not to include the `path_to_root` list for each returned category instance. The
+     * `path_to_root` list consists
+     * of `CategoryPathToRootNode` objects and specifies the path that starts with the immediate parent
+     * category of the returned category
+     * and ends with its root category. If the returned category is a top-level category, the
+     * `path_to_root` list is empty and is not returned
+     * in the response payload.
+     *
+     * @maps include_category_path_to_root
+     */
+    public function setIncludeCategoryPathToRoot(?bool $includeCategoryPathToRoot): void
+    {
+        $this->includeCategoryPathToRoot = $includeCategoryPathToRoot;
     }
 
     /**
@@ -332,25 +371,28 @@ class SearchCatalogObjectsRequest implements \JsonSerializable
     {
         $json = [];
         if (isset($this->cursor)) {
-            $json['cursor']                  = $this->cursor;
+            $json['cursor']                        = $this->cursor;
         }
         if (isset($this->objectTypes)) {
-            $json['object_types']            = $this->objectTypes;
+            $json['object_types']                  = $this->objectTypes;
         }
         if (isset($this->includeDeletedObjects)) {
-            $json['include_deleted_objects'] = $this->includeDeletedObjects;
+            $json['include_deleted_objects']       = $this->includeDeletedObjects;
         }
         if (isset($this->includeRelatedObjects)) {
-            $json['include_related_objects'] = $this->includeRelatedObjects;
+            $json['include_related_objects']       = $this->includeRelatedObjects;
         }
         if (isset($this->beginTime)) {
-            $json['begin_time']              = $this->beginTime;
+            $json['begin_time']                    = $this->beginTime;
         }
         if (isset($this->query)) {
-            $json['query']                   = $this->query;
+            $json['query']                         = $this->query;
         }
         if (isset($this->limit)) {
-            $json['limit']                   = $this->limit;
+            $json['limit']                         = $this->limit;
+        }
+        if (isset($this->includeCategoryPathToRoot)) {
+            $json['include_category_path_to_root'] = $this->includeCategoryPathToRoot;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

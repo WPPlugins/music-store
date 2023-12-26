@@ -39,34 +39,34 @@ class Booking implements \JsonSerializable
     private $updatedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $startAt;
+    private $startAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $customerId;
+    private $customerId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $customerNote;
+    private $customerNote = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $sellerNote;
+    private $sellerNote = [];
 
     /**
-     * @var AppointmentSegment[]|null
+     * @var array
      */
-    private $appointmentSegments;
+    private $appointmentSegments = [];
 
     /**
      * @var int|null
@@ -95,7 +95,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * A unique ID of this object representing a booking.
      */
     public function getId(): ?string
@@ -105,7 +104,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * A unique ID of this object representing a booking.
      *
      * @maps id
@@ -117,7 +115,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * The revision number for the booking used for optimistic concurrency.
      */
     public function getVersion(): ?int
@@ -127,7 +124,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The revision number for the booking used for optimistic concurrency.
      *
      * @maps version
@@ -139,7 +135,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Status.
-     *
      * Supported booking statuses.
      */
     public function getStatus(): ?string
@@ -149,7 +144,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Supported booking statuses.
      *
      * @maps status
@@ -161,7 +155,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The RFC 3339 timestamp specifying the creation time of this booking.
      */
     public function getCreatedAt(): ?string
@@ -171,7 +164,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The RFC 3339 timestamp specifying the creation time of this booking.
      *
      * @maps created_at
@@ -183,7 +175,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The RFC 3339 timestamp specifying the most recent update time of this booking.
      */
     public function getUpdatedAt(): ?string
@@ -193,7 +184,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The RFC 3339 timestamp specifying the most recent update time of this booking.
      *
      * @maps updated_at
@@ -205,141 +195,201 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Start At.
-     *
      * The RFC 3339 timestamp specifying the starting time of this booking.
      */
     public function getStartAt(): ?string
     {
-        return $this->startAt;
+        if (count($this->startAt) == 0) {
+            return null;
+        }
+        return $this->startAt['value'];
     }
 
     /**
      * Sets Start At.
-     *
      * The RFC 3339 timestamp specifying the starting time of this booking.
      *
      * @maps start_at
      */
     public function setStartAt(?string $startAt): void
     {
-        $this->startAt = $startAt;
+        $this->startAt['value'] = $startAt;
+    }
+
+    /**
+     * Unsets Start At.
+     * The RFC 3339 timestamp specifying the starting time of this booking.
+     */
+    public function unsetStartAt(): void
+    {
+        $this->startAt = [];
     }
 
     /**
      * Returns Location Id.
-     *
-     * The ID of the [Location]($m/Location) object representing the location where the booked service is
-     * provided. Once set when the booking is created, its value cannot be changed.
+     * The ID of the [Location](entity:Location) object representing the location where the booked service
+     * is provided. Once set when the booking is created, its value cannot be changed.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
-     * The ID of the [Location]($m/Location) object representing the location where the booked service is
-     * provided. Once set when the booking is created, its value cannot be changed.
+     * The ID of the [Location](entity:Location) object representing the location where the booked service
+     * is provided. Once set when the booking is created, its value cannot be changed.
      *
      * @maps location_id
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The ID of the [Location](entity:Location) object representing the location where the booked service
+     * is provided. Once set when the booking is created, its value cannot be changed.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Customer Id.
-     *
-     * The ID of the [Customer]($m/Customer) object representing the customer receiving the booked service.
+     * The ID of the [Customer](entity:Customer) object representing the customer receiving the booked
+     * service.
      */
     public function getCustomerId(): ?string
     {
-        return $this->customerId;
+        if (count($this->customerId) == 0) {
+            return null;
+        }
+        return $this->customerId['value'];
     }
 
     /**
      * Sets Customer Id.
-     *
-     * The ID of the [Customer]($m/Customer) object representing the customer receiving the booked service.
+     * The ID of the [Customer](entity:Customer) object representing the customer receiving the booked
+     * service.
      *
      * @maps customer_id
      */
     public function setCustomerId(?string $customerId): void
     {
-        $this->customerId = $customerId;
+        $this->customerId['value'] = $customerId;
+    }
+
+    /**
+     * Unsets Customer Id.
+     * The ID of the [Customer](entity:Customer) object representing the customer receiving the booked
+     * service.
+     */
+    public function unsetCustomerId(): void
+    {
+        $this->customerId = [];
     }
 
     /**
      * Returns Customer Note.
-     *
      * The free-text field for the customer to supply notes about the booking. For example, the note can be
-     * preferences that cannot be expressed by supported attributes of a relevant
-     * [CatalogObject]($m/CatalogObject) instance.
+     * preferences that cannot be expressed by supported attributes of a relevant [CatalogObject](entity:
+     * CatalogObject) instance.
      */
     public function getCustomerNote(): ?string
     {
-        return $this->customerNote;
+        if (count($this->customerNote) == 0) {
+            return null;
+        }
+        return $this->customerNote['value'];
     }
 
     /**
      * Sets Customer Note.
-     *
      * The free-text field for the customer to supply notes about the booking. For example, the note can be
-     * preferences that cannot be expressed by supported attributes of a relevant
-     * [CatalogObject]($m/CatalogObject) instance.
+     * preferences that cannot be expressed by supported attributes of a relevant [CatalogObject](entity:
+     * CatalogObject) instance.
      *
      * @maps customer_note
      */
     public function setCustomerNote(?string $customerNote): void
     {
-        $this->customerNote = $customerNote;
+        $this->customerNote['value'] = $customerNote;
+    }
+
+    /**
+     * Unsets Customer Note.
+     * The free-text field for the customer to supply notes about the booking. For example, the note can be
+     * preferences that cannot be expressed by supported attributes of a relevant [CatalogObject](entity:
+     * CatalogObject) instance.
+     */
+    public function unsetCustomerNote(): void
+    {
+        $this->customerNote = [];
     }
 
     /**
      * Returns Seller Note.
-     *
      * The free-text field for the seller to supply notes about the booking. For example, the note can be
-     * preferences that cannot be expressed by supported attributes of a specific
-     * [CatalogObject]($m/CatalogObject) instance.
+     * preferences that cannot be expressed by supported attributes of a specific [CatalogObject](entity:
+     * CatalogObject) instance.
      * This field should not be visible to customers.
      */
     public function getSellerNote(): ?string
     {
-        return $this->sellerNote;
+        if (count($this->sellerNote) == 0) {
+            return null;
+        }
+        return $this->sellerNote['value'];
     }
 
     /**
      * Sets Seller Note.
-     *
      * The free-text field for the seller to supply notes about the booking. For example, the note can be
-     * preferences that cannot be expressed by supported attributes of a specific
-     * [CatalogObject]($m/CatalogObject) instance.
+     * preferences that cannot be expressed by supported attributes of a specific [CatalogObject](entity:
+     * CatalogObject) instance.
      * This field should not be visible to customers.
      *
      * @maps seller_note
      */
     public function setSellerNote(?string $sellerNote): void
     {
-        $this->sellerNote = $sellerNote;
+        $this->sellerNote['value'] = $sellerNote;
+    }
+
+    /**
+     * Unsets Seller Note.
+     * The free-text field for the seller to supply notes about the booking. For example, the note can be
+     * preferences that cannot be expressed by supported attributes of a specific [CatalogObject](entity:
+     * CatalogObject) instance.
+     * This field should not be visible to customers.
+     */
+    public function unsetSellerNote(): void
+    {
+        $this->sellerNote = [];
     }
 
     /**
      * Returns Appointment Segments.
-     *
      * A list of appointment segments for this booking.
      *
      * @return AppointmentSegment[]|null
      */
     public function getAppointmentSegments(): ?array
     {
-        return $this->appointmentSegments;
+        if (count($this->appointmentSegments) == 0) {
+            return null;
+        }
+        return $this->appointmentSegments['value'];
     }
 
     /**
      * Sets Appointment Segments.
-     *
      * A list of appointment segments for this booking.
      *
      * @maps appointment_segments
@@ -348,12 +398,20 @@ class Booking implements \JsonSerializable
      */
     public function setAppointmentSegments(?array $appointmentSegments): void
     {
-        $this->appointmentSegments = $appointmentSegments;
+        $this->appointmentSegments['value'] = $appointmentSegments;
+    }
+
+    /**
+     * Unsets Appointment Segments.
+     * A list of appointment segments for this booking.
+     */
+    public function unsetAppointmentSegments(): void
+    {
+        $this->appointmentSegments = [];
     }
 
     /**
      * Returns Transition Time Minutes.
-     *
      * Additional time at the end of a booking.
      * Applications should not make this field visible to customers of a seller.
      */
@@ -364,7 +422,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Transition Time Minutes.
-     *
      * Additional time at the end of a booking.
      * Applications should not make this field visible to customers of a seller.
      *
@@ -377,7 +434,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns All Day.
-     *
      * Whether the booking is of a full business day.
      */
     public function getAllDay(): ?bool
@@ -387,7 +443,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets All Day.
-     *
      * Whether the booking is of a full business day.
      *
      * @maps all_day
@@ -399,7 +454,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Location Type.
-     *
      * Supported types of location where service is provided.
      */
     public function getLocationType(): ?string
@@ -409,7 +463,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Location Type.
-     *
      * Supported types of location where service is provided.
      *
      * @maps location_type
@@ -421,7 +474,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Creator Details.
-     *
      * Information about a booking creator.
      */
     public function getCreatorDetails(): ?BookingCreatorDetails
@@ -431,7 +483,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Creator Details.
-     *
      * Information about a booking creator.
      *
      * @maps creator_details
@@ -443,7 +494,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Returns Source.
-     *
      * Supported sources a booking was created from.
      */
     public function getSource(): ?string
@@ -453,7 +503,6 @@ class Booking implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * Supported sources a booking was created from.
      *
      * @maps source
@@ -490,23 +539,23 @@ class Booking implements \JsonSerializable
         if (isset($this->updatedAt)) {
             $json['updated_at']              = $this->updatedAt;
         }
-        if (isset($this->startAt)) {
-            $json['start_at']                = $this->startAt;
+        if (!empty($this->startAt)) {
+            $json['start_at']                = $this->startAt['value'];
         }
-        if (isset($this->locationId)) {
-            $json['location_id']             = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id']             = $this->locationId['value'];
         }
-        if (isset($this->customerId)) {
-            $json['customer_id']             = $this->customerId;
+        if (!empty($this->customerId)) {
+            $json['customer_id']             = $this->customerId['value'];
         }
-        if (isset($this->customerNote)) {
-            $json['customer_note']           = $this->customerNote;
+        if (!empty($this->customerNote)) {
+            $json['customer_note']           = $this->customerNote['value'];
         }
-        if (isset($this->sellerNote)) {
-            $json['seller_note']             = $this->sellerNote;
+        if (!empty($this->sellerNote)) {
+            $json['seller_note']             = $this->sellerNote['value'];
         }
-        if (isset($this->appointmentSegments)) {
-            $json['appointment_segments']    = $this->appointmentSegments;
+        if (!empty($this->appointmentSegments)) {
+            $json['appointment_segments']    = $this->appointmentSegments['value'];
         }
         if (isset($this->transitionTimeMinutes)) {
             $json['transition_time_minutes'] = $this->transitionTimeMinutes;

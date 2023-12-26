@@ -17,14 +17,14 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
     private $amountMoney;
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $excludedCategoryIds;
+    private $excludedCategoryIds = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $excludedItemVariationIds;
+    private $excludedItemVariationIds = [];
 
     /**
      * @var string
@@ -43,7 +43,6 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -59,7 +58,6 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -78,25 +76,26 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
 
     /**
      * Returns Excluded Category Ids.
-     *
      * The IDs of any `CATEGORY` catalog objects that are excluded from points accrual.
      *
-     * You can use the [BatchRetrieveCatalogObjects]($e/Catalog/BatchRetrieveCatalogObjects)
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
      * endpoint to retrieve information about the excluded categories.
      *
      * @return string[]|null
      */
     public function getExcludedCategoryIds(): ?array
     {
-        return $this->excludedCategoryIds;
+        if (count($this->excludedCategoryIds) == 0) {
+            return null;
+        }
+        return $this->excludedCategoryIds['value'];
     }
 
     /**
      * Sets Excluded Category Ids.
-     *
      * The IDs of any `CATEGORY` catalog objects that are excluded from points accrual.
      *
-     * You can use the [BatchRetrieveCatalogObjects]($e/Catalog/BatchRetrieveCatalogObjects)
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
      * endpoint to retrieve information about the excluded categories.
      *
      * @maps excluded_category_ids
@@ -105,30 +104,43 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
      */
     public function setExcludedCategoryIds(?array $excludedCategoryIds): void
     {
-        $this->excludedCategoryIds = $excludedCategoryIds;
+        $this->excludedCategoryIds['value'] = $excludedCategoryIds;
+    }
+
+    /**
+     * Unsets Excluded Category Ids.
+     * The IDs of any `CATEGORY` catalog objects that are excluded from points accrual.
+     *
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
+     * endpoint to retrieve information about the excluded categories.
+     */
+    public function unsetExcludedCategoryIds(): void
+    {
+        $this->excludedCategoryIds = [];
     }
 
     /**
      * Returns Excluded Item Variation Ids.
-     *
      * The IDs of any `ITEM_VARIATION` catalog objects that are excluded from points accrual.
      *
-     * You can use the [BatchRetrieveCatalogObjects]($e/Catalog/BatchRetrieveCatalogObjects)
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
      * endpoint to retrieve information about the excluded item variations.
      *
      * @return string[]|null
      */
     public function getExcludedItemVariationIds(): ?array
     {
-        return $this->excludedItemVariationIds;
+        if (count($this->excludedItemVariationIds) == 0) {
+            return null;
+        }
+        return $this->excludedItemVariationIds['value'];
     }
 
     /**
      * Sets Excluded Item Variation Ids.
-     *
      * The IDs of any `ITEM_VARIATION` catalog objects that are excluded from points accrual.
      *
-     * You can use the [BatchRetrieveCatalogObjects]($e/Catalog/BatchRetrieveCatalogObjects)
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
      * endpoint to retrieve information about the excluded item variations.
      *
      * @maps excluded_item_variation_ids
@@ -137,12 +149,23 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
      */
     public function setExcludedItemVariationIds(?array $excludedItemVariationIds): void
     {
-        $this->excludedItemVariationIds = $excludedItemVariationIds;
+        $this->excludedItemVariationIds['value'] = $excludedItemVariationIds;
+    }
+
+    /**
+     * Unsets Excluded Item Variation Ids.
+     * The IDs of any `ITEM_VARIATION` catalog objects that are excluded from points accrual.
+     *
+     * You can use the [BatchRetrieveCatalogObjects](api-endpoint:Catalog-BatchRetrieveCatalogObjects)
+     * endpoint to retrieve information about the excluded item variations.
+     */
+    public function unsetExcludedItemVariationIds(): void
+    {
+        $this->excludedItemVariationIds = [];
     }
 
     /**
      * Returns Tax Mode.
-     *
      * Indicates how taxes should be treated when calculating the purchase amount used for loyalty points
      * accrual.
      * This setting applies only to `SPEND` accrual rules or `VISIT` accrual rules that have a minimum
@@ -155,7 +178,6 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
 
     /**
      * Sets Tax Mode.
-     *
      * Indicates how taxes should be treated when calculating the purchase amount used for loyalty points
      * accrual.
      * This setting applies only to `SPEND` accrual rules or `VISIT` accrual rules that have a minimum
@@ -182,11 +204,11 @@ class LoyaltyProgramAccrualRuleSpendData implements \JsonSerializable
     {
         $json = [];
         $json['amount_money']                    = $this->amountMoney;
-        if (isset($this->excludedCategoryIds)) {
-            $json['excluded_category_ids']       = $this->excludedCategoryIds;
+        if (!empty($this->excludedCategoryIds)) {
+            $json['excluded_category_ids']       = $this->excludedCategoryIds['value'];
         }
-        if (isset($this->excludedItemVariationIds)) {
-            $json['excluded_item_variation_ids'] = $this->excludedItemVariationIds;
+        if (!empty($this->excludedItemVariationIds)) {
+            $json['excluded_item_variation_ids'] = $this->excludedItemVariationIds['value'];
         }
         $json['tax_mode']                        = $this->taxMode;
         $json = array_filter($json, function ($val) {

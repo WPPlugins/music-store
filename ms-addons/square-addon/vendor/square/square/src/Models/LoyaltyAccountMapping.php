@@ -26,13 +26,12 @@ class LoyaltyAccountMapping implements \JsonSerializable
     private $createdAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $phoneNumber;
+    private $phoneNumber = [];
 
     /**
      * Returns Id.
-     *
      * The Square-assigned ID of the mapping.
      */
     public function getId(): ?string
@@ -42,7 +41,6 @@ class LoyaltyAccountMapping implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The Square-assigned ID of the mapping.
      *
      * @maps id
@@ -54,7 +52,6 @@ class LoyaltyAccountMapping implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp when the mapping was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -64,7 +61,6 @@ class LoyaltyAccountMapping implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp when the mapping was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -76,24 +72,34 @@ class LoyaltyAccountMapping implements \JsonSerializable
 
     /**
      * Returns Phone Number.
-     *
      * The phone number of the buyer, in E.164 format. For example, "+14155551111".
      */
     public function getPhoneNumber(): ?string
     {
-        return $this->phoneNumber;
+        if (count($this->phoneNumber) == 0) {
+            return null;
+        }
+        return $this->phoneNumber['value'];
     }
 
     /**
      * Sets Phone Number.
-     *
      * The phone number of the buyer, in E.164 format. For example, "+14155551111".
      *
      * @maps phone_number
      */
     public function setPhoneNumber(?string $phoneNumber): void
     {
-        $this->phoneNumber = $phoneNumber;
+        $this->phoneNumber['value'] = $phoneNumber;
+    }
+
+    /**
+     * Unsets Phone Number.
+     * The phone number of the buyer, in E.164 format. For example, "+14155551111".
+     */
+    public function unsetPhoneNumber(): void
+    {
+        $this->phoneNumber = [];
     }
 
     /**
@@ -114,8 +120,8 @@ class LoyaltyAccountMapping implements \JsonSerializable
         if (isset($this->createdAt)) {
             $json['created_at']   = $this->createdAt;
         }
-        if (isset($this->phoneNumber)) {
-            $json['phone_number'] = $this->phoneNumber;
+        if (!empty($this->phoneNumber)) {
+            $json['phone_number'] = $this->phoneNumber['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

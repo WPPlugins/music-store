@@ -8,9 +8,9 @@ use stdClass;
 
 /**
  * Defines the body parameters that can be included in
- * a request to the [CreateRefund]($e/Transactions/CreateRefund) endpoint.
+ * a request to the [CreateRefund](api-endpoint:Transactions-CreateRefund) endpoint.
  *
- * Deprecated - recommend using [RefundPayment]($e/Refunds/RefundPayment)
+ * Deprecated - recommend using [RefundPayment](api-endpoint:Refunds-RefundPayment)
  */
 class CreateRefundRequest implements \JsonSerializable
 {
@@ -48,7 +48,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * refund among refunds you've created for the tender.
      *
@@ -66,7 +65,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * refund among refunds you've created for the tender.
      *
@@ -87,10 +85,9 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Tender Id.
-     *
      * The ID of the tender to refund.
      *
-     * A [`Transaction`]($m/Transaction) has one or more `tenders` (i.e., methods
+     * A [`Transaction`](entity:Transaction) has one or more `tenders` (i.e., methods
      * of payment) associated with it, and you refund each tender separately with
      * the Connect API.
      */
@@ -101,10 +98,9 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Tender Id.
-     *
      * The ID of the tender to refund.
      *
-     * A [`Transaction`]($m/Transaction) has one or more `tenders` (i.e., methods
+     * A [`Transaction`](entity:Transaction) has one or more `tenders` (i.e., methods
      * of payment) associated with it, and you refund each tender separately with
      * the Connect API.
      *
@@ -118,7 +114,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Reason.
-     *
      * A description of the reason for the refund.
      *
      * Default value: `Refund via API`
@@ -130,7 +125,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Reason.
-     *
      * A description of the reason for the refund.
      *
      * Default value: `Refund via API`
@@ -144,7 +138,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -160,7 +153,6 @@ class CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the

@@ -14,14 +14,14 @@ class BatchChangeInventoryRequest implements \JsonSerializable
     private $idempotencyKey;
 
     /**
-     * @var InventoryChange[]|null
+     * @var array
      */
-    private $changes;
+    private $changes = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $ignoreUnchangedCounts;
+    private $ignoreUnchangedCounts = [];
 
     /**
      * @param string $idempotencyKey
@@ -33,12 +33,12 @@ class BatchChangeInventoryRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A client-supplied, universally unique identifier (UUID) for the
      * request.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) in the
-     * [API Development 101](https://developer.squareup.com/docs/basics/api101/overview) section for more
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * in the
+     * [API Development 101](https://developer.squareup.com/docs/buildbasics) section for more
      * information.
      */
     public function getIdempotencyKey(): string
@@ -48,12 +48,12 @@ class BatchChangeInventoryRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A client-supplied, universally unique identifier (UUID) for the
      * request.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) in the
-     * [API Development 101](https://developer.squareup.com/docs/basics/api101/overview) section for more
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * in the
+     * [API Development 101](https://developer.squareup.com/docs/buildbasics) section for more
      * information.
      *
      * @required
@@ -66,7 +66,6 @@ class BatchChangeInventoryRequest implements \JsonSerializable
 
     /**
      * Returns Changes.
-     *
      * The set of physical counts and inventory adjustments to be made.
      * Changes are applied based on the client-supplied timestamp and may be sent
      * out of order.
@@ -75,12 +74,14 @@ class BatchChangeInventoryRequest implements \JsonSerializable
      */
     public function getChanges(): ?array
     {
-        return $this->changes;
+        if (count($this->changes) == 0) {
+            return null;
+        }
+        return $this->changes['value'];
     }
 
     /**
      * Sets Changes.
-     *
      * The set of physical counts and inventory adjustments to be made.
      * Changes are applied based on the client-supplied timestamp and may be sent
      * out of order.
@@ -91,23 +92,35 @@ class BatchChangeInventoryRequest implements \JsonSerializable
      */
     public function setChanges(?array $changes): void
     {
-        $this->changes = $changes;
+        $this->changes['value'] = $changes;
+    }
+
+    /**
+     * Unsets Changes.
+     * The set of physical counts and inventory adjustments to be made.
+     * Changes are applied based on the client-supplied timestamp and may be sent
+     * out of order.
+     */
+    public function unsetChanges(): void
+    {
+        $this->changes = [];
     }
 
     /**
      * Returns Ignore Unchanged Counts.
-     *
      * Indicates whether the current physical count should be ignored if
      * the quantity is unchanged since the last physical count. Default: `true`.
      */
     public function getIgnoreUnchangedCounts(): ?bool
     {
-        return $this->ignoreUnchangedCounts;
+        if (count($this->ignoreUnchangedCounts) == 0) {
+            return null;
+        }
+        return $this->ignoreUnchangedCounts['value'];
     }
 
     /**
      * Sets Ignore Unchanged Counts.
-     *
      * Indicates whether the current physical count should be ignored if
      * the quantity is unchanged since the last physical count. Default: `true`.
      *
@@ -115,7 +128,17 @@ class BatchChangeInventoryRequest implements \JsonSerializable
      */
     public function setIgnoreUnchangedCounts(?bool $ignoreUnchangedCounts): void
     {
-        $this->ignoreUnchangedCounts = $ignoreUnchangedCounts;
+        $this->ignoreUnchangedCounts['value'] = $ignoreUnchangedCounts;
+    }
+
+    /**
+     * Unsets Ignore Unchanged Counts.
+     * Indicates whether the current physical count should be ignored if
+     * the quantity is unchanged since the last physical count. Default: `true`.
+     */
+    public function unsetIgnoreUnchangedCounts(): void
+    {
+        $this->ignoreUnchangedCounts = [];
     }
 
     /**
@@ -131,11 +154,11 @@ class BatchChangeInventoryRequest implements \JsonSerializable
     {
         $json = [];
         $json['idempotency_key']             = $this->idempotencyKey;
-        if (isset($this->changes)) {
-            $json['changes']                 = $this->changes;
+        if (!empty($this->changes)) {
+            $json['changes']                 = $this->changes['value'];
         }
-        if (isset($this->ignoreUnchangedCounts)) {
-            $json['ignore_unchanged_counts'] = $this->ignoreUnchangedCounts;
+        if (!empty($this->ignoreUnchangedCounts)) {
+            $json['ignore_unchanged_counts'] = $this->ignoreUnchangedCounts['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

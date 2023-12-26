@@ -4,25 +4,34 @@ declare(strict_types=1);
 
 namespace Square\Apis;
 
-use Square\Exceptions\ApiException;
-use Square\ApiHelper;
-use Square\ConfigurationInterface;
-use Square\Models;
+use Core\Request\Parameters\BodyParam;
+use Core\Request\Parameters\HeaderParam;
+use Core\Request\Parameters\QueryParam;
+use Core\Request\Parameters\TemplateParam;
+use CoreInterfaces\Core\Request\RequestMethod;
 use Square\Http\ApiResponse;
-use Square\Http\HttpRequest;
-use Square\Http\HttpResponse;
-use Square\Http\HttpMethod;
-use Square\Http\HttpContext;
-use Square\Http\HttpCallBack;
-use Unirest\Request;
+use Square\Models\BulkRetrieveBookingsRequest;
+use Square\Models\BulkRetrieveBookingsResponse;
+use Square\Models\BulkRetrieveTeamMemberBookingProfilesRequest;
+use Square\Models\BulkRetrieveTeamMemberBookingProfilesResponse;
+use Square\Models\CancelBookingRequest;
+use Square\Models\CancelBookingResponse;
+use Square\Models\CreateBookingRequest;
+use Square\Models\CreateBookingResponse;
+use Square\Models\ListBookingsResponse;
+use Square\Models\ListLocationBookingProfilesResponse;
+use Square\Models\ListTeamMemberBookingProfilesResponse;
+use Square\Models\RetrieveBookingResponse;
+use Square\Models\RetrieveBusinessBookingProfileResponse;
+use Square\Models\RetrieveLocationBookingProfileResponse;
+use Square\Models\RetrieveTeamMemberBookingProfileResponse;
+use Square\Models\SearchAvailabilityRequest;
+use Square\Models\SearchAvailabilityResponse;
+use Square\Models\UpdateBookingRequest;
+use Square\Models\UpdateBookingResponse;
 
 class BookingsApi extends BaseApi
 {
-    public function __construct(ConfigurationInterface $config, array $authManagers, ?HttpCallBack $httpCallBack)
-    {
-        parent::__construct($config, $authManagers, $httpCallBack);
-    }
-
     /**
      * Retrieve a collection of bookings.
      *
@@ -34,6 +43,8 @@ class BookingsApi extends BaseApi
      * @param string|null $cursor The pagination cursor from the preceding response to return the
      *        next page of the results. Do not set this when retrieving the first page of the
      *        results.
+     * @param string|null $customerId The [customer](entity:Customer) for whom to retrieve bookings.
+     *        If this is not set, bookings for all customers are retrieved.
      * @param string|null $teamMemberId The team member for whom to retrieve bookings. If this is
      *        not set, bookings of all members are retrieved.
      * @param string|null $locationId The location for which to retrieve bookings. If this is not
@@ -44,153 +55,65 @@ class BookingsApi extends BaseApi
      *        time. If this is not set, the time of 31 days after `start_at_min` is used.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function listBookings(
         ?int $limit = null,
         ?string $cursor = null,
+        ?string $customerId = null,
         ?string $teamMemberId = null,
         ?string $locationId = null,
         ?string $startAtMin = null,
         ?string $startAtMax = null
     ): ApiResponse {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/bookings')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('limit', $limit),
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('customer_id', $customerId),
+                QueryParam::init('team_member_id', $teamMemberId),
+                QueryParam::init('location_id', $locationId),
+                QueryParam::init('start_at_min', $startAtMin),
+                QueryParam::init('start_at_max', $startAtMax)
+            );
 
-        //process optional query parameters
-        ApiHelper::appendUrlWithQueryParameters($_queryBuilder, [
-            'limit'          => $limit,
-            'cursor'         => $cursor,
-            'team_member_id' => $teamMemberId,
-            'location_id'    => $locationId,
-            'start_at_min'   => $startAtMin,
-            'start_at_max'   => $startAtMax,
-        ]);
+        $_resHandler = $this->responseHandler()->type(ListBookingsResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'ListBookingsResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
      * Creates a booking.
      *
+     * The required input must include the following:
+     * - `Booking.location_id`
+     * - `Booking.start_at`
+     * - `Booking.team_member_id`
+     * - `Booking.AppointmentSegment.service_variation_id`
+     * - `Booking.AppointmentSegment.service_variation_version`
+     *
      * To call this endpoint with buyer-level permissions, set `APPOINTMENTS_WRITE` for the OAuth scope.
      * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_WRITE` and
      * `APPOINTMENTS_WRITE` for the OAuth scope.
      *
-     * @param Models\CreateBookingRequest $body An object containing the fields to POST for the
-     *        request.
+     * For calls to this endpoint with seller-level permissions to succeed, the seller must have subscribed
+     * to *Appointments Plus*
+     * or *Appointments Premium*.
      *
+     * @param CreateBookingRequest $body An object containing the fields to POST for the request.
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function createBooking(Models\CreateBookingRequest $body): ApiResponse
+    public function createBooking(CreateBookingRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/bookings')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()->type(CreateBookingResponse::class)->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'CreateBookingResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -200,134 +123,106 @@ class BookingsApi extends BaseApi
      * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_READ` and
      * `APPOINTMENTS_READ` for the OAuth scope.
      *
-     * @param Models\SearchAvailabilityRequest $body An object containing the fields to POST for the
+     * @param SearchAvailabilityRequest $body An object containing the fields to POST for the
      *        request.
      *
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function searchAvailability(Models\SearchAvailabilityRequest $body): ApiResponse
+    public function searchAvailability(SearchAvailabilityRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/availability/search';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/bookings/availability/search')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()->type(SearchAvailabilityResponse::class)->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
+        return $this->execute($_reqBuilder, $_resHandler);
+    }
 
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
+    /**
+     * Bulk-Retrieves a list of bookings by booking IDs.
+     *
+     * To call this endpoint with buyer-level permissions, set `APPOINTMENTS_READ` for the OAuth scope.
+     * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_READ` and
+     * `APPOINTMENTS_READ` for the OAuth scope.
+     *
+     * @param BulkRetrieveBookingsRequest $body An object containing the fields to POST for the
+     *        request.
+     *
+     *        See the corresponding object definition for field details.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function bulkRetrieveBookings(BulkRetrieveBookingsRequest $body): ApiResponse
+    {
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/bookings/bulk-retrieve')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
+        $_resHandler = $this->responseHandler()->type(BulkRetrieveBookingsResponse::class)->returnApiResponse();
 
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'SearchAvailabilityResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
      * Retrieves a seller's booking profile.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function retrieveBusinessBookingProfile(): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/business-booking-profile';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/bookings/business-booking-profile')
+            ->auth('global');
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()
+            ->type(RetrieveBusinessBookingProfileResponse::class)
+            ->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
+        return $this->execute($_reqBuilder, $_resHandler);
+    }
 
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
+    /**
+     * Lists location booking profiles of a seller.
+     *
+     * @param int|null $limit The maximum number of results to return in a paged response.
+     * @param string|null $cursor The pagination cursor from the preceding response to return the
+     *        next page of the results. Do not set this when retrieving the first page of the
+     *        results.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function listLocationBookingProfiles(?int $limit = null, ?string $cursor = null): ApiResponse
+    {
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/bookings/location-booking-profiles')
+            ->auth('global')
+            ->parameters(QueryParam::init('limit', $limit), QueryParam::init('cursor', $cursor));
 
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
+        $_resHandler = $this->responseHandler()->type(ListLocationBookingProfilesResponse::class)->returnApiResponse();
 
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
+        return $this->execute($_reqBuilder, $_resHandler);
+    }
 
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
+    /**
+     * Retrieves a seller's location booking profile.
+     *
+     * @param string $locationId The ID of the location to retrieve the booking profile.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function retrieveLocationBookingProfile(string $locationId): ApiResponse
+    {
+        $_reqBuilder = $this->requestBuilder(
+            RequestMethod::GET,
+            '/v2/bookings/location-booking-profiles/{location_id}'
+        )->auth('global')->parameters(TemplateParam::init('location_id', $locationId));
 
+        $_resHandler = $this->responseHandler()
+            ->type(RetrieveLocationBookingProfileResponse::class)
+            ->returnApiResponse();
 
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'RetrieveBusinessBookingProfileResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -343,8 +238,6 @@ class BookingsApi extends BaseApi
      *        given location in the returned result.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function listTeamMemberBookingProfiles(
         ?bool $bookableOnly = false,
@@ -352,66 +245,45 @@ class BookingsApi extends BaseApi
         ?string $cursor = null,
         ?string $locationId = null
     ): ApiResponse {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/team-member-booking-profiles';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/bookings/team-member-booking-profiles')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('bookable_only', $bookableOnly),
+                QueryParam::init('limit', $limit),
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('location_id', $locationId)
+            );
 
-        //process optional query parameters
-        ApiHelper::appendUrlWithQueryParameters($_queryBuilder, [
-            'bookable_only' => (null != $bookableOnly) ?
-                var_export($bookableOnly, true) : false,
-            'limit'         => $limit,
-            'cursor'        => $cursor,
-            'location_id'   => $locationId,
-        ]);
+        $_resHandler = $this->responseHandler()
+            ->type(ListTeamMemberBookingProfilesResponse::class)
+            ->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        return $this->execute($_reqBuilder, $_resHandler);
+    }
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
+    /**
+     * Retrieves one or more team members' booking profiles.
+     *
+     * @param BulkRetrieveTeamMemberBookingProfilesRequest $body An object containing the fields to
+     *        POST for the request.
+     *
+     *        See the corresponding object definition for field details.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function bulkRetrieveTeamMemberBookingProfiles(
+        BulkRetrieveTeamMemberBookingProfilesRequest $body
+    ): ApiResponse {
+        $_reqBuilder = $this->requestBuilder(
+            RequestMethod::POST,
+            '/v2/bookings/team-member-booking-profiles/bulk-retrieve'
+        )->auth('global')->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
+        $_resHandler = $this->responseHandler()
+            ->type(BulkRetrieveTeamMemberBookingProfilesResponse::class)
+            ->returnApiResponse();
 
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'ListTeamMemberBookingProfilesResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -420,67 +292,19 @@ class BookingsApi extends BaseApi
      * @param string $teamMemberId The ID of the team member to retrieve.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function retrieveTeamMemberBookingProfile(string $teamMemberId): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/team-member-booking-profiles/{team_member_id}';
+        $_reqBuilder = $this->requestBuilder(
+            RequestMethod::GET,
+            '/v2/bookings/team-member-booking-profiles/{team_member_id}'
+        )->auth('global')->parameters(TemplateParam::init('team_member_id', $teamMemberId));
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'team_member_id' => $teamMemberId,
-        ]);
+        $_resHandler = $this->responseHandler()
+            ->type(RetrieveTeamMemberBookingProfileResponse::class)
+            ->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'RetrieveTeamMemberBookingProfileResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -490,71 +314,20 @@ class BookingsApi extends BaseApi
      * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_READ` and
      * `APPOINTMENTS_READ` for the OAuth scope.
      *
-     * @param string $bookingId The ID of the [Booking]($m/Booking) object representing the
+     * @param string $bookingId The ID of the [Booking](entity:Booking) object representing the
      *        to-be-retrieved booking.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function retrieveBooking(string $bookingId): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/{booking_id}';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/bookings/{booking_id}')
+            ->auth('global')
+            ->parameters(TemplateParam::init('booking_id', $bookingId));
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'booking_id' => $bookingId,
-        ]);
+        $_resHandler = $this->responseHandler()->type(RetrieveBookingResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'RetrieveBookingResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -564,79 +337,30 @@ class BookingsApi extends BaseApi
      * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_WRITE` and
      * `APPOINTMENTS_WRITE` for the OAuth scope.
      *
-     * @param string $bookingId The ID of the [Booking]($m/Booking) object representing the
-     *        to-be-updated booking.
-     * @param Models\UpdateBookingRequest $body An object containing the fields to POST for the
-     *        request.
+     * For calls to this endpoint with seller-level permissions to succeed, the seller must have subscribed
+     * to *Appointments Plus*
+     * or *Appointments Premium*.
      *
+     * @param string $bookingId The ID of the [Booking](entity:Booking) object representing the
+     *        to-be-updated booking.
+     * @param UpdateBookingRequest $body An object containing the fields to POST for the request.
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function updateBooking(string $bookingId, Models\UpdateBookingRequest $body): ApiResponse
+    public function updateBooking(string $bookingId, UpdateBookingRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/{booking_id}';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::PUT, '/v2/bookings/{booking_id}')
+            ->auth('global')
+            ->parameters(
+                TemplateParam::init('booking_id', $bookingId),
+                HeaderParam::init('Content-Type', 'application/json'),
+                BodyParam::init($body)
+            );
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'booking_id'   => $bookingId,
-        ]);
+        $_resHandler = $this->responseHandler()->type(UpdateBookingResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::PUT, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::put($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'UpdateBookingResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -646,78 +370,29 @@ class BookingsApi extends BaseApi
      * To call this endpoint with seller-level permissions, set `APPOINTMENTS_ALL_WRITE` and
      * `APPOINTMENTS_WRITE` for the OAuth scope.
      *
-     * @param string $bookingId The ID of the [Booking]($m/Booking) object representing the
-     *        to-be-cancelled booking.
-     * @param Models\CancelBookingRequest $body An object containing the fields to POST for the
-     *        request.
+     * For calls to this endpoint with seller-level permissions to succeed, the seller must have subscribed
+     * to *Appointments Plus*
+     * or *Appointments Premium*.
      *
+     * @param string $bookingId The ID of the [Booking](entity:Booking) object representing the
+     *        to-be-cancelled booking.
+     * @param CancelBookingRequest $body An object containing the fields to POST for the request.
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function cancelBooking(string $bookingId, Models\CancelBookingRequest $body): ApiResponse
+    public function cancelBooking(string $bookingId, CancelBookingRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/bookings/{booking_id}/cancel';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/bookings/{booking_id}/cancel')
+            ->auth('global')
+            ->parameters(
+                TemplateParam::init('booking_id', $bookingId),
+                HeaderParam::init('Content-Type', 'application/json'),
+                BodyParam::init($body)
+            );
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'booking_id'   => $bookingId,
-        ]);
+        $_resHandler = $this->responseHandler()->type(CancelBookingResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'CancelBookingResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 }

@@ -20,7 +20,6 @@ class GetTerminalRefundResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @return Error[]|null
@@ -32,7 +31,6 @@ class GetTerminalRefundResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @maps errors
@@ -46,6 +44,8 @@ class GetTerminalRefundResponse implements \JsonSerializable
 
     /**
      * Returns Refund.
+     * Represents a payment refund processed by the Square Terminal. Only supports Interac (Canadian debit
+     * network) payment refunds.
      */
     public function getRefund(): ?TerminalRefund
     {
@@ -54,6 +54,8 @@ class GetTerminalRefundResponse implements \JsonSerializable
 
     /**
      * Sets Refund.
+     * Represents a payment refund processed by the Square Terminal. Only supports Interac (Canadian debit
+     * network) payment refunds.
      *
      * @maps refund
      */

@@ -30,7 +30,6 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @return Error[]|null
@@ -42,7 +41,6 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @maps errors
@@ -56,7 +54,6 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Returns Refunds.
-     *
      * The list of requested refunds.
      *
      * @return PaymentRefund[]|null
@@ -68,7 +65,6 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Sets Refunds.
-     *
      * The list of requested refunds.
      *
      * @maps refunds
@@ -82,11 +78,11 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * The pagination cursor to be used in a subsequent request. If empty,
      * this is the final response.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/basics/api101/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      */
     public function getCursor(): ?string
     {
@@ -95,11 +91,11 @@ class ListPaymentRefundsResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * The pagination cursor to be used in a subsequent request. If empty,
      * this is the final response.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/basics/api101/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      *
      * @maps cursor
      */

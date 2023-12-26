@@ -4,25 +4,19 @@ declare(strict_types=1);
 
 namespace Square\Apis;
 
-use Square\Exceptions\ApiException;
-use Square\ApiHelper;
-use Square\ConfigurationInterface;
-use Square\Models;
+use Core\Request\Parameters\BodyParam;
+use Core\Request\Parameters\HeaderParam;
+use Core\Request\Parameters\QueryParam;
+use Core\Request\Parameters\TemplateParam;
+use CoreInterfaces\Core\Request\RequestMethod;
 use Square\Http\ApiResponse;
-use Square\Http\HttpRequest;
-use Square\Http\HttpResponse;
-use Square\Http\HttpMethod;
-use Square\Http\HttpContext;
-use Square\Http\HttpCallBack;
-use Unirest\Request;
+use Square\Models\GetPaymentRefundResponse;
+use Square\Models\ListPaymentRefundsResponse;
+use Square\Models\RefundPaymentRequest;
+use Square\Models\RefundPaymentResponse;
 
 class RefundsApi extends BaseApi
 {
-    public function __construct(ConfigurationInterface $config, array $authManagers, ?HttpCallBack $httpCallBack)
-    {
-        parent::__construct($config, $authManagers, $httpCallBack);
-    }
-
     /**
      * Retrieves a list of refunds for the account making the request.
      *
@@ -31,27 +25,32 @@ class RefundsApi extends BaseApi
      *
      * The maximum results per page is 100.
      *
-     * @param string|null $beginTime The timestamp for the beginning of the requested reporting
-     *        period, in RFC 3339 format.
+     * @param string|null $beginTime Indicates the start of the time range to retrieve each
+     *        `PaymentRefund` for, in RFC 3339
+     *        format.  The range is determined using the `created_at` field for each
+     *        `PaymentRefund`.
      *
      *        Default: The current time minus one year.
-     * @param string|null $endTime The timestamp for the end of the requested reporting period, in
-     *        RFC 3339 format.
+     * @param string|null $endTime Indicates the end of the time range to retrieve each
+     *        `PaymentRefund` for, in RFC 3339
+     *        format.  The range is determined using the `created_at` field for each
+     *        `PaymentRefund`.
      *
      *        Default: The current time.
-     * @param string|null $sortOrder The order in which results are listed: - `ASC` - Oldest to
-     *        newest.
+     * @param string|null $sortOrder The order in which results are listed by
+     *        `PaymentRefund.created_at`:
+     *        - `ASC` - Oldest to newest.
      *        - `DESC` - Newest to oldest (default).
      * @param string|null $cursor A pagination cursor returned by a previous call to this endpoint.
      *        Provide this cursor to retrieve the next set of results for the original query.
      *
-     *        For more information, see [Pagination](https://developer.squareup.
-     *        com/docs/basics/api101/pagination).
+     *        For more information, see [Pagination](https://developer.squareup.com/docs/build-
+     *        basics/common-api-patterns/pagination).
      * @param string|null $locationId Limit results to the location supplied. By default, results
      *        are returned
      *        for all locations associated with the seller.
      * @param string|null $status If provided, only refunds with the given status are returned. For
-     *        a list of refund status values, see [PaymentRefund]($m/PaymentRefund).
+     *        a list of refund status values, see [PaymentRefund](entity:PaymentRefund).
      *
      *        Default: If omitted, refunds are returned regardless of their status.
      * @param string|null $sourceType If provided, only returns refunds whose payments have the
@@ -69,8 +68,6 @@ class RefundsApi extends BaseApi
      *        Default: 100
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function listPaymentRefunds(
         ?string $beginTime = null,
@@ -82,69 +79,22 @@ class RefundsApi extends BaseApi
         ?string $sourceType = null,
         ?int $limit = null
     ): ApiResponse {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/refunds';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/refunds')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('begin_time', $beginTime),
+                QueryParam::init('end_time', $endTime),
+                QueryParam::init('sort_order', $sortOrder),
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('location_id', $locationId),
+                QueryParam::init('status', $status),
+                QueryParam::init('source_type', $sourceType),
+                QueryParam::init('limit', $limit)
+            );
 
-        //process optional query parameters
-        ApiHelper::appendUrlWithQueryParameters($_queryBuilder, [
-            'begin_time'  => $beginTime,
-            'end_time'    => $endTime,
-            'sort_order'  => $sortOrder,
-            'cursor'      => $cursor,
-            'location_id' => $locationId,
-            'status'      => $status,
-            'source_type' => $sourceType,
-            'limit'       => $limit,
-        ]);
+        $_resHandler = $this->responseHandler()->type(ListPaymentRefundsResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'ListPaymentRefundsResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -153,72 +103,20 @@ class RefundsApi extends BaseApi
      * refund of a cash or external payment. For more information, see
      * [Refund Payment](https://developer.squareup.com/docs/payments-api/refund-payments).
      *
-     * @param Models\RefundPaymentRequest $body An object containing the fields to POST for the
-     *        request.
-     *
+     * @param RefundPaymentRequest $body An object containing the fields to POST for the request.
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function refundPayment(Models\RefundPaymentRequest $body): ApiResponse
+    public function refundPayment(RefundPaymentRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/refunds';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/refunds')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()->type(RefundPaymentResponse::class)->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'RefundPaymentResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -227,66 +125,15 @@ class RefundsApi extends BaseApi
      * @param string $refundId The unique ID for the desired `PaymentRefund`.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function getPaymentRefund(string $refundId): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/refunds/{refund_id}';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/refunds/{refund_id}')
+            ->auth('global')
+            ->parameters(TemplateParam::init('refund_id', $refundId));
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'refund_id' => $refundId,
-        ]);
+        $_resHandler = $this->responseHandler()->type(GetPaymentRefundResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'GetPaymentRefundResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 }

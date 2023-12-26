@@ -17,24 +17,24 @@ class VendorContact implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $emailAddress;
+    private $emailAddress = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $phoneNumber;
+    private $phoneNumber = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $removed;
+    private $removed = [];
 
     /**
      * @var int
@@ -51,9 +51,8 @@ class VendorContact implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
-     * A unique Square-generated ID for the [VendorContact]($m/VendorContact).
-     * This field is required when attempting to update a [VendorContact]($m/VendorContact).
+     * A unique Square-generated ID for the [VendorContact](entity:VendorContact).
+     * This field is required when attempting to update a [VendorContact](entity:VendorContact).
      */
     public function getId(): ?string
     {
@@ -62,9 +61,8 @@ class VendorContact implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
-     * A unique Square-generated ID for the [VendorContact]($m/VendorContact).
-     * This field is required when attempting to update a [VendorContact]($m/VendorContact).
+     * A unique Square-generated ID for the [VendorContact](entity:VendorContact).
+     * This field is required when attempting to update a [VendorContact](entity:VendorContact).
      *
      * @maps id
      */
@@ -75,98 +73,138 @@ class VendorContact implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
-     * The name of the [VendorContact]($m/VendorContact).
-     * This field is required when attempting to create a [Vendor]($m/Vendor).
+     * The name of the [VendorContact](entity:VendorContact).
+     * This field is required when attempting to create a [Vendor](entity:Vendor).
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
-     * The name of the [VendorContact]($m/VendorContact).
-     * This field is required when attempting to create a [Vendor]($m/Vendor).
+     * The name of the [VendorContact](entity:VendorContact).
+     * This field is required when attempting to create a [Vendor](entity:Vendor).
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the [VendorContact](entity:VendorContact).
+     * This field is required when attempting to create a [Vendor](entity:Vendor).
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Email Address.
-     *
-     * The email address of the [VendorContact]($m/VendorContact).
+     * The email address of the [VendorContact](entity:VendorContact).
      */
     public function getEmailAddress(): ?string
     {
-        return $this->emailAddress;
+        if (count($this->emailAddress) == 0) {
+            return null;
+        }
+        return $this->emailAddress['value'];
     }
 
     /**
      * Sets Email Address.
-     *
-     * The email address of the [VendorContact]($m/VendorContact).
+     * The email address of the [VendorContact](entity:VendorContact).
      *
      * @maps email_address
      */
     public function setEmailAddress(?string $emailAddress): void
     {
-        $this->emailAddress = $emailAddress;
+        $this->emailAddress['value'] = $emailAddress;
+    }
+
+    /**
+     * Unsets Email Address.
+     * The email address of the [VendorContact](entity:VendorContact).
+     */
+    public function unsetEmailAddress(): void
+    {
+        $this->emailAddress = [];
     }
 
     /**
      * Returns Phone Number.
-     *
-     * The phone number of the [VendorContact]($m/VendorContact).
+     * The phone number of the [VendorContact](entity:VendorContact).
      */
     public function getPhoneNumber(): ?string
     {
-        return $this->phoneNumber;
+        if (count($this->phoneNumber) == 0) {
+            return null;
+        }
+        return $this->phoneNumber['value'];
     }
 
     /**
      * Sets Phone Number.
-     *
-     * The phone number of the [VendorContact]($m/VendorContact).
+     * The phone number of the [VendorContact](entity:VendorContact).
      *
      * @maps phone_number
      */
     public function setPhoneNumber(?string $phoneNumber): void
     {
-        $this->phoneNumber = $phoneNumber;
+        $this->phoneNumber['value'] = $phoneNumber;
+    }
+
+    /**
+     * Unsets Phone Number.
+     * The phone number of the [VendorContact](entity:VendorContact).
+     */
+    public function unsetPhoneNumber(): void
+    {
+        $this->phoneNumber = [];
     }
 
     /**
      * Returns Removed.
-     *
-     * The state of the [VendorContact]($m/VendorContact).
+     * The state of the [VendorContact](entity:VendorContact).
      */
     public function getRemoved(): ?bool
     {
-        return $this->removed;
+        if (count($this->removed) == 0) {
+            return null;
+        }
+        return $this->removed['value'];
     }
 
     /**
      * Sets Removed.
-     *
-     * The state of the [VendorContact]($m/VendorContact).
+     * The state of the [VendorContact](entity:VendorContact).
      *
      * @maps removed
      */
     public function setRemoved(?bool $removed): void
     {
-        $this->removed = $removed;
+        $this->removed['value'] = $removed;
+    }
+
+    /**
+     * Unsets Removed.
+     * The state of the [VendorContact](entity:VendorContact).
+     */
+    public function unsetRemoved(): void
+    {
+        $this->removed = [];
     }
 
     /**
      * Returns Ordinal.
-     *
-     * The ordinal of the [VendorContact]($m/VendorContact).
+     * The ordinal of the [VendorContact](entity:VendorContact).
      */
     public function getOrdinal(): int
     {
@@ -175,8 +213,7 @@ class VendorContact implements \JsonSerializable
 
     /**
      * Sets Ordinal.
-     *
-     * The ordinal of the [VendorContact]($m/VendorContact).
+     * The ordinal of the [VendorContact](entity:VendorContact).
      *
      * @required
      * @maps ordinal
@@ -201,17 +238,17 @@ class VendorContact implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']            = $this->id;
         }
-        if (isset($this->name)) {
-            $json['name']          = $this->name;
+        if (!empty($this->name)) {
+            $json['name']          = $this->name['value'];
         }
-        if (isset($this->emailAddress)) {
-            $json['email_address'] = $this->emailAddress;
+        if (!empty($this->emailAddress)) {
+            $json['email_address'] = $this->emailAddress['value'];
         }
-        if (isset($this->phoneNumber)) {
-            $json['phone_number']  = $this->phoneNumber;
+        if (!empty($this->phoneNumber)) {
+            $json['phone_number']  = $this->phoneNumber['value'];
         }
-        if (isset($this->removed)) {
-            $json['removed']       = $this->removed;
+        if (!empty($this->removed)) {
+            $json['removed']       = $this->removed['value'];
         }
         $json['ordinal']           = $this->ordinal;
         $json = array_filter($json, function ($val) {

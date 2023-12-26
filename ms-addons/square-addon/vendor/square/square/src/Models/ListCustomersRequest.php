@@ -13,14 +13,14 @@ use stdClass;
 class ListCustomersRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $cursor;
+    private $cursor = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $limit;
+    private $limit = [];
 
     /**
      * @var string|null
@@ -33,8 +33,12 @@ class ListCustomersRequest implements \JsonSerializable
     private $sortOrder;
 
     /**
+     * @var array
+     */
+    private $count = [];
+
+    /**
      * Returns Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this cursor to retrieve the next set of results for your original query.
      *
@@ -43,12 +47,14 @@ class ListCustomersRequest implements \JsonSerializable
      */
     public function getCursor(): ?string
     {
-        return $this->cursor;
+        if (count($this->cursor) == 0) {
+            return null;
+        }
+        return $this->cursor['value'];
     }
 
     /**
      * Sets Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this cursor to retrieve the next set of results for your original query.
      *
@@ -59,12 +65,24 @@ class ListCustomersRequest implements \JsonSerializable
      */
     public function setCursor(?string $cursor): void
     {
-        $this->cursor = $cursor;
+        $this->cursor['value'] = $cursor;
+    }
+
+    /**
+     * Unsets Cursor.
+     * A pagination cursor returned by a previous call to this endpoint.
+     * Provide this cursor to retrieve the next set of results for your original query.
+     *
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
+     */
+    public function unsetCursor(): void
+    {
+        $this->cursor = [];
     }
 
     /**
      * Returns Limit.
-     *
      * The maximum number of results to return in a single page. This limit is advisory. The response might
      * contain more or fewer results.
      * If the specified limit is less than 1 or greater than 100, Square returns a `400 VALUE_TOO_LOW` or
@@ -75,12 +93,14 @@ class ListCustomersRequest implements \JsonSerializable
      */
     public function getLimit(): ?int
     {
-        return $this->limit;
+        if (count($this->limit) == 0) {
+            return null;
+        }
+        return $this->limit['value'];
     }
 
     /**
      * Sets Limit.
-     *
      * The maximum number of results to return in a single page. This limit is advisory. The response might
      * contain more or fewer results.
      * If the specified limit is less than 1 or greater than 100, Square returns a `400 VALUE_TOO_LOW` or
@@ -93,12 +113,26 @@ class ListCustomersRequest implements \JsonSerializable
      */
     public function setLimit(?int $limit): void
     {
-        $this->limit = $limit;
+        $this->limit['value'] = $limit;
+    }
+
+    /**
+     * Unsets Limit.
+     * The maximum number of results to return in a single page. This limit is advisory. The response might
+     * contain more or fewer results.
+     * If the specified limit is less than 1 or greater than 100, Square returns a `400 VALUE_TOO_LOW` or
+     * `400 VALUE_TOO_HIGH` error. The default value is 100.
+     *
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
+     */
+    public function unsetLimit(): void
+    {
+        $this->limit = [];
     }
 
     /**
      * Returns Sort Field.
-     *
      * Specifies customer attributes as the sort key to customer profiles returned from a search.
      */
     public function getSortField(): ?string
@@ -108,7 +142,6 @@ class ListCustomersRequest implements \JsonSerializable
 
     /**
      * Sets Sort Field.
-     *
      * Specifies customer attributes as the sort key to customer profiles returned from a search.
      *
      * @maps sort_field
@@ -120,7 +153,6 @@ class ListCustomersRequest implements \JsonSerializable
 
     /**
      * Returns Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getSortOrder(): ?string
@@ -130,7 +162,6 @@ class ListCustomersRequest implements \JsonSerializable
 
     /**
      * Sets Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps sort_order
@@ -138,6 +169,44 @@ class ListCustomersRequest implements \JsonSerializable
     public function setSortOrder(?string $sortOrder): void
     {
         $this->sortOrder = $sortOrder;
+    }
+
+    /**
+     * Returns Count.
+     * Indicates whether to return the total count of customers in the `count` field of the response.
+     *
+     * The default value is `false`.
+     */
+    public function getCount(): ?bool
+    {
+        if (count($this->count) == 0) {
+            return null;
+        }
+        return $this->count['value'];
+    }
+
+    /**
+     * Sets Count.
+     * Indicates whether to return the total count of customers in the `count` field of the response.
+     *
+     * The default value is `false`.
+     *
+     * @maps count
+     */
+    public function setCount(?bool $count): void
+    {
+        $this->count['value'] = $count;
+    }
+
+    /**
+     * Unsets Count.
+     * Indicates whether to return the total count of customers in the `count` field of the response.
+     *
+     * The default value is `false`.
+     */
+    public function unsetCount(): void
+    {
+        $this->count = [];
     }
 
     /**
@@ -152,17 +221,20 @@ class ListCustomersRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->cursor)) {
-            $json['cursor']     = $this->cursor;
+        if (!empty($this->cursor)) {
+            $json['cursor']     = $this->cursor['value'];
         }
-        if (isset($this->limit)) {
-            $json['limit']      = $this->limit;
+        if (!empty($this->limit)) {
+            $json['limit']      = $this->limit['value'];
         }
         if (isset($this->sortField)) {
             $json['sort_field'] = $this->sortField;
         }
         if (isset($this->sortOrder)) {
             $json['sort_order'] = $this->sortOrder;
+        }
+        if (!empty($this->count)) {
+            $json['count']      = $this->count['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

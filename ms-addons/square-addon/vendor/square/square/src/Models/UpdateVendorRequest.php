@@ -7,14 +7,14 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an input to a call to [UpdateVendor.]($e/Vendors/UpdateVendor)
+ * Represents an input to a call to [UpdateVendor]($e/Vendors/UpdateVendor).
  */
 class UpdateVendorRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $idempotencyKey;
+    private $idempotencyKey = [];
 
     /**
      * @var Vendor
@@ -31,39 +31,56 @@ class UpdateVendorRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A client-supplied, universally unique identifier (UUID) for the
      * request.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) in the
-     * [API Development 101](https://developer.squareup.com/docs/basics/api101/overview) section for more
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * in the
+     * [API Development 101](https://developer.squareup.com/docs/buildbasics) section for more
      * information.
      */
     public function getIdempotencyKey(): ?string
     {
-        return $this->idempotencyKey;
+        if (count($this->idempotencyKey) == 0) {
+            return null;
+        }
+        return $this->idempotencyKey['value'];
     }
 
     /**
      * Sets Idempotency Key.
-     *
      * A client-supplied, universally unique identifier (UUID) for the
      * request.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) in the
-     * [API Development 101](https://developer.squareup.com/docs/basics/api101/overview) section for more
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * in the
+     * [API Development 101](https://developer.squareup.com/docs/buildbasics) section for more
      * information.
      *
      * @maps idempotency_key
      */
     public function setIdempotencyKey(?string $idempotencyKey): void
     {
-        $this->idempotencyKey = $idempotencyKey;
+        $this->idempotencyKey['value'] = $idempotencyKey;
+    }
+
+    /**
+     * Unsets Idempotency Key.
+     * A client-supplied, universally unique identifier (UUID) for the
+     * request.
+     *
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * in the
+     * [API Development 101](https://developer.squareup.com/docs/buildbasics) section for more
+     * information.
+     */
+    public function unsetIdempotencyKey(): void
+    {
+        $this->idempotencyKey = [];
     }
 
     /**
      * Returns Vendor.
-     *
      * Represents a supplier to a seller.
      */
     public function getVendor(): Vendor
@@ -73,7 +90,6 @@ class UpdateVendorRequest implements \JsonSerializable
 
     /**
      * Sets Vendor.
-     *
      * Represents a supplier to a seller.
      *
      * @required
@@ -96,8 +112,8 @@ class UpdateVendorRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->idempotencyKey)) {
-            $json['idempotency_key'] = $this->idempotencyKey;
+        if (!empty($this->idempotencyKey)) {
+            $json['idempotency_key'] = $this->idempotencyKey['value'];
         }
         $json['vendor']              = $this->vendor;
         $json = array_filter($json, function ($val) {

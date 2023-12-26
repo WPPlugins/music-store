@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an output from a call to [BulkRetrieveVendors.]($e/Vendors/BulkRetrieveVendors)
+ * Represents an output from a call to [BulkRetrieveVendors]($e/Vendors/BulkRetrieveVendors).
  */
 class BulkRetrieveVendorsResponse implements \JsonSerializable
 {
@@ -23,7 +23,6 @@ class BulkRetrieveVendorsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -35,7 +34,6 @@ class BulkRetrieveVendorsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -49,9 +47,8 @@ class BulkRetrieveVendorsResponse implements \JsonSerializable
 
     /**
      * Returns Responses.
-     *
-     * The set of [RetrieveVendorResponse]($m/RetrieveVendorResponse) objects encapsulating successfully
-     * retrieved [Vendor]($m/Vendor)
+     * The set of [RetrieveVendorResponse](entity:RetrieveVendorResponse) objects encapsulating
+     * successfully retrieved [Vendor](entity:Vendor)
      * objects or error responses for failed attempts. The set is represented by
      * a collection of `Vendor`-ID/`Vendor`-object or `Vendor`-ID/error-object pairs.
      *
@@ -64,9 +61,8 @@ class BulkRetrieveVendorsResponse implements \JsonSerializable
 
     /**
      * Sets Responses.
-     *
-     * The set of [RetrieveVendorResponse]($m/RetrieveVendorResponse) objects encapsulating successfully
-     * retrieved [Vendor]($m/Vendor)
+     * The set of [RetrieveVendorResponse](entity:RetrieveVendorResponse) objects encapsulating
+     * successfully retrieved [Vendor](entity:Vendor)
      * objects or error responses for failed attempts. The set is represented by
      * a collection of `Vendor`-ID/`Vendor`-object or `Vendor`-ID/error-object pairs.
      *

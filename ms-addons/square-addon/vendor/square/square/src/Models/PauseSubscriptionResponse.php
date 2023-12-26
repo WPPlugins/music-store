@@ -29,7 +29,6 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Errors encountered during the request.
      *
      * @return Error[]|null
@@ -41,7 +40,6 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Errors encountered during the request.
      *
      * @maps errors
@@ -55,12 +53,10 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Returns Subscription.
+     * Represents a subscription purchased by a customer.
      *
-     * Represents a subscription to a subscription plan by a subscriber.
-     *
-     * For an overview of the `Subscription` type, see
-     * [Subscription object](https://developer.squareup.com/docs/subscriptions-api/overview#subscription-
-     * object-overview).
+     * For more information, see
+     * [Manage Subscriptions](https://developer.squareup.com/docs/subscriptions-api/manage-subscriptions).
      */
     public function getSubscription(): ?Subscription
     {
@@ -69,12 +65,10 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Sets Subscription.
+     * Represents a subscription purchased by a customer.
      *
-     * Represents a subscription to a subscription plan by a subscriber.
-     *
-     * For an overview of the `Subscription` type, see
-     * [Subscription object](https://developer.squareup.com/docs/subscriptions-api/overview#subscription-
-     * object-overview).
+     * For more information, see
+     * [Manage Subscriptions](https://developer.squareup.com/docs/subscriptions-api/manage-subscriptions).
      *
      * @maps subscription
      */
@@ -85,7 +79,6 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Returns Actions.
-     *
      * The list of a `PAUSE` action and a possible `RESUME` action created by the request.
      *
      * @return SubscriptionAction[]|null
@@ -97,7 +90,6 @@ class PauseSubscriptionResponse implements \JsonSerializable
 
     /**
      * Sets Actions.
-     *
      * The list of a `PAUSE` action and a possible `RESUME` action created by the request.
      *
      * @maps actions

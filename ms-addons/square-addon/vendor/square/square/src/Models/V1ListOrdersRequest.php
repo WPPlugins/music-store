@@ -14,18 +14,17 @@ class V1ListOrdersRequest implements \JsonSerializable
     private $order;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $limit;
+    private $limit = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $batchToken;
+    private $batchToken = [];
 
     /**
      * Returns Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getOrder(): ?string
@@ -35,7 +34,6 @@ class V1ListOrdersRequest implements \JsonSerializable
 
     /**
      * Sets Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps order
@@ -47,40 +45,51 @@ class V1ListOrdersRequest implements \JsonSerializable
 
     /**
      * Returns Limit.
-     *
      * The maximum number of payments to return in a single response. This value cannot exceed 200.
      */
     public function getLimit(): ?int
     {
-        return $this->limit;
+        if (count($this->limit) == 0) {
+            return null;
+        }
+        return $this->limit['value'];
     }
 
     /**
      * Sets Limit.
-     *
      * The maximum number of payments to return in a single response. This value cannot exceed 200.
      *
      * @maps limit
      */
     public function setLimit(?int $limit): void
     {
-        $this->limit = $limit;
+        $this->limit['value'] = $limit;
+    }
+
+    /**
+     * Unsets Limit.
+     * The maximum number of payments to return in a single response. This value cannot exceed 200.
+     */
+    public function unsetLimit(): void
+    {
+        $this->limit = [];
     }
 
     /**
      * Returns Batch Token.
-     *
      * A pagination cursor to retrieve the next set of results for your
      * original query to the endpoint.
      */
     public function getBatchToken(): ?string
     {
-        return $this->batchToken;
+        if (count($this->batchToken) == 0) {
+            return null;
+        }
+        return $this->batchToken['value'];
     }
 
     /**
      * Sets Batch Token.
-     *
      * A pagination cursor to retrieve the next set of results for your
      * original query to the endpoint.
      *
@@ -88,7 +97,17 @@ class V1ListOrdersRequest implements \JsonSerializable
      */
     public function setBatchToken(?string $batchToken): void
     {
-        $this->batchToken = $batchToken;
+        $this->batchToken['value'] = $batchToken;
+    }
+
+    /**
+     * Unsets Batch Token.
+     * A pagination cursor to retrieve the next set of results for your
+     * original query to the endpoint.
+     */
+    public function unsetBatchToken(): void
+    {
+        $this->batchToken = [];
     }
 
     /**
@@ -106,11 +125,11 @@ class V1ListOrdersRequest implements \JsonSerializable
         if (isset($this->order)) {
             $json['order']       = $this->order;
         }
-        if (isset($this->limit)) {
-            $json['limit']       = $this->limit;
+        if (!empty($this->limit)) {
+            $json['limit']       = $this->limit['value'];
         }
-        if (isset($this->batchToken)) {
-            $json['batch_token'] = $this->batchToken;
+        if (!empty($this->batchToken)) {
+            $json['batch_token'] = $this->batchToken['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

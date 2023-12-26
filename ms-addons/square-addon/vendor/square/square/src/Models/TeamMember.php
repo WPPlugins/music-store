@@ -17,9 +17,9 @@ class TeamMember implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
      * @var bool|null
@@ -32,24 +32,24 @@ class TeamMember implements \JsonSerializable
     private $status;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $givenName;
+    private $givenName = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $familyName;
+    private $familyName = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $emailAddress;
+    private $emailAddress = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $phoneNumber;
+    private $phoneNumber = [];
 
     /**
      * @var string|null
@@ -68,7 +68,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The unique ID for the team member.
      */
     public function getId(): ?string
@@ -78,7 +77,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The unique ID for the team member.
      *
      * @maps id
@@ -90,29 +88,38 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Reference Id.
-     *
      * A second ID used to associate the team member with an entity in another system.
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
-     *
      * A second ID used to associate the team member with an entity in another system.
      *
      * @maps reference_id
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * A second ID used to associate the team member with an entity in another system.
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Is Owner.
-     *
      * Whether the team member is the owner of the Square account.
      */
     public function getIsOwner(): ?bool
@@ -122,7 +129,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Is Owner.
-     *
      * Whether the team member is the owner of the Square account.
      *
      * @maps is_owner
@@ -134,7 +140,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Status.
-     *
      * Enumerates the possible statuses the team member can have within a business.
      */
     public function getStatus(): ?string
@@ -144,7 +149,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Enumerates the possible statuses the team member can have within a business.
      *
      * @maps status
@@ -156,85 +160,116 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Given Name.
-     *
      * The given name (that is, the first name) associated with the team member.
      */
     public function getGivenName(): ?string
     {
-        return $this->givenName;
+        if (count($this->givenName) == 0) {
+            return null;
+        }
+        return $this->givenName['value'];
     }
 
     /**
      * Sets Given Name.
-     *
      * The given name (that is, the first name) associated with the team member.
      *
      * @maps given_name
      */
     public function setGivenName(?string $givenName): void
     {
-        $this->givenName = $givenName;
+        $this->givenName['value'] = $givenName;
+    }
+
+    /**
+     * Unsets Given Name.
+     * The given name (that is, the first name) associated with the team member.
+     */
+    public function unsetGivenName(): void
+    {
+        $this->givenName = [];
     }
 
     /**
      * Returns Family Name.
-     *
      * The family name (that is, the last name) associated with the team member.
      */
     public function getFamilyName(): ?string
     {
-        return $this->familyName;
+        if (count($this->familyName) == 0) {
+            return null;
+        }
+        return $this->familyName['value'];
     }
 
     /**
      * Sets Family Name.
-     *
      * The family name (that is, the last name) associated with the team member.
      *
      * @maps family_name
      */
     public function setFamilyName(?string $familyName): void
     {
-        $this->familyName = $familyName;
+        $this->familyName['value'] = $familyName;
+    }
+
+    /**
+     * Unsets Family Name.
+     * The family name (that is, the last name) associated with the team member.
+     */
+    public function unsetFamilyName(): void
+    {
+        $this->familyName = [];
     }
 
     /**
      * Returns Email Address.
-     *
      * The email address associated with the team member.
      */
     public function getEmailAddress(): ?string
     {
-        return $this->emailAddress;
+        if (count($this->emailAddress) == 0) {
+            return null;
+        }
+        return $this->emailAddress['value'];
     }
 
     /**
      * Sets Email Address.
-     *
      * The email address associated with the team member.
      *
      * @maps email_address
      */
     public function setEmailAddress(?string $emailAddress): void
     {
-        $this->emailAddress = $emailAddress;
+        $this->emailAddress['value'] = $emailAddress;
+    }
+
+    /**
+     * Unsets Email Address.
+     * The email address associated with the team member.
+     */
+    public function unsetEmailAddress(): void
+    {
+        $this->emailAddress = [];
     }
 
     /**
      * Returns Phone Number.
-     *
      * The team member's phone number, in E.164 format. For example:
      * +14155552671 - the country code is 1 for US
      * +551155256325 - the country code is 55 for BR
      */
     public function getPhoneNumber(): ?string
     {
-        return $this->phoneNumber;
+        if (count($this->phoneNumber) == 0) {
+            return null;
+        }
+        return $this->phoneNumber['value'];
     }
 
     /**
      * Sets Phone Number.
-     *
      * The team member's phone number, in E.164 format. For example:
      * +14155552671 - the country code is 1 for US
      * +551155256325 - the country code is 55 for BR
@@ -243,12 +278,22 @@ class TeamMember implements \JsonSerializable
      */
     public function setPhoneNumber(?string $phoneNumber): void
     {
-        $this->phoneNumber = $phoneNumber;
+        $this->phoneNumber['value'] = $phoneNumber;
+    }
+
+    /**
+     * Unsets Phone Number.
+     * The team member's phone number, in E.164 format. For example:
+     * +14155552671 - the country code is 1 for US
+     * +551155256325 - the country code is 55 for BR
+     */
+    public function unsetPhoneNumber(): void
+    {
+        $this->phoneNumber = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The timestamp, in RFC 3339 format, describing when the team member was created.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      */
@@ -259,7 +304,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp, in RFC 3339 format, describing when the team member was created.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      *
@@ -272,7 +316,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp, in RFC 3339 format, describing when the team member was last updated.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      */
@@ -283,7 +326,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp, in RFC 3339 format, describing when the team member was last updated.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      *
@@ -296,7 +338,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Returns Assigned Locations.
-     *
      * An object that represents a team member's assignment to locations.
      */
     public function getAssignedLocations(): ?TeamMemberAssignedLocations
@@ -306,7 +347,6 @@ class TeamMember implements \JsonSerializable
 
     /**
      * Sets Assigned Locations.
-     *
      * An object that represents a team member's assignment to locations.
      *
      * @maps assigned_locations
@@ -331,8 +371,8 @@ class TeamMember implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']                 = $this->id;
         }
-        if (isset($this->referenceId)) {
-            $json['reference_id']       = $this->referenceId;
+        if (!empty($this->referenceId)) {
+            $json['reference_id']       = $this->referenceId['value'];
         }
         if (isset($this->isOwner)) {
             $json['is_owner']           = $this->isOwner;
@@ -340,17 +380,17 @@ class TeamMember implements \JsonSerializable
         if (isset($this->status)) {
             $json['status']             = $this->status;
         }
-        if (isset($this->givenName)) {
-            $json['given_name']         = $this->givenName;
+        if (!empty($this->givenName)) {
+            $json['given_name']         = $this->givenName['value'];
         }
-        if (isset($this->familyName)) {
-            $json['family_name']        = $this->familyName;
+        if (!empty($this->familyName)) {
+            $json['family_name']        = $this->familyName['value'];
         }
-        if (isset($this->emailAddress)) {
-            $json['email_address']      = $this->emailAddress;
+        if (!empty($this->emailAddress)) {
+            $json['email_address']      = $this->emailAddress['value'];
         }
-        if (isset($this->phoneNumber)) {
-            $json['phone_number']       = $this->phoneNumber;
+        if (!empty($this->phoneNumber)) {
+            $json['phone_number']       = $this->phoneNumber['value'];
         }
         if (isset($this->createdAt)) {
             $json['created_at']         = $this->createdAt;

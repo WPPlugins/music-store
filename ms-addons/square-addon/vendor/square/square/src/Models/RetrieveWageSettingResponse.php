@@ -7,8 +7,8 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents a response from a retrieve request containing the specified `WageSetting` object or
- * error messages.
+ * Represents a response from a retrieve request containing the specified `WageSetting` object or error
+ * messages.
  */
 class RetrieveWageSettingResponse implements \JsonSerializable
 {
@@ -24,7 +24,6 @@ class RetrieveWageSettingResponse implements \JsonSerializable
 
     /**
      * Returns Wage Setting.
-     *
      * An object representing a team member's wage information.
      */
     public function getWageSetting(): ?WageSetting
@@ -34,7 +33,6 @@ class RetrieveWageSettingResponse implements \JsonSerializable
 
     /**
      * Sets Wage Setting.
-     *
      * An object representing a team member's wage information.
      *
      * @maps wage_setting
@@ -46,7 +44,6 @@ class RetrieveWageSettingResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * The errors that occurred during the request.
      *
      * @return Error[]|null
@@ -58,7 +55,6 @@ class RetrieveWageSettingResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * The errors that occurred during the request.
      *
      * @maps errors

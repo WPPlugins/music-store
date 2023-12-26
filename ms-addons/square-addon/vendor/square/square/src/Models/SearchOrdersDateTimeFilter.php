@@ -21,7 +21,7 @@ use stdClass;
  * in `DateTimeFilter`, you must set the `sort_field` in `SearchOrdersSort` to
  * `CLOSED_AT`. Otherwise, `SearchOrders` throws an error.
  * [Learn more about filtering orders by time range.](https://developer.squareup.com/docs/orders-
- * api/manage-orders#important-note-on-filtering-orders-by-time-range)
+ * api/manage-orders/search-orders#important-note-about-filtering-orders-by-time-range)
  */
 class SearchOrdersDateTimeFilter implements \JsonSerializable
 {
@@ -42,7 +42,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -56,7 +55,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -72,7 +70,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -86,7 +83,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -102,7 +98,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Returns Closed At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -116,7 +111,6 @@ class SearchOrdersDateTimeFilter implements \JsonSerializable
 
     /**
      * Sets Closed At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.

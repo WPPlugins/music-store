@@ -14,13 +14,12 @@ class CashDrawerDevice implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * Returns Id.
-     *
      * The device Square-issued ID
      */
     public function getId(): ?string
@@ -30,7 +29,6 @@ class CashDrawerDevice implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The device Square-issued ID
      *
      * @maps id
@@ -42,24 +40,34 @@ class CashDrawerDevice implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * The device merchant-specified name.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The device merchant-specified name.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The device merchant-specified name.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
@@ -77,8 +85,8 @@ class CashDrawerDevice implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']   = $this->id;
         }
-        if (isset($this->name)) {
-            $json['name'] = $this->name;
+        if (!empty($this->name)) {
+            $json['name'] = $this->name['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

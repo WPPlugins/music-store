@@ -12,34 +12,35 @@ use stdClass;
 class ListBreakTypesRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $limit;
+    private $limit = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cursor;
+    private $cursor = [];
 
     /**
      * Returns Location Id.
-     *
      * Filter the returned `BreakType` results to only those that are associated with the
      * specified location.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * Filter the returned `BreakType` results to only those that are associated with the
      * specified location.
      *
@@ -47,23 +48,34 @@ class ListBreakTypesRequest implements \JsonSerializable
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * Filter the returned `BreakType` results to only those that are associated with the
+     * specified location.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Limit.
-     *
      * The maximum number of `BreakType` results to return per page. The number can range between 1
      * and 200. The default is 200.
      */
     public function getLimit(): ?int
     {
-        return $this->limit;
+        if (count($this->limit) == 0) {
+            return null;
+        }
+        return $this->limit['value'];
     }
 
     /**
      * Sets Limit.
-     *
      * The maximum number of `BreakType` results to return per page. The number can range between 1
      * and 200. The default is 200.
      *
@@ -71,29 +83,49 @@ class ListBreakTypesRequest implements \JsonSerializable
      */
     public function setLimit(?int $limit): void
     {
-        $this->limit = $limit;
+        $this->limit['value'] = $limit;
+    }
+
+    /**
+     * Unsets Limit.
+     * The maximum number of `BreakType` results to return per page. The number can range between 1
+     * and 200. The default is 200.
+     */
+    public function unsetLimit(): void
+    {
+        $this->limit = [];
     }
 
     /**
      * Returns Cursor.
-     *
      * A pointer to the next page of `BreakType` results to fetch.
      */
     public function getCursor(): ?string
     {
-        return $this->cursor;
+        if (count($this->cursor) == 0) {
+            return null;
+        }
+        return $this->cursor['value'];
     }
 
     /**
      * Sets Cursor.
-     *
      * A pointer to the next page of `BreakType` results to fetch.
      *
      * @maps cursor
      */
     public function setCursor(?string $cursor): void
     {
-        $this->cursor = $cursor;
+        $this->cursor['value'] = $cursor;
+    }
+
+    /**
+     * Unsets Cursor.
+     * A pointer to the next page of `BreakType` results to fetch.
+     */
+    public function unsetCursor(): void
+    {
+        $this->cursor = [];
     }
 
     /**
@@ -108,14 +140,14 @@ class ListBreakTypesRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->locationId)) {
-            $json['location_id'] = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id'] = $this->locationId['value'];
         }
-        if (isset($this->limit)) {
-            $json['limit']       = $this->limit;
+        if (!empty($this->limit)) {
+            $json['limit']       = $this->limit['value'];
         }
-        if (isset($this->cursor)) {
-            $json['cursor']      = $this->cursor;
+        if (!empty($this->cursor)) {
+            $json['cursor']      = $this->cursor['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

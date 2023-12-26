@@ -18,15 +18,16 @@ use stdClass;
  * - [range_query]($m/CatalogQueryRange)
  * - [sorted_attribute_query]($m/CatalogQuerySortedAttribute)
  * - [text_query]($m/CatalogQueryText)
+ *
  * All other query types cannot be combined with any others.
  *
  * When a query filter is based on an attribute, the attribute must be searchable.
  * Searchable attributes are listed as follows, along their parent types that can be searched for with
  * applicable query filters.
  *
- * * Searchable attribute and objects queryable by searchable attributes **
+ * Searchable attribute and objects queryable by searchable attributes:
  * - `name`:  `CatalogItem`, `CatalogItemVariation`, `CatalogCategory`, `CatalogTax`, `CatalogDiscount`,
- * `CatalogModifier`, 'CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
+ * `CatalogModifier`, `CatalogModifierList`, `CatalogItemOption`, `CatalogItemOptionValue`
  * - `description`: `CatalogItem`, `CatalogItemOptionValue`
  * - `abbreviation`: `CatalogItem`
  * - `upc`: `CatalogItemVariation`
@@ -92,7 +93,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Sorted Attribute Query.
-     *
      * The query expression to specify the key to sort search results.
      */
     public function getSortedAttributeQuery(): ?CatalogQuerySortedAttribute
@@ -102,7 +102,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Sorted Attribute Query.
-     *
      * The query expression to specify the key to sort search results.
      *
      * @maps sorted_attribute_query
@@ -114,7 +113,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Exact Query.
-     *
      * The query filter to return the search result by exact match of the specified attribute name and
      * value.
      */
@@ -125,7 +123,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Exact Query.
-     *
      * The query filter to return the search result by exact match of the specified attribute name and
      * value.
      *
@@ -138,7 +135,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Set Query.
-     *
      * The query filter to return the search result(s) by exact match of the specified `attribute_name` and
      * any of
      * the `attribute_values`.
@@ -150,7 +146,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Set Query.
-     *
      * The query filter to return the search result(s) by exact match of the specified `attribute_name` and
      * any of
      * the `attribute_values`.
@@ -164,7 +159,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Prefix Query.
-     *
      * The query filter to return the search result whose named attribute values are prefixed by the
      * specified attribute value.
      */
@@ -175,7 +169,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Prefix Query.
-     *
      * The query filter to return the search result whose named attribute values are prefixed by the
      * specified attribute value.
      *
@@ -188,7 +181,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Range Query.
-     *
      * The query filter to return the search result whose named attribute values fall between the specified
      * range.
      */
@@ -199,7 +191,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Range Query.
-     *
      * The query filter to return the search result whose named attribute values fall between the specified
      * range.
      *
@@ -212,7 +203,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Text Query.
-     *
      * The query filter to return the search result whose searchable attribute values contain all of the
      * specified keywords or tokens, independent of the token order or case.
      */
@@ -223,7 +213,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Text Query.
-     *
      * The query filter to return the search result whose searchable attribute values contain all of the
      * specified keywords or tokens, independent of the token order or case.
      *
@@ -236,7 +225,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Items for Tax Query.
-     *
      * The query filter to return the items containing the specified tax IDs.
      */
     public function getItemsForTaxQuery(): ?CatalogQueryItemsForTax
@@ -246,7 +234,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Items for Tax Query.
-     *
      * The query filter to return the items containing the specified tax IDs.
      *
      * @maps items_for_tax_query
@@ -258,7 +245,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Items for Modifier List Query.
-     *
      * The query filter to return the items containing the specified modifier list IDs.
      */
     public function getItemsForModifierListQuery(): ?CatalogQueryItemsForModifierList
@@ -268,7 +254,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Items for Modifier List Query.
-     *
      * The query filter to return the items containing the specified modifier list IDs.
      *
      * @maps items_for_modifier_list_query
@@ -280,7 +265,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Items for Item Options Query.
-     *
      * The query filter to return the items containing the specified item option IDs.
      */
     public function getItemsForItemOptionsQuery(): ?CatalogQueryItemsForItemOptions
@@ -290,7 +274,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Items for Item Options Query.
-     *
      * The query filter to return the items containing the specified item option IDs.
      *
      * @maps items_for_item_options_query
@@ -302,7 +285,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Returns Item Variations for Item Option Values Query.
-     *
      * The query filter to return the item variations containing the specified item option value IDs.
      */
     public function getItemVariationsForItemOptionValuesQuery(): ?CatalogQueryItemVariationsForItemOptionValues
@@ -312,7 +294,6 @@ class CatalogQuery implements \JsonSerializable
 
     /**
      * Sets Item Variations for Item Option Values Query.
-     *
      * The query filter to return the item variations containing the specified item option value IDs.
      *
      * @maps item_variations_for_item_option_values_query

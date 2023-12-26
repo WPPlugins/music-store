@@ -17,18 +17,17 @@ class StandardUnitDescription implements \JsonSerializable
     private $unit;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $abbreviation;
+    private $abbreviation = [];
 
     /**
      * Returns Unit.
-     *
      * Represents a unit of measurement to use with a quantity, such as ounces
      * or inches. Exactly one of the following fields are required: `custom_unit`,
      * `area_unit`, `length_unit`, `volume_unit`, and `weight_unit`.
@@ -40,7 +39,6 @@ class StandardUnitDescription implements \JsonSerializable
 
     /**
      * Sets Unit.
-     *
      * Represents a unit of measurement to use with a quantity, such as ounces
      * or inches. Exactly one of the following fields are required: `custom_unit`,
      * `area_unit`, `length_unit`, `volume_unit`, and `weight_unit`.
@@ -54,46 +52,66 @@ class StandardUnitDescription implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * UI display name of the measurement unit. For example, 'Pound'.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * UI display name of the measurement unit. For example, 'Pound'.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * UI display name of the measurement unit. For example, 'Pound'.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Abbreviation.
-     *
      * UI display abbreviation for the measurement unit. For example, 'lb'.
      */
     public function getAbbreviation(): ?string
     {
-        return $this->abbreviation;
+        if (count($this->abbreviation) == 0) {
+            return null;
+        }
+        return $this->abbreviation['value'];
     }
 
     /**
      * Sets Abbreviation.
-     *
      * UI display abbreviation for the measurement unit. For example, 'lb'.
      *
      * @maps abbreviation
      */
     public function setAbbreviation(?string $abbreviation): void
     {
-        $this->abbreviation = $abbreviation;
+        $this->abbreviation['value'] = $abbreviation;
+    }
+
+    /**
+     * Unsets Abbreviation.
+     * UI display abbreviation for the measurement unit. For example, 'lb'.
+     */
+    public function unsetAbbreviation(): void
+    {
+        $this->abbreviation = [];
     }
 
     /**
@@ -111,11 +129,11 @@ class StandardUnitDescription implements \JsonSerializable
         if (isset($this->unit)) {
             $json['unit']         = $this->unit;
         }
-        if (isset($this->name)) {
-            $json['name']         = $this->name;
+        if (!empty($this->name)) {
+            $json['name']         = $this->name['value'];
         }
-        if (isset($this->abbreviation)) {
-            $json['abbreviation'] = $this->abbreviation;
+        if (!empty($this->abbreviation)) {
+            $json['abbreviation'] = $this->abbreviation['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -17,9 +17,9 @@ use stdClass;
 class OrderLineItemAppliedTax implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
      * @var string
@@ -41,29 +41,38 @@ class OrderLineItemAppliedTax implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
      * A unique ID that identifies the applied tax only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the applied tax only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the applied tax only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Tax Uid.
-     *
      * The `uid` of the tax for which this applied tax represents. It must reference
      * a tax present in the `order.taxes` field.
      *
@@ -77,7 +86,6 @@ class OrderLineItemAppliedTax implements \JsonSerializable
 
     /**
      * Sets Tax Uid.
-     *
      * The `uid` of the tax for which this applied tax represents. It must reference
      * a tax present in the `order.taxes` field.
      *
@@ -94,7 +102,6 @@ class OrderLineItemAppliedTax implements \JsonSerializable
 
     /**
      * Returns Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -110,7 +117,6 @@ class OrderLineItemAppliedTax implements \JsonSerializable
 
     /**
      * Sets Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -138,8 +144,8 @@ class OrderLineItemAppliedTax implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']           = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']           = $this->uid['value'];
         }
         $json['tax_uid']           = $this->taxUid;
         if (isset($this->appliedMoney)) {

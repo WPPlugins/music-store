@@ -17,9 +17,9 @@ class AdditionalRecipient implements \JsonSerializable
     private $locationId;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $description;
+    private $description = [];
 
     /**
      * @var Money
@@ -27,9 +27,9 @@ class AdditionalRecipient implements \JsonSerializable
     private $amountMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $receivableId;
+    private $receivableId = [];
 
     /**
      * @param string $locationId
@@ -43,7 +43,6 @@ class AdditionalRecipient implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The location ID for a recipient (other than the merchant) receiving a portion of this tender.
      */
     public function getLocationId(): string
@@ -53,7 +52,6 @@ class AdditionalRecipient implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
      * The location ID for a recipient (other than the merchant) receiving a portion of this tender.
      *
      * @required
@@ -66,29 +64,38 @@ class AdditionalRecipient implements \JsonSerializable
 
     /**
      * Returns Description.
-     *
      * The description of the additional recipient.
      */
     public function getDescription(): ?string
     {
-        return $this->description;
+        if (count($this->description) == 0) {
+            return null;
+        }
+        return $this->description['value'];
     }
 
     /**
      * Sets Description.
-     *
      * The description of the additional recipient.
      *
      * @maps description
      */
     public function setDescription(?string $description): void
     {
-        $this->description = $description;
+        $this->description['value'] = $description;
+    }
+
+    /**
+     * Unsets Description.
+     * The description of the additional recipient.
+     */
+    public function unsetDescription(): void
+    {
+        $this->description = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -104,7 +111,6 @@ class AdditionalRecipient implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -123,26 +129,37 @@ class AdditionalRecipient implements \JsonSerializable
 
     /**
      * Returns Receivable Id.
-     *
-     * The unique ID for this [AdditionalRecipientReceivable]($m/AdditionalRecipientReceivable), assigned
-     * by the server.
+     * The unique ID for the RETIRED `AdditionalRecipientReceivable` object. This field should be empty for
+     * any `AdditionalRecipient` objects created after the retirement.
      */
     public function getReceivableId(): ?string
     {
-        return $this->receivableId;
+        if (count($this->receivableId) == 0) {
+            return null;
+        }
+        return $this->receivableId['value'];
     }
 
     /**
      * Sets Receivable Id.
-     *
-     * The unique ID for this [AdditionalRecipientReceivable]($m/AdditionalRecipientReceivable), assigned
-     * by the server.
+     * The unique ID for the RETIRED `AdditionalRecipientReceivable` object. This field should be empty for
+     * any `AdditionalRecipient` objects created after the retirement.
      *
      * @maps receivable_id
      */
     public function setReceivableId(?string $receivableId): void
     {
-        $this->receivableId = $receivableId;
+        $this->receivableId['value'] = $receivableId;
+    }
+
+    /**
+     * Unsets Receivable Id.
+     * The unique ID for the RETIRED `AdditionalRecipientReceivable` object. This field should be empty for
+     * any `AdditionalRecipient` objects created after the retirement.
+     */
+    public function unsetReceivableId(): void
+    {
+        $this->receivableId = [];
     }
 
     /**
@@ -158,12 +175,12 @@ class AdditionalRecipient implements \JsonSerializable
     {
         $json = [];
         $json['location_id']       = $this->locationId;
-        if (isset($this->description)) {
-            $json['description']   = $this->description;
+        if (!empty($this->description)) {
+            $json['description']   = $this->description['value'];
         }
         $json['amount_money']      = $this->amountMoney;
-        if (isset($this->receivableId)) {
-            $json['receivable_id'] = $this->receivableId;
+        if (!empty($this->receivableId)) {
+            $json['receivable_id'] = $this->receivableId['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

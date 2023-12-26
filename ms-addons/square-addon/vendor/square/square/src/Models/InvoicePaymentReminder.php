@@ -19,14 +19,14 @@ class InvoicePaymentReminder implements \JsonSerializable
     private $uid;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $relativeScheduledDays;
+    private $relativeScheduledDays = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $message;
+    private $message = [];
 
     /**
      * @var string|null
@@ -40,7 +40,6 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
      * A Square-assigned ID that uniquely identifies the reminder within the
      * `InvoicePaymentRequest`.
      */
@@ -51,7 +50,6 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Sets Uid.
-     *
      * A Square-assigned ID that uniquely identifies the reminder within the
      * `InvoicePaymentRequest`.
      *
@@ -64,19 +62,20 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Returns Relative Scheduled Days.
-     *
      * The number of days before (a negative number) or after (a positive number)
      * the payment request `due_date` when the reminder is sent. For example, -3 indicates that
      * the reminder should be sent 3 days before the payment request `due_date`.
      */
     public function getRelativeScheduledDays(): ?int
     {
-        return $this->relativeScheduledDays;
+        if (count($this->relativeScheduledDays) == 0) {
+            return null;
+        }
+        return $this->relativeScheduledDays['value'];
     }
 
     /**
      * Sets Relative Scheduled Days.
-     *
      * The number of days before (a negative number) or after (a positive number)
      * the payment request `due_date` when the reminder is sent. For example, -3 indicates that
      * the reminder should be sent 3 days before the payment request `due_date`.
@@ -85,34 +84,54 @@ class InvoicePaymentReminder implements \JsonSerializable
      */
     public function setRelativeScheduledDays(?int $relativeScheduledDays): void
     {
-        $this->relativeScheduledDays = $relativeScheduledDays;
+        $this->relativeScheduledDays['value'] = $relativeScheduledDays;
+    }
+
+    /**
+     * Unsets Relative Scheduled Days.
+     * The number of days before (a negative number) or after (a positive number)
+     * the payment request `due_date` when the reminder is sent. For example, -3 indicates that
+     * the reminder should be sent 3 days before the payment request `due_date`.
+     */
+    public function unsetRelativeScheduledDays(): void
+    {
+        $this->relativeScheduledDays = [];
     }
 
     /**
      * Returns Message.
-     *
      * The reminder message.
      */
     public function getMessage(): ?string
     {
-        return $this->message;
+        if (count($this->message) == 0) {
+            return null;
+        }
+        return $this->message['value'];
     }
 
     /**
      * Sets Message.
-     *
      * The reminder message.
      *
      * @maps message
      */
     public function setMessage(?string $message): void
     {
-        $this->message = $message;
+        $this->message['value'] = $message;
+    }
+
+    /**
+     * Unsets Message.
+     * The reminder message.
+     */
+    public function unsetMessage(): void
+    {
+        $this->message = [];
     }
 
     /**
      * Returns Status.
-     *
      * The status of a payment request reminder.
      */
     public function getStatus(): ?string
@@ -122,7 +141,6 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * The status of a payment request reminder.
      *
      * @maps status
@@ -134,7 +152,6 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Returns Sent At.
-     *
      * If sent, the timestamp when the reminder was sent, in RFC 3339 format.
      */
     public function getSentAt(): ?string
@@ -144,7 +161,6 @@ class InvoicePaymentReminder implements \JsonSerializable
 
     /**
      * Sets Sent At.
-     *
      * If sent, the timestamp when the reminder was sent, in RFC 3339 format.
      *
      * @maps sent_at
@@ -169,11 +185,11 @@ class InvoicePaymentReminder implements \JsonSerializable
         if (isset($this->uid)) {
             $json['uid']                     = $this->uid;
         }
-        if (isset($this->relativeScheduledDays)) {
-            $json['relative_scheduled_days'] = $this->relativeScheduledDays;
+        if (!empty($this->relativeScheduledDays)) {
+            $json['relative_scheduled_days'] = $this->relativeScheduledDays['value'];
         }
-        if (isset($this->message)) {
-            $json['message']                 = $this->message;
+        if (!empty($this->message)) {
+            $json['message']                 = $this->message['value'];
         }
         if (isset($this->status)) {
             $json['status']                  = $this->status;

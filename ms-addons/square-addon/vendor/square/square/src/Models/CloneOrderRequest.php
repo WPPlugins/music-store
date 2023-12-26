@@ -23,9 +23,9 @@ class CloneOrderRequest implements \JsonSerializable
     private $version;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $idempotencyKey;
+    private $idempotencyKey = [];
 
     /**
      * @param string $orderId
@@ -37,7 +37,6 @@ class CloneOrderRequest implements \JsonSerializable
 
     /**
      * Returns Order Id.
-     *
      * The ID of the order to clone.
      */
     public function getOrderId(): string
@@ -47,7 +46,6 @@ class CloneOrderRequest implements \JsonSerializable
 
     /**
      * Sets Order Id.
-     *
      * The ID of the order to clone.
      *
      * @required
@@ -60,7 +58,6 @@ class CloneOrderRequest implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * An optional order version for concurrency protection.
      *
      * If a version is provided, it must match the latest stored version of the order to clone.
@@ -73,7 +70,6 @@ class CloneOrderRequest implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * An optional order version for concurrency protection.
      *
      * If a version is provided, it must match the latest stored version of the order to clone.
@@ -88,7 +84,6 @@ class CloneOrderRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A value you specify that uniquely identifies this clone request.
      *
      * If you are unsure whether a particular order was cloned successfully,
@@ -96,17 +91,19 @@ class CloneOrderRequest implements \JsonSerializable
      * worrying about creating duplicate cloned orders.
      * The originally cloned order is returned.
      *
-     * For more information, see [Idempotency](https://developer.squareup.
-     * com/docs/basics/api101/idempotency).
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
      */
     public function getIdempotencyKey(): ?string
     {
-        return $this->idempotencyKey;
+        if (count($this->idempotencyKey) == 0) {
+            return null;
+        }
+        return $this->idempotencyKey['value'];
     }
 
     /**
      * Sets Idempotency Key.
-     *
      * A value you specify that uniquely identifies this clone request.
      *
      * If you are unsure whether a particular order was cloned successfully,
@@ -114,14 +111,31 @@ class CloneOrderRequest implements \JsonSerializable
      * worrying about creating duplicate cloned orders.
      * The originally cloned order is returned.
      *
-     * For more information, see [Idempotency](https://developer.squareup.
-     * com/docs/basics/api101/idempotency).
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
      *
      * @maps idempotency_key
      */
     public function setIdempotencyKey(?string $idempotencyKey): void
     {
-        $this->idempotencyKey = $idempotencyKey;
+        $this->idempotencyKey['value'] = $idempotencyKey;
+    }
+
+    /**
+     * Unsets Idempotency Key.
+     * A value you specify that uniquely identifies this clone request.
+     *
+     * If you are unsure whether a particular order was cloned successfully,
+     * you can reattempt the call with the same idempotency key without
+     * worrying about creating duplicate cloned orders.
+     * The originally cloned order is returned.
+     *
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
+     */
+    public function unsetIdempotencyKey(): void
+    {
+        $this->idempotencyKey = [];
     }
 
     /**
@@ -140,8 +154,8 @@ class CloneOrderRequest implements \JsonSerializable
         if (isset($this->version)) {
             $json['version']         = $this->version;
         }
-        if (isset($this->idempotencyKey)) {
-            $json['idempotency_key'] = $this->idempotencyKey;
+        if (!empty($this->idempotencyKey)) {
+            $json['idempotency_key'] = $this->idempotencyKey['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

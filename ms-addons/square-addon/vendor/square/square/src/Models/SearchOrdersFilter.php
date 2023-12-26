@@ -39,7 +39,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Returns State Filter.
-     *
      * Filter by the current order `state`.
      */
     public function getStateFilter(): ?SearchOrdersStateFilter
@@ -49,7 +48,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Sets State Filter.
-     *
      * Filter by the current order `state`.
      *
      * @maps state_filter
@@ -61,7 +59,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Returns Date Time Filter.
-     *
      * Filter for `Order` objects based on whether their `CREATED_AT`,
      * `CLOSED_AT`, or `UPDATED_AT` timestamps fall within a specified time range.
      * You can specify the time range and which timestamp to filter for. You can filter
@@ -76,7 +73,7 @@ class SearchOrdersFilter implements \JsonSerializable
      * in `DateTimeFilter`, you must set the `sort_field` in `SearchOrdersSort` to
      * `CLOSED_AT`. Otherwise, `SearchOrders` throws an error.
      * [Learn more about filtering orders by time range.](https://developer.squareup.com/docs/orders-
-     * api/manage-orders#important-note-on-filtering-orders-by-time-range)
+     * api/manage-orders/search-orders#important-note-about-filtering-orders-by-time-range)
      */
     public function getDateTimeFilter(): ?SearchOrdersDateTimeFilter
     {
@@ -85,7 +82,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Sets Date Time Filter.
-     *
      * Filter for `Order` objects based on whether their `CREATED_AT`,
      * `CLOSED_AT`, or `UPDATED_AT` timestamps fall within a specified time range.
      * You can specify the time range and which timestamp to filter for. You can filter
@@ -100,7 +96,7 @@ class SearchOrdersFilter implements \JsonSerializable
      * in `DateTimeFilter`, you must set the `sort_field` in `SearchOrdersSort` to
      * `CLOSED_AT`. Otherwise, `SearchOrders` throws an error.
      * [Learn more about filtering orders by time range.](https://developer.squareup.com/docs/orders-
-     * api/manage-orders#important-note-on-filtering-orders-by-time-range)
+     * api/manage-orders/search-orders#important-note-about-filtering-orders-by-time-range)
      *
      * @maps date_time_filter
      */
@@ -111,8 +107,7 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Returns Fulfillment Filter.
-     *
-     * Filter based on [order fulfillment]($m/OrderFulfillment) information.
+     * Filter based on [order fulfillment]($m/Fulfillment) information.
      */
     public function getFulfillmentFilter(): ?SearchOrdersFulfillmentFilter
     {
@@ -121,8 +116,7 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Sets Fulfillment Filter.
-     *
-     * Filter based on [order fulfillment]($m/OrderFulfillment) information.
+     * Filter based on [order fulfillment]($m/Fulfillment) information.
      *
      * @maps fulfillment_filter
      */
@@ -133,7 +127,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Returns Source Filter.
-     *
      * A filter based on order `source` information.
      */
     public function getSourceFilter(): ?SearchOrdersSourceFilter
@@ -143,7 +136,6 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Sets Source Filter.
-     *
      * A filter based on order `source` information.
      *
      * @maps source_filter
@@ -155,10 +147,9 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Returns Customer Filter.
-     *
      * A filter based on the order `customer_id` and any tender `customer_id`
      * associated with the order. It does not filter based on the
-     * [FulfillmentRecipient]($m/OrderFulfillmentRecipient) `customer_id`.
+     * [FulfillmentRecipient]($m/FulfillmentRecipient) `customer_id`.
      */
     public function getCustomerFilter(): ?SearchOrdersCustomerFilter
     {
@@ -167,10 +158,9 @@ class SearchOrdersFilter implements \JsonSerializable
 
     /**
      * Sets Customer Filter.
-     *
      * A filter based on the order `customer_id` and any tender `customer_id`
      * associated with the order. It does not filter based on the
-     * [FulfillmentRecipient]($m/OrderFulfillmentRecipient) `customer_id`.
+     * [FulfillmentRecipient]($m/FulfillmentRecipient) `customer_id`.
      *
      * @maps customer_filter
      */

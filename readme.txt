@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,11 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.7 =
+
+* Replaces the deprecated Square integration with Square Checkout.
+* Modifies the module that identifies local audio files.
+
 = 1.1.6 =
 
 * Fixes some compatibility warnings in PHP8.3.
@@ -662,7 +667,3 @@ A: The plugin allows searching by taxonomies.
 = 1.1.3 =
 
 * Modifies the URLs to the IPN documentation.
-
-= 1.1.2 =
-
-* Fixes deprecated notices with the latest PHP version.

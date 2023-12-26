@@ -67,12 +67,23 @@ if ( ! function_exists( 'ms_getIP' ) ) {
 
 // Check if URL is for a local file, and return the relative URL or false
 function music_store_is_local( $file ) {
+	// Easy Check
+	if ( defined( 'ABSPATH' ) ) {
+		$path_component = parse_url( $file, PHP_URL_PATH );
+		$path_component = str_replace('/wp62', '', $path_component);
+		$path = rtrim( ABSPATH, '/' ) . '/' . ltrim( $path_component, '/' );
+		if ( file_exists( $path ) ) {
+			return $path;
+		}
+	}
+
+	// Complex check
 	$file = trim( $file );
 	$file = str_replace( '\\', '/', $file );
-	$file = preg_replace( '/^https?:\/\/(www\.)?/', '', $file );
+	$file = preg_replace( '/^https?:\/\/(www\.)?/i', '', $file );
 
 	$site_url = str_replace( '\\', '/', MS_H_URL );
-	$site_url = preg_replace( '/^https?:\/\/(www\.)?/', '', $site_url );
+	$site_url = preg_replace( '/^https?:\/\/(www\.)?/i', '', $site_url );
 
 	$tmp_file     = strtolower( $file );
 	$tmp_site_url = strtolower( $site_url );
@@ -81,7 +92,7 @@ function music_store_is_local( $file ) {
 	}
 
 	$ms_url = str_replace( '\\', '/', MS_URL );
-	$ms_url = preg_replace( '/^https?:\/\/(www\.)?/', '', $ms_url );
+	$ms_url = preg_replace( '/^https?:\/\/(www\.)?/i', '', $ms_url );
 
 	$parts          = explode( '/', str_ireplace( $site_url, '', $ms_url . '/sd-core' ) );
 	$file           = str_ireplace( $site_url, '', $file );
@@ -395,6 +406,10 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 	$dlurl  = $GLOBALS['music_store']->_ms_create_pages( 'ms-download-page', 'Download Page' ); // create download-page
 	$dlurl .= ( ( strpos( $dlurl, '?' ) === false ) ? '?' : '&' );
 
+	if ( empty( $purchase_settings['payer_email'] ) ) {
+		$purchase_settings['payer_email'] = '';
+	}
+
 	if ( ! empty( $purchase_settings['amount'] ) ) {
 		$purchase_settings['amount'] = number_format( $purchase_settings['amount'], 2 );
 	}
@@ -421,15 +436,17 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 	// Get the buyer name from the buyer email,
 	// only if there is an user with the same email than buyer
 	$buyer_name = '';
-	$buyer_user = get_user_by( 'email', $purchase_settings['payer_email'] );
-	if ( $buyer_user ) {
-		if ( $buyer_user->first_name ) {
-			$buyer_name = $buyer_user->first_name;
-			if ( $buyer_user->last_name ) {
-				$buyer_name .= ' ' . $buyer_user->last_name;
+	if ( ! empty( $purchase_settings['payer_email'] ) ) {
+		$buyer_user = get_user_by( 'email', $purchase_settings['payer_email'] );
+		if ( $buyer_user ) {
+			if ( $buyer_user->first_name ) {
+				$buyer_name = $buyer_user->first_name;
+				if ( $buyer_user->last_name ) {
+					$buyer_name .= ' ' . $buyer_user->last_name;
+				}
+			} else {
+				$buyer_name = $buyer_user->display_name;
 			}
-		} else {
-			$buyer_name = $buyer_user->display_name;
 		}
 	}
 

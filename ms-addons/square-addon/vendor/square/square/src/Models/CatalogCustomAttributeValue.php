@@ -15,14 +15,14 @@ use stdClass;
 class CatalogCustomAttributeValue implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $stringValue;
+    private $stringValue = [];
 
     /**
      * @var string|null
@@ -35,19 +35,19 @@ class CatalogCustomAttributeValue implements \JsonSerializable
     private $type;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $numberValue;
+    private $numberValue = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $booleanValue;
+    private $booleanValue = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $selectionUidValues;
+    private $selectionUidValues = [];
 
     /**
      * @var string|null
@@ -56,53 +56,72 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * The name of the custom attribute.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The name of the custom attribute.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the custom attribute.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns String Value.
-     *
      * The string value of the custom attribute.  Populated if `type` = `STRING`.
      */
     public function getStringValue(): ?string
     {
-        return $this->stringValue;
+        if (count($this->stringValue) == 0) {
+            return null;
+        }
+        return $this->stringValue['value'];
     }
 
     /**
      * Sets String Value.
-     *
      * The string value of the custom attribute.  Populated if `type` = `STRING`.
      *
      * @maps string_value
      */
     public function setStringValue(?string $stringValue): void
     {
-        $this->stringValue = $stringValue;
+        $this->stringValue['value'] = $stringValue;
+    }
+
+    /**
+     * Unsets String Value.
+     * The string value of the custom attribute.  Populated if `type` = `STRING`.
+     */
+    public function unsetStringValue(): void
+    {
+        $this->stringValue = [];
     }
 
     /**
      * Returns Custom Attribute Definition Id.
-     *
-     * __Read-only.__ The id of the [CatalogCustomAttributeDefinition]($m/CatalogCustomAttributeDefinition)
-     * this value belongs to.
+     * The id of the [CatalogCustomAttributeDefinition](entity:CatalogCustomAttributeDefinition) this value
+     * belongs to.
      */
     public function getCustomAttributeDefinitionId(): ?string
     {
@@ -111,9 +130,8 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Sets Custom Attribute Definition Id.
-     *
-     * __Read-only.__ The id of the [CatalogCustomAttributeDefinition]($m/CatalogCustomAttributeDefinition)
-     * this value belongs to.
+     * The id of the [CatalogCustomAttributeDefinition](entity:CatalogCustomAttributeDefinition) this value
+     * belongs to.
      *
      * @maps custom_attribute_definition_id
      */
@@ -124,7 +142,6 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Returns Type.
-     *
      * Defines the possible types for a custom attribute.
      */
     public function getType(): ?string
@@ -134,7 +151,6 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * Defines the possible types for a custom attribute.
      *
      * @maps type
@@ -146,18 +162,19 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Returns Number Value.
-     *
      * Populated if `type` = `NUMBER`. Contains a string
      * representation of a decimal number, using a `.` as the decimal separator.
      */
     public function getNumberValue(): ?string
     {
-        return $this->numberValue;
+        if (count($this->numberValue) == 0) {
+            return null;
+        }
+        return $this->numberValue['value'];
     }
 
     /**
      * Sets Number Value.
-     *
      * Populated if `type` = `NUMBER`. Contains a string
      * representation of a decimal number, using a `.` as the decimal separator.
      *
@@ -165,46 +182,67 @@ class CatalogCustomAttributeValue implements \JsonSerializable
      */
     public function setNumberValue(?string $numberValue): void
     {
-        $this->numberValue = $numberValue;
+        $this->numberValue['value'] = $numberValue;
+    }
+
+    /**
+     * Unsets Number Value.
+     * Populated if `type` = `NUMBER`. Contains a string
+     * representation of a decimal number, using a `.` as the decimal separator.
+     */
+    public function unsetNumberValue(): void
+    {
+        $this->numberValue = [];
     }
 
     /**
      * Returns Boolean Value.
-     *
      * A `true` or `false` value. Populated if `type` = `BOOLEAN`.
      */
     public function getBooleanValue(): ?bool
     {
-        return $this->booleanValue;
+        if (count($this->booleanValue) == 0) {
+            return null;
+        }
+        return $this->booleanValue['value'];
     }
 
     /**
      * Sets Boolean Value.
-     *
      * A `true` or `false` value. Populated if `type` = `BOOLEAN`.
      *
      * @maps boolean_value
      */
     public function setBooleanValue(?bool $booleanValue): void
     {
-        $this->booleanValue = $booleanValue;
+        $this->booleanValue['value'] = $booleanValue;
+    }
+
+    /**
+     * Unsets Boolean Value.
+     * A `true` or `false` value. Populated if `type` = `BOOLEAN`.
+     */
+    public function unsetBooleanValue(): void
+    {
+        $this->booleanValue = [];
     }
 
     /**
      * Returns Selection Uid Values.
-     *
      * One or more choices from `allowed_selections`. Populated if `type` = `SELECTION`.
      *
      * @return string[]|null
      */
     public function getSelectionUidValues(): ?array
     {
-        return $this->selectionUidValues;
+        if (count($this->selectionUidValues) == 0) {
+            return null;
+        }
+        return $this->selectionUidValues['value'];
     }
 
     /**
      * Sets Selection Uid Values.
-     *
      * One or more choices from `allowed_selections`. Populated if `type` = `SELECTION`.
      *
      * @maps selection_uid_values
@@ -213,13 +251,26 @@ class CatalogCustomAttributeValue implements \JsonSerializable
      */
     public function setSelectionUidValues(?array $selectionUidValues): void
     {
-        $this->selectionUidValues = $selectionUidValues;
+        $this->selectionUidValues['value'] = $selectionUidValues;
+    }
+
+    /**
+     * Unsets Selection Uid Values.
+     * One or more choices from `allowed_selections`. Populated if `type` = `SELECTION`.
+     */
+    public function unsetSelectionUidValues(): void
+    {
+        $this->selectionUidValues = [];
     }
 
     /**
      * Returns Key.
-     *
-     * __Read-only.__ A copy of key from the associated `CatalogCustomAttributeDefinition`.
+     * If the associated `CatalogCustomAttributeDefinition` object is defined by another application, this
+     * key is prefixed by the defining application ID.
+     * For example, if the CatalogCustomAttributeDefinition has a key attribute of "cocoa_brand" and the
+     * defining application ID is "abcd1234", this key is "abcd1234:cocoa_brand"
+     * when the application making the request is different from the application defining the custom
+     * attribute definition. Otherwise, the key is simply "cocoa_brand".
      */
     public function getKey(): ?string
     {
@@ -228,8 +279,12 @@ class CatalogCustomAttributeValue implements \JsonSerializable
 
     /**
      * Sets Key.
-     *
-     * __Read-only.__ A copy of key from the associated `CatalogCustomAttributeDefinition`.
+     * If the associated `CatalogCustomAttributeDefinition` object is defined by another application, this
+     * key is prefixed by the defining application ID.
+     * For example, if the CatalogCustomAttributeDefinition has a key attribute of "cocoa_brand" and the
+     * defining application ID is "abcd1234", this key is "abcd1234:cocoa_brand"
+     * when the application making the request is different from the application defining the custom
+     * attribute definition. Otherwise, the key is simply "cocoa_brand".
      *
      * @maps key
      */
@@ -250,11 +305,11 @@ class CatalogCustomAttributeValue implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->name)) {
-            $json['name']                           = $this->name;
+        if (!empty($this->name)) {
+            $json['name']                           = $this->name['value'];
         }
-        if (isset($this->stringValue)) {
-            $json['string_value']                   = $this->stringValue;
+        if (!empty($this->stringValue)) {
+            $json['string_value']                   = $this->stringValue['value'];
         }
         if (isset($this->customAttributeDefinitionId)) {
             $json['custom_attribute_definition_id'] = $this->customAttributeDefinitionId;
@@ -262,14 +317,14 @@ class CatalogCustomAttributeValue implements \JsonSerializable
         if (isset($this->type)) {
             $json['type']                           = $this->type;
         }
-        if (isset($this->numberValue)) {
-            $json['number_value']                   = $this->numberValue;
+        if (!empty($this->numberValue)) {
+            $json['number_value']                   = $this->numberValue['value'];
         }
-        if (isset($this->booleanValue)) {
-            $json['boolean_value']                  = $this->booleanValue;
+        if (!empty($this->booleanValue)) {
+            $json['boolean_value']                  = $this->booleanValue['value'];
         }
-        if (isset($this->selectionUidValues)) {
-            $json['selection_uid_values']           = $this->selectionUidValues;
+        if (!empty($this->selectionUidValues)) {
+            $json['selection_uid_values']           = $this->selectionUidValues['value'];
         }
         if (isset($this->key)) {
             $json['key']                            = $this->key;

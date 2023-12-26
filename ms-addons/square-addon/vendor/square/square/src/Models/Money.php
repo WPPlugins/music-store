@@ -18,9 +18,9 @@ use stdClass;
 class Money implements \JsonSerializable
 {
     /**
-     * @var int|null
+     * @var array
      */
-    private $amount;
+    private $amount = [];
 
     /**
      * @var string|null
@@ -29,7 +29,6 @@ class Money implements \JsonSerializable
 
     /**
      * Returns Amount.
-     *
      * The amount of money, in the smallest denomination of the currency
      * indicated by `currency`. For example, when `currency` is `USD`, `amount` is
      * in cents. Monetary amounts can be positive or negative. See the specific
@@ -37,12 +36,14 @@ class Money implements \JsonSerializable
      */
     public function getAmount(): ?int
     {
-        return $this->amount;
+        if (count($this->amount) == 0) {
+            return null;
+        }
+        return $this->amount['value'];
     }
 
     /**
      * Sets Amount.
-     *
      * The amount of money, in the smallest denomination of the currency
      * indicated by `currency`. For example, when `currency` is `USD`, `amount` is
      * in cents. Monetary amounts can be positive or negative. See the specific
@@ -52,12 +53,23 @@ class Money implements \JsonSerializable
      */
     public function setAmount(?int $amount): void
     {
-        $this->amount = $amount;
+        $this->amount['value'] = $amount;
+    }
+
+    /**
+     * Unsets Amount.
+     * The amount of money, in the smallest denomination of the currency
+     * indicated by `currency`. For example, when `currency` is `USD`, `amount` is
+     * in cents. Monetary amounts can be positive or negative. See the specific
+     * field description to determine the meaning of the sign in a particular case.
+     */
+    public function unsetAmount(): void
+    {
+        $this->amount = [];
     }
 
     /**
      * Returns Currency.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      */
@@ -68,7 +80,6 @@ class Money implements \JsonSerializable
 
     /**
      * Sets Currency.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      *
@@ -91,8 +102,8 @@ class Money implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->amount)) {
-            $json['amount']   = $this->amount;
+        if (!empty($this->amount)) {
+            $json['amount']   = $this->amount['value'];
         }
         if (isset($this->currency)) {
             $json['currency'] = $this->currency;

@@ -6,6 +6,10 @@ namespace Square\Models;
 
 use stdClass;
 
+/**
+ * Represents a payment refund processed by the Square Terminal. Only supports Interac (Canadian debit
+ * network) payment refunds.
+ */
 class TerminalRefund implements \JsonSerializable
 {
     /**
@@ -34,19 +38,19 @@ class TerminalRefund implements \JsonSerializable
     private $amountMoney;
 
     /**
-     * @var string|null
+     * @var string
      */
     private $reason;
 
     /**
-     * @var string|null
+     * @var string
      */
     private $deviceId;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $deadlineDuration;
+    private $deadlineDuration = [];
 
     /**
      * @var string|null
@@ -81,16 +85,19 @@ class TerminalRefund implements \JsonSerializable
     /**
      * @param string $paymentId
      * @param Money $amountMoney
+     * @param string $reason
+     * @param string $deviceId
      */
-    public function __construct(string $paymentId, Money $amountMoney)
+    public function __construct(string $paymentId, Money $amountMoney, string $reason, string $deviceId)
     {
         $this->paymentId = $paymentId;
         $this->amountMoney = $amountMoney;
+        $this->reason = $reason;
+        $this->deviceId = $deviceId;
     }
 
     /**
      * Returns Id.
-     *
      * A unique ID for this `TerminalRefund`.
      */
     public function getId(): ?string
@@ -100,7 +107,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * A unique ID for this `TerminalRefund`.
      *
      * @maps id
@@ -112,7 +118,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Refund Id.
-     *
      * The reference to the payment refund created by completing this `TerminalRefund`.
      */
     public function getRefundId(): ?string
@@ -122,7 +127,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Refund Id.
-     *
      * The reference to the payment refund created by completing this `TerminalRefund`.
      *
      * @maps refund_id
@@ -134,7 +138,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Payment Id.
-     *
      * The unique ID of the payment being refunded.
      */
     public function getPaymentId(): string
@@ -144,7 +147,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Payment Id.
-     *
      * The unique ID of the payment being refunded.
      *
      * @required
@@ -157,7 +159,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Order Id.
-     *
      * The reference to the Square order ID for the payment identified by the `payment_id`.
      */
     public function getOrderId(): ?string
@@ -167,7 +168,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Order Id.
-     *
      * The reference to the Square order ID for the payment identified by the `payment_id`.
      *
      * @maps order_id
@@ -179,7 +179,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -195,7 +194,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -214,55 +212,50 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Reason.
-     *
      * A description of the reason for the refund.
-     * Note: maximum 192 characters
      */
-    public function getReason(): ?string
+    public function getReason(): string
     {
         return $this->reason;
     }
 
     /**
      * Sets Reason.
-     *
      * A description of the reason for the refund.
-     * Note: maximum 192 characters
      *
+     * @required
      * @maps reason
      */
-    public function setReason(?string $reason): void
+    public function setReason(string $reason): void
     {
         $this->reason = $reason;
     }
 
     /**
      * Returns Device Id.
-     *
      * The unique ID of the device intended for this `TerminalRefund`.
      * The Id can be retrieved from /v2/devices api.
      */
-    public function getDeviceId(): ?string
+    public function getDeviceId(): string
     {
         return $this->deviceId;
     }
 
     /**
      * Sets Device Id.
-     *
      * The unique ID of the device intended for this `TerminalRefund`.
      * The Id can be retrieved from /v2/devices api.
      *
+     * @required
      * @maps device_id
      */
-    public function setDeviceId(?string $deviceId): void
+    public function setDeviceId(string $deviceId): void
     {
         $this->deviceId = $deviceId;
     }
 
     /**
      * Returns Deadline Duration.
-     *
      * The RFC 3339 duration, after which the refund is automatically canceled.
      * A `TerminalRefund` that is `PENDING` is automatically `CANCELED` and has a cancellation reason
      * of `TIMED_OUT`.
@@ -273,12 +266,14 @@ class TerminalRefund implements \JsonSerializable
      */
     public function getDeadlineDuration(): ?string
     {
-        return $this->deadlineDuration;
+        if (count($this->deadlineDuration) == 0) {
+            return null;
+        }
+        return $this->deadlineDuration['value'];
     }
 
     /**
      * Sets Deadline Duration.
-     *
      * The RFC 3339 duration, after which the refund is automatically canceled.
      * A `TerminalRefund` that is `PENDING` is automatically `CANCELED` and has a cancellation reason
      * of `TIMED_OUT`.
@@ -291,14 +286,28 @@ class TerminalRefund implements \JsonSerializable
      */
     public function setDeadlineDuration(?string $deadlineDuration): void
     {
-        $this->deadlineDuration = $deadlineDuration;
+        $this->deadlineDuration['value'] = $deadlineDuration;
+    }
+
+    /**
+     * Unsets Deadline Duration.
+     * The RFC 3339 duration, after which the refund is automatically canceled.
+     * A `TerminalRefund` that is `PENDING` is automatically `CANCELED` and has a cancellation reason
+     * of `TIMED_OUT`.
+     *
+     * Default: 5 minutes from creation.
+     *
+     * Maximum: 5 minutes
+     */
+    public function unsetDeadlineDuration(): void
+    {
+        $this->deadlineDuration = [];
     }
 
     /**
      * Returns Status.
-     *
      * The status of the `TerminalRefund`.
-     * Options: `PENDING`, `IN_PROGRESS`, `CANCELED`, or `COMPLETED`.
+     * Options: `PENDING`, `IN_PROGRESS`, `CANCEL_REQUESTED`, `CANCELED`, or `COMPLETED`.
      */
     public function getStatus(): ?string
     {
@@ -307,9 +316,8 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * The status of the `TerminalRefund`.
-     * Options: `PENDING`, `IN_PROGRESS`, `CANCELED`, or `COMPLETED`.
+     * Options: `PENDING`, `IN_PROGRESS`, `CANCEL_REQUESTED`, `CANCELED`, or `COMPLETED`.
      *
      * @maps status
      */
@@ -338,7 +346,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The time when the `TerminalRefund` was created, as an RFC 3339 timestamp.
      */
     public function getCreatedAt(): ?string
@@ -348,7 +355,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The time when the `TerminalRefund` was created, as an RFC 3339 timestamp.
      *
      * @maps created_at
@@ -360,7 +366,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The time when the `TerminalRefund` was last updated, as an RFC 3339 timestamp.
      */
     public function getUpdatedAt(): ?string
@@ -370,7 +375,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The time when the `TerminalRefund` was last updated, as an RFC 3339 timestamp.
      *
      * @maps updated_at
@@ -382,7 +386,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns App Id.
-     *
      * The ID of the application that created the refund.
      */
     public function getAppId(): ?string
@@ -392,7 +395,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets App Id.
-     *
      * The ID of the application that created the refund.
      *
      * @maps app_id
@@ -404,7 +406,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The location of the device where the `TerminalRefund` was directed.
      */
     public function getLocationId(): ?string
@@ -414,7 +415,6 @@ class TerminalRefund implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
      * The location of the device where the `TerminalRefund` was directed.
      *
      * @maps location_id
@@ -447,14 +447,10 @@ class TerminalRefund implements \JsonSerializable
             $json['order_id']          = $this->orderId;
         }
         $json['amount_money']          = $this->amountMoney;
-        if (isset($this->reason)) {
-            $json['reason']            = $this->reason;
-        }
-        if (isset($this->deviceId)) {
-            $json['device_id']         = $this->deviceId;
-        }
-        if (isset($this->deadlineDuration)) {
-            $json['deadline_duration'] = $this->deadlineDuration;
+        $json['reason']                = $this->reason;
+        $json['device_id']             = $this->deviceId;
+        if (!empty($this->deadlineDuration)) {
+            $json['deadline_duration'] = $this->deadlineDuration['value'];
         }
         if (isset($this->status)) {
             $json['status']            = $this->status;

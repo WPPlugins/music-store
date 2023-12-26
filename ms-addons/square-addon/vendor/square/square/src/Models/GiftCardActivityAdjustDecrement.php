@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Describes a gift card activity of the ADJUST_DECREMENT type.
+ * Represents details about an `ADJUST_DECREMENT` [gift card activity type]($m/GiftCardActivityType).
  */
 class GiftCardActivityAdjustDecrement implements \JsonSerializable
 {
@@ -33,7 +33,6 @@ class GiftCardActivityAdjustDecrement implements \JsonSerializable
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -49,7 +48,6 @@ class GiftCardActivityAdjustDecrement implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -68,6 +66,7 @@ class GiftCardActivityAdjustDecrement implements \JsonSerializable
 
     /**
      * Returns Reason.
+     * Indicates the reason for deducting money from a [gift card]($m/GiftCard).
      */
     public function getReason(): string
     {
@@ -76,6 +75,7 @@ class GiftCardActivityAdjustDecrement implements \JsonSerializable
 
     /**
      * Sets Reason.
+     * Indicates the reason for deducting money from a [gift card]($m/GiftCard).
      *
      * @required
      * @maps reason

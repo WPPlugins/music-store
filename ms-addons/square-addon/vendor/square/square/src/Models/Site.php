@@ -17,19 +17,19 @@ class Site implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $siteTitle;
+    private $siteTitle = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $domain;
+    private $domain = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $isPublished;
+    private $isPublished = [];
 
     /**
      * @var string|null
@@ -43,7 +43,6 @@ class Site implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The Square-assigned ID of the site.
      */
     public function getId(): ?string
@@ -53,7 +52,6 @@ class Site implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The Square-assigned ID of the site.
      *
      * @maps id
@@ -65,73 +63,102 @@ class Site implements \JsonSerializable
 
     /**
      * Returns Site Title.
-     *
      * The title of the site.
      */
     public function getSiteTitle(): ?string
     {
-        return $this->siteTitle;
+        if (count($this->siteTitle) == 0) {
+            return null;
+        }
+        return $this->siteTitle['value'];
     }
 
     /**
      * Sets Site Title.
-     *
      * The title of the site.
      *
      * @maps site_title
      */
     public function setSiteTitle(?string $siteTitle): void
     {
-        $this->siteTitle = $siteTitle;
+        $this->siteTitle['value'] = $siteTitle;
+    }
+
+    /**
+     * Unsets Site Title.
+     * The title of the site.
+     */
+    public function unsetSiteTitle(): void
+    {
+        $this->siteTitle = [];
     }
 
     /**
      * Returns Domain.
-     *
      * The domain of the site (without the protocol). For example, `mysite1.square.site`.
      */
     public function getDomain(): ?string
     {
-        return $this->domain;
+        if (count($this->domain) == 0) {
+            return null;
+        }
+        return $this->domain['value'];
     }
 
     /**
      * Sets Domain.
-     *
      * The domain of the site (without the protocol). For example, `mysite1.square.site`.
      *
      * @maps domain
      */
     public function setDomain(?string $domain): void
     {
-        $this->domain = $domain;
+        $this->domain['value'] = $domain;
+    }
+
+    /**
+     * Unsets Domain.
+     * The domain of the site (without the protocol). For example, `mysite1.square.site`.
+     */
+    public function unsetDomain(): void
+    {
+        $this->domain = [];
     }
 
     /**
      * Returns Is Published.
-     *
      * Indicates whether the site is published.
      */
     public function getIsPublished(): ?bool
     {
-        return $this->isPublished;
+        if (count($this->isPublished) == 0) {
+            return null;
+        }
+        return $this->isPublished['value'];
     }
 
     /**
      * Sets Is Published.
-     *
      * Indicates whether the site is published.
      *
      * @maps is_published
      */
     public function setIsPublished(?bool $isPublished): void
     {
-        $this->isPublished = $isPublished;
+        $this->isPublished['value'] = $isPublished;
+    }
+
+    /**
+     * Unsets Is Published.
+     * Indicates whether the site is published.
+     */
+    public function unsetIsPublished(): void
+    {
+        $this->isPublished = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The timestamp of when the site was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -141,7 +168,6 @@ class Site implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp of when the site was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -153,7 +179,6 @@ class Site implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp of when the site was last updated, in RFC 3339 format.
      */
     public function getUpdatedAt(): ?string
@@ -163,7 +188,6 @@ class Site implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp of when the site was last updated, in RFC 3339 format.
      *
      * @maps updated_at
@@ -188,14 +212,14 @@ class Site implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']           = $this->id;
         }
-        if (isset($this->siteTitle)) {
-            $json['site_title']   = $this->siteTitle;
+        if (!empty($this->siteTitle)) {
+            $json['site_title']   = $this->siteTitle['value'];
         }
-        if (isset($this->domain)) {
-            $json['domain']       = $this->domain;
+        if (!empty($this->domain)) {
+            $json['domain']       = $this->domain['value'];
         }
-        if (isset($this->isPublished)) {
-            $json['is_published'] = $this->isPublished;
+        if (!empty($this->isPublished)) {
+            $json['is_published'] = $this->isPublished['value'];
         }
         if (isset($this->createdAt)) {
             $json['created_at']   = $this->createdAt;

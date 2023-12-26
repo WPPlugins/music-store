@@ -30,8 +30,12 @@ class SearchCustomersResponse implements \JsonSerializable
     private $cursor;
 
     /**
+     * @var int|null
+     */
+    private $count;
+
+    /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -43,7 +47,6 @@ class SearchCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -57,8 +60,11 @@ class SearchCustomersResponse implements \JsonSerializable
 
     /**
      * Returns Customers.
-     *
-     * An array of `Customer` objects that match a query.
+     * The customer profiles that match the search query. If any search condition is not met, the result is
+     * an empty object (`{}`).
+     * Only customer profiles with public information (`given_name`, `family_name`, `company_name`,
+     * `email_address`, or `phone_number`)
+     * are included in the response.
      *
      * @return Customer[]|null
      */
@@ -69,8 +75,11 @@ class SearchCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Customers.
-     *
-     * An array of `Customer` objects that match a query.
+     * The customer profiles that match the search query. If any search condition is not met, the result is
+     * an empty object (`{}`).
+     * Only customer profiles with public information (`given_name`, `family_name`, `company_name`,
+     * `email_address`, or `phone_number`)
+     * are included in the response.
      *
      * @maps customers
      *
@@ -83,7 +92,6 @@ class SearchCustomersResponse implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * A pagination cursor that can be used during subsequent calls
      * to `SearchCustomers` to retrieve the next set of results associated
      * with the original query. Pagination cursors are only present when
@@ -99,7 +107,6 @@ class SearchCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * A pagination cursor that can be used during subsequent calls
      * to `SearchCustomers` to retrieve the next set of results associated
      * with the original query. Pagination cursors are only present when
@@ -113,6 +120,34 @@ class SearchCustomersResponse implements \JsonSerializable
     public function setCursor(?string $cursor): void
     {
         $this->cursor = $cursor;
+    }
+
+    /**
+     * Returns Count.
+     * The total count of customers associated with the Square account that match the search query. Only
+     * customer profiles with
+     * public information (`given_name`, `family_name`, `company_name`, `email_address`, or `phone_number`)
+     * are counted. This field is
+     * present only if `count` is set to `true` in the request.
+     */
+    public function getCount(): ?int
+    {
+        return $this->count;
+    }
+
+    /**
+     * Sets Count.
+     * The total count of customers associated with the Square account that match the search query. Only
+     * customer profiles with
+     * public information (`given_name`, `family_name`, `company_name`, `email_address`, or `phone_number`)
+     * are counted. This field is
+     * present only if `count` is set to `true` in the request.
+     *
+     * @maps count
+     */
+    public function setCount(?int $count): void
+    {
+        $this->count = $count;
     }
 
     /**
@@ -135,6 +170,9 @@ class SearchCustomersResponse implements \JsonSerializable
         }
         if (isset($this->cursor)) {
             $json['cursor']    = $this->cursor;
+        }
+        if (isset($this->count)) {
+            $json['count']     = $this->count;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -17,19 +17,19 @@ use stdClass;
 class LoyaltyProgram implements \JsonSerializable
 {
     /**
-     * @var string
+     * @var string|null
      */
     private $id;
 
     /**
-     * @var string
+     * @var string|null
      */
     private $status;
 
     /**
-     * @var LoyaltyProgramRewardTier[]
+     * @var array
      */
-    private $rewardTiers;
+    private $rewardTiers = [];
 
     /**
      * @var LoyaltyProgramExpirationPolicy|null
@@ -37,138 +37,110 @@ class LoyaltyProgram implements \JsonSerializable
     private $expirationPolicy;
 
     /**
-     * @var LoyaltyProgramTerminology
+     * @var LoyaltyProgramTerminology|null
      */
     private $terminology;
 
     /**
-     * @var string[]
+     * @var array
      */
-    private $locationIds;
+    private $locationIds = [];
 
     /**
-     * @var string
+     * @var string|null
      */
     private $createdAt;
 
     /**
-     * @var string
+     * @var string|null
      */
     private $updatedAt;
 
     /**
-     * @var LoyaltyProgramAccrualRule[]
+     * @var array
      */
-    private $accrualRules;
-
-    /**
-     * @param string $id
-     * @param string $status
-     * @param LoyaltyProgramRewardTier[] $rewardTiers
-     * @param LoyaltyProgramTerminology $terminology
-     * @param string[] $locationIds
-     * @param string $createdAt
-     * @param string $updatedAt
-     * @param LoyaltyProgramAccrualRule[] $accrualRules
-     */
-    public function __construct(
-        string $id,
-        string $status,
-        array $rewardTiers,
-        LoyaltyProgramTerminology $terminology,
-        array $locationIds,
-        string $createdAt,
-        string $updatedAt,
-        array $accrualRules
-    ) {
-        $this->id = $id;
-        $this->status = $status;
-        $this->rewardTiers = $rewardTiers;
-        $this->terminology = $terminology;
-        $this->locationIds = $locationIds;
-        $this->createdAt = $createdAt;
-        $this->updatedAt = $updatedAt;
-        $this->accrualRules = $accrualRules;
-    }
+    private $accrualRules = [];
 
     /**
      * Returns Id.
-     *
      * The Square-assigned ID of the loyalty program. Updates to
      * the loyalty program do not modify the identifier.
      */
-    public function getId(): string
+    public function getId(): ?string
     {
         return $this->id;
     }
 
     /**
      * Sets Id.
-     *
      * The Square-assigned ID of the loyalty program. Updates to
      * the loyalty program do not modify the identifier.
      *
-     * @required
      * @maps id
      */
-    public function setId(string $id): void
+    public function setId(?string $id): void
     {
         $this->id = $id;
     }
 
     /**
      * Returns Status.
-     *
      * Indicates whether the program is currently active.
      */
-    public function getStatus(): string
+    public function getStatus(): ?string
     {
         return $this->status;
     }
 
     /**
      * Sets Status.
-     *
      * Indicates whether the program is currently active.
      *
-     * @required
      * @maps status
      */
-    public function setStatus(string $status): void
+    public function setStatus(?string $status): void
     {
         $this->status = $status;
     }
 
     /**
      * Returns Reward Tiers.
-     *
      * The list of rewards for buyers, sorted by ascending points.
      *
-     * @return LoyaltyProgramRewardTier[]
+     * @return LoyaltyProgramRewardTier[]|null
      */
-    public function getRewardTiers(): array
+    public function getRewardTiers(): ?array
     {
-        return $this->rewardTiers;
+        if (count($this->rewardTiers) == 0) {
+            return null;
+        }
+        return $this->rewardTiers['value'];
     }
 
     /**
      * Sets Reward Tiers.
-     *
      * The list of rewards for buyers, sorted by ascending points.
      *
-     * @required
      * @maps reward_tiers
      *
-     * @param LoyaltyProgramRewardTier[] $rewardTiers
+     * @param LoyaltyProgramRewardTier[]|null $rewardTiers
      */
-    public function setRewardTiers(array $rewardTiers): void
+    public function setRewardTiers(?array $rewardTiers): void
     {
-        $this->rewardTiers = $rewardTiers;
+        $this->rewardTiers['value'] = $rewardTiers;
+    }
+
+    /**
+     * Unsets Reward Tiers.
+     * The list of rewards for buyers, sorted by ascending points.
+     */
+    public function unsetRewardTiers(): void
+    {
+        $this->rewardTiers = [];
     }
 
     /**
      * Returns Expiration Policy.
-     *
      * Describes when the loyalty program expires.
      */
     public function getExpirationPolicy(): ?LoyaltyProgramExpirationPolicy
@@ -178,7 +150,6 @@ class LoyaltyProgram implements \JsonSerializable
 
     /**
      * Sets Expiration Policy.
-     *
      * Describes when the loyalty program expires.
      *
      * @maps expiration_policy
@@ -190,125 +161,143 @@ class LoyaltyProgram implements \JsonSerializable
 
     /**
      * Returns Terminology.
-     *
      * Represents the naming used for loyalty points.
      */
-    public function getTerminology(): LoyaltyProgramTerminology
+    public function getTerminology(): ?LoyaltyProgramTerminology
     {
         return $this->terminology;
     }
 
     /**
      * Sets Terminology.
-     *
      * Represents the naming used for loyalty points.
      *
-     * @required
      * @maps terminology
      */
-    public function setTerminology(LoyaltyProgramTerminology $terminology): void
+    public function setTerminology(?LoyaltyProgramTerminology $terminology): void
     {
         $this->terminology = $terminology;
     }
 
     /**
      * Returns Location Ids.
+     * The [locations](entity:Location) at which the program is active.
      *
-     * The [locations]($m/Location) at which the program is active.
-     *
-     * @return string[]
+     * @return string[]|null
      */
-    public function getLocationIds(): array
+    public function getLocationIds(): ?array
     {
-        return $this->locationIds;
+        if (count($this->locationIds) == 0) {
+            return null;
+        }
+        return $this->locationIds['value'];
     }
 
     /**
      * Sets Location Ids.
+     * The [locations](entity:Location) at which the program is active.
      *
-     * The [locations]($m/Location) at which the program is active.
-     *
-     * @required
      * @maps location_ids
      *
-     * @param string[] $locationIds
+     * @param string[]|null $locationIds
      */
-    public function setLocationIds(array $locationIds): void
+    public function setLocationIds(?array $locationIds): void
     {
-        $this->locationIds = $locationIds;
+        $this->locationIds['value'] = $locationIds;
+    }
+
+    /**
+     * Unsets Location Ids.
+     * The [locations](entity:Location) at which the program is active.
+     */
+    public function unsetLocationIds(): void
+    {
+        $this->locationIds = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The timestamp when the program was created, in RFC 3339 format.
      */
-    public function getCreatedAt(): string
+    public function getCreatedAt(): ?string
     {
         return $this->createdAt;
     }
 
     /**
      * Sets Created At.
-     *
      * The timestamp when the program was created, in RFC 3339 format.
      *
-     * @required
      * @maps created_at
      */
-    public function setCreatedAt(string $createdAt): void
+    public function setCreatedAt(?string $createdAt): void
     {
         $this->createdAt = $createdAt;
     }
 
     /**
      * Returns Updated At.
-     *
      * The timestamp when the reward was last updated, in RFC 3339 format.
      */
-    public function getUpdatedAt(): string
+    public function getUpdatedAt(): ?string
     {
         return $this->updatedAt;
     }
 
     /**
      * Sets Updated At.
-     *
      * The timestamp when the reward was last updated, in RFC 3339 format.
      *
-     * @required
      * @maps updated_at
      */
-    public function setUpdatedAt(string $updatedAt): void
+    public function setUpdatedAt(?string $updatedAt): void
     {
         $this->updatedAt = $updatedAt;
     }
 
     /**
      * Returns Accrual Rules.
+     * Defines how buyers can earn loyalty points from the base loyalty program.
+     * To check for associated [loyalty promotions](entity:LoyaltyPromotion) that enable
+     * buyers to earn extra points, call [ListLoyaltyPromotions](api-endpoint:Loyalty-
+     * ListLoyaltyPromotions).
      *
-     * Defines how buyers can earn loyalty points.
-     *
-     * @return LoyaltyProgramAccrualRule[]
+     * @return LoyaltyProgramAccrualRule[]|null
      */
-    public function getAccrualRules(): array
+    public function getAccrualRules(): ?array
     {
-        return $this->accrualRules;
+        if (count($this->accrualRules) == 0) {
+            return null;
+        }
+        return $this->accrualRules['value'];
     }
 
     /**
      * Sets Accrual Rules.
+     * Defines how buyers can earn loyalty points from the base loyalty program.
+     * To check for associated [loyalty promotions](entity:LoyaltyPromotion) that enable
+     * buyers to earn extra points, call [ListLoyaltyPromotions](api-endpoint:Loyalty-
+     * ListLoyaltyPromotions).
      *
-     * Defines how buyers can earn loyalty points.
-     *
-     * @required
      * @maps accrual_rules
      *
-     * @param LoyaltyProgramAccrualRule[] $accrualRules
+     * @param LoyaltyProgramAccrualRule[]|null $accrualRules
      */
-    public function setAccrualRules(array $accrualRules): void
+    public function setAccrualRules(?array $accrualRules): void
     {
-        $this->accrualRules = $accrualRules;
+        $this->accrualRules['value'] = $accrualRules;
+    }
+
+    /**
+     * Unsets Accrual Rules.
+     * Defines how buyers can earn loyalty points from the base loyalty program.
+     * To check for associated [loyalty promotions](entity:LoyaltyPromotion) that enable
+     * buyers to earn extra points, call [ListLoyaltyPromotions](api-endpoint:Loyalty-
+     * ListLoyaltyPromotions).
+     */
+    public function unsetAccrualRules(): void
+    {
+        $this->accrualRules = [];
     }
 
     /**
@@ -323,17 +312,33 @@ class LoyaltyProgram implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        $json['id']                    = $this->id;
-        $json['status']                = $this->status;
-        $json['reward_tiers']          = $this->rewardTiers;
+        if (isset($this->id)) {
+            $json['id']                = $this->id;
+        }
+        if (isset($this->status)) {
+            $json['status']            = $this->status;
+        }
+        if (!empty($this->rewardTiers)) {
+            $json['reward_tiers']      = $this->rewardTiers['value'];
+        }
         if (isset($this->expirationPolicy)) {
             $json['expiration_policy'] = $this->expirationPolicy;
         }
-        $json['terminology']           = $this->terminology;
-        $json['location_ids']          = $this->locationIds;
-        $json['created_at']            = $this->createdAt;
-        $json['updated_at']            = $this->updatedAt;
-        $json['accrual_rules']         = $this->accrualRules;
+        if (isset($this->terminology)) {
+            $json['terminology']       = $this->terminology;
+        }
+        if (!empty($this->locationIds)) {
+            $json['location_ids']      = $this->locationIds['value'];
+        }
+        if (isset($this->createdAt)) {
+            $json['created_at']        = $this->createdAt;
+        }
+        if (isset($this->updatedAt)) {
+            $json['updated_at']        = $this->updatedAt;
+        }
+        if (!empty($this->accrualRules)) {
+            $json['accrual_rules']     = $this->accrualRules['value'];
+        }
         $json = array_filter($json, function ($val) {
             return $val !== null;
         });

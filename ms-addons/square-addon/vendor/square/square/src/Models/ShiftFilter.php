@@ -13,14 +13,14 @@ use stdClass;
 class ShiftFilter implements \JsonSerializable
 {
     /**
-     * @var string[]
+     * @var array
      */
-    private $locationIds;
+    private $locationIds = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $employeeIds;
+    private $employeeIds = [];
 
     /**
      * @var string|null
@@ -43,50 +43,48 @@ class ShiftFilter implements \JsonSerializable
     private $workday;
 
     /**
-     * @var string[]
+     * @var array
      */
-    private $teamMemberIds;
-
-    /**
-     * @param string[] $locationIds
-     * @param string[] $teamMemberIds
-     */
-    public function __construct(array $locationIds, array $teamMemberIds)
-    {
-        $this->locationIds = $locationIds;
-        $this->teamMemberIds = $teamMemberIds;
-    }
+    private $teamMemberIds = [];
 
     /**
      * Returns Location Ids.
-     *
      * Fetch shifts for the specified location.
      *
-     * @return string[]
+     * @return string[]|null
      */
-    public function getLocationIds(): array
+    public function getLocationIds(): ?array
     {
-        return $this->locationIds;
+        if (count($this->locationIds) == 0) {
+            return null;
+        }
+        return $this->locationIds['value'];
     }
 
     /**
      * Sets Location Ids.
-     *
      * Fetch shifts for the specified location.
      *
-     * @required
      * @maps location_ids
      *
-     * @param string[] $locationIds
+     * @param string[]|null $locationIds
      */
-    public function setLocationIds(array $locationIds): void
+    public function setLocationIds(?array $locationIds): void
     {
-        $this->locationIds = $locationIds;
+        $this->locationIds['value'] = $locationIds;
+    }
+
+    /**
+     * Unsets Location Ids.
+     * Fetch shifts for the specified location.
+     */
+    public function unsetLocationIds(): void
+    {
+        $this->locationIds = [];
     }
 
     /**
      * Returns Employee Ids.
-     *
      * Fetch shifts for the specified employees. DEPRECATED at version 2020-08-26. Use `team_member_ids`
      * instead.
      *
@@ -94,12 +92,14 @@ class ShiftFilter implements \JsonSerializable
      */
     public function getEmployeeIds(): ?array
     {
-        return $this->employeeIds;
+        if (count($this->employeeIds) == 0) {
+            return null;
+        }
+        return $this->employeeIds['value'];
     }
 
     /**
      * Sets Employee Ids.
-     *
      * Fetch shifts for the specified employees. DEPRECATED at version 2020-08-26. Use `team_member_ids`
      * instead.
      *
@@ -109,12 +109,21 @@ class ShiftFilter implements \JsonSerializable
      */
     public function setEmployeeIds(?array $employeeIds): void
     {
-        $this->employeeIds = $employeeIds;
+        $this->employeeIds['value'] = $employeeIds;
+    }
+
+    /**
+     * Unsets Employee Ids.
+     * Fetch shifts for the specified employees. DEPRECATED at version 2020-08-26. Use `team_member_ids`
+     * instead.
+     */
+    public function unsetEmployeeIds(): void
+    {
+        $this->employeeIds = [];
     }
 
     /**
      * Returns Status.
-     *
      * Specifies the `status` of `Shift` records to be returned.
      */
     public function getStatus(): ?string
@@ -124,7 +133,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Specifies the `status` of `Shift` records to be returned.
      *
      * @maps status
@@ -136,7 +144,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Returns Start.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -150,7 +157,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Sets Start.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -166,7 +172,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Returns End.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -180,7 +185,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Sets End.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -196,7 +200,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Returns Workday.
-     *
      * A `Shift` search query filter parameter that sets a range of days that
      * a `Shift` must start or end in before passing the filter condition.
      */
@@ -207,7 +210,6 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Sets Workday.
-     *
      * A `Shift` search query filter parameter that sets a range of days that
      * a `Shift` must start or end in before passing the filter condition.
      *
@@ -220,29 +222,38 @@ class ShiftFilter implements \JsonSerializable
 
     /**
      * Returns Team Member Ids.
-     *
      * Fetch shifts for the specified team members. Replaced `employee_ids` at version "2020-08-26".
      *
-     * @return string[]
+     * @return string[]|null
      */
-    public function getTeamMemberIds(): array
+    public function getTeamMemberIds(): ?array
     {
-        return $this->teamMemberIds;
+        if (count($this->teamMemberIds) == 0) {
+            return null;
+        }
+        return $this->teamMemberIds['value'];
     }
 
     /**
      * Sets Team Member Ids.
-     *
      * Fetch shifts for the specified team members. Replaced `employee_ids` at version "2020-08-26".
      *
-     * @required
      * @maps team_member_ids
      *
-     * @param string[] $teamMemberIds
+     * @param string[]|null $teamMemberIds
      */
-    public function setTeamMemberIds(array $teamMemberIds): void
+    public function setTeamMemberIds(?array $teamMemberIds): void
     {
-        $this->teamMemberIds = $teamMemberIds;
+        $this->teamMemberIds['value'] = $teamMemberIds;
+    }
+
+    /**
+     * Unsets Team Member Ids.
+     * Fetch shifts for the specified team members. Replaced `employee_ids` at version "2020-08-26".
+     */
+    public function unsetTeamMemberIds(): void
+    {
+        $this->teamMemberIds = [];
     }
 
     /**
@@ -257,23 +268,27 @@ class ShiftFilter implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        $json['location_ids']     = $this->locationIds;
-        if (isset($this->employeeIds)) {
-            $json['employee_ids'] = $this->employeeIds;
+        if (!empty($this->locationIds)) {
+            $json['location_ids']    = $this->locationIds['value'];
+        }
+        if (!empty($this->employeeIds)) {
+            $json['employee_ids']    = $this->employeeIds['value'];
         }
         if (isset($this->status)) {
-            $json['status']       = $this->status;
+            $json['status']          = $this->status;
         }
         if (isset($this->start)) {
-            $json['start']        = $this->start;
+            $json['start']           = $this->start;
         }
         if (isset($this->end)) {
-            $json['end']          = $this->end;
+            $json['end']             = $this->end;
         }
         if (isset($this->workday)) {
-            $json['workday']      = $this->workday;
+            $json['workday']         = $this->workday;
         }
-        $json['team_member_ids']  = $this->teamMemberIds;
+        if (!empty($this->teamMemberIds)) {
+            $json['team_member_ids'] = $this->teamMemberIds['value'];
+        }
         $json = array_filter($json, function ($val) {
             return $val !== null;
         });

@@ -28,7 +28,6 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -40,7 +39,6 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -54,7 +52,6 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Returns Loyalty Accounts.
-     *
      * The loyalty accounts that met the search criteria,
      * in order of creation date.
      *
@@ -67,7 +64,6 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Sets Loyalty Accounts.
-     *
      * The loyalty accounts that met the search criteria,
      * in order of creation date.
      *
@@ -82,11 +78,10 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * The pagination cursor to use in a subsequent
      * request. If empty, this is the final response.
      * For more information,
-     * see [Pagination](https://developer.squareup.com/docs/basics/api101/pagination).
+     * see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination).
      */
     public function getCursor(): ?string
     {
@@ -95,11 +90,10 @@ class SearchLoyaltyAccountsResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * The pagination cursor to use in a subsequent
      * request. If empty, this is the final response.
      * For more information,
-     * see [Pagination](https://developer.squareup.com/docs/basics/api101/pagination).
+     * see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination).
      *
      * @maps cursor
      */

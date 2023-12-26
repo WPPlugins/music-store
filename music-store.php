@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.6
+Version: 1.1.7
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.6';
+		public static $version = '1.1.7';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -1916,6 +1916,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							<video controls preload="none" width="100%">
 								<source src="https://www.dropbox.com/s/07qc58ma88fr9rx/ipn.mp4?raw=1" type="video/mp4">
 							</video>
+							<p><a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#id089EG030E5Z" target="_blank"><?php esc_html_e( 'PayPal Documentation', MS_TEXT_DOMAIN ); ?></a></p>
 						</div>
 						<p class="ms_more_info" style="display:block;">The Music Store uses PayPal only as payment gateway, but depending of your PayPal account, it is possible to charge the purchase directly from the Credit Cards of customers. It is possible to use Stripe as payment gateway installing the <a href="https://wordpress.org/plugins/music-store-stripe-add-on/" target="_blank">"Music Store Stripe add-on" plugin</a></p>
 						<div class="postbox">

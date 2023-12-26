@@ -22,9 +22,9 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
     private $evidenceType;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $contentType;
+    private $contentType = [];
 
     /**
      * @param string $idempotencyKey
@@ -36,7 +36,6 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * The Unique ID. For more information, see [Idempotency](https://developer.squareup.com/docs/working-
      * with-apis/idempotency).
      */
@@ -47,7 +46,6 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * The Unique ID. For more information, see [Idempotency](https://developer.squareup.com/docs/working-
      * with-apis/idempotency).
      *
@@ -61,7 +59,6 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Evidence Type.
-     *
      * The type of the dispute evidence.
      */
     public function getEvidenceType(): ?string
@@ -71,7 +68,6 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Sets Evidence Type.
-     *
      * The type of the dispute evidence.
      *
      * @maps evidence_type
@@ -83,18 +79,19 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
 
     /**
      * Returns Content Type.
-     *
      * The MIME type of the uploaded file.
      * The type can be image/heic, image/heif, image/jpeg, application/pdf, image/png, or image/tiff.
      */
     public function getContentType(): ?string
     {
-        return $this->contentType;
+        if (count($this->contentType) == 0) {
+            return null;
+        }
+        return $this->contentType['value'];
     }
 
     /**
      * Sets Content Type.
-     *
      * The MIME type of the uploaded file.
      * The type can be image/heic, image/heif, image/jpeg, application/pdf, image/png, or image/tiff.
      *
@@ -102,7 +99,17 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
      */
     public function setContentType(?string $contentType): void
     {
-        $this->contentType = $contentType;
+        $this->contentType['value'] = $contentType;
+    }
+
+    /**
+     * Unsets Content Type.
+     * The MIME type of the uploaded file.
+     * The type can be image/heic, image/heif, image/jpeg, application/pdf, image/png, or image/tiff.
+     */
+    public function unsetContentType(): void
+    {
+        $this->contentType = [];
     }
 
     /**
@@ -121,8 +128,8 @@ class DeprecatedCreateDisputeEvidenceFileRequest implements \JsonSerializable
         if (isset($this->evidenceType)) {
             $json['evidence_type'] = $this->evidenceType;
         }
-        if (isset($this->contentType)) {
-            $json['content_type']  = $this->contentType;
+        if (!empty($this->contentType)) {
+            $json['content_type']  = $this->contentType['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

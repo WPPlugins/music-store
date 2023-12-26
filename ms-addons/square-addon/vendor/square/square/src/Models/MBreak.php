@@ -22,9 +22,9 @@ class MBreak implements \JsonSerializable
     private $startAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endAt;
+    private $endAt = [];
 
     /**
      * @var string
@@ -69,7 +69,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The UUID for this object.
      */
     public function getId(): ?string
@@ -79,7 +78,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The UUID for this object.
      *
      * @maps id
@@ -91,7 +89,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns Start At.
-     *
      * RFC 3339; follows the same timezone information as `Shift`. Precision up to
      * the minute is respected; seconds are truncated.
      */
@@ -102,7 +99,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Start At.
-     *
      * RFC 3339; follows the same timezone information as `Shift`. Precision up to
      * the minute is respected; seconds are truncated.
      *
@@ -116,18 +112,19 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns End At.
-     *
      * RFC 3339; follows the same timezone information as `Shift`. Precision up to
      * the minute is respected; seconds are truncated.
      */
     public function getEndAt(): ?string
     {
-        return $this->endAt;
+        if (count($this->endAt) == 0) {
+            return null;
+        }
+        return $this->endAt['value'];
     }
 
     /**
      * Sets End At.
-     *
      * RFC 3339; follows the same timezone information as `Shift`. Precision up to
      * the minute is respected; seconds are truncated.
      *
@@ -135,12 +132,21 @@ class MBreak implements \JsonSerializable
      */
     public function setEndAt(?string $endAt): void
     {
-        $this->endAt = $endAt;
+        $this->endAt['value'] = $endAt;
+    }
+
+    /**
+     * Unsets End At.
+     * RFC 3339; follows the same timezone information as `Shift`. Precision up to
+     * the minute is respected; seconds are truncated.
+     */
+    public function unsetEndAt(): void
+    {
+        $this->endAt = [];
     }
 
     /**
      * Returns Break Type Id.
-     *
      * The `BreakType` that this `Break` was templated on.
      */
     public function getBreakTypeId(): string
@@ -150,7 +156,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Break Type Id.
-     *
      * The `BreakType` that this `Break` was templated on.
      *
      * @required
@@ -163,7 +168,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * A human-readable name.
      */
     public function getName(): string
@@ -173,7 +177,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Name.
-     *
      * A human-readable name.
      *
      * @required
@@ -186,7 +189,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns Expected Duration.
-     *
      * Format: RFC-3339 P[n]Y[n]M[n]DT[n]H[n]M[n]S. The expected length of
      * the break.
      */
@@ -197,7 +199,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Expected Duration.
-     *
      * Format: RFC-3339 P[n]Y[n]M[n]DT[n]H[n]M[n]S. The expected length of
      * the break.
      *
@@ -211,7 +212,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Returns Is Paid.
-     *
      * Whether this break counts towards time worked for compensation
      * purposes.
      */
@@ -222,7 +222,6 @@ class MBreak implements \JsonSerializable
 
     /**
      * Sets Is Paid.
-     *
      * Whether this break counts towards time worked for compensation
      * purposes.
      *
@@ -250,8 +249,8 @@ class MBreak implements \JsonSerializable
             $json['id']            = $this->id;
         }
         $json['start_at']          = $this->startAt;
-        if (isset($this->endAt)) {
-            $json['end_at']        = $this->endAt;
+        if (!empty($this->endAt)) {
+            $json['end_at']        = $this->endAt['value'];
         }
         $json['break_type_id']     = $this->breakTypeId;
         $json['name']              = $this->name;

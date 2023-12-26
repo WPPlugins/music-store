@@ -13,14 +13,14 @@ use stdClass;
 class OrderLineItem implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var string
@@ -33,24 +33,24 @@ class OrderLineItem implements \JsonSerializable
     private $quantityUnit;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $note;
+    private $note = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $catalogObjectId;
+    private $catalogObjectId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $variationName;
+    private $variationName = [];
 
     /**
      * @var string|null
@@ -58,24 +58,29 @@ class OrderLineItem implements \JsonSerializable
     private $itemType;
 
     /**
-     * @var array<string,string>|null
+     * @var array
      */
-    private $metadata;
+    private $metadata = [];
 
     /**
-     * @var OrderLineItemModifier[]|null
+     * @var array
      */
-    private $modifiers;
+    private $modifiers = [];
 
     /**
-     * @var OrderLineItemAppliedTax[]|null
+     * @var array
      */
-    private $appliedTaxes;
+    private $appliedTaxes = [];
 
     /**
-     * @var OrderLineItemAppliedDiscount[]|null
+     * @var array
      */
-    private $appliedDiscounts;
+    private $appliedDiscounts = [];
+
+    /**
+     * @var array
+     */
+    private $appliedServiceCharges = [];
 
     /**
      * @var Money|null
@@ -113,6 +118,11 @@ class OrderLineItem implements \JsonSerializable
     private $pricingBlocklists;
 
     /**
+     * @var Money|null
+     */
+    private $totalServiceChargeMoney;
+
+    /**
      * @param string $quantity
      */
     public function __construct(string $quantity)
@@ -122,51 +132,70 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
      * A unique ID that identifies the line item only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the line item only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the line item only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Name.
-     *
      * The name of the line item.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The name of the line item.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the line item.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Quantity.
-     *
      * The quantity purchased, formatted as a decimal number.
      * For example, `"3"`.
      *
@@ -183,7 +212,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Quantity.
-     *
      * The quantity purchased, formatted as a decimal number.
      * For example, `"3"`.
      *
@@ -203,7 +231,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Quantity Unit.
-     *
      * Contains the measurement unit for a quantity and a precision that
      * specifies the number of digits after the decimal point for decimal quantities.
      */
@@ -214,7 +241,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Quantity Unit.
-     *
      * Contains the measurement unit for a quantity and a precision that
      * specifies the number of digits after the decimal point for decimal quantities.
      *
@@ -227,95 +253,134 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Note.
-     *
      * The note of the line item.
      */
     public function getNote(): ?string
     {
-        return $this->note;
+        if (count($this->note) == 0) {
+            return null;
+        }
+        return $this->note['value'];
     }
 
     /**
      * Sets Note.
-     *
      * The note of the line item.
      *
      * @maps note
      */
     public function setNote(?string $note): void
     {
-        $this->note = $note;
+        $this->note['value'] = $note;
+    }
+
+    /**
+     * Unsets Note.
+     * The note of the line item.
+     */
+    public function unsetNote(): void
+    {
+        $this->note = [];
     }
 
     /**
      * Returns Catalog Object Id.
-     *
-     * The [CatalogItemVariation]($m/CatalogItemVariation) ID applied to this line item.
+     * The [CatalogItemVariation](entity:CatalogItemVariation) ID applied to this line item.
      */
     public function getCatalogObjectId(): ?string
     {
-        return $this->catalogObjectId;
+        if (count($this->catalogObjectId) == 0) {
+            return null;
+        }
+        return $this->catalogObjectId['value'];
     }
 
     /**
      * Sets Catalog Object Id.
-     *
-     * The [CatalogItemVariation]($m/CatalogItemVariation) ID applied to this line item.
+     * The [CatalogItemVariation](entity:CatalogItemVariation) ID applied to this line item.
      *
      * @maps catalog_object_id
      */
     public function setCatalogObjectId(?string $catalogObjectId): void
     {
-        $this->catalogObjectId = $catalogObjectId;
+        $this->catalogObjectId['value'] = $catalogObjectId;
+    }
+
+    /**
+     * Unsets Catalog Object Id.
+     * The [CatalogItemVariation](entity:CatalogItemVariation) ID applied to this line item.
+     */
+    public function unsetCatalogObjectId(): void
+    {
+        $this->catalogObjectId = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The version of the catalog object that this line item references.
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The version of the catalog object that this line item references.
      *
      * @maps catalog_version
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The version of the catalog object that this line item references.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
     }
 
     /**
      * Returns Variation Name.
-     *
      * The name of the variation applied to this line item.
      */
     public function getVariationName(): ?string
     {
-        return $this->variationName;
+        if (count($this->variationName) == 0) {
+            return null;
+        }
+        return $this->variationName['value'];
     }
 
     /**
      * Sets Variation Name.
-     *
      * The name of the variation applied to this line item.
      *
      * @maps variation_name
      */
     public function setVariationName(?string $variationName): void
     {
-        $this->variationName = $variationName;
+        $this->variationName['value'] = $variationName;
+    }
+
+    /**
+     * Unsets Variation Name.
+     * The name of the variation applied to this line item.
+     */
+    public function unsetVariationName(): void
+    {
+        $this->variationName = [];
     }
 
     /**
      * Returns Item Type.
-     *
      * Represents the line item type.
      */
     public function getItemType(): ?string
@@ -325,7 +390,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Item Type.
-     *
      * Represents the line item type.
      *
      * @maps item_type
@@ -337,7 +401,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Metadata.
-     *
      * Application-defined data attached to this line item. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -361,12 +424,14 @@ class OrderLineItem implements \JsonSerializable
      */
     public function getMetadata(): ?array
     {
-        return $this->metadata;
+        if (count($this->metadata) == 0) {
+            return null;
+        }
+        return $this->metadata['value'];
     }
 
     /**
      * Sets Metadata.
-     *
      * Application-defined data attached to this line item. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -392,25 +457,52 @@ class OrderLineItem implements \JsonSerializable
      */
     public function setMetadata(?array $metadata): void
     {
-        $this->metadata = $metadata;
+        $this->metadata['value'] = $metadata;
+    }
+
+    /**
+     * Unsets Metadata.
+     * Application-defined data attached to this line item. Metadata fields are intended
+     * to store descriptive references or associations with an entity in another system or store brief
+     * information about the object. Square does not process this field; it only stores and returns it
+     * in relevant API calls. Do not use metadata to store any sensitive information (such as personally
+     * identifiable information or card details).
+     *
+     * Keys written by applications must be 60 characters or less and must be in the character set
+     * `[a-zA-Z0-9_-]`. Entries can also include metadata generated by Square. These keys are prefixed
+     * with a namespace, separated from the key with a ':' character.
+     *
+     * Values have a maximum length of 255 characters.
+     *
+     * An application can have up to 10 entries per metadata field.
+     *
+     * Entries written by applications are private and can only be read or modified by the same
+     * application.
+     *
+     * For more information, see [Metadata](https://developer.squareup.com/docs/build-basics/metadata).
+     */
+    public function unsetMetadata(): void
+    {
+        $this->metadata = [];
     }
 
     /**
      * Returns Modifiers.
-     *
-     * The [CatalogModifier]($m/CatalogModifier)s applied to this line item.
+     * The [CatalogModifier](entity:CatalogModifier)s applied to this line item.
      *
      * @return OrderLineItemModifier[]|null
      */
     public function getModifiers(): ?array
     {
-        return $this->modifiers;
+        if (count($this->modifiers) == 0) {
+            return null;
+        }
+        return $this->modifiers['value'];
     }
 
     /**
      * Sets Modifiers.
-     *
-     * The [CatalogModifier]($m/CatalogModifier)s applied to this line item.
+     * The [CatalogModifier](entity:CatalogModifier)s applied to this line item.
      *
      * @maps modifiers
      *
@@ -418,12 +510,20 @@ class OrderLineItem implements \JsonSerializable
      */
     public function setModifiers(?array $modifiers): void
     {
-        $this->modifiers = $modifiers;
+        $this->modifiers['value'] = $modifiers;
+    }
+
+    /**
+     * Unsets Modifiers.
+     * The [CatalogModifier](entity:CatalogModifier)s applied to this line item.
+     */
+    public function unsetModifiers(): void
+    {
+        $this->modifiers = [];
     }
 
     /**
      * Returns Applied Taxes.
-     *
      * The list of references to taxes applied to this line item. Each
      * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a
      * top-level `OrderLineItemTax` applied to the line item. On reads, the
@@ -440,12 +540,14 @@ class OrderLineItem implements \JsonSerializable
      */
     public function getAppliedTaxes(): ?array
     {
-        return $this->appliedTaxes;
+        if (count($this->appliedTaxes) == 0) {
+            return null;
+        }
+        return $this->appliedTaxes['value'];
     }
 
     /**
      * Sets Applied Taxes.
-     *
      * The list of references to taxes applied to this line item. Each
      * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a
      * top-level `OrderLineItemTax` applied to the line item. On reads, the
@@ -464,12 +566,30 @@ class OrderLineItem implements \JsonSerializable
      */
     public function setAppliedTaxes(?array $appliedTaxes): void
     {
-        $this->appliedTaxes = $appliedTaxes;
+        $this->appliedTaxes['value'] = $appliedTaxes;
+    }
+
+    /**
+     * Unsets Applied Taxes.
+     * The list of references to taxes applied to this line item. Each
+     * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a
+     * top-level `OrderLineItemTax` applied to the line item. On reads, the
+     * amount applied is populated.
+     *
+     * An `OrderLineItemAppliedTax` is automatically created on every line
+     * item for all `ORDER` scoped taxes added to the order. `OrderLineItemAppliedTax`
+     * records for `LINE_ITEM` scoped taxes must be added in requests for the tax
+     * to apply to any line items.
+     *
+     * To change the amount of a tax, modify the referenced top-level tax.
+     */
+    public function unsetAppliedTaxes(): void
+    {
+        $this->appliedTaxes = [];
     }
 
     /**
      * Returns Applied Discounts.
-     *
      * The list of references to discounts applied to this line item. Each
      * `OrderLineItemAppliedDiscount` has a `discount_uid` that references the `uid` of a top-level
      * `OrderLineItemDiscounts` applied to the line item. On reads, the amount
@@ -486,12 +606,14 @@ class OrderLineItem implements \JsonSerializable
      */
     public function getAppliedDiscounts(): ?array
     {
-        return $this->appliedDiscounts;
+        if (count($this->appliedDiscounts) == 0) {
+            return null;
+        }
+        return $this->appliedDiscounts['value'];
     }
 
     /**
      * Sets Applied Discounts.
-     *
      * The list of references to discounts applied to this line item. Each
      * `OrderLineItemAppliedDiscount` has a `discount_uid` that references the `uid` of a top-level
      * `OrderLineItemDiscounts` applied to the line item. On reads, the amount
@@ -510,12 +632,81 @@ class OrderLineItem implements \JsonSerializable
      */
     public function setAppliedDiscounts(?array $appliedDiscounts): void
     {
-        $this->appliedDiscounts = $appliedDiscounts;
+        $this->appliedDiscounts['value'] = $appliedDiscounts;
+    }
+
+    /**
+     * Unsets Applied Discounts.
+     * The list of references to discounts applied to this line item. Each
+     * `OrderLineItemAppliedDiscount` has a `discount_uid` that references the `uid` of a top-level
+     * `OrderLineItemDiscounts` applied to the line item. On reads, the amount
+     * applied is populated.
+     *
+     * An `OrderLineItemAppliedDiscount` is automatically created on every line item for all
+     * `ORDER` scoped discounts that are added to the order. `OrderLineItemAppliedDiscount` records
+     * for `LINE_ITEM` scoped discounts must be added in requests for the discount to apply to any
+     * line items.
+     *
+     * To change the amount of a discount, modify the referenced top-level discount.
+     */
+    public function unsetAppliedDiscounts(): void
+    {
+        $this->appliedDiscounts = [];
+    }
+
+    /**
+     * Returns Applied Service Charges.
+     * The list of references to service charges applied to this line item. Each
+     * `OrderLineItemAppliedServiceCharge` has a `service_charge_id` that references the `uid` of a
+     * top-level `OrderServiceCharge` applied to the line item. On reads, the amount applied is
+     * populated.
+     *
+     * To change the amount of a service charge, modify the referenced top-level service charge.
+     *
+     * @return OrderLineItemAppliedServiceCharge[]|null
+     */
+    public function getAppliedServiceCharges(): ?array
+    {
+        if (count($this->appliedServiceCharges) == 0) {
+            return null;
+        }
+        return $this->appliedServiceCharges['value'];
+    }
+
+    /**
+     * Sets Applied Service Charges.
+     * The list of references to service charges applied to this line item. Each
+     * `OrderLineItemAppliedServiceCharge` has a `service_charge_id` that references the `uid` of a
+     * top-level `OrderServiceCharge` applied to the line item. On reads, the amount applied is
+     * populated.
+     *
+     * To change the amount of a service charge, modify the referenced top-level service charge.
+     *
+     * @maps applied_service_charges
+     *
+     * @param OrderLineItemAppliedServiceCharge[]|null $appliedServiceCharges
+     */
+    public function setAppliedServiceCharges(?array $appliedServiceCharges): void
+    {
+        $this->appliedServiceCharges['value'] = $appliedServiceCharges;
+    }
+
+    /**
+     * Unsets Applied Service Charges.
+     * The list of references to service charges applied to this line item. Each
+     * `OrderLineItemAppliedServiceCharge` has a `service_charge_id` that references the `uid` of a
+     * top-level `OrderServiceCharge` applied to the line item. On reads, the amount applied is
+     * populated.
+     *
+     * To change the amount of a service charge, modify the referenced top-level service charge.
+     */
+    public function unsetAppliedServiceCharges(): void
+    {
+        $this->appliedServiceCharges = [];
     }
 
     /**
      * Returns Base Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -531,7 +722,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Base Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -549,7 +739,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Variation Total Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -565,7 +754,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Variation Total Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -583,7 +771,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Gross Sales Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -599,7 +786,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Gross Sales Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -617,7 +803,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -633,7 +818,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -651,7 +835,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Total Discount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -667,7 +850,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Total Discount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -685,7 +867,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -701,7 +882,6 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -719,9 +899,8 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Returns Pricing Blocklists.
-     *
-     * Describes pricing adjustments that are blocked from manual and
-     * automatic application to a line item. For more information, see
+     * Describes pricing adjustments that are blocked from automatic
+     * application to a line item. For more information, see
      * [Apply Taxes and Discounts](https://developer.squareup.com/docs/orders-api/apply-taxes-and-
      * discounts).
      */
@@ -732,9 +911,8 @@ class OrderLineItem implements \JsonSerializable
 
     /**
      * Sets Pricing Blocklists.
-     *
-     * Describes pricing adjustments that are blocked from manual and
-     * automatic application to a line item. For more information, see
+     * Describes pricing adjustments that are blocked from automatic
+     * application to a line item. For more information, see
      * [Apply Taxes and Discounts](https://developer.squareup.com/docs/orders-api/apply-taxes-and-
      * discounts).
      *
@@ -743,6 +921,38 @@ class OrderLineItem implements \JsonSerializable
     public function setPricingBlocklists(?OrderLineItemPricingBlocklists $pricingBlocklists): void
     {
         $this->pricingBlocklists = $pricingBlocklists;
+    }
+
+    /**
+     * Returns Total Service Charge Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     */
+    public function getTotalServiceChargeMoney(): ?Money
+    {
+        return $this->totalServiceChargeMoney;
+    }
+
+    /**
+     * Sets Total Service Charge Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     *
+     * @maps total_service_charge_money
+     */
+    public function setTotalServiceChargeMoney(?Money $totalServiceChargeMoney): void
+    {
+        $this->totalServiceChargeMoney = $totalServiceChargeMoney;
     }
 
     /**
@@ -757,42 +967,45 @@ class OrderLineItem implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']                         = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']                         = $this->uid['value'];
         }
-        if (isset($this->name)) {
-            $json['name']                        = $this->name;
+        if (!empty($this->name)) {
+            $json['name']                        = $this->name['value'];
         }
         $json['quantity']                        = $this->quantity;
         if (isset($this->quantityUnit)) {
             $json['quantity_unit']               = $this->quantityUnit;
         }
-        if (isset($this->note)) {
-            $json['note']                        = $this->note;
+        if (!empty($this->note)) {
+            $json['note']                        = $this->note['value'];
         }
-        if (isset($this->catalogObjectId)) {
-            $json['catalog_object_id']           = $this->catalogObjectId;
+        if (!empty($this->catalogObjectId)) {
+            $json['catalog_object_id']           = $this->catalogObjectId['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version']             = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version']             = $this->catalogVersion['value'];
         }
-        if (isset($this->variationName)) {
-            $json['variation_name']              = $this->variationName;
+        if (!empty($this->variationName)) {
+            $json['variation_name']              = $this->variationName['value'];
         }
         if (isset($this->itemType)) {
             $json['item_type']                   = $this->itemType;
         }
-        if (isset($this->metadata)) {
-            $json['metadata']                    = $this->metadata;
+        if (!empty($this->metadata)) {
+            $json['metadata']                    = $this->metadata['value'];
         }
-        if (isset($this->modifiers)) {
-            $json['modifiers']                   = $this->modifiers;
+        if (!empty($this->modifiers)) {
+            $json['modifiers']                   = $this->modifiers['value'];
         }
-        if (isset($this->appliedTaxes)) {
-            $json['applied_taxes']               = $this->appliedTaxes;
+        if (!empty($this->appliedTaxes)) {
+            $json['applied_taxes']               = $this->appliedTaxes['value'];
         }
-        if (isset($this->appliedDiscounts)) {
-            $json['applied_discounts']           = $this->appliedDiscounts;
+        if (!empty($this->appliedDiscounts)) {
+            $json['applied_discounts']           = $this->appliedDiscounts['value'];
+        }
+        if (!empty($this->appliedServiceCharges)) {
+            $json['applied_service_charges']     = $this->appliedServiceCharges['value'];
         }
         if (isset($this->basePriceMoney)) {
             $json['base_price_money']            = $this->basePriceMoney;
@@ -814,6 +1027,9 @@ class OrderLineItem implements \JsonSerializable
         }
         if (isset($this->pricingBlocklists)) {
             $json['pricing_blocklists']          = $this->pricingBlocklists;
+        }
+        if (isset($this->totalServiceChargeMoney)) {
+            $json['total_service_charge_money']  = $this->totalServiceChargeMoney;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

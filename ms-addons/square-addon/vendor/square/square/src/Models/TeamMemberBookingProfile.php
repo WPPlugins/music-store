@@ -28,9 +28,9 @@ class TeamMemberBookingProfile implements \JsonSerializable
     private $displayName;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $isBookable;
+    private $isBookable = [];
 
     /**
      * @var string|null
@@ -39,8 +39,7 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Returns Team Member Id.
-     *
-     * The ID of the [TeamMember]($m/TeamMember) object for the team member associated with the booking
+     * The ID of the [TeamMember](entity:TeamMember) object for the team member associated with the booking
      * profile.
      */
     public function getTeamMemberId(): ?string
@@ -50,8 +49,7 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Sets Team Member Id.
-     *
-     * The ID of the [TeamMember]($m/TeamMember) object for the team member associated with the booking
+     * The ID of the [TeamMember](entity:TeamMember) object for the team member associated with the booking
      * profile.
      *
      * @maps team_member_id
@@ -63,7 +61,6 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Returns Description.
-     *
      * The description of the team member.
      */
     public function getDescription(): ?string
@@ -73,7 +70,6 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Sets Description.
-     *
      * The description of the team member.
      *
      * @maps description
@@ -85,7 +81,6 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Returns Display Name.
-     *
      * The display name of the team member.
      */
     public function getDisplayName(): ?string
@@ -95,7 +90,6 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Sets Display Name.
-     *
      * The display name of the team member.
      *
      * @maps display_name
@@ -107,31 +101,41 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Returns Is Bookable.
-     *
      * Indicates whether the team member can be booked through the Bookings API or the seller's online
-     * booking channel or site (`true) or not (`false`).
+     * booking channel or site (`true`) or not (`false`).
      */
     public function getIsBookable(): ?bool
     {
-        return $this->isBookable;
+        if (count($this->isBookable) == 0) {
+            return null;
+        }
+        return $this->isBookable['value'];
     }
 
     /**
      * Sets Is Bookable.
-     *
      * Indicates whether the team member can be booked through the Bookings API or the seller's online
-     * booking channel or site (`true) or not (`false`).
+     * booking channel or site (`true`) or not (`false`).
      *
      * @maps is_bookable
      */
     public function setIsBookable(?bool $isBookable): void
     {
-        $this->isBookable = $isBookable;
+        $this->isBookable['value'] = $isBookable;
+    }
+
+    /**
+     * Unsets Is Bookable.
+     * Indicates whether the team member can be booked through the Bookings API or the seller's online
+     * booking channel or site (`true`) or not (`false`).
+     */
+    public function unsetIsBookable(): void
+    {
+        $this->isBookable = [];
     }
 
     /**
      * Returns Profile Image Url.
-     *
      * The URL of the team member's image for the bookings profile.
      */
     public function getProfileImageUrl(): ?string
@@ -141,7 +145,6 @@ class TeamMemberBookingProfile implements \JsonSerializable
 
     /**
      * Sets Profile Image Url.
-     *
      * The URL of the team member's image for the bookings profile.
      *
      * @maps profile_image_url
@@ -172,8 +175,8 @@ class TeamMemberBookingProfile implements \JsonSerializable
         if (isset($this->displayName)) {
             $json['display_name']      = $this->displayName;
         }
-        if (isset($this->isBookable)) {
-            $json['is_bookable']       = $this->isBookable;
+        if (!empty($this->isBookable)) {
+            $json['is_bookable']       = $this->isBookable['value'];
         }
         if (isset($this->profileImageUrl)) {
             $json['profile_image_url'] = $this->profileImageUrl;

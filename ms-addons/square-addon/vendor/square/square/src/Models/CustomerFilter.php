@@ -7,8 +7,8 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents a set of `CustomerQuery` filters used to limit the set of
- * customers returned by the [SearchCustomers]($e/Customers/SearchCustomers) endpoint.
+ * Represents the filtering criteria in a [search query]($m/CustomerQuery) that defines how to filter
+ * customer profiles returned in [SearchCustomers]($e/Customers/SearchCustomers) results.
  */
 class CustomerFilter implements \JsonSerializable
 {
@@ -48,8 +48,17 @@ class CustomerFilter implements \JsonSerializable
     private $groupIds;
 
     /**
+     * @var CustomerCustomAttributeFilters|null
+     */
+    private $customAttribute;
+
+    /**
+     * @var FilterValue|null
+     */
+    private $segmentIds;
+
+    /**
      * Returns Creation Source.
-     *
      * The creation source filter.
      *
      * If one or more creation sources are set, customer profiles are included in,
@@ -62,7 +71,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Creation Source.
-     *
      * The creation source filter.
      *
      * If one or more creation sources are set, customer profiles are included in,
@@ -77,7 +85,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -91,7 +98,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -107,7 +113,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -121,7 +126,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -137,7 +141,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Email Address.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -149,7 +152,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Email Address.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -163,7 +165,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Phone Number.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -175,7 +176,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Phone Number.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -189,7 +189,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Reference Id.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -201,7 +200,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Reference Id.
-     *
      * A filter to select customers based on exact or fuzzy matching of
      * customer attributes against a specified query. Depending on the customer attributes,
      * the filter can be case-sensitive. This filter can be exact or fuzzy, but it cannot be both.
@@ -215,7 +213,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Returns Group Ids.
-     *
      * A filter to select resources based on an exact field value. For any given
      * value, the value can only be in one property. Depending on the field, either
      * all properties can be set or only a subset will be available.
@@ -229,7 +226,6 @@ class CustomerFilter implements \JsonSerializable
 
     /**
      * Sets Group Ids.
-     *
      * A filter to select resources based on an exact field value. For any given
      * value, the value can only be in one property. Depending on the field, either
      * all properties can be set or only a subset will be available.
@@ -241,6 +237,64 @@ class CustomerFilter implements \JsonSerializable
     public function setGroupIds(?FilterValue $groupIds): void
     {
         $this->groupIds = $groupIds;
+    }
+
+    /**
+     * Returns Custom Attribute.
+     * The custom attribute filters in a set of [customer filters]($m/CustomerFilter) used in a search
+     * query. Use this filter
+     * to search based on [custom attributes]($m/CustomAttribute) that are assigned to customer profiles.
+     * For more information, see
+     * [Search by custom attribute](https://developer.squareup.com/docs/customers-api/use-the-api/search-
+     * customers#search-by-custom-attribute).
+     */
+    public function getCustomAttribute(): ?CustomerCustomAttributeFilters
+    {
+        return $this->customAttribute;
+    }
+
+    /**
+     * Sets Custom Attribute.
+     * The custom attribute filters in a set of [customer filters]($m/CustomerFilter) used in a search
+     * query. Use this filter
+     * to search based on [custom attributes]($m/CustomAttribute) that are assigned to customer profiles.
+     * For more information, see
+     * [Search by custom attribute](https://developer.squareup.com/docs/customers-api/use-the-api/search-
+     * customers#search-by-custom-attribute).
+     *
+     * @maps custom_attribute
+     */
+    public function setCustomAttribute(?CustomerCustomAttributeFilters $customAttribute): void
+    {
+        $this->customAttribute = $customAttribute;
+    }
+
+    /**
+     * Returns Segment Ids.
+     * A filter to select resources based on an exact field value. For any given
+     * value, the value can only be in one property. Depending on the field, either
+     * all properties can be set or only a subset will be available.
+     *
+     * Refer to the documentation of the field.
+     */
+    public function getSegmentIds(): ?FilterValue
+    {
+        return $this->segmentIds;
+    }
+
+    /**
+     * Sets Segment Ids.
+     * A filter to select resources based on an exact field value. For any given
+     * value, the value can only be in one property. Depending on the field, either
+     * all properties can be set or only a subset will be available.
+     *
+     * Refer to the documentation of the field.
+     *
+     * @maps segment_ids
+     */
+    public function setSegmentIds(?FilterValue $segmentIds): void
+    {
+        $this->segmentIds = $segmentIds;
     }
 
     /**
@@ -256,25 +310,31 @@ class CustomerFilter implements \JsonSerializable
     {
         $json = [];
         if (isset($this->creationSource)) {
-            $json['creation_source'] = $this->creationSource;
+            $json['creation_source']  = $this->creationSource;
         }
         if (isset($this->createdAt)) {
-            $json['created_at']      = $this->createdAt;
+            $json['created_at']       = $this->createdAt;
         }
         if (isset($this->updatedAt)) {
-            $json['updated_at']      = $this->updatedAt;
+            $json['updated_at']       = $this->updatedAt;
         }
         if (isset($this->emailAddress)) {
-            $json['email_address']   = $this->emailAddress;
+            $json['email_address']    = $this->emailAddress;
         }
         if (isset($this->phoneNumber)) {
-            $json['phone_number']    = $this->phoneNumber;
+            $json['phone_number']     = $this->phoneNumber;
         }
         if (isset($this->referenceId)) {
-            $json['reference_id']    = $this->referenceId;
+            $json['reference_id']     = $this->referenceId;
         }
         if (isset($this->groupIds)) {
-            $json['group_ids']       = $this->groupIds;
+            $json['group_ids']        = $this->groupIds;
+        }
+        if (isset($this->customAttribute)) {
+            $json['custom_attribute'] = $this->customAttribute;
+        }
+        if (isset($this->segmentIds)) {
+            $json['segment_ids']      = $this->segmentIds;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

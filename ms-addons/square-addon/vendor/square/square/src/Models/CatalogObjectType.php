@@ -6,7 +6,7 @@ namespace Square\Models;
 
 /**
  * Possible types of CatalogObjects returned from the catalog, each
- * containing type-specific properties in the `*_data` field corresponding to the specfied object type.
+ * containing type-specific properties in the `*_data` field corresponding to the specified object type.
  */
 class CatalogObjectType
 {
@@ -74,15 +74,15 @@ class CatalogObjectType
     public const PRICING_RULE = 'PRICING_RULE';
 
     /**
-     * The `CatalogObject` instance is of the [CatalogProductSet]($m/CatalogProductSet) type and
-     * represents a product set.
+     * The `CatalogObject` instance is of the [CatalogProductSet]($m/CatalogProductSet) type and represents
+     * a product set.
      * The product-set-specific data will be stored in the `product_set_data` field.
      */
     public const PRODUCT_SET = 'PRODUCT_SET';
 
     /**
-     * The `CatalogObject` instance is of the [CatalogTimePeriod]($m/CatalogTimePeriod) type and
-     * represents a time period.
+     * The `CatalogObject` instance is of the [CatalogTimePeriod]($m/CatalogTimePeriod) type and represents
+     * a time period.
      * The time-period-specific data must be set on the `time_period_data` field.
      */
     public const TIME_PERIOD = 'TIME_PERIOD';
@@ -100,11 +100,11 @@ class CatalogObjectType
      * and represents a subscription plan.
      * The subscription-plan-specific data must be stored on the `subscription_plan_data` field.
      */
-    public const SUBSCRIPTION_PLAN = 'SUBSCRIPTION_PLAN';
+    public const SUBSCRIPTION_PLAN_VARIATION = 'SUBSCRIPTION_PLAN_VARIATION';
 
     /**
-     * The `CatalogObject` instance is of the [CatalogItemOption]($m/CatalogItemOption) type and
-     * represents a list of options (such as a color or size of a T-shirt)
+     * The `CatalogObject` instance is of the [CatalogItemOption]($m/CatalogItemOption) type and represents
+     * a list of options (such as a color or size of a T-shirt)
      * that can be assigned to item variations. The item-option-specific data must be on the
      * `item_option_data` field.
      */
@@ -128,12 +128,18 @@ class CatalogObjectType
     public const CUSTOM_ATTRIBUTE_DEFINITION = 'CUSTOM_ATTRIBUTE_DEFINITION';
 
     /**
-     * The `CatalogObject` instance is of the
-     * [CatalogQuickAmountsSettings]($m/CatalogQuickAmountsSettings) type and represents settings to
-     * configure preset charges for quick payments at each location.
+     * The `CatalogObject` instance is of the [CatalogQuickAmountsSettings]($m/CatalogQuickAmountsSettings)
+     * type and represents settings to configure preset charges for quick payments at each location.
      * For example, a location may have a list of both AUTO and MANUAL quick amounts that are set to
      * DISABLED.
      * The quick-amounts-settings-specific data must be set on the `quick_amounts_settings_data` field.
      */
     public const QUICK_AMOUNTS_SETTINGS = 'QUICK_AMOUNTS_SETTINGS';
+
+    /**
+     * The `CatalogObject` instance is of the [CatalogSubscriptionPlan]($m/CatalogSubscriptionPlan) type
+     * and represents a subscription plan.
+     * The subscription plan specific data must be stored on the `subscription_plan_data` field.
+     */
+    public const SUBSCRIPTION_PLAN = 'SUBSCRIPTION_PLAN';
 }

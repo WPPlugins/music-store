@@ -16,11 +16,6 @@ class CashDrawerShiftEvent implements \JsonSerializable
     /**
      * @var string|null
      */
-    private $employeeId;
-
-    /**
-     * @var string|null
-     */
     private $eventType;
 
     /**
@@ -34,13 +29,17 @@ class CashDrawerShiftEvent implements \JsonSerializable
     private $createdAt;
 
     /**
+     * @var array
+     */
+    private $description = [];
+
+    /**
      * @var string|null
      */
-    private $description;
+    private $teamMemberId;
 
     /**
      * Returns Id.
-     *
      * The unique ID of the event.
      */
     public function getId(): ?string
@@ -50,7 +49,6 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The unique ID of the event.
      *
      * @maps id
@@ -61,30 +59,7 @@ class CashDrawerShiftEvent implements \JsonSerializable
     }
 
     /**
-     * Returns Employee Id.
-     *
-     * The ID of the employee that created the event.
-     */
-    public function getEmployeeId(): ?string
-    {
-        return $this->employeeId;
-    }
-
-    /**
-     * Sets Employee Id.
-     *
-     * The ID of the employee that created the event.
-     *
-     * @maps employee_id
-     */
-    public function setEmployeeId(?string $employeeId): void
-    {
-        $this->employeeId = $employeeId;
-    }
-
-    /**
      * Returns Event Type.
-     *
      * The types of events on a CashDrawerShift.
      * Each event type represents an employee action on the actual cash drawer
      * represented by a CashDrawerShift.
@@ -96,7 +71,6 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Sets Event Type.
-     *
      * The types of events on a CashDrawerShift.
      * Each event type represents an employee action on the actual cash drawer
      * represented by a CashDrawerShift.
@@ -110,7 +84,6 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Returns Event Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -126,7 +99,6 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Sets Event Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -144,8 +116,7 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
-     * The event time in ISO 8601 format.
+     * The event time in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
     {
@@ -154,8 +125,7 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
-     * The event time in ISO 8601 format.
+     * The event time in RFC 3339 format.
      *
      * @maps created_at
      */
@@ -166,18 +136,19 @@ class CashDrawerShiftEvent implements \JsonSerializable
 
     /**
      * Returns Description.
-     *
      * An optional description of the event, entered by the employee that
      * created the event.
      */
     public function getDescription(): ?string
     {
-        return $this->description;
+        if (count($this->description) == 0) {
+            return null;
+        }
+        return $this->description['value'];
     }
 
     /**
      * Sets Description.
-     *
      * An optional description of the event, entered by the employee that
      * created the event.
      *
@@ -185,7 +156,37 @@ class CashDrawerShiftEvent implements \JsonSerializable
      */
     public function setDescription(?string $description): void
     {
-        $this->description = $description;
+        $this->description['value'] = $description;
+    }
+
+    /**
+     * Unsets Description.
+     * An optional description of the event, entered by the employee that
+     * created the event.
+     */
+    public function unsetDescription(): void
+    {
+        $this->description = [];
+    }
+
+    /**
+     * Returns Team Member Id.
+     * The ID of the team member that created the event.
+     */
+    public function getTeamMemberId(): ?string
+    {
+        return $this->teamMemberId;
+    }
+
+    /**
+     * Sets Team Member Id.
+     * The ID of the team member that created the event.
+     *
+     * @maps team_member_id
+     */
+    public function setTeamMemberId(?string $teamMemberId): void
+    {
+        $this->teamMemberId = $teamMemberId;
     }
 
     /**
@@ -201,22 +202,22 @@ class CashDrawerShiftEvent implements \JsonSerializable
     {
         $json = [];
         if (isset($this->id)) {
-            $json['id']          = $this->id;
-        }
-        if (isset($this->employeeId)) {
-            $json['employee_id'] = $this->employeeId;
+            $json['id']             = $this->id;
         }
         if (isset($this->eventType)) {
-            $json['event_type']  = $this->eventType;
+            $json['event_type']     = $this->eventType;
         }
         if (isset($this->eventMoney)) {
-            $json['event_money'] = $this->eventMoney;
+            $json['event_money']    = $this->eventMoney;
         }
         if (isset($this->createdAt)) {
-            $json['created_at']  = $this->createdAt;
+            $json['created_at']     = $this->createdAt;
         }
-        if (isset($this->description)) {
-            $json['description'] = $this->description;
+        if (!empty($this->description)) {
+            $json['description']    = $this->description['value'];
+        }
+        if (isset($this->teamMemberId)) {
+            $json['team_member_id'] = $this->teamMemberId;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

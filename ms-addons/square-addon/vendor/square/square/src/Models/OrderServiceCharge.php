@@ -12,29 +12,29 @@ use stdClass;
 class OrderServiceCharge implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $catalogObjectId;
+    private $catalogObjectId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $percentage;
+    private $percentage = [];
 
     /**
      * @var Money|null
@@ -62,19 +62,19 @@ class OrderServiceCharge implements \JsonSerializable
     private $calculationPhase;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $taxable;
+    private $taxable = [];
 
     /**
-     * @var OrderLineItemAppliedTax[]|null
+     * @var array
      */
-    private $appliedTaxes;
+    private $appliedTaxes = [];
 
     /**
-     * @var array<string,string>|null
+     * @var array
      */
-    private $metadata;
+    private $metadata = [];
 
     /**
      * @var string|null
@@ -82,96 +82,145 @@ class OrderServiceCharge implements \JsonSerializable
     private $type;
 
     /**
+     * @var string|null
+     */
+    private $treatmentType;
+
+    /**
+     * @var string|null
+     */
+    private $scope;
+
+    /**
      * Returns Uid.
-     *
      * A unique ID that identifies the service charge only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the service charge only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the service charge only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Name.
-     *
      * The name of the service charge.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The name of the service charge.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the service charge.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Catalog Object Id.
-     *
-     * The catalog object ID referencing the service charge [CatalogObject]($m/CatalogObject).
+     * The catalog object ID referencing the service charge [CatalogObject](entity:CatalogObject).
      */
     public function getCatalogObjectId(): ?string
     {
-        return $this->catalogObjectId;
+        if (count($this->catalogObjectId) == 0) {
+            return null;
+        }
+        return $this->catalogObjectId['value'];
     }
 
     /**
      * Sets Catalog Object Id.
-     *
-     * The catalog object ID referencing the service charge [CatalogObject]($m/CatalogObject).
+     * The catalog object ID referencing the service charge [CatalogObject](entity:CatalogObject).
      *
      * @maps catalog_object_id
      */
     public function setCatalogObjectId(?string $catalogObjectId): void
     {
-        $this->catalogObjectId = $catalogObjectId;
+        $this->catalogObjectId['value'] = $catalogObjectId;
+    }
+
+    /**
+     * Unsets Catalog Object Id.
+     * The catalog object ID referencing the service charge [CatalogObject](entity:CatalogObject).
+     */
+    public function unsetCatalogObjectId(): void
+    {
+        $this->catalogObjectId = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The version of the catalog object that this service charge references.
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The version of the catalog object that this service charge references.
      *
      * @maps catalog_version
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The version of the catalog object that this service charge references.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
     }
 
     /**
      * Returns Percentage.
-     *
      * The service charge percentage as a string representation of a
      * decimal number. For example, `"7.25"` indicates a service charge of 7.25%.
      *
@@ -179,12 +228,14 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function getPercentage(): ?string
     {
-        return $this->percentage;
+        if (count($this->percentage) == 0) {
+            return null;
+        }
+        return $this->percentage['value'];
     }
 
     /**
      * Sets Percentage.
-     *
      * The service charge percentage as a string representation of a
      * decimal number. For example, `"7.25"` indicates a service charge of 7.25%.
      *
@@ -194,12 +245,23 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function setPercentage(?string $percentage): void
     {
-        $this->percentage = $percentage;
+        $this->percentage['value'] = $percentage;
+    }
+
+    /**
+     * Unsets Percentage.
+     * The service charge percentage as a string representation of a
+     * decimal number. For example, `"7.25"` indicates a service charge of 7.25%.
+     *
+     * Exactly 1 of `percentage` or `amount_money` should be set.
+     */
+    public function unsetPercentage(): void
+    {
+        $this->percentage = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -215,7 +277,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -233,7 +294,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Returns Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -249,7 +309,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Sets Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -267,7 +326,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Returns Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -283,7 +341,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Sets Total Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -301,7 +358,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Returns Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -317,7 +373,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Sets Total Tax Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -335,7 +390,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Returns Calculation Phase.
-     *
      * Represents a phase in the process of calculating order totals.
      * Service charges are applied after the indicated phase.
      *
@@ -349,7 +403,6 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Sets Calculation Phase.
-     *
      * Represents a phase in the process of calculating order totals.
      * Service charges are applied after the indicated phase.
      *
@@ -365,19 +418,20 @@ class OrderServiceCharge implements \JsonSerializable
 
     /**
      * Returns Taxable.
-     *
      * Indicates whether the service charge can be taxed. If set to `true`,
      * order-level taxes automatically apply to the service charge. Note that
      * service charges calculated in the `TOTAL_PHASE` cannot be marked as taxable.
      */
     public function getTaxable(): ?bool
     {
-        return $this->taxable;
+        if (count($this->taxable) == 0) {
+            return null;
+        }
+        return $this->taxable['value'];
     }
 
     /**
      * Sets Taxable.
-     *
      * Indicates whether the service charge can be taxed. If set to `true`,
      * order-level taxes automatically apply to the service charge. Note that
      * service charges calculated in the `TOTAL_PHASE` cannot be marked as taxable.
@@ -386,12 +440,22 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function setTaxable(?bool $taxable): void
     {
-        $this->taxable = $taxable;
+        $this->taxable['value'] = $taxable;
+    }
+
+    /**
+     * Unsets Taxable.
+     * Indicates whether the service charge can be taxed. If set to `true`,
+     * order-level taxes automatically apply to the service charge. Note that
+     * service charges calculated in the `TOTAL_PHASE` cannot be marked as taxable.
+     */
+    public function unsetTaxable(): void
+    {
+        $this->taxable = [];
     }
 
     /**
      * Returns Applied Taxes.
-     *
      * The list of references to the taxes applied to this service charge. Each
      * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a top-level
      * `OrderLineItemTax` that is being applied to this service charge. On reads, the amount applied
@@ -409,12 +473,14 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function getAppliedTaxes(): ?array
     {
-        return $this->appliedTaxes;
+        if (count($this->appliedTaxes) == 0) {
+            return null;
+        }
+        return $this->appliedTaxes['value'];
     }
 
     /**
      * Sets Applied Taxes.
-     *
      * The list of references to the taxes applied to this service charge. Each
      * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a top-level
      * `OrderLineItemTax` that is being applied to this service charge. On reads, the amount applied
@@ -434,12 +500,31 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function setAppliedTaxes(?array $appliedTaxes): void
     {
-        $this->appliedTaxes = $appliedTaxes;
+        $this->appliedTaxes['value'] = $appliedTaxes;
+    }
+
+    /**
+     * Unsets Applied Taxes.
+     * The list of references to the taxes applied to this service charge. Each
+     * `OrderLineItemAppliedTax` has a `tax_uid` that references the `uid` of a top-level
+     * `OrderLineItemTax` that is being applied to this service charge. On reads, the amount applied
+     * is populated.
+     *
+     * An `OrderLineItemAppliedTax` is automatically created on every taxable service charge
+     * for all `ORDER` scoped taxes that are added to the order. `OrderLineItemAppliedTax` records
+     * for `LINE_ITEM` scoped taxes must be added in requests for the tax to apply to any taxable
+     * service charge. Taxable service charges have the `taxable` field set to `true` and calculated
+     * in the `SUBTOTAL_PHASE`.
+     *
+     * To change the amount of a tax, modify the referenced top-level tax.
+     */
+    public function unsetAppliedTaxes(): void
+    {
+        $this->appliedTaxes = [];
     }
 
     /**
      * Returns Metadata.
-     *
      * Application-defined data attached to this service charge. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -463,12 +548,14 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function getMetadata(): ?array
     {
-        return $this->metadata;
+        if (count($this->metadata) == 0) {
+            return null;
+        }
+        return $this->metadata['value'];
     }
 
     /**
      * Sets Metadata.
-     *
      * Application-defined data attached to this service charge. Metadata fields are intended
      * to store descriptive references or associations with an entity in another system or store brief
      * information about the object. Square does not process this field; it only stores and returns it
@@ -494,7 +581,33 @@ class OrderServiceCharge implements \JsonSerializable
      */
     public function setMetadata(?array $metadata): void
     {
-        $this->metadata = $metadata;
+        $this->metadata['value'] = $metadata;
+    }
+
+    /**
+     * Unsets Metadata.
+     * Application-defined data attached to this service charge. Metadata fields are intended
+     * to store descriptive references or associations with an entity in another system or store brief
+     * information about the object. Square does not process this field; it only stores and returns it
+     * in relevant API calls. Do not use metadata to store any sensitive information (such as personally
+     * identifiable information or card details).
+     *
+     * Keys written by applications must be 60 characters or less and must be in the character set
+     * `[a-zA-Z0-9_-]`. Entries can also include metadata generated by Square. These keys are prefixed
+     * with a namespace, separated from the key with a ':' character.
+     *
+     * Values have a maximum length of 255 characters.
+     *
+     * An application can have up to 10 entries per metadata field.
+     *
+     * Entries written by applications are private and can only be read or modified by the same
+     * application.
+     *
+     * For more information, see [Metadata](https://developer.squareup.com/docs/build-basics/metadata).
+     */
+    public function unsetMetadata(): void
+    {
+        $this->metadata = [];
     }
 
     /**
@@ -516,6 +629,50 @@ class OrderServiceCharge implements \JsonSerializable
     }
 
     /**
+     * Returns Treatment Type.
+     * Indicates whether the service charge will be treated as a value-holding line item or
+     * apportioned toward a line item.
+     */
+    public function getTreatmentType(): ?string
+    {
+        return $this->treatmentType;
+    }
+
+    /**
+     * Sets Treatment Type.
+     * Indicates whether the service charge will be treated as a value-holding line item or
+     * apportioned toward a line item.
+     *
+     * @maps treatment_type
+     */
+    public function setTreatmentType(?string $treatmentType): void
+    {
+        $this->treatmentType = $treatmentType;
+    }
+
+    /**
+     * Returns Scope.
+     * Indicates whether this is a line-item or order-level apportioned
+     * service charge.
+     */
+    public function getScope(): ?string
+    {
+        return $this->scope;
+    }
+
+    /**
+     * Sets Scope.
+     * Indicates whether this is a line-item or order-level apportioned
+     * service charge.
+     *
+     * @maps scope
+     */
+    public function setScope(?string $scope): void
+    {
+        $this->scope = $scope;
+    }
+
+    /**
      * Encode this object to JSON
      *
      * @param bool $asArrayWhenEmpty Whether to serialize this model as an array whenever no fields
@@ -527,20 +684,20 @@ class OrderServiceCharge implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']               = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']               = $this->uid['value'];
         }
-        if (isset($this->name)) {
-            $json['name']              = $this->name;
+        if (!empty($this->name)) {
+            $json['name']              = $this->name['value'];
         }
-        if (isset($this->catalogObjectId)) {
-            $json['catalog_object_id'] = $this->catalogObjectId;
+        if (!empty($this->catalogObjectId)) {
+            $json['catalog_object_id'] = $this->catalogObjectId['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version']   = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version']   = $this->catalogVersion['value'];
         }
-        if (isset($this->percentage)) {
-            $json['percentage']        = $this->percentage;
+        if (!empty($this->percentage)) {
+            $json['percentage']        = $this->percentage['value'];
         }
         if (isset($this->amountMoney)) {
             $json['amount_money']      = $this->amountMoney;
@@ -557,17 +714,23 @@ class OrderServiceCharge implements \JsonSerializable
         if (isset($this->calculationPhase)) {
             $json['calculation_phase'] = $this->calculationPhase;
         }
-        if (isset($this->taxable)) {
-            $json['taxable']           = $this->taxable;
+        if (!empty($this->taxable)) {
+            $json['taxable']           = $this->taxable['value'];
         }
-        if (isset($this->appliedTaxes)) {
-            $json['applied_taxes']     = $this->appliedTaxes;
+        if (!empty($this->appliedTaxes)) {
+            $json['applied_taxes']     = $this->appliedTaxes['value'];
         }
-        if (isset($this->metadata)) {
-            $json['metadata']          = $this->metadata;
+        if (!empty($this->metadata)) {
+            $json['metadata']          = $this->metadata['value'];
         }
         if (isset($this->type)) {
             $json['type']              = $this->type;
+        }
+        if (isset($this->treatmentType)) {
+            $json['treatment_type']    = $this->treatmentType;
+        }
+        if (isset($this->scope)) {
+            $json['scope']             = $this->scope;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

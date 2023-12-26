@@ -25,9 +25,9 @@ class ExternalPaymentDetails implements \JsonSerializable
     private $source;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $sourceId;
+    private $sourceId = [];
 
     /**
      * @var Money|null
@@ -46,7 +46,6 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Returns Type.
-     *
      * The type of external payment the seller received. It can be one of the following:
      * - CHECK - Paid using a physical check.
      * - BANK_TRANSFER - Paid using external bank transfer.
@@ -68,7 +67,6 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * The type of external payment the seller received. It can be one of the following:
      * - CHECK - Paid using a physical check.
      * - BANK_TRANSFER - Paid using external bank transfer.
@@ -93,7 +91,6 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Returns Source.
-     *
      * A description of the external payment source. For example,
      * "Food Delivery Service".
      */
@@ -104,7 +101,6 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * A description of the external payment source. For example,
      * "Food Delivery Service".
      *
@@ -118,29 +114,38 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Returns Source Id.
-     *
      * An ID to associate the payment to its originating source.
      */
     public function getSourceId(): ?string
     {
-        return $this->sourceId;
+        if (count($this->sourceId) == 0) {
+            return null;
+        }
+        return $this->sourceId['value'];
     }
 
     /**
      * Sets Source Id.
-     *
      * An ID to associate the payment to its originating source.
      *
      * @maps source_id
      */
     public function setSourceId(?string $sourceId): void
     {
-        $this->sourceId = $sourceId;
+        $this->sourceId['value'] = $sourceId;
+    }
+
+    /**
+     * Unsets Source Id.
+     * An ID to associate the payment to its originating source.
+     */
+    public function unsetSourceId(): void
+    {
+        $this->sourceId = [];
     }
 
     /**
      * Returns Source Fee Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -156,7 +161,6 @@ class ExternalPaymentDetails implements \JsonSerializable
 
     /**
      * Sets Source Fee Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -186,8 +190,8 @@ class ExternalPaymentDetails implements \JsonSerializable
         $json = [];
         $json['type']                 = $this->type;
         $json['source']               = $this->source;
-        if (isset($this->sourceId)) {
-            $json['source_id']        = $this->sourceId;
+        if (!empty($this->sourceId)) {
+            $json['source_id']        = $this->sourceId['value'];
         }
         if (isset($this->sourceFeeMoney)) {
             $json['source_fee_money'] = $this->sourceFeeMoney;

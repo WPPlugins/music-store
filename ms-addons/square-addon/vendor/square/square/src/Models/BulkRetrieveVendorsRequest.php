@@ -7,31 +7,32 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an input to a call to [BulkRetrieveVendors.]($e/Vendors/BulkRetrieveVendors)
+ * Represents an input to a call to [BulkRetrieveVendors]($e/Vendors/BulkRetrieveVendors).
  */
 class BulkRetrieveVendorsRequest implements \JsonSerializable
 {
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $vendorIds;
+    private $vendorIds = [];
 
     /**
      * Returns Vendor Ids.
-     *
-     * IDs of the [Vendor]($m/Vendor) objects to retrieve.
+     * IDs of the [Vendor](entity:Vendor) objects to retrieve.
      *
      * @return string[]|null
      */
     public function getVendorIds(): ?array
     {
-        return $this->vendorIds;
+        if (count($this->vendorIds) == 0) {
+            return null;
+        }
+        return $this->vendorIds['value'];
     }
 
     /**
      * Sets Vendor Ids.
-     *
-     * IDs of the [Vendor]($m/Vendor) objects to retrieve.
+     * IDs of the [Vendor](entity:Vendor) objects to retrieve.
      *
      * @maps vendor_ids
      *
@@ -39,7 +40,16 @@ class BulkRetrieveVendorsRequest implements \JsonSerializable
      */
     public function setVendorIds(?array $vendorIds): void
     {
-        $this->vendorIds = $vendorIds;
+        $this->vendorIds['value'] = $vendorIds;
+    }
+
+    /**
+     * Unsets Vendor Ids.
+     * IDs of the [Vendor](entity:Vendor) objects to retrieve.
+     */
+    public function unsetVendorIds(): void
+    {
+        $this->vendorIds = [];
     }
 
     /**
@@ -54,8 +64,8 @@ class BulkRetrieveVendorsRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->vendorIds)) {
-            $json['vendor_ids'] = $this->vendorIds;
+        if (!empty($this->vendorIds)) {
+            $json['vendor_ids'] = $this->vendorIds['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

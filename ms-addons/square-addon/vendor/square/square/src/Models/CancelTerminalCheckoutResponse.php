@@ -20,7 +20,6 @@ class CancelTerminalCheckoutResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @return Error[]|null
@@ -32,7 +31,6 @@ class CancelTerminalCheckoutResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @maps errors
@@ -46,6 +44,7 @@ class CancelTerminalCheckoutResponse implements \JsonSerializable
 
     /**
      * Returns Checkout.
+     * Represents a checkout processed by the Square Terminal.
      */
     public function getCheckout(): ?TerminalCheckout
     {
@@ -54,6 +53,7 @@ class CancelTerminalCheckoutResponse implements \JsonSerializable
 
     /**
      * Sets Checkout.
+     * Represents a checkout processed by the Square Terminal.
      *
      * @maps checkout
      */

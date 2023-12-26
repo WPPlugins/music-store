@@ -14,9 +14,9 @@ class DeviceCode implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var string|null
@@ -34,9 +34,9 @@ class DeviceCode implements \JsonSerializable
     private $productType;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
      * @var string|null
@@ -65,7 +65,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The unique id for this device code.
      */
     public function getId(): ?string
@@ -75,7 +74,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The unique id for this device code.
      *
      * @maps id
@@ -87,29 +85,38 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * An optional user-defined name for the device code.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * An optional user-defined name for the device code.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * An optional user-defined name for the device code.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Code.
-     *
      * The unique code that can be used to login.
      */
     public function getCode(): ?string
@@ -119,7 +126,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Code.
-     *
      * The unique code that can be used to login.
      *
      * @maps code
@@ -131,7 +137,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Device Id.
-     *
      * The unique id of the device that used this code. Populated when the device is paired up.
      */
     public function getDeviceId(): ?string
@@ -141,7 +146,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Device Id.
-     *
      * The unique id of the device that used this code. Populated when the device is paired up.
      *
      * @maps device_id
@@ -171,29 +175,38 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The location assigned to this code.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * The location assigned to this code.
      *
      * @maps location_id
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The location assigned to this code.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Status.
-     *
      * DeviceCode.Status enum.
      */
     public function getStatus(): ?string
@@ -203,7 +216,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * DeviceCode.Status enum.
      *
      * @maps status
@@ -215,7 +227,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Pair By.
-     *
      * When this DeviceCode will expire and no longer login. Timestamp in RFC 3339 format.
      */
     public function getPairBy(): ?string
@@ -225,7 +236,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Pair By.
-     *
      * When this DeviceCode will expire and no longer login. Timestamp in RFC 3339 format.
      *
      * @maps pair_by
@@ -237,7 +247,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * When this DeviceCode was created. Timestamp in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -247,7 +256,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * When this DeviceCode was created. Timestamp in RFC 3339 format.
      *
      * @maps created_at
@@ -259,7 +267,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Status Changed At.
-     *
      * When this DeviceCode's status was last changed. Timestamp in RFC 3339 format.
      */
     public function getStatusChangedAt(): ?string
@@ -269,7 +276,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Status Changed At.
-     *
      * When this DeviceCode's status was last changed. Timestamp in RFC 3339 format.
      *
      * @maps status_changed_at
@@ -281,7 +287,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Returns Paired At.
-     *
      * When this DeviceCode was paired. Timestamp in RFC 3339 format.
      */
     public function getPairedAt(): ?string
@@ -291,7 +296,6 @@ class DeviceCode implements \JsonSerializable
 
     /**
      * Sets Paired At.
-     *
      * When this DeviceCode was paired. Timestamp in RFC 3339 format.
      *
      * @maps paired_at
@@ -316,8 +320,8 @@ class DeviceCode implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']                = $this->id;
         }
-        if (isset($this->name)) {
-            $json['name']              = $this->name;
+        if (!empty($this->name)) {
+            $json['name']              = $this->name['value'];
         }
         if (isset($this->code)) {
             $json['code']              = $this->code;
@@ -326,8 +330,8 @@ class DeviceCode implements \JsonSerializable
             $json['device_id']         = $this->deviceId;
         }
         $json['product_type']          = $this->productType;
-        if (isset($this->locationId)) {
-            $json['location_id']       = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id']       = $this->locationId['value'];
         }
         if (isset($this->status)) {
             $json['status']            = $this->status;

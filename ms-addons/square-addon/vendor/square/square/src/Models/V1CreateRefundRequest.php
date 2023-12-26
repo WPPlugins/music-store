@@ -32,9 +32,9 @@ class V1CreateRefundRequest implements \JsonSerializable
     private $refundedMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $requestIdempotenceKey;
+    private $requestIdempotenceKey = [];
 
     /**
      * @param string $paymentId
@@ -50,7 +50,6 @@ class V1CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Payment Id.
-     *
      * The ID of the payment to refund. If you are creating a `PARTIAL`
      * refund for a split tender payment, instead provide the id of the
      * particular tender you want to refund.
@@ -62,7 +61,6 @@ class V1CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Payment Id.
-     *
      * The ID of the payment to refund. If you are creating a `PARTIAL`
      * refund for a split tender payment, instead provide the id of the
      * particular tender you want to refund.
@@ -96,7 +94,6 @@ class V1CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Reason.
-     *
      * The reason for the refund.
      */
     public function getReason(): string
@@ -106,7 +103,6 @@ class V1CreateRefundRequest implements \JsonSerializable
 
     /**
      * Sets Reason.
-     *
      * The reason for the refund.
      *
      * @required
@@ -137,24 +133,34 @@ class V1CreateRefundRequest implements \JsonSerializable
 
     /**
      * Returns Request Idempotence Key.
-     *
      * An optional key to ensure idempotence if you issue the same PARTIAL refund request more than once.
      */
     public function getRequestIdempotenceKey(): ?string
     {
-        return $this->requestIdempotenceKey;
+        if (count($this->requestIdempotenceKey) == 0) {
+            return null;
+        }
+        return $this->requestIdempotenceKey['value'];
     }
 
     /**
      * Sets Request Idempotence Key.
-     *
      * An optional key to ensure idempotence if you issue the same PARTIAL refund request more than once.
      *
      * @maps request_idempotence_key
      */
     public function setRequestIdempotenceKey(?string $requestIdempotenceKey): void
     {
-        $this->requestIdempotenceKey = $requestIdempotenceKey;
+        $this->requestIdempotenceKey['value'] = $requestIdempotenceKey;
+    }
+
+    /**
+     * Unsets Request Idempotence Key.
+     * An optional key to ensure idempotence if you issue the same PARTIAL refund request more than once.
+     */
+    public function unsetRequestIdempotenceKey(): void
+    {
+        $this->requestIdempotenceKey = [];
     }
 
     /**
@@ -175,8 +181,8 @@ class V1CreateRefundRequest implements \JsonSerializable
         if (isset($this->refundedMoney)) {
             $json['refunded_money']          = $this->refundedMoney;
         }
-        if (isset($this->requestIdempotenceKey)) {
-            $json['request_idempotence_key'] = $this->requestIdempotenceKey;
+        if (!empty($this->requestIdempotenceKey)) {
+            $json['request_idempotence_key'] = $this->requestIdempotenceKey['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

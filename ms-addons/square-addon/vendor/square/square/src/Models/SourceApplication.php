@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Provides information about the application used to generate a change.
+ * Represents information about the application used to generate a change.
  */
 class SourceApplication implements \JsonSerializable
 {
@@ -17,19 +17,18 @@ class SourceApplication implements \JsonSerializable
     private $product;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $applicationId;
+    private $applicationId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * Returns Product.
-     *
-     * Indicates the Square product used to generate an inventory change.
+     * Indicates the Square product used to generate a change.
      */
     public function getProduct(): ?string
     {
@@ -38,8 +37,7 @@ class SourceApplication implements \JsonSerializable
 
     /**
      * Sets Product.
-     *
-     * Indicates the Square product used to generate an inventory change.
+     * Indicates the Square product used to generate a change.
      *
      * @maps product
      */
@@ -50,50 +48,72 @@ class SourceApplication implements \JsonSerializable
 
     /**
      * Returns Application Id.
-     *
-     * Read-only Square ID assigned to the application. Only used for
-     * [Product]($m/Product) type `EXTERNAL_API`.
+     * __Read only__ The Square-assigned ID of the application. This field is used only if the
+     * [product](entity:Product) type is `EXTERNAL_API`.
      */
     public function getApplicationId(): ?string
     {
-        return $this->applicationId;
+        if (count($this->applicationId) == 0) {
+            return null;
+        }
+        return $this->applicationId['value'];
     }
 
     /**
      * Sets Application Id.
-     *
-     * Read-only Square ID assigned to the application. Only used for
-     * [Product]($m/Product) type `EXTERNAL_API`.
+     * __Read only__ The Square-assigned ID of the application. This field is used only if the
+     * [product](entity:Product) type is `EXTERNAL_API`.
      *
      * @maps application_id
      */
     public function setApplicationId(?string $applicationId): void
     {
-        $this->applicationId = $applicationId;
+        $this->applicationId['value'] = $applicationId;
+    }
+
+    /**
+     * Unsets Application Id.
+     * __Read only__ The Square-assigned ID of the application. This field is used only if the
+     * [product](entity:Product) type is `EXTERNAL_API`.
+     */
+    public function unsetApplicationId(): void
+    {
+        $this->applicationId = [];
     }
 
     /**
      * Returns Name.
-     *
-     * Read-only display name assigned to the application
-     * (e.g. `"Custom Application"`, `"Square POS 4.74 for Android"`).
+     * __Read only__ The display name of the application
+     * (for example, `"Custom Application"` or `"Square POS 4.74 for Android"`).
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
-     * Read-only display name assigned to the application
-     * (e.g. `"Custom Application"`, `"Square POS 4.74 for Android"`).
+     * __Read only__ The display name of the application
+     * (for example, `"Custom Application"` or `"Square POS 4.74 for Android"`).
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * __Read only__ The display name of the application
+     * (for example, `"Custom Application"` or `"Square POS 4.74 for Android"`).
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
@@ -111,11 +131,11 @@ class SourceApplication implements \JsonSerializable
         if (isset($this->product)) {
             $json['product']        = $this->product;
         }
-        if (isset($this->applicationId)) {
-            $json['application_id'] = $this->applicationId;
+        if (!empty($this->applicationId)) {
+            $json['application_id'] = $this->applicationId['value'];
         }
-        if (isset($this->name)) {
-            $json['name']           = $this->name;
+        if (!empty($this->name)) {
+            $json['name']           = $this->name['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

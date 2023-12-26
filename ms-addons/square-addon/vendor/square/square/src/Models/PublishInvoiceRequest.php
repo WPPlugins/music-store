@@ -17,9 +17,9 @@ class PublishInvoiceRequest implements \JsonSerializable
     private $version;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $idempotencyKey;
+    private $idempotencyKey = [];
 
     /**
      * @param int $version
@@ -31,8 +31,7 @@ class PublishInvoiceRequest implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
-     * The version of the [invoice]($m/Invoice) to publish.
+     * The version of the [invoice](entity:Invoice) to publish.
      * This must match the current version of the invoice; otherwise, the request is rejected.
      */
     public function getVersion(): int
@@ -42,8 +41,7 @@ class PublishInvoiceRequest implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
-     * The version of the [invoice]($m/Invoice) to publish.
+     * The version of the [invoice](entity:Invoice) to publish.
      * This must match the current version of the invoice; otherwise, the request is rejected.
      *
      * @required
@@ -56,34 +54,49 @@ class PublishInvoiceRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A unique string that identifies the `PublishInvoice` request. If you do not
      * provide `idempotency_key` (or provide an empty string as the value), the endpoint
      * treats each request as independent.
      *
-     * For more information, see [Idempotency](https://developer.squareup.com/docs/working-with-
-     * apis/idempotency).
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
      */
     public function getIdempotencyKey(): ?string
     {
-        return $this->idempotencyKey;
+        if (count($this->idempotencyKey) == 0) {
+            return null;
+        }
+        return $this->idempotencyKey['value'];
     }
 
     /**
      * Sets Idempotency Key.
-     *
      * A unique string that identifies the `PublishInvoice` request. If you do not
      * provide `idempotency_key` (or provide an empty string as the value), the endpoint
      * treats each request as independent.
      *
-     * For more information, see [Idempotency](https://developer.squareup.com/docs/working-with-
-     * apis/idempotency).
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
      *
      * @maps idempotency_key
      */
     public function setIdempotencyKey(?string $idempotencyKey): void
     {
-        $this->idempotencyKey = $idempotencyKey;
+        $this->idempotencyKey['value'] = $idempotencyKey;
+    }
+
+    /**
+     * Unsets Idempotency Key.
+     * A unique string that identifies the `PublishInvoice` request. If you do not
+     * provide `idempotency_key` (or provide an empty string as the value), the endpoint
+     * treats each request as independent.
+     *
+     * For more information, see [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency).
+     */
+    public function unsetIdempotencyKey(): void
+    {
+        $this->idempotencyKey = [];
     }
 
     /**
@@ -99,8 +112,8 @@ class PublishInvoiceRequest implements \JsonSerializable
     {
         $json = [];
         $json['version']             = $this->version;
-        if (isset($this->idempotencyKey)) {
-            $json['idempotency_key'] = $this->idempotencyKey;
+        if (!empty($this->idempotencyKey)) {
+            $json['idempotency_key'] = $this->idempotencyKey['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -30,7 +30,6 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * request among all your requests. A common way to create
      * a valid idempotency key is to use a Universally unique
@@ -40,8 +39,8 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
      * you can reattempt it with the same idempotency key without
      * worrying about creating duplicate objects.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * for more information.
      */
     public function getIdempotencyKey(): string
     {
@@ -50,7 +49,6 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * request among all your requests. A common way to create
      * a valid idempotency key is to use a Universally unique
@@ -60,8 +58,8 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
      * you can reattempt it with the same idempotency key without
      * worrying about creating duplicate objects.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * for more information.
      *
      * @required
      * @maps idempotency_key
@@ -73,7 +71,6 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
 
     /**
      * Returns Object.
-     *
      * The wrapper object for the catalog entries of a given object type.
      *
      * Depending on the `type` attribute value, a `CatalogObject` instance assumes a type-specific data to
@@ -96,7 +93,6 @@ class UpsertCatalogObjectRequest implements \JsonSerializable
 
     /**
      * Sets Object.
-     *
      * The wrapper object for the catalog entries of a given object type.
      *
      * Depending on the `type` attribute value, a `CatalogObject` instance assumes a type-specific data to

@@ -8,21 +8,21 @@ use stdClass;
 
 /**
  * Defines the query parameters that can be included in
- * a request to the [ListRefunds]($e/Transactions/ListRefunds) endpoint.
+ * a request to the [ListRefunds](api-endpoint:Transactions-ListRefunds) endpoint.
  *
- * Deprecated - recommend using [SearchOrders]($e/Orders/SearchOrders)
+ * Deprecated - recommend using [SearchOrders](api-endpoint:Orders-SearchOrders)
  */
 class ListRefundsRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $beginTime;
+    private $beginTime = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endTime;
+    private $endTime = [];
 
     /**
      * @var string|null
@@ -30,13 +30,12 @@ class ListRefundsRequest implements \JsonSerializable
     private $sortOrder;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cursor;
+    private $cursor = [];
 
     /**
      * Returns Begin Time.
-     *
      * The beginning of the requested reporting period, in RFC 3339 format.
      *
      * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
@@ -46,12 +45,14 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function getBeginTime(): ?string
     {
-        return $this->beginTime;
+        if (count($this->beginTime) == 0) {
+            return null;
+        }
+        return $this->beginTime['value'];
     }
 
     /**
      * Sets Begin Time.
-     *
      * The beginning of the requested reporting period, in RFC 3339 format.
      *
      * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
@@ -63,12 +64,25 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function setBeginTime(?string $beginTime): void
     {
-        $this->beginTime = $beginTime;
+        $this->beginTime['value'] = $beginTime;
+    }
+
+    /**
+     * Unsets Begin Time.
+     * The beginning of the requested reporting period, in RFC 3339 format.
+     *
+     * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
+     * on date inclusivity/exclusivity.
+     *
+     * Default value: The current time minus one year.
+     */
+    public function unsetBeginTime(): void
+    {
+        $this->beginTime = [];
     }
 
     /**
      * Returns End Time.
-     *
      * The end of the requested reporting period, in RFC 3339 format.
      *
      * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
@@ -78,12 +92,14 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function getEndTime(): ?string
     {
-        return $this->endTime;
+        if (count($this->endTime) == 0) {
+            return null;
+        }
+        return $this->endTime['value'];
     }
 
     /**
      * Sets End Time.
-     *
      * The end of the requested reporting period, in RFC 3339 format.
      *
      * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
@@ -95,12 +111,25 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function setEndTime(?string $endTime): void
     {
-        $this->endTime = $endTime;
+        $this->endTime['value'] = $endTime;
+    }
+
+    /**
+     * Unsets End Time.
+     * The end of the requested reporting period, in RFC 3339 format.
+     *
+     * See [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details
+     * on date inclusivity/exclusivity.
+     *
+     * Default value: The current time.
+     */
+    public function unsetEndTime(): void
+    {
+        $this->endTime = [];
     }
 
     /**
      * Returns Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getSortOrder(): ?string
@@ -110,7 +139,6 @@ class ListRefundsRequest implements \JsonSerializable
 
     /**
      * Sets Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps sort_order
@@ -122,7 +150,6 @@ class ListRefundsRequest implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this to retrieve the next set of results for your original query.
      *
@@ -131,12 +158,14 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function getCursor(): ?string
     {
-        return $this->cursor;
+        if (count($this->cursor) == 0) {
+            return null;
+        }
+        return $this->cursor['value'];
     }
 
     /**
      * Sets Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this to retrieve the next set of results for your original query.
      *
@@ -147,7 +176,20 @@ class ListRefundsRequest implements \JsonSerializable
      */
     public function setCursor(?string $cursor): void
     {
-        $this->cursor = $cursor;
+        $this->cursor['value'] = $cursor;
+    }
+
+    /**
+     * Unsets Cursor.
+     * A pagination cursor returned by a previous call to this endpoint.
+     * Provide this to retrieve the next set of results for your original query.
+     *
+     * See [Paginating results](https://developer.squareup.com/docs/working-with-apis/pagination) for more
+     * information.
+     */
+    public function unsetCursor(): void
+    {
+        $this->cursor = [];
     }
 
     /**
@@ -162,17 +204,17 @@ class ListRefundsRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->beginTime)) {
-            $json['begin_time'] = $this->beginTime;
+        if (!empty($this->beginTime)) {
+            $json['begin_time'] = $this->beginTime['value'];
         }
-        if (isset($this->endTime)) {
-            $json['end_time']   = $this->endTime;
+        if (!empty($this->endTime)) {
+            $json['end_time']   = $this->endTime['value'];
         }
         if (isset($this->sortOrder)) {
             $json['sort_order'] = $this->sortOrder;
         }
-        if (isset($this->cursor)) {
-            $json['cursor']     = $this->cursor;
+        if (!empty($this->cursor)) {
+            $json['cursor']     = $this->cursor['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

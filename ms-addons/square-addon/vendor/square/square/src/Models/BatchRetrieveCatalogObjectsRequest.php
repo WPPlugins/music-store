@@ -14,14 +14,24 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
     private $objectIds;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $includeRelatedObjects;
+    private $includeRelatedObjects = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
+
+    /**
+     * @var array
+     */
+    private $includeDeletedObjects = [];
+
+    /**
+     * @var array
+     */
+    private $includeCategoryPathToRoot = [];
 
     /**
      * @param string[] $objectIds
@@ -33,7 +43,6 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Object Ids.
-     *
      * The IDs of the CatalogObjects to be retrieved.
      *
      * @return string[]
@@ -45,7 +54,6 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Object Ids.
-     *
      * The IDs of the CatalogObjects to be retrieved.
      *
      * @required
@@ -60,7 +68,6 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Include Related Objects.
-     *
      * If `true`, the response will include additional objects that are related to the
      * requested objects. Related objects are defined as any objects referenced by ID by the results in the
      * `objects` field
@@ -80,12 +87,14 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
      */
     public function getIncludeRelatedObjects(): ?bool
     {
-        return $this->includeRelatedObjects;
+        if (count($this->includeRelatedObjects) == 0) {
+            return null;
+        }
+        return $this->includeRelatedObjects['value'];
     }
 
     /**
      * Sets Include Related Objects.
-     *
      * If `true`, the response will include additional objects that are related to the
      * requested objects. Related objects are defined as any objects referenced by ID by the results in the
      * `objects` field
@@ -107,12 +116,35 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
      */
     public function setIncludeRelatedObjects(?bool $includeRelatedObjects): void
     {
-        $this->includeRelatedObjects = $includeRelatedObjects;
+        $this->includeRelatedObjects['value'] = $includeRelatedObjects;
+    }
+
+    /**
+     * Unsets Include Related Objects.
+     * If `true`, the response will include additional objects that are related to the
+     * requested objects. Related objects are defined as any objects referenced by ID by the results in the
+     * `objects` field
+     * of the response. These objects are put in the `related_objects` field. Setting this to `true` is
+     * helpful when the objects are needed for immediate display to a user.
+     * This process only goes one level deep. Objects referenced by the related objects will not be
+     * included. For example,
+     *
+     * if the `objects` field of the response contains a CatalogItem, its associated
+     * CatalogCategory objects, CatalogTax objects, CatalogImage objects and
+     * CatalogModifierLists will be returned in the `related_objects` field of the
+     * response. If the `objects` field of the response contains a CatalogItemVariation,
+     * its parent CatalogItem will be returned in the `related_objects` field of
+     * the response.
+     *
+     * Default value: `false`
+     */
+    public function unsetIncludeRelatedObjects(): void
+    {
+        $this->includeRelatedObjects = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The specific version of the catalog objects to be included in the response.
      * This allows you to retrieve historical versions of objects. The specified version value is matched
      * against
@@ -121,12 +153,14 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The specific version of the catalog objects to be included in the response.
      * This allows you to retrieve historical versions of objects. The specified version value is matched
      * against
@@ -137,7 +171,105 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The specific version of the catalog objects to be included in the response.
+     * This allows you to retrieve historical versions of objects. The specified version value is matched
+     * against
+     * the [CatalogObject]($m/CatalogObject)s' `version` attribute. If not included, results will
+     * be from the current version of the catalog.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
+    }
+
+    /**
+     * Returns Include Deleted Objects.
+     * Indicates whether to include (`true`) or not (`false`) in the response deleted objects, namely,
+     * those with the `is_deleted` attribute set to `true`.
+     */
+    public function getIncludeDeletedObjects(): ?bool
+    {
+        if (count($this->includeDeletedObjects) == 0) {
+            return null;
+        }
+        return $this->includeDeletedObjects['value'];
+    }
+
+    /**
+     * Sets Include Deleted Objects.
+     * Indicates whether to include (`true`) or not (`false`) in the response deleted objects, namely,
+     * those with the `is_deleted` attribute set to `true`.
+     *
+     * @maps include_deleted_objects
+     */
+    public function setIncludeDeletedObjects(?bool $includeDeletedObjects): void
+    {
+        $this->includeDeletedObjects['value'] = $includeDeletedObjects;
+    }
+
+    /**
+     * Unsets Include Deleted Objects.
+     * Indicates whether to include (`true`) or not (`false`) in the response deleted objects, namely,
+     * those with the `is_deleted` attribute set to `true`.
+     */
+    public function unsetIncludeDeletedObjects(): void
+    {
+        $this->includeDeletedObjects = [];
+    }
+
+    /**
+     * Returns Include Category Path to Root.
+     * Specifies whether or not to include the `path_to_root` list for each returned category instance. The
+     * `path_to_root` list consists
+     * of `CategoryPathToRootNode` objects and specifies the path that starts with the immediate parent
+     * category of the returned category
+     * and ends with its root category. If the returned category is a top-level category, the
+     * `path_to_root` list is empty and is not returned
+     * in the response payload.
+     */
+    public function getIncludeCategoryPathToRoot(): ?bool
+    {
+        if (count($this->includeCategoryPathToRoot) == 0) {
+            return null;
+        }
+        return $this->includeCategoryPathToRoot['value'];
+    }
+
+    /**
+     * Sets Include Category Path to Root.
+     * Specifies whether or not to include the `path_to_root` list for each returned category instance. The
+     * `path_to_root` list consists
+     * of `CategoryPathToRootNode` objects and specifies the path that starts with the immediate parent
+     * category of the returned category
+     * and ends with its root category. If the returned category is a top-level category, the
+     * `path_to_root` list is empty and is not returned
+     * in the response payload.
+     *
+     * @maps include_category_path_to_root
+     */
+    public function setIncludeCategoryPathToRoot(?bool $includeCategoryPathToRoot): void
+    {
+        $this->includeCategoryPathToRoot['value'] = $includeCategoryPathToRoot;
+    }
+
+    /**
+     * Unsets Include Category Path to Root.
+     * Specifies whether or not to include the `path_to_root` list for each returned category instance. The
+     * `path_to_root` list consists
+     * of `CategoryPathToRootNode` objects and specifies the path that starts with the immediate parent
+     * category of the returned category
+     * and ends with its root category. If the returned category is a top-level category, the
+     * `path_to_root` list is empty and is not returned
+     * in the response payload.
+     */
+    public function unsetIncludeCategoryPathToRoot(): void
+    {
+        $this->includeCategoryPathToRoot = [];
     }
 
     /**
@@ -152,12 +284,18 @@ class BatchRetrieveCatalogObjectsRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        $json['object_ids']                  = $this->objectIds;
-        if (isset($this->includeRelatedObjects)) {
-            $json['include_related_objects'] = $this->includeRelatedObjects;
+        $json['object_ids']                        = $this->objectIds;
+        if (!empty($this->includeRelatedObjects)) {
+            $json['include_related_objects']       = $this->includeRelatedObjects['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version']         = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version']               = $this->catalogVersion['value'];
+        }
+        if (!empty($this->includeDeletedObjects)) {
+            $json['include_deleted_objects']       = $this->includeDeletedObjects['value'];
+        }
+        if (!empty($this->includeCategoryPathToRoot)) {
+            $json['include_category_path_to_root'] = $this->includeCategoryPathToRoot['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

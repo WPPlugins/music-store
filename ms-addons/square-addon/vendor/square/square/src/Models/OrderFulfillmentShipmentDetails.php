@@ -17,29 +17,29 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
     private $recipient;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $carrier;
+    private $carrier = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $shippingNote;
+    private $shippingNote = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $shippingType;
+    private $shippingType = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $trackingNumber;
+    private $trackingNumber = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $trackingUrl;
+    private $trackingUrl = [];
 
     /**
      * @var string|null
@@ -57,9 +57,9 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
     private $packagedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $expectedShippedAt;
+    private $expectedShippedAt = [];
 
     /**
      * @var string|null
@@ -67,14 +67,14 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
     private $shippedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $canceledAt;
+    private $canceledAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cancelReason;
+    private $cancelReason = [];
 
     /**
      * @var string|null
@@ -82,14 +82,13 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
     private $failedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $failureReason;
+    private $failureReason = [];
 
     /**
      * Returns Recipient.
-     *
-     * Contains information about the recipient of a fulfillment.
+     * Information about the fulfillment recipient.
      */
     public function getRecipient(): ?OrderFulfillmentRecipient
     {
@@ -98,8 +97,7 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets Recipient.
-     *
-     * Contains information about the recipient of a fulfillment.
+     * Information about the fulfillment recipient.
      *
      * @maps recipient
      */
@@ -110,62 +108,83 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns Carrier.
-     *
      * The shipping carrier being used to ship this fulfillment (such as UPS, FedEx, or USPS).
      */
     public function getCarrier(): ?string
     {
-        return $this->carrier;
+        if (count($this->carrier) == 0) {
+            return null;
+        }
+        return $this->carrier['value'];
     }
 
     /**
      * Sets Carrier.
-     *
      * The shipping carrier being used to ship this fulfillment (such as UPS, FedEx, or USPS).
      *
      * @maps carrier
      */
     public function setCarrier(?string $carrier): void
     {
-        $this->carrier = $carrier;
+        $this->carrier['value'] = $carrier;
+    }
+
+    /**
+     * Unsets Carrier.
+     * The shipping carrier being used to ship this fulfillment (such as UPS, FedEx, or USPS).
+     */
+    public function unsetCarrier(): void
+    {
+        $this->carrier = [];
     }
 
     /**
      * Returns Shipping Note.
-     *
      * A note with additional information for the shipping carrier.
      */
     public function getShippingNote(): ?string
     {
-        return $this->shippingNote;
+        if (count($this->shippingNote) == 0) {
+            return null;
+        }
+        return $this->shippingNote['value'];
     }
 
     /**
      * Sets Shipping Note.
-     *
      * A note with additional information for the shipping carrier.
      *
      * @maps shipping_note
      */
     public function setShippingNote(?string $shippingNote): void
     {
-        $this->shippingNote = $shippingNote;
+        $this->shippingNote['value'] = $shippingNote;
+    }
+
+    /**
+     * Unsets Shipping Note.
+     * A note with additional information for the shipping carrier.
+     */
+    public function unsetShippingNote(): void
+    {
+        $this->shippingNote = [];
     }
 
     /**
      * Returns Shipping Type.
-     *
      * A description of the type of shipping product purchased from the carrier
      * (such as First Class, Priority, or Express).
      */
     public function getShippingType(): ?string
     {
-        return $this->shippingType;
+        if (count($this->shippingType) == 0) {
+            return null;
+        }
+        return $this->shippingType['value'];
     }
 
     /**
      * Sets Shipping Type.
-     *
      * A description of the type of shipping product purchased from the carrier
      * (such as First Class, Priority, or Express).
      *
@@ -173,56 +192,85 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
      */
     public function setShippingType(?string $shippingType): void
     {
-        $this->shippingType = $shippingType;
+        $this->shippingType['value'] = $shippingType;
+    }
+
+    /**
+     * Unsets Shipping Type.
+     * A description of the type of shipping product purchased from the carrier
+     * (such as First Class, Priority, or Express).
+     */
+    public function unsetShippingType(): void
+    {
+        $this->shippingType = [];
     }
 
     /**
      * Returns Tracking Number.
-     *
      * The reference number provided by the carrier to track the shipment's progress.
      */
     public function getTrackingNumber(): ?string
     {
-        return $this->trackingNumber;
+        if (count($this->trackingNumber) == 0) {
+            return null;
+        }
+        return $this->trackingNumber['value'];
     }
 
     /**
      * Sets Tracking Number.
-     *
      * The reference number provided by the carrier to track the shipment's progress.
      *
      * @maps tracking_number
      */
     public function setTrackingNumber(?string $trackingNumber): void
     {
-        $this->trackingNumber = $trackingNumber;
+        $this->trackingNumber['value'] = $trackingNumber;
+    }
+
+    /**
+     * Unsets Tracking Number.
+     * The reference number provided by the carrier to track the shipment's progress.
+     */
+    public function unsetTrackingNumber(): void
+    {
+        $this->trackingNumber = [];
     }
 
     /**
      * Returns Tracking Url.
-     *
      * A link to the tracking webpage on the carrier's website.
      */
     public function getTrackingUrl(): ?string
     {
-        return $this->trackingUrl;
+        if (count($this->trackingUrl) == 0) {
+            return null;
+        }
+        return $this->trackingUrl['value'];
     }
 
     /**
      * Sets Tracking Url.
-     *
      * A link to the tracking webpage on the carrier's website.
      *
      * @maps tracking_url
      */
     public function setTrackingUrl(?string $trackingUrl): void
     {
-        $this->trackingUrl = $trackingUrl;
+        $this->trackingUrl['value'] = $trackingUrl;
+    }
+
+    /**
+     * Unsets Tracking Url.
+     * A link to the tracking webpage on the carrier's website.
+     */
+    public function unsetTrackingUrl(): void
+    {
+        $this->trackingUrl = [];
     }
 
     /**
      * Returns Placed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment was requested. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -234,7 +282,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets Placed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment was requested. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -248,7 +295,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns In Progress At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `RESERVED` state, which  indicates that
      * preparation
@@ -262,7 +308,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets In Progress At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `RESERVED` state, which  indicates that
      * preparation
@@ -278,7 +323,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns Packaged At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `PREPARED` state, which indicates that the
      * fulfillment is packaged. The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.
@@ -291,7 +335,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets Packaged At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `PREPARED` state, which indicates that the
      * fulfillment is packaged. The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.
@@ -306,19 +349,20 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns Expected Shipped At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment is expected to be delivered to the shipping carrier.
      * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
      */
     public function getExpectedShippedAt(): ?string
     {
-        return $this->expectedShippedAt;
+        if (count($this->expectedShippedAt) == 0) {
+            return null;
+        }
+        return $this->expectedShippedAt['value'];
     }
 
     /**
      * Sets Expected Shipped At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment is expected to be delivered to the shipping carrier.
      * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
@@ -327,12 +371,22 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
      */
     public function setExpectedShippedAt(?string $expectedShippedAt): void
     {
-        $this->expectedShippedAt = $expectedShippedAt;
+        $this->expectedShippedAt['value'] = $expectedShippedAt;
+    }
+
+    /**
+     * Unsets Expected Shipped At.
+     * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
+     * indicating when the shipment is expected to be delivered to the shipping carrier.
+     * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
+     */
+    public function unsetExpectedShippedAt(): void
+    {
+        $this->expectedShippedAt = [];
     }
 
     /**
      * Returns Shipped At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `COMPLETED` state, which indicates that
      * the fulfillment has been given to the shipping carrier. The timestamp must be in RFC 3339 format
@@ -345,7 +399,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets Shipped At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment was moved to the `COMPLETED` state, which indicates that
      * the fulfillment has been given to the shipping carrier. The timestamp must be in RFC 3339 format
@@ -360,19 +413,20 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns Canceled At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating the shipment was canceled.
      * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
      */
     public function getCanceledAt(): ?string
     {
-        return $this->canceledAt;
+        if (count($this->canceledAt) == 0) {
+            return null;
+        }
+        return $this->canceledAt['value'];
     }
 
     /**
      * Sets Canceled At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating the shipment was canceled.
      * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
@@ -381,34 +435,54 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
      */
     public function setCanceledAt(?string $canceledAt): void
     {
-        $this->canceledAt = $canceledAt;
+        $this->canceledAt['value'] = $canceledAt;
+    }
+
+    /**
+     * Unsets Canceled At.
+     * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
+     * indicating the shipment was canceled.
+     * The timestamp must be in RFC 3339 format (for example, "2016-09-04T23:59:33.123Z").
+     */
+    public function unsetCanceledAt(): void
+    {
+        $this->canceledAt = [];
     }
 
     /**
      * Returns Cancel Reason.
-     *
      * A description of why the shipment was canceled.
      */
     public function getCancelReason(): ?string
     {
-        return $this->cancelReason;
+        if (count($this->cancelReason) == 0) {
+            return null;
+        }
+        return $this->cancelReason['value'];
     }
 
     /**
      * Sets Cancel Reason.
-     *
      * A description of why the shipment was canceled.
      *
      * @maps cancel_reason
      */
     public function setCancelReason(?string $cancelReason): void
     {
-        $this->cancelReason = $cancelReason;
+        $this->cancelReason['value'] = $cancelReason;
+    }
+
+    /**
+     * Unsets Cancel Reason.
+     * A description of why the shipment was canceled.
+     */
+    public function unsetCancelReason(): void
+    {
+        $this->cancelReason = [];
     }
 
     /**
      * Returns Failed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment failed to be completed. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -420,7 +494,6 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Sets Failed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the shipment failed to be completed. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -434,24 +507,34 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
 
     /**
      * Returns Failure Reason.
-     *
      * A description of why the shipment failed to be completed.
      */
     public function getFailureReason(): ?string
     {
-        return $this->failureReason;
+        if (count($this->failureReason) == 0) {
+            return null;
+        }
+        return $this->failureReason['value'];
     }
 
     /**
      * Sets Failure Reason.
-     *
      * A description of why the shipment failed to be completed.
      *
      * @maps failure_reason
      */
     public function setFailureReason(?string $failureReason): void
     {
-        $this->failureReason = $failureReason;
+        $this->failureReason['value'] = $failureReason;
+    }
+
+    /**
+     * Unsets Failure Reason.
+     * A description of why the shipment failed to be completed.
+     */
+    public function unsetFailureReason(): void
+    {
+        $this->failureReason = [];
     }
 
     /**
@@ -469,20 +552,20 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
         if (isset($this->recipient)) {
             $json['recipient']           = $this->recipient;
         }
-        if (isset($this->carrier)) {
-            $json['carrier']             = $this->carrier;
+        if (!empty($this->carrier)) {
+            $json['carrier']             = $this->carrier['value'];
         }
-        if (isset($this->shippingNote)) {
-            $json['shipping_note']       = $this->shippingNote;
+        if (!empty($this->shippingNote)) {
+            $json['shipping_note']       = $this->shippingNote['value'];
         }
-        if (isset($this->shippingType)) {
-            $json['shipping_type']       = $this->shippingType;
+        if (!empty($this->shippingType)) {
+            $json['shipping_type']       = $this->shippingType['value'];
         }
-        if (isset($this->trackingNumber)) {
-            $json['tracking_number']     = $this->trackingNumber;
+        if (!empty($this->trackingNumber)) {
+            $json['tracking_number']     = $this->trackingNumber['value'];
         }
-        if (isset($this->trackingUrl)) {
-            $json['tracking_url']        = $this->trackingUrl;
+        if (!empty($this->trackingUrl)) {
+            $json['tracking_url']        = $this->trackingUrl['value'];
         }
         if (isset($this->placedAt)) {
             $json['placed_at']           = $this->placedAt;
@@ -493,23 +576,23 @@ class OrderFulfillmentShipmentDetails implements \JsonSerializable
         if (isset($this->packagedAt)) {
             $json['packaged_at']         = $this->packagedAt;
         }
-        if (isset($this->expectedShippedAt)) {
-            $json['expected_shipped_at'] = $this->expectedShippedAt;
+        if (!empty($this->expectedShippedAt)) {
+            $json['expected_shipped_at'] = $this->expectedShippedAt['value'];
         }
         if (isset($this->shippedAt)) {
             $json['shipped_at']          = $this->shippedAt;
         }
-        if (isset($this->canceledAt)) {
-            $json['canceled_at']         = $this->canceledAt;
+        if (!empty($this->canceledAt)) {
+            $json['canceled_at']         = $this->canceledAt['value'];
         }
-        if (isset($this->cancelReason)) {
-            $json['cancel_reason']       = $this->cancelReason;
+        if (!empty($this->cancelReason)) {
+            $json['cancel_reason']       = $this->cancelReason['value'];
         }
         if (isset($this->failedAt)) {
             $json['failed_at']           = $this->failedAt;
         }
-        if (isset($this->failureReason)) {
-            $json['failure_reason']      = $this->failureReason;
+        if (!empty($this->failureReason)) {
+            $json['failure_reason']      = $this->failureReason['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -13,9 +13,9 @@ use stdClass;
 class ResumeSubscriptionRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $resumeEffectiveDate;
+    private $resumeEffectiveDate = [];
 
     /**
      * @var string|null
@@ -24,29 +24,38 @@ class ResumeSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Resume Effective Date.
-     *
      * The `YYYY-MM-DD`-formatted date when the subscription reactivated.
      */
     public function getResumeEffectiveDate(): ?string
     {
-        return $this->resumeEffectiveDate;
+        if (count($this->resumeEffectiveDate) == 0) {
+            return null;
+        }
+        return $this->resumeEffectiveDate['value'];
     }
 
     /**
      * Sets Resume Effective Date.
-     *
      * The `YYYY-MM-DD`-formatted date when the subscription reactivated.
      *
      * @maps resume_effective_date
      */
     public function setResumeEffectiveDate(?string $resumeEffectiveDate): void
     {
-        $this->resumeEffectiveDate = $resumeEffectiveDate;
+        $this->resumeEffectiveDate['value'] = $resumeEffectiveDate;
+    }
+
+    /**
+     * Unsets Resume Effective Date.
+     * The `YYYY-MM-DD`-formatted date when the subscription reactivated.
+     */
+    public function unsetResumeEffectiveDate(): void
+    {
+        $this->resumeEffectiveDate = [];
     }
 
     /**
      * Returns Resume Change Timing.
-     *
      * Supported timings when a pending change, as an action, takes place to a subscription.
      */
     public function getResumeChangeTiming(): ?string
@@ -56,7 +65,6 @@ class ResumeSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Resume Change Timing.
-     *
      * Supported timings when a pending change, as an action, takes place to a subscription.
      *
      * @maps resume_change_timing
@@ -78,8 +86,8 @@ class ResumeSubscriptionRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->resumeEffectiveDate)) {
-            $json['resume_effective_date'] = $this->resumeEffectiveDate;
+        if (!empty($this->resumeEffectiveDate)) {
+            $json['resume_effective_date'] = $this->resumeEffectiveDate['value'];
         }
         if (isset($this->resumeChangeTiming)) {
             $json['resume_change_timing']  = $this->resumeChangeTiming;

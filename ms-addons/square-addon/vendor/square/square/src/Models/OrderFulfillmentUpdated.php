@@ -9,9 +9,9 @@ use stdClass;
 class OrderFulfillmentUpdated implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $orderId;
+    private $orderId = [];
 
     /**
      * @var int|null
@@ -19,9 +19,9 @@ class OrderFulfillmentUpdated implements \JsonSerializable
     private $version;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
      * @var string|null
@@ -39,41 +39,50 @@ class OrderFulfillmentUpdated implements \JsonSerializable
     private $updatedAt;
 
     /**
-     * @var OrderFulfillmentUpdatedUpdate[]|null
+     * @var array
      */
-    private $fulfillmentUpdate;
+    private $fulfillmentUpdate = [];
 
     /**
      * Returns Order Id.
-     *
      * The order's unique ID.
      */
     public function getOrderId(): ?string
     {
-        return $this->orderId;
+        if (count($this->orderId) == 0) {
+            return null;
+        }
+        return $this->orderId['value'];
     }
 
     /**
      * Sets Order Id.
-     *
      * The order's unique ID.
      *
      * @maps order_id
      */
     public function setOrderId(?string $orderId): void
     {
-        $this->orderId = $orderId;
+        $this->orderId['value'] = $orderId;
+    }
+
+    /**
+     * Unsets Order Id.
+     * The order's unique ID.
+     */
+    public function unsetOrderId(): void
+    {
+        $this->orderId = [];
     }
 
     /**
      * Returns Version.
-     *
      * The version number, which is incremented each time an update is committed to the order.
      * Orders that were not created through the API do not include a version number and
      * therefore cannot be updated.
      *
      * [Read more about working with versions.](https://developer.squareup.com/docs/orders-api/manage-
-     * orders#update-orders)
+     * orders/update-orders)
      */
     public function getVersion(): ?int
     {
@@ -82,13 +91,12 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The version number, which is incremented each time an update is committed to the order.
      * Orders that were not created through the API do not include a version number and
      * therefore cannot be updated.
      *
      * [Read more about working with versions.](https://developer.squareup.com/docs/orders-api/manage-
-     * orders#update-orders)
+     * orders/update-orders)
      *
      * @maps version
      */
@@ -99,29 +107,38 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The ID of the seller location that this order is associated with.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * The ID of the seller location that this order is associated with.
      *
      * @maps location_id
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The ID of the seller location that this order is associated with.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns State.
-     *
      * The state of the order.
      */
     public function getState(): ?string
@@ -131,7 +148,6 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Sets State.
-     *
      * The state of the order.
      *
      * @maps state
@@ -143,7 +159,6 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp for when the order was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -153,7 +168,6 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp for when the order was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -165,7 +179,6 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp for when the order was last updated, in RFC 3339 format.
      */
     public function getUpdatedAt(): ?string
@@ -175,7 +188,6 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp for when the order was last updated, in RFC 3339 format.
      *
      * @maps updated_at
@@ -187,19 +199,20 @@ class OrderFulfillmentUpdated implements \JsonSerializable
 
     /**
      * Returns Fulfillment Update.
-     *
      * The fulfillments that were updated with this version change.
      *
      * @return OrderFulfillmentUpdatedUpdate[]|null
      */
     public function getFulfillmentUpdate(): ?array
     {
-        return $this->fulfillmentUpdate;
+        if (count($this->fulfillmentUpdate) == 0) {
+            return null;
+        }
+        return $this->fulfillmentUpdate['value'];
     }
 
     /**
      * Sets Fulfillment Update.
-     *
      * The fulfillments that were updated with this version change.
      *
      * @maps fulfillment_update
@@ -208,7 +221,16 @@ class OrderFulfillmentUpdated implements \JsonSerializable
      */
     public function setFulfillmentUpdate(?array $fulfillmentUpdate): void
     {
-        $this->fulfillmentUpdate = $fulfillmentUpdate;
+        $this->fulfillmentUpdate['value'] = $fulfillmentUpdate;
+    }
+
+    /**
+     * Unsets Fulfillment Update.
+     * The fulfillments that were updated with this version change.
+     */
+    public function unsetFulfillmentUpdate(): void
+    {
+        $this->fulfillmentUpdate = [];
     }
 
     /**
@@ -223,14 +245,14 @@ class OrderFulfillmentUpdated implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->orderId)) {
-            $json['order_id']           = $this->orderId;
+        if (!empty($this->orderId)) {
+            $json['order_id']           = $this->orderId['value'];
         }
         if (isset($this->version)) {
             $json['version']            = $this->version;
         }
-        if (isset($this->locationId)) {
-            $json['location_id']        = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id']        = $this->locationId['value'];
         }
         if (isset($this->state)) {
             $json['state']              = $this->state;
@@ -241,8 +263,8 @@ class OrderFulfillmentUpdated implements \JsonSerializable
         if (isset($this->updatedAt)) {
             $json['updated_at']         = $this->updatedAt;
         }
-        if (isset($this->fulfillmentUpdate)) {
-            $json['fulfillment_update'] = $this->fulfillmentUpdate;
+        if (!empty($this->fulfillmentUpdate)) {
+            $json['fulfillment_update'] = $this->fulfillmentUpdate['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

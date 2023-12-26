@@ -7,14 +7,14 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Present only when `GiftCardActivityType` is REFUND.
+ * Represents details about a `REFUND` [gift card activity type]($m/GiftCardActivityType).
  */
 class GiftCardActivityRefund implements \JsonSerializable
 {
     /**
-     * @var string
+     * @var array
      */
-    private $redeemActivityId;
+    private $redeemActivityId = [];
 
     /**
      * @var Money|null
@@ -22,9 +22,9 @@ class GiftCardActivityRefund implements \JsonSerializable
     private $amountMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
      * @var string|null
@@ -32,41 +32,57 @@ class GiftCardActivityRefund implements \JsonSerializable
     private $paymentId;
 
     /**
-     * @param string $redeemActivityId
-     */
-    public function __construct(string $redeemActivityId)
-    {
-        $this->redeemActivityId = $redeemActivityId;
-    }
-
-    /**
      * Returns Redeem Activity Id.
+     * The ID of the refunded `REDEEM` gift card activity. Square populates this field if the
+     * `payment_id` in the corresponding [RefundPayment](api-endpoint:Refunds-RefundPayment) request
+     * represents a redemption made by the same gift card. Note that you must use `RefundPayment`
+     * to refund a gift card payment to the same gift card if the payment was processed by Square.
      *
-     * The ID for the Redeem activity that needs to be refunded. Hence, the activity it
-     * refers to has to be of the REDEEM type.
+     * For applications that use a custom payment processing system, this field is required when creating
+     * a `REFUND` activity. The provided `REDEEM` activity ID must be linked to the same gift card.
      */
-    public function getRedeemActivityId(): string
+    public function getRedeemActivityId(): ?string
     {
-        return $this->redeemActivityId;
+        if (count($this->redeemActivityId) == 0) {
+            return null;
+        }
+        return $this->redeemActivityId['value'];
     }
 
     /**
      * Sets Redeem Activity Id.
+     * The ID of the refunded `REDEEM` gift card activity. Square populates this field if the
+     * `payment_id` in the corresponding [RefundPayment](api-endpoint:Refunds-RefundPayment) request
+     * represents a redemption made by the same gift card. Note that you must use `RefundPayment`
+     * to refund a gift card payment to the same gift card if the payment was processed by Square.
      *
-     * The ID for the Redeem activity that needs to be refunded. Hence, the activity it
-     * refers to has to be of the REDEEM type.
+     * For applications that use a custom payment processing system, this field is required when creating
+     * a `REFUND` activity. The provided `REDEEM` activity ID must be linked to the same gift card.
      *
-     * @required
      * @maps redeem_activity_id
      */
-    public function setRedeemActivityId(string $redeemActivityId): void
+    public function setRedeemActivityId(?string $redeemActivityId): void
     {
-        $this->redeemActivityId = $redeemActivityId;
+        $this->redeemActivityId['value'] = $redeemActivityId;
+    }
+
+    /**
+     * Unsets Redeem Activity Id.
+     * The ID of the refunded `REDEEM` gift card activity. Square populates this field if the
+     * `payment_id` in the corresponding [RefundPayment](api-endpoint:Refunds-RefundPayment) request
+     * represents a redemption made by the same gift card. Note that you must use `RefundPayment`
+     * to refund a gift card payment to the same gift card if the payment was processed by Square.
+     *
+     * For applications that use a custom payment processing system, this field is required when creating
+     * a `REFUND` activity. The provided `REDEEM` activity ID must be linked to the same gift card.
+     */
+    public function unsetRedeemActivityId(): void
+    {
+        $this->redeemActivityId = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -82,7 +98,6 @@ class GiftCardActivityRefund implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -100,37 +115,45 @@ class GiftCardActivityRefund implements \JsonSerializable
 
     /**
      * Returns Reference Id.
-     *
-     * A client-specified ID to associate an entity, in another system, with this gift card
-     * activity. This can be used to track the order or payment related information when the Square Orders
-     * API is not being used.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
-     *
-     * A client-specified ID to associate an entity, in another system, with this gift card
-     * activity. This can be used to track the order or payment related information when the Square Orders
-     * API is not being used.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
      *
      * @maps reference_id
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * A client-specified ID that associates the gift card activity with an entity in another system.
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Payment Id.
+     * The ID of the refunded payment. Square populates this field if the refund is for a
+     * payment processed by Square and one of the following conditions is true:
      *
-     * When the Square Payments API is used, Refund is not called on the Gift Cards API.
-     * However, when Square reads a Refund activity from the Gift Cards API, the developer needs to know
-     * the
-     * ID of the payment (made using this gift card) that is being refunded.
+     * - The Refunds API is used to refund a gift card payment to the same gift card.
+     * - A seller initiated the refund from Square Point of Sale or the Seller Dashboard. The payment
+     * source can be the
+     * same gift card or a cross-tender payment from a credit card or a different gift card.
      */
     public function getPaymentId(): ?string
     {
@@ -139,11 +162,13 @@ class GiftCardActivityRefund implements \JsonSerializable
 
     /**
      * Sets Payment Id.
+     * The ID of the refunded payment. Square populates this field if the refund is for a
+     * payment processed by Square and one of the following conditions is true:
      *
-     * When the Square Payments API is used, Refund is not called on the Gift Cards API.
-     * However, when Square reads a Refund activity from the Gift Cards API, the developer needs to know
-     * the
-     * ID of the payment (made using this gift card) that is being refunded.
+     * - The Refunds API is used to refund a gift card payment to the same gift card.
+     * - A seller initiated the refund from Square Point of Sale or the Seller Dashboard. The payment
+     * source can be the
+     * same gift card or a cross-tender payment from a credit card or a different gift card.
      *
      * @maps payment_id
      */
@@ -164,15 +189,17 @@ class GiftCardActivityRefund implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        $json['redeem_activity_id'] = $this->redeemActivityId;
-        if (isset($this->amountMoney)) {
-            $json['amount_money']   = $this->amountMoney;
+        if (!empty($this->redeemActivityId)) {
+            $json['redeem_activity_id'] = $this->redeemActivityId['value'];
         }
-        if (isset($this->referenceId)) {
-            $json['reference_id']   = $this->referenceId;
+        if (isset($this->amountMoney)) {
+            $json['amount_money']       = $this->amountMoney;
+        }
+        if (!empty($this->referenceId)) {
+            $json['reference_id']       = $this->referenceId['value'];
         }
         if (isset($this->paymentId)) {
-            $json['payment_id']     = $this->paymentId;
+            $json['payment_id']         = $this->paymentId;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

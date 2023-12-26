@@ -7,16 +7,15 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Describes a phase in a subscription plan. For more information, see
- * [Set Up and Manage a Subscription Plan](https://developer.squareup.com/docs/subscriptions-api/setup-
- * plan).
+ * Describes a phase in a subscription plan variation. For more information, see [Subscription Plans
+ * and Variations](https://developer.squareup.com/docs/subscriptions-api/plans-and-variations).
  */
 class SubscriptionPhase implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
      * @var string
@@ -24,44 +23,48 @@ class SubscriptionPhase implements \JsonSerializable
     private $cadence;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $periods;
+    private $periods = [];
 
     /**
-     * @var Money
+     * @var Money|null
      */
     private $recurringPriceMoney;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $ordinal;
+    private $ordinal = [];
+
+    /**
+     * @var SubscriptionPricing|null
+     */
+    private $pricing;
 
     /**
      * @param string $cadence
-     * @param Money $recurringPriceMoney
      */
-    public function __construct(string $cadence, Money $recurringPriceMoney)
+    public function __construct(string $cadence)
     {
         $this->cadence = $cadence;
-        $this->recurringPriceMoney = $recurringPriceMoney;
     }
 
     /**
      * Returns Uid.
-     *
      * The Square-assigned ID of the subscription phase. This field cannot be changed after a
      * `SubscriptionPhase` is created.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * The Square-assigned ID of the subscription phase. This field cannot be changed after a
      * `SubscriptionPhase` is created.
      *
@@ -69,12 +72,21 @@ class SubscriptionPhase implements \JsonSerializable
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * The Square-assigned ID of the subscription phase. This field cannot be changed after a
+     * `SubscriptionPhase` is created.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Cadence.
-     *
      * Determines the billing cadence of a [Subscription]($m/Subscription)
      */
     public function getCadence(): string
@@ -84,7 +96,6 @@ class SubscriptionPhase implements \JsonSerializable
 
     /**
      * Sets Cadence.
-     *
      * Determines the billing cadence of a [Subscription]($m/Subscription)
      *
      * @required
@@ -97,18 +108,19 @@ class SubscriptionPhase implements \JsonSerializable
 
     /**
      * Returns Periods.
-     *
      * The number of `cadence`s the phase lasts. If not set, the phase never ends. Only the last phase can
      * be indefinite. This field cannot be changed after a `SubscriptionPhase` is created.
      */
     public function getPeriods(): ?int
     {
-        return $this->periods;
+        if (count($this->periods) == 0) {
+            return null;
+        }
+        return $this->periods['value'];
     }
 
     /**
      * Sets Periods.
-     *
      * The number of `cadence`s the phase lasts. If not set, the phase never ends. Only the last phase can
      * be indefinite. This field cannot be changed after a `SubscriptionPhase` is created.
      *
@@ -116,12 +128,21 @@ class SubscriptionPhase implements \JsonSerializable
      */
     public function setPeriods(?int $periods): void
     {
-        $this->periods = $periods;
+        $this->periods['value'] = $periods;
+    }
+
+    /**
+     * Unsets Periods.
+     * The number of `cadence`s the phase lasts. If not set, the phase never ends. Only the last phase can
+     * be indefinite. This field cannot be changed after a `SubscriptionPhase` is created.
+     */
+    public function unsetPeriods(): void
+    {
+        $this->periods = [];
     }
 
     /**
      * Returns Recurring Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -130,14 +151,13 @@ class SubscriptionPhase implements \JsonSerializable
      * monetary-amounts)
      * for more information.
      */
-    public function getRecurringPriceMoney(): Money
+    public function getRecurringPriceMoney(): ?Money
     {
         return $this->recurringPriceMoney;
     }
 
     /**
      * Sets Recurring Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -146,28 +166,28 @@ class SubscriptionPhase implements \JsonSerializable
      * monetary-amounts)
      * for more information.
      *
-     * @required
      * @maps recurring_price_money
      */
-    public function setRecurringPriceMoney(Money $recurringPriceMoney): void
+    public function setRecurringPriceMoney(?Money $recurringPriceMoney): void
     {
         $this->recurringPriceMoney = $recurringPriceMoney;
     }
 
     /**
      * Returns Ordinal.
-     *
      * The position this phase appears in the sequence of phases defined for the plan, indexed from 0. This
      * field cannot be changed after a `SubscriptionPhase` is created.
      */
     public function getOrdinal(): ?int
     {
-        return $this->ordinal;
+        if (count($this->ordinal) == 0) {
+            return null;
+        }
+        return $this->ordinal['value'];
     }
 
     /**
      * Sets Ordinal.
-     *
      * The position this phase appears in the sequence of phases defined for the plan, indexed from 0. This
      * field cannot be changed after a `SubscriptionPhase` is created.
      *
@@ -175,7 +195,37 @@ class SubscriptionPhase implements \JsonSerializable
      */
     public function setOrdinal(?int $ordinal): void
     {
-        $this->ordinal = $ordinal;
+        $this->ordinal['value'] = $ordinal;
+    }
+
+    /**
+     * Unsets Ordinal.
+     * The position this phase appears in the sequence of phases defined for the plan, indexed from 0. This
+     * field cannot be changed after a `SubscriptionPhase` is created.
+     */
+    public function unsetOrdinal(): void
+    {
+        $this->ordinal = [];
+    }
+
+    /**
+     * Returns Pricing.
+     * Describes the pricing for the subscription.
+     */
+    public function getPricing(): ?SubscriptionPricing
+    {
+        return $this->pricing;
+    }
+
+    /**
+     * Sets Pricing.
+     * Describes the pricing for the subscription.
+     *
+     * @maps pricing
+     */
+    public function setPricing(?SubscriptionPricing $pricing): void
+    {
+        $this->pricing = $pricing;
     }
 
     /**
@@ -190,16 +240,21 @@ class SubscriptionPhase implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']               = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']                   = $this->uid['value'];
         }
-        $json['cadence']               = $this->cadence;
-        if (isset($this->periods)) {
-            $json['periods']           = $this->periods;
+        $json['cadence']                   = $this->cadence;
+        if (!empty($this->periods)) {
+            $json['periods']               = $this->periods['value'];
         }
-        $json['recurring_price_money'] = $this->recurringPriceMoney;
-        if (isset($this->ordinal)) {
-            $json['ordinal']           = $this->ordinal;
+        if (isset($this->recurringPriceMoney)) {
+            $json['recurring_price_money'] = $this->recurringPriceMoney;
+        }
+        if (!empty($this->ordinal)) {
+            $json['ordinal']               = $this->ordinal['value'];
+        }
+        if (isset($this->pricing)) {
+            $json['pricing']               = $this->pricing;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

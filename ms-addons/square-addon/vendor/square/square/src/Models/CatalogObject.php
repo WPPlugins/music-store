@@ -45,34 +45,34 @@ class CatalogObject implements \JsonSerializable
     private $version;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $isDeleted;
+    private $isDeleted = [];
 
     /**
-     * @var array<string,CatalogCustomAttributeValue>|null
+     * @var array
      */
-    private $customAttributeValues;
+    private $customAttributeValues = [];
 
     /**
-     * @var CatalogV1Id[]|null
+     * @var array
      */
-    private $catalogV1Ids;
+    private $catalogV1Ids = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $presentAtAllLocations;
+    private $presentAtAllLocations = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $presentAtLocationIds;
+    private $presentAtLocationIds = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $absentAtLocationIds;
+    private $absentAtLocationIds = [];
 
     /**
      * @var CatalogItem|null
@@ -160,6 +160,16 @@ class CatalogObject implements \JsonSerializable
     private $quickAmountsSettingsData;
 
     /**
+     * @var CatalogSubscriptionPlanVariation|null
+     */
+    private $subscriptionPlanVariationData;
+
+    /**
+     * @var CatalogAvailabilityPeriod|null
+     */
+    private $availabilityPeriodData;
+
+    /**
      * @param string $type
      * @param string $id
      */
@@ -171,9 +181,8 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Type.
-     *
      * Possible types of CatalogObjects returned from the catalog, each
-     * containing type-specific properties in the `*_data` field corresponding to the specfied object type.
+     * containing type-specific properties in the `*_data` field corresponding to the specified object type.
      */
     public function getType(): string
     {
@@ -182,9 +191,8 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * Possible types of CatalogObjects returned from the catalog, each
-     * containing type-specific properties in the `*_data` field corresponding to the specfied object type.
+     * containing type-specific properties in the `*_data` field corresponding to the specified object type.
      *
      * @required
      * @maps type
@@ -196,7 +204,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * An identifier to reference this object in the catalog. When a new `CatalogObject`
      * is inserted, the client should set the id to a temporary identifier starting with
      * a "`#`" character. Other objects being inserted or updated within the same request
@@ -212,7 +219,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * An identifier to reference this object in the catalog. When a new `CatalogObject`
      * is inserted, the client should set the id to a temporary identifier starting with
      * a "`#`" character. Other objects being inserted or updated within the same request
@@ -231,7 +237,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * Last modification [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * in RFC 3339 format, e.g., `"2016-08-15T23:59:33.123Z"`
      * would indicate the UTC time (denoted by `Z`) of August 15, 2016 at 23:59:33 and 123 milliseconds.
@@ -243,7 +248,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * Last modification [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * in RFC 3339 format, e.g., `"2016-08-15T23:59:33.123Z"`
      * would indicate the UTC time (denoted by `Z`) of August 15, 2016 at 23:59:33 and 123 milliseconds.
@@ -257,7 +261,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * The version of the object. When updating an object, the version supplied
      * must match the version in the database, otherwise the write will be rejected as conflicting.
      */
@@ -268,7 +271,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The version of the object. When updating an object, the version supplied
      * must match the version in the database, otherwise the write will be rejected as conflicting.
      *
@@ -281,18 +283,19 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Is Deleted.
-     *
      * If `true`, the object has been deleted from the database. Must be `false` for new objects
      * being inserted. When deleted, the `updated_at` field will equal the deletion time.
      */
     public function getIsDeleted(): ?bool
     {
-        return $this->isDeleted;
+        if (count($this->isDeleted) == 0) {
+            return null;
+        }
+        return $this->isDeleted['value'];
     }
 
     /**
      * Sets Is Deleted.
-     *
      * If `true`, the object has been deleted from the database. Must be `false` for new objects
      * being inserted. When deleted, the `updated_at` field will equal the deletion time.
      *
@@ -300,18 +303,27 @@ class CatalogObject implements \JsonSerializable
      */
     public function setIsDeleted(?bool $isDeleted): void
     {
-        $this->isDeleted = $isDeleted;
+        $this->isDeleted['value'] = $isDeleted;
+    }
+
+    /**
+     * Unsets Is Deleted.
+     * If `true`, the object has been deleted from the database. Must be `false` for new objects
+     * being inserted. When deleted, the `updated_at` field will equal the deletion time.
+     */
+    public function unsetIsDeleted(): void
+    {
+        $this->isDeleted = [];
     }
 
     /**
      * Returns Custom Attribute Values.
-     *
      * A map (key-value pairs) of application-defined custom attribute values. The value of a key-value
      * pair
-     * is a [CatalogCustomAttributeValue]($m/CatalogCustomAttributeValue) object. The key is the `key`
+     * is a [CatalogCustomAttributeValue](entity:CatalogCustomAttributeValue) object. The key is the `key`
      * attribute
-     * value defined in the associated
-     * [CatalogCustomAttributeDefinition]($m/CatalogCustomAttributeDefinition)
+     * value defined in the associated [CatalogCustomAttributeDefinition](entity:
+     * CatalogCustomAttributeDefinition)
      * object defined by the application making the request.
      *
      * If the `CatalogCustomAttributeDefinition` object is
@@ -325,7 +337,7 @@ class CatalogObject implements \JsonSerializable
      * attribute definition.
      * Otherwise, the key used in the map is simply `"cocoa_brand"`.
      *
-     * Application-defined custom attributes that are set at a global (location-independent) level.
+     * Application-defined custom attributes are set at a global (location-independent) level.
      * Custom attribute values are intended to store additional information about a catalog object
      * or associations with an entity in another system. Do not use custom attributes
      * to store any sensitive information (personally identifiable information, card details, etc.).
@@ -334,18 +346,20 @@ class CatalogObject implements \JsonSerializable
      */
     public function getCustomAttributeValues(): ?array
     {
-        return $this->customAttributeValues;
+        if (count($this->customAttributeValues) == 0) {
+            return null;
+        }
+        return $this->customAttributeValues['value'];
     }
 
     /**
      * Sets Custom Attribute Values.
-     *
      * A map (key-value pairs) of application-defined custom attribute values. The value of a key-value
      * pair
-     * is a [CatalogCustomAttributeValue]($m/CatalogCustomAttributeValue) object. The key is the `key`
+     * is a [CatalogCustomAttributeValue](entity:CatalogCustomAttributeValue) object. The key is the `key`
      * attribute
-     * value defined in the associated
-     * [CatalogCustomAttributeDefinition]($m/CatalogCustomAttributeDefinition)
+     * value defined in the associated [CatalogCustomAttributeDefinition](entity:
+     * CatalogCustomAttributeDefinition)
      * object defined by the application making the request.
      *
      * If the `CatalogCustomAttributeDefinition` object is
@@ -359,7 +373,7 @@ class CatalogObject implements \JsonSerializable
      * attribute definition.
      * Otherwise, the key used in the map is simply `"cocoa_brand"`.
      *
-     * Application-defined custom attributes that are set at a global (location-independent) level.
+     * Application-defined custom attributes are set at a global (location-independent) level.
      * Custom attribute values are intended to store additional information about a catalog object
      * or associations with an entity in another system. Do not use custom attributes
      * to store any sensitive information (personally identifiable information, card details, etc.).
@@ -370,12 +384,42 @@ class CatalogObject implements \JsonSerializable
      */
     public function setCustomAttributeValues(?array $customAttributeValues): void
     {
-        $this->customAttributeValues = $customAttributeValues;
+        $this->customAttributeValues['value'] = $customAttributeValues;
+    }
+
+    /**
+     * Unsets Custom Attribute Values.
+     * A map (key-value pairs) of application-defined custom attribute values. The value of a key-value
+     * pair
+     * is a [CatalogCustomAttributeValue](entity:CatalogCustomAttributeValue) object. The key is the `key`
+     * attribute
+     * value defined in the associated [CatalogCustomAttributeDefinition](entity:
+     * CatalogCustomAttributeDefinition)
+     * object defined by the application making the request.
+     *
+     * If the `CatalogCustomAttributeDefinition` object is
+     * defined by another application, the `CatalogCustomAttributeDefinition`'s key attribute value is
+     * prefixed by
+     * the defining application ID. For example, if the `CatalogCustomAttributeDefinition` has a `key`
+     * attribute of
+     * `"cocoa_brand"` and the defining application ID is `"abcd1234"`, the key in the map is `"abcd1234:
+     * cocoa_brand"`
+     * if the application making the request is different from the application defining the custom
+     * attribute definition.
+     * Otherwise, the key used in the map is simply `"cocoa_brand"`.
+     *
+     * Application-defined custom attributes are set at a global (location-independent) level.
+     * Custom attribute values are intended to store additional information about a catalog object
+     * or associations with an entity in another system. Do not use custom attributes
+     * to store any sensitive information (personally identifiable information, card details, etc.).
+     */
+    public function unsetCustomAttributeValues(): void
+    {
+        $this->customAttributeValues = [];
     }
 
     /**
      * Returns Catalog V1 Ids.
-     *
      * The Connect v1 IDs for this object at each location where it is present, where they
      * differ from the object's Connect V2 ID. The field will only be present for objects that
      * have been created or modified by legacy APIs.
@@ -384,12 +428,14 @@ class CatalogObject implements \JsonSerializable
      */
     public function getCatalogV1Ids(): ?array
     {
-        return $this->catalogV1Ids;
+        if (count($this->catalogV1Ids) == 0) {
+            return null;
+        }
+        return $this->catalogV1Ids['value'];
     }
 
     /**
      * Sets Catalog V1 Ids.
-     *
      * The Connect v1 IDs for this object at each location where it is present, where they
      * differ from the object's Connect V2 ID. The field will only be present for objects that
      * have been created or modified by legacy APIs.
@@ -400,12 +446,22 @@ class CatalogObject implements \JsonSerializable
      */
     public function setCatalogV1Ids(?array $catalogV1Ids): void
     {
-        $this->catalogV1Ids = $catalogV1Ids;
+        $this->catalogV1Ids['value'] = $catalogV1Ids;
+    }
+
+    /**
+     * Unsets Catalog V1 Ids.
+     * The Connect v1 IDs for this object at each location where it is present, where they
+     * differ from the object's Connect V2 ID. The field will only be present for objects that
+     * have been created or modified by legacy APIs.
+     */
+    public function unsetCatalogV1Ids(): void
+    {
+        $this->catalogV1Ids = [];
     }
 
     /**
      * Returns Present at All Locations.
-     *
      * If `true`, this object is present at all locations (including future locations), except where
      * specified in
      * the `absent_at_location_ids` field. If `false`, this object is not present at any locations
@@ -414,12 +470,14 @@ class CatalogObject implements \JsonSerializable
      */
     public function getPresentAtAllLocations(): ?bool
     {
-        return $this->presentAtAllLocations;
+        if (count($this->presentAtAllLocations) == 0) {
+            return null;
+        }
+        return $this->presentAtAllLocations['value'];
     }
 
     /**
      * Sets Present at All Locations.
-     *
      * If `true`, this object is present at all locations (including future locations), except where
      * specified in
      * the `absent_at_location_ids` field. If `false`, this object is not present at any locations
@@ -430,12 +488,24 @@ class CatalogObject implements \JsonSerializable
      */
     public function setPresentAtAllLocations(?bool $presentAtAllLocations): void
     {
-        $this->presentAtAllLocations = $presentAtAllLocations;
+        $this->presentAtAllLocations['value'] = $presentAtAllLocations;
+    }
+
+    /**
+     * Unsets Present at All Locations.
+     * If `true`, this object is present at all locations (including future locations), except where
+     * specified in
+     * the `absent_at_location_ids` field. If `false`, this object is not present at any locations
+     * (including future locations),
+     * except where specified in the `present_at_location_ids` field. If not specified, defaults to `true`.
+     */
+    public function unsetPresentAtAllLocations(): void
+    {
+        $this->presentAtAllLocations = [];
     }
 
     /**
      * Returns Present at Location Ids.
-     *
      * A list of locations where the object is present, even if `present_at_all_locations` is `false`.
      * This can include locations that are deactivated.
      *
@@ -443,12 +513,14 @@ class CatalogObject implements \JsonSerializable
      */
     public function getPresentAtLocationIds(): ?array
     {
-        return $this->presentAtLocationIds;
+        if (count($this->presentAtLocationIds) == 0) {
+            return null;
+        }
+        return $this->presentAtLocationIds['value'];
     }
 
     /**
      * Sets Present at Location Ids.
-     *
      * A list of locations where the object is present, even if `present_at_all_locations` is `false`.
      * This can include locations that are deactivated.
      *
@@ -458,12 +530,21 @@ class CatalogObject implements \JsonSerializable
      */
     public function setPresentAtLocationIds(?array $presentAtLocationIds): void
     {
-        $this->presentAtLocationIds = $presentAtLocationIds;
+        $this->presentAtLocationIds['value'] = $presentAtLocationIds;
+    }
+
+    /**
+     * Unsets Present at Location Ids.
+     * A list of locations where the object is present, even if `present_at_all_locations` is `false`.
+     * This can include locations that are deactivated.
+     */
+    public function unsetPresentAtLocationIds(): void
+    {
+        $this->presentAtLocationIds = [];
     }
 
     /**
      * Returns Absent at Location Ids.
-     *
      * A list of locations where the object is not present, even if `present_at_all_locations` is `true`.
      * This can include locations that are deactivated.
      *
@@ -471,12 +552,14 @@ class CatalogObject implements \JsonSerializable
      */
     public function getAbsentAtLocationIds(): ?array
     {
-        return $this->absentAtLocationIds;
+        if (count($this->absentAtLocationIds) == 0) {
+            return null;
+        }
+        return $this->absentAtLocationIds['value'];
     }
 
     /**
      * Sets Absent at Location Ids.
-     *
      * A list of locations where the object is not present, even if `present_at_all_locations` is `true`.
      * This can include locations that are deactivated.
      *
@@ -486,12 +569,21 @@ class CatalogObject implements \JsonSerializable
      */
     public function setAbsentAtLocationIds(?array $absentAtLocationIds): void
     {
-        $this->absentAtLocationIds = $absentAtLocationIds;
+        $this->absentAtLocationIds['value'] = $absentAtLocationIds;
+    }
+
+    /**
+     * Unsets Absent at Location Ids.
+     * A list of locations where the object is not present, even if `present_at_all_locations` is `true`.
+     * This can include locations that are deactivated.
+     */
+    public function unsetAbsentAtLocationIds(): void
+    {
+        $this->absentAtLocationIds = [];
     }
 
     /**
      * Returns Item Data.
-     *
      * A [CatalogObject]($m/CatalogObject) instance of the `ITEM` type, also referred to as an item, in the
      * catalog.
      */
@@ -502,7 +594,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Item Data.
-     *
      * A [CatalogObject]($m/CatalogObject) instance of the `ITEM` type, also referred to as an item, in the
      * catalog.
      *
@@ -515,7 +606,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Category Data.
-     *
      * A category to which a `CatalogItem` instance belongs.
      */
     public function getCategoryData(): ?CatalogCategory
@@ -525,7 +615,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Category Data.
-     *
      * A category to which a `CatalogItem` instance belongs.
      *
      * @maps category_data
@@ -537,9 +626,24 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Item Variation Data.
+     * An item variation, representing a product for sale, in the Catalog object model. Each
+     * [item]($m/CatalogItem) must have at least one
+     * item variation and can have at most 250 item variations.
      *
-     * An item variation (i.e., product) in the Catalog object model. Each item
-     * may have a maximum of 250 item variations.
+     * An item variation can be sellable, stockable, or both if it has a unit of measure for its count for
+     * the sold number of the variation, the stocked
+     * number of the variation, or both. For example, when a variation representing wine is stocked and
+     * sold by the bottle, the variation is both
+     * stockable and sellable. But when a variation of the wine is sold by the glass, the sold units cannot
+     * be used as a measure of the stocked units. This by-the-glass
+     * variation is sellable, but not stockable. To accurately keep track of the wine's inventory count at
+     * any time, the sellable count must be
+     * converted to stockable count. Typically, the seller defines this unit conversion. For example, 1
+     * bottle equals 5 glasses. The Square API exposes
+     * the `stockable_conversion` property on the variation to specify the conversion. Thus, when two
+     * glasses of the wine are sold, the sellable count
+     * decreases by 2, and the stockable count automatically decreases by 0.4 bottle according to the
+     * conversion.
      */
     public function getItemVariationData(): ?CatalogItemVariation
     {
@@ -548,9 +652,24 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Item Variation Data.
+     * An item variation, representing a product for sale, in the Catalog object model. Each
+     * [item]($m/CatalogItem) must have at least one
+     * item variation and can have at most 250 item variations.
      *
-     * An item variation (i.e., product) in the Catalog object model. Each item
-     * may have a maximum of 250 item variations.
+     * An item variation can be sellable, stockable, or both if it has a unit of measure for its count for
+     * the sold number of the variation, the stocked
+     * number of the variation, or both. For example, when a variation representing wine is stocked and
+     * sold by the bottle, the variation is both
+     * stockable and sellable. But when a variation of the wine is sold by the glass, the sold units cannot
+     * be used as a measure of the stocked units. This by-the-glass
+     * variation is sellable, but not stockable. To accurately keep track of the wine's inventory count at
+     * any time, the sellable count must be
+     * converted to stockable count. Typically, the seller defines this unit conversion. For example, 1
+     * bottle equals 5 glasses. The Square API exposes
+     * the `stockable_conversion` property on the variation to specify the conversion. Thus, when two
+     * glasses of the wine are sold, the sellable count
+     * decreases by 2, and the stockable count automatically decreases by 0.4 bottle according to the
+     * conversion.
      *
      * @maps item_variation_data
      */
@@ -561,7 +680,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Tax Data.
-     *
      * A tax applicable to an item.
      */
     public function getTaxData(): ?CatalogTax
@@ -571,7 +689,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Tax Data.
-     *
      * A tax applicable to an item.
      *
      * @maps tax_data
@@ -583,7 +700,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Discount Data.
-     *
      * A discount applicable to items.
      */
     public function getDiscountData(): ?CatalogDiscount
@@ -593,7 +709,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Discount Data.
-     *
      * A discount applicable to items.
      *
      * @maps discount_data
@@ -605,7 +720,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Modifier List Data.
-     *
      * A list of modifiers applicable to items at the time of sale.
      *
      * For example, a "Condiments" modifier list applicable to a "Hot Dog" item
@@ -620,7 +734,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Modifier List Data.
-     *
      * A list of modifiers applicable to items at the time of sale.
      *
      * For example, a "Condiments" modifier list applicable to a "Hot Dog" item
@@ -637,8 +750,8 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Modifier Data.
-     *
-     * A modifier applicable to items at the time of sale.
+     * A modifier applicable to items at the time of sale. An example of a modifier is a Cheese add-on to a
+     * Burger item.
      */
     public function getModifierData(): ?CatalogModifier
     {
@@ -647,8 +760,8 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Modifier Data.
-     *
-     * A modifier applicable to items at the time of sale.
+     * A modifier applicable to items at the time of sale. An example of a modifier is a Cheese add-on to a
+     * Burger item.
      *
      * @maps modifier_data
      */
@@ -659,7 +772,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Time Period Data.
-     *
      * Represents a time period - either a single period or a repeating period.
      */
     public function getTimePeriodData(): ?CatalogTimePeriod
@@ -669,7 +781,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Time Period Data.
-     *
      * Represents a time period - either a single period or a repeating period.
      *
      * @maps time_period_data
@@ -681,7 +792,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Product Set Data.
-     *
      * Represents a collection of catalog objects for the purpose of applying a
      * `PricingRule`. Including a catalog object will include all of its subtypes.
      * For example, including a category in a product set will include all of its
@@ -695,7 +805,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Product Set Data.
-     *
      * Represents a collection of catalog objects for the purpose of applying a
      * `PricingRule`. Including a catalog object will include all of its subtypes.
      * For example, including a category in a product set will include all of its
@@ -711,7 +820,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Pricing Rule Data.
-     *
      * Defines how discounts are automatically applied to a set of items that match the pricing rule
      * during the active time period.
      */
@@ -722,7 +830,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Pricing Rule Data.
-     *
      * Defines how discounts are automatically applied to a set of items that match the pricing rule
      * during the active time period.
      *
@@ -735,7 +842,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Image Data.
-     *
      * An image file to use in Square catalogs. It can be associated with
      * `CatalogItem`, `CatalogItemVariation`, `CatalogCategory`, and `CatalogModifierList` objects.
      * Only the images on items and item variations are exposed in Dashboard.
@@ -750,7 +856,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Image Data.
-     *
      * An image file to use in Square catalogs. It can be associated with
      * `CatalogItem`, `CatalogItemVariation`, `CatalogCategory`, and `CatalogModifierList` objects.
      * Only the images on items and item variations are exposed in Dashboard.
@@ -767,7 +872,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Measurement Unit Data.
-     *
      * Represents the unit used to measure a `CatalogItemVariation` and
      * specifies the precision for decimal quantities.
      */
@@ -778,7 +882,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Measurement Unit Data.
-     *
      * Represents the unit used to measure a `CatalogItemVariation` and
      * specifies the precision for decimal quantities.
      *
@@ -791,10 +894,10 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Subscription Plan Data.
-     *
-     * Describes a subscription plan. For more information, see
-     * [Set Up and Manage a Subscription Plan](https://developer.squareup.com/docs/subscriptions-api/setup-
-     * plan).
+     * Describes a subscription plan. A subscription plan represents what you want to sell in a
+     * subscription model, and includes references to each of the associated subscription plan variations.
+     * For more information, see [Subscription Plans and Variations](https://developer.squareup.
+     * com/docs/subscriptions-api/plans-and-variations).
      */
     public function getSubscriptionPlanData(): ?CatalogSubscriptionPlan
     {
@@ -803,10 +906,10 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Subscription Plan Data.
-     *
-     * Describes a subscription plan. For more information, see
-     * [Set Up and Manage a Subscription Plan](https://developer.squareup.com/docs/subscriptions-api/setup-
-     * plan).
+     * Describes a subscription plan. A subscription plan represents what you want to sell in a
+     * subscription model, and includes references to each of the associated subscription plan variations.
+     * For more information, see [Subscription Plans and Variations](https://developer.squareup.
+     * com/docs/subscriptions-api/plans-and-variations).
      *
      * @maps subscription_plan_data
      */
@@ -817,7 +920,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Item Option Data.
-     *
      * A group of variations for a `CatalogItem`.
      */
     public function getItemOptionData(): ?CatalogItemOption
@@ -827,7 +929,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Item Option Data.
-     *
      * A group of variations for a `CatalogItem`.
      *
      * @maps item_option_data
@@ -839,7 +940,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Item Option Value Data.
-     *
      * An enumerated value that can link a
      * `CatalogItemVariation` to an item option as one of
      * its item option values.
@@ -851,7 +951,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Item Option Value Data.
-     *
      * An enumerated value that can link a
      * `CatalogItemVariation` to an item option as one of
      * its item option values.
@@ -865,7 +964,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Custom Attribute Definition Data.
-     *
      * Contains information defining a custom attribute. Custom attributes are
      * intended to store additional information about a catalog object or to associate a
      * catalog object with an entity in another system. Do not use custom attributes
@@ -880,7 +978,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Custom Attribute Definition Data.
-     *
      * Contains information defining a custom attribute. Custom attributes are
      * intended to store additional information about a catalog object or to associate a
      * catalog object with an entity in another system. Do not use custom attributes
@@ -898,7 +995,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Returns Quick Amounts Settings Data.
-     *
      * A parent Catalog Object model represents a set of Quick Amounts and the settings control the amounts.
      */
     public function getQuickAmountsSettingsData(): ?CatalogQuickAmountsSettings
@@ -908,7 +1004,6 @@ class CatalogObject implements \JsonSerializable
 
     /**
      * Sets Quick Amounts Settings Data.
-     *
      * A parent Catalog Object model represents a set of Quick Amounts and the settings control the amounts.
      *
      * @maps quick_amounts_settings_data
@@ -916,6 +1011,53 @@ class CatalogObject implements \JsonSerializable
     public function setQuickAmountsSettingsData(?CatalogQuickAmountsSettings $quickAmountsSettingsData): void
     {
         $this->quickAmountsSettingsData = $quickAmountsSettingsData;
+    }
+
+    /**
+     * Returns Subscription Plan Variation Data.
+     * Describes a subscription plan variation. A subscription plan variation represents how the
+     * subscription for a product or service is sold.
+     * For more information, see [Subscription Plans and Variations](https://developer.squareup.
+     * com/docs/subscriptions-api/plans-and-variations).
+     */
+    public function getSubscriptionPlanVariationData(): ?CatalogSubscriptionPlanVariation
+    {
+        return $this->subscriptionPlanVariationData;
+    }
+
+    /**
+     * Sets Subscription Plan Variation Data.
+     * Describes a subscription plan variation. A subscription plan variation represents how the
+     * subscription for a product or service is sold.
+     * For more information, see [Subscription Plans and Variations](https://developer.squareup.
+     * com/docs/subscriptions-api/plans-and-variations).
+     *
+     * @maps subscription_plan_variation_data
+     */
+    public function setSubscriptionPlanVariationData(
+        ?CatalogSubscriptionPlanVariation $subscriptionPlanVariationData
+    ): void {
+        $this->subscriptionPlanVariationData = $subscriptionPlanVariationData;
+    }
+
+    /**
+     * Returns Availability Period Data.
+     * Represents a time period of availability.
+     */
+    public function getAvailabilityPeriodData(): ?CatalogAvailabilityPeriod
+    {
+        return $this->availabilityPeriodData;
+    }
+
+    /**
+     * Sets Availability Period Data.
+     * Represents a time period of availability.
+     *
+     * @maps availability_period_data
+     */
+    public function setAvailabilityPeriodData(?CatalogAvailabilityPeriod $availabilityPeriodData): void
+    {
+        $this->availabilityPeriodData = $availabilityPeriodData;
     }
 
     /**
@@ -938,23 +1080,23 @@ class CatalogObject implements \JsonSerializable
         if (isset($this->version)) {
             $json['version']                          = $this->version;
         }
-        if (isset($this->isDeleted)) {
-            $json['is_deleted']                       = $this->isDeleted;
+        if (!empty($this->isDeleted)) {
+            $json['is_deleted']                       = $this->isDeleted['value'];
         }
-        if (isset($this->customAttributeValues)) {
-            $json['custom_attribute_values']          = $this->customAttributeValues;
+        if (!empty($this->customAttributeValues)) {
+            $json['custom_attribute_values']          = $this->customAttributeValues['value'];
         }
-        if (isset($this->catalogV1Ids)) {
-            $json['catalog_v1_ids']                   = $this->catalogV1Ids;
+        if (!empty($this->catalogV1Ids)) {
+            $json['catalog_v1_ids']                   = $this->catalogV1Ids['value'];
         }
-        if (isset($this->presentAtAllLocations)) {
-            $json['present_at_all_locations']         = $this->presentAtAllLocations;
+        if (!empty($this->presentAtAllLocations)) {
+            $json['present_at_all_locations']         = $this->presentAtAllLocations['value'];
         }
-        if (isset($this->presentAtLocationIds)) {
-            $json['present_at_location_ids']          = $this->presentAtLocationIds;
+        if (!empty($this->presentAtLocationIds)) {
+            $json['present_at_location_ids']          = $this->presentAtLocationIds['value'];
         }
-        if (isset($this->absentAtLocationIds)) {
-            $json['absent_at_location_ids']           = $this->absentAtLocationIds;
+        if (!empty($this->absentAtLocationIds)) {
+            $json['absent_at_location_ids']           = $this->absentAtLocationIds['value'];
         }
         if (isset($this->itemData)) {
             $json['item_data']                        = $this->itemData;
@@ -1006,6 +1148,12 @@ class CatalogObject implements \JsonSerializable
         }
         if (isset($this->quickAmountsSettingsData)) {
             $json['quick_amounts_settings_data']      = $this->quickAmountsSettingsData;
+        }
+        if (isset($this->subscriptionPlanVariationData)) {
+            $json['subscription_plan_variation_data'] = $this->subscriptionPlanVariationData;
+        }
+        if (isset($this->availabilityPeriodData)) {
+            $json['availability_period_data']         = $this->availabilityPeriodData;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

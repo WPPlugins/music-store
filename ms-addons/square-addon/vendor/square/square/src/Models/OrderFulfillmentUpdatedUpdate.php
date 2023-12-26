@@ -12,9 +12,9 @@ use stdClass;
 class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $fulfillmentUid;
+    private $fulfillmentUid = [];
 
     /**
      * @var string|null
@@ -28,29 +28,38 @@ class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
 
     /**
      * Returns Fulfillment Uid.
-     *
      * A unique ID that identifies the fulfillment only within this order.
      */
     public function getFulfillmentUid(): ?string
     {
-        return $this->fulfillmentUid;
+        if (count($this->fulfillmentUid) == 0) {
+            return null;
+        }
+        return $this->fulfillmentUid['value'];
     }
 
     /**
      * Sets Fulfillment Uid.
-     *
      * A unique ID that identifies the fulfillment only within this order.
      *
      * @maps fulfillment_uid
      */
     public function setFulfillmentUid(?string $fulfillmentUid): void
     {
-        $this->fulfillmentUid = $fulfillmentUid;
+        $this->fulfillmentUid['value'] = $fulfillmentUid;
+    }
+
+    /**
+     * Unsets Fulfillment Uid.
+     * A unique ID that identifies the fulfillment only within this order.
+     */
+    public function unsetFulfillmentUid(): void
+    {
+        $this->fulfillmentUid = [];
     }
 
     /**
      * Returns Old State.
-     *
      * The current state of this fulfillment.
      */
     public function getOldState(): ?string
@@ -60,7 +69,6 @@ class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
 
     /**
      * Sets Old State.
-     *
      * The current state of this fulfillment.
      *
      * @maps old_state
@@ -72,7 +80,6 @@ class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
 
     /**
      * Returns New State.
-     *
      * The current state of this fulfillment.
      */
     public function getNewState(): ?string
@@ -82,7 +89,6 @@ class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
 
     /**
      * Sets New State.
-     *
      * The current state of this fulfillment.
      *
      * @maps new_state
@@ -104,8 +110,8 @@ class OrderFulfillmentUpdatedUpdate implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->fulfillmentUid)) {
-            $json['fulfillment_uid'] = $this->fulfillmentUid;
+        if (!empty($this->fulfillmentUid)) {
+            $json['fulfillment_uid'] = $this->fulfillmentUid['value'];
         }
         if (isset($this->oldState)) {
             $json['old_state']       = $this->oldState;

@@ -8,7 +8,7 @@ use stdClass;
 
 /**
  * Defines the fields that are included in the response body of
- * a request to the [VoidTransaction]($e/Transactions/VoidTransaction) endpoint.
+ * a request to the [VoidTransaction](api-endpoint:Transactions-VoidTransaction) endpoint.
  */
 class VoidTransactionResponse implements \JsonSerializable
 {
@@ -19,7 +19,6 @@ class VoidTransactionResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -31,7 +30,6 @@ class VoidTransactionResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors

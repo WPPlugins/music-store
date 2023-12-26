@@ -28,8 +28,12 @@ class SearchCustomersRequest implements \JsonSerializable
     private $query;
 
     /**
+     * @var bool|null
+     */
+    private $count;
+
+    /**
      * Returns Cursor.
-     *
      * Include the pagination cursor in subsequent calls to this endpoint to retrieve
      * the next set of results associated with the original query.
      *
@@ -43,7 +47,6 @@ class SearchCustomersRequest implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * Include the pagination cursor in subsequent calls to this endpoint to retrieve
      * the next set of results associated with the original query.
      *
@@ -59,7 +62,6 @@ class SearchCustomersRequest implements \JsonSerializable
 
     /**
      * Returns Limit.
-     *
      * The maximum number of results to return in a single page. This limit is advisory. The response might
      * contain more or fewer results.
      * If the specified limit is invalid, Square returns a `400 VALUE_TOO_LOW` or `400 VALUE_TOO_HIGH`
@@ -75,7 +77,6 @@ class SearchCustomersRequest implements \JsonSerializable
 
     /**
      * Sets Limit.
-     *
      * The maximum number of results to return in a single page. This limit is advisory. The response might
      * contain more or fewer results.
      * If the specified limit is invalid, Square returns a `400 VALUE_TOO_LOW` or `400 VALUE_TOO_HIGH`
@@ -93,9 +94,8 @@ class SearchCustomersRequest implements \JsonSerializable
 
     /**
      * Returns Query.
-     *
-     * Represents a query (including filtering criteria, sorting criteria, or both) used to search
-     * for customer profiles.
+     * Represents filtering and sorting criteria for a [SearchCustomers]($e/Customers/SearchCustomers)
+     * request.
      */
     public function getQuery(): ?CustomerQuery
     {
@@ -104,15 +104,40 @@ class SearchCustomersRequest implements \JsonSerializable
 
     /**
      * Sets Query.
-     *
-     * Represents a query (including filtering criteria, sorting criteria, or both) used to search
-     * for customer profiles.
+     * Represents filtering and sorting criteria for a [SearchCustomers]($e/Customers/SearchCustomers)
+     * request.
      *
      * @maps query
      */
     public function setQuery(?CustomerQuery $query): void
     {
         $this->query = $query;
+    }
+
+    /**
+     * Returns Count.
+     * Indicates whether to return the total count of matching customers in the `count` field of the
+     * response.
+     *
+     * The default value is `false`.
+     */
+    public function getCount(): ?bool
+    {
+        return $this->count;
+    }
+
+    /**
+     * Sets Count.
+     * Indicates whether to return the total count of matching customers in the `count` field of the
+     * response.
+     *
+     * The default value is `false`.
+     *
+     * @maps count
+     */
+    public function setCount(?bool $count): void
+    {
+        $this->count = $count;
     }
 
     /**
@@ -135,6 +160,9 @@ class SearchCustomersRequest implements \JsonSerializable
         }
         if (isset($this->query)) {
             $json['query']  = $this->query;
+        }
+        if (isset($this->count)) {
+            $json['count']  = $this->count;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

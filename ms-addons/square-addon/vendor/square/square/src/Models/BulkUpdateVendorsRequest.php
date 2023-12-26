@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an input to a call to [BulkUpdateVendors.]($e/Vendors/BulkUpdateVendors)
+ * Represents an input to a call to [BulkUpdateVendors]($e/Vendors/BulkUpdateVendors).
  */
 class BulkUpdateVendorsRequest implements \JsonSerializable
 {
@@ -26,9 +26,8 @@ class BulkUpdateVendorsRequest implements \JsonSerializable
 
     /**
      * Returns Vendors.
-     *
-     * A set of [UpdateVendorRequest]($m/UpdateVendorRequest) objects encapsulating to-be-updated
-     * [Vendor]($m/Vendor)
+     * A set of [UpdateVendorRequest](entity:UpdateVendorRequest) objects encapsulating to-be-updated
+     * [Vendor](entity:Vendor)
      * objects. The set is represented by  a collection of `Vendor`-ID/`UpdateVendorRequest`-object pairs.
      *
      * @return array<string,UpdateVendorRequest>
@@ -40,9 +39,8 @@ class BulkUpdateVendorsRequest implements \JsonSerializable
 
     /**
      * Sets Vendors.
-     *
-     * A set of [UpdateVendorRequest]($m/UpdateVendorRequest) objects encapsulating to-be-updated
-     * [Vendor]($m/Vendor)
+     * A set of [UpdateVendorRequest](entity:UpdateVendorRequest) objects encapsulating to-be-updated
+     * [Vendor](entity:Vendor)
      * objects. The set is represented by  a collection of `Vendor`-ID/`UpdateVendorRequest`-object pairs.
      *
      * @required

@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an input to a call to [BulkCreateVendors.]($e/Vendors/BulkCreateVendors)
+ * Represents an input to a call to [BulkCreateVendors]($e/Vendors/BulkCreateVendors).
  */
 class BulkCreateVendorsRequest implements \JsonSerializable
 {
@@ -26,8 +26,7 @@ class BulkCreateVendorsRequest implements \JsonSerializable
 
     /**
      * Returns Vendors.
-     *
-     * Specifies a set of new [Vendor](entity:Vendor] objects as represented by a collection of idempotency-
+     * Specifies a set of new [Vendor](entity:Vendor) objects as represented by a collection of idempotency-
      * key/`Vendor`-object pairs.
      *
      * @return array<string,Vendor>
@@ -39,8 +38,7 @@ class BulkCreateVendorsRequest implements \JsonSerializable
 
     /**
      * Sets Vendors.
-     *
-     * Specifies a set of new [Vendor](entity:Vendor] objects as represented by a collection of idempotency-
+     * Specifies a set of new [Vendor](entity:Vendor) objects as represented by a collection of idempotency-
      * key/`Vendor`-object pairs.
      *
      * @required

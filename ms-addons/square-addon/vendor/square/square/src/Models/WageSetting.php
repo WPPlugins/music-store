@@ -12,19 +12,19 @@ use stdClass;
 class WageSetting implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $teamMemberId;
+    private $teamMemberId = [];
 
     /**
-     * @var JobAssignment[]|null
+     * @var array
      */
-    private $jobAssignments;
+    private $jobAssignments = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $isOvertimeExempt;
+    private $isOvertimeExempt = [];
 
     /**
      * @var int|null
@@ -43,29 +43,38 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Returns Team Member Id.
-     *
      * The unique ID of the `TeamMember` whom this wage setting describes.
      */
     public function getTeamMemberId(): ?string
     {
-        return $this->teamMemberId;
+        if (count($this->teamMemberId) == 0) {
+            return null;
+        }
+        return $this->teamMemberId['value'];
     }
 
     /**
      * Sets Team Member Id.
-     *
      * The unique ID of the `TeamMember` whom this wage setting describes.
      *
      * @maps team_member_id
      */
     public function setTeamMemberId(?string $teamMemberId): void
     {
-        $this->teamMemberId = $teamMemberId;
+        $this->teamMemberId['value'] = $teamMemberId;
+    }
+
+    /**
+     * Unsets Team Member Id.
+     * The unique ID of the `TeamMember` whom this wage setting describes.
+     */
+    public function unsetTeamMemberId(): void
+    {
+        $this->teamMemberId = [];
     }
 
     /**
      * Returns Job Assignments.
-     *
      * Required. The ordered list of jobs that the team member is assigned to.
      * The first job assignment is considered the team member's primary job.
      *
@@ -75,12 +84,14 @@ class WageSetting implements \JsonSerializable
      */
     public function getJobAssignments(): ?array
     {
-        return $this->jobAssignments;
+        if (count($this->jobAssignments) == 0) {
+            return null;
+        }
+        return $this->jobAssignments['value'];
     }
 
     /**
      * Sets Job Assignments.
-     *
      * Required. The ordered list of jobs that the team member is assigned to.
      * The first job assignment is considered the team member's primary job.
      *
@@ -92,34 +103,55 @@ class WageSetting implements \JsonSerializable
      */
     public function setJobAssignments(?array $jobAssignments): void
     {
-        $this->jobAssignments = $jobAssignments;
+        $this->jobAssignments['value'] = $jobAssignments;
+    }
+
+    /**
+     * Unsets Job Assignments.
+     * Required. The ordered list of jobs that the team member is assigned to.
+     * The first job assignment is considered the team member's primary job.
+     *
+     * The minimum length is 1 and the maximum length is 12.
+     */
+    public function unsetJobAssignments(): void
+    {
+        $this->jobAssignments = [];
     }
 
     /**
      * Returns Is Overtime Exempt.
-     *
      * Whether the team member is exempt from the overtime rules of the seller's country.
      */
     public function getIsOvertimeExempt(): ?bool
     {
-        return $this->isOvertimeExempt;
+        if (count($this->isOvertimeExempt) == 0) {
+            return null;
+        }
+        return $this->isOvertimeExempt['value'];
     }
 
     /**
      * Sets Is Overtime Exempt.
-     *
      * Whether the team member is exempt from the overtime rules of the seller's country.
      *
      * @maps is_overtime_exempt
      */
     public function setIsOvertimeExempt(?bool $isOvertimeExempt): void
     {
-        $this->isOvertimeExempt = $isOvertimeExempt;
+        $this->isOvertimeExempt['value'] = $isOvertimeExempt;
+    }
+
+    /**
+     * Unsets Is Overtime Exempt.
+     * Whether the team member is exempt from the overtime rules of the seller's country.
+     */
+    public function unsetIsOvertimeExempt(): void
+    {
+        $this->isOvertimeExempt = [];
     }
 
     /**
      * Returns Version.
-     *
      * Used for resolving concurrency issues. The request fails if the version
      * provided does not match the server version at the time of the request. If not provided,
      * Square executes a blind write, potentially overwriting data from another write. For more information,
@@ -133,7 +165,6 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * Used for resolving concurrency issues. The request fails if the version
      * provided does not match the server version at the time of the request. If not provided,
      * Square executes a blind write, potentially overwriting data from another write. For more information,
@@ -149,7 +180,6 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp, in RFC 3339 format, describing when the wage setting object was created.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      */
@@ -160,7 +190,6 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp, in RFC 3339 format, describing when the wage setting object was created.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      *
@@ -173,7 +202,6 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp, in RFC 3339 format, describing when the wage setting object was last updated.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      */
@@ -184,7 +212,6 @@ class WageSetting implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp, in RFC 3339 format, describing when the wage setting object was last updated.
      * For example, "2018-10-04T04:00:00-07:00" or "2019-02-05T12:00:00Z".
      *
@@ -207,14 +234,14 @@ class WageSetting implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->teamMemberId)) {
-            $json['team_member_id']     = $this->teamMemberId;
+        if (!empty($this->teamMemberId)) {
+            $json['team_member_id']     = $this->teamMemberId['value'];
         }
-        if (isset($this->jobAssignments)) {
-            $json['job_assignments']    = $this->jobAssignments;
+        if (!empty($this->jobAssignments)) {
+            $json['job_assignments']    = $this->jobAssignments['value'];
         }
-        if (isset($this->isOvertimeExempt)) {
-            $json['is_overtime_exempt'] = $this->isOvertimeExempt;
+        if (!empty($this->isOvertimeExempt)) {
+            $json['is_overtime_exempt'] = $this->isOvertimeExempt['value'];
         }
         if (isset($this->version)) {
             $json['version']            = $this->version;

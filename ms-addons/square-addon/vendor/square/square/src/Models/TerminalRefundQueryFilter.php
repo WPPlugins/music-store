@@ -9,9 +9,9 @@ use stdClass;
 class TerminalRefundQueryFilter implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $deviceId;
+    private $deviceId = [];
 
     /**
      * @var TimeRange|null
@@ -19,24 +19,25 @@ class TerminalRefundQueryFilter implements \JsonSerializable
     private $createdAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $status;
+    private $status = [];
 
     /**
      * Returns Device Id.
-     *
      * `TerminalRefund` objects associated with a specific device. If no device is specified, then all
      * `TerminalRefund` objects for the signed-in account are displayed.
      */
     public function getDeviceId(): ?string
     {
-        return $this->deviceId;
+        if (count($this->deviceId) == 0) {
+            return null;
+        }
+        return $this->deviceId['value'];
     }
 
     /**
      * Sets Device Id.
-     *
      * `TerminalRefund` objects associated with a specific device. If no device is specified, then all
      * `TerminalRefund` objects for the signed-in account are displayed.
      *
@@ -44,12 +45,21 @@ class TerminalRefundQueryFilter implements \JsonSerializable
      */
     public function setDeviceId(?string $deviceId): void
     {
-        $this->deviceId = $deviceId;
+        $this->deviceId['value'] = $deviceId;
+    }
+
+    /**
+     * Unsets Device Id.
+     * `TerminalRefund` objects associated with a specific device. If no device is specified, then all
+     * `TerminalRefund` objects for the signed-in account are displayed.
+     */
+    public function unsetDeviceId(): void
+    {
+        $this->deviceId = [];
     }
 
     /**
      * Returns Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -63,7 +73,6 @@ class TerminalRefundQueryFilter implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * Represents a generic time range. The start and end values are
      * represented in RFC 3339 format. Time ranges are customized to be
      * inclusive or exclusive based on the needs of a particular endpoint.
@@ -79,18 +88,19 @@ class TerminalRefundQueryFilter implements \JsonSerializable
 
     /**
      * Returns Status.
-     *
      * Filtered results with the desired status of the `TerminalRefund`.
      * Options: `PENDING`, `IN_PROGRESS`, `CANCEL_REQUESTED`, `CANCELED`, or `COMPLETED`.
      */
     public function getStatus(): ?string
     {
-        return $this->status;
+        if (count($this->status) == 0) {
+            return null;
+        }
+        return $this->status['value'];
     }
 
     /**
      * Sets Status.
-     *
      * Filtered results with the desired status of the `TerminalRefund`.
      * Options: `PENDING`, `IN_PROGRESS`, `CANCEL_REQUESTED`, `CANCELED`, or `COMPLETED`.
      *
@@ -98,7 +108,17 @@ class TerminalRefundQueryFilter implements \JsonSerializable
      */
     public function setStatus(?string $status): void
     {
-        $this->status = $status;
+        $this->status['value'] = $status;
+    }
+
+    /**
+     * Unsets Status.
+     * Filtered results with the desired status of the `TerminalRefund`.
+     * Options: `PENDING`, `IN_PROGRESS`, `CANCEL_REQUESTED`, `CANCELED`, or `COMPLETED`.
+     */
+    public function unsetStatus(): void
+    {
+        $this->status = [];
     }
 
     /**
@@ -113,14 +133,14 @@ class TerminalRefundQueryFilter implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->deviceId)) {
-            $json['device_id']  = $this->deviceId;
+        if (!empty($this->deviceId)) {
+            $json['device_id']  = $this->deviceId['value'];
         }
         if (isset($this->createdAt)) {
             $json['created_at'] = $this->createdAt;
         }
-        if (isset($this->status)) {
-            $json['status']     = $this->status;
+        if (!empty($this->status)) {
+            $json['status']     = $this->status['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

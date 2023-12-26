@@ -7,8 +7,8 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * The query filter to return the search result whose named attribute values fall between the
- * specified range.
+ * The query filter to return the search result whose named attribute values fall between the specified
+ * range.
  */
 class CatalogQueryRange implements \JsonSerializable
 {
@@ -18,14 +18,14 @@ class CatalogQueryRange implements \JsonSerializable
     private $attributeName;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $attributeMinValue;
+    private $attributeMinValue = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $attributeMaxValue;
+    private $attributeMaxValue = [];
 
     /**
      * @param string $attributeName
@@ -37,7 +37,6 @@ class CatalogQueryRange implements \JsonSerializable
 
     /**
      * Returns Attribute Name.
-     *
      * The name of the attribute to be searched.
      */
     public function getAttributeName(): string
@@ -47,7 +46,6 @@ class CatalogQueryRange implements \JsonSerializable
 
     /**
      * Sets Attribute Name.
-     *
      * The name of the attribute to be searched.
      *
      * @required
@@ -60,46 +58,66 @@ class CatalogQueryRange implements \JsonSerializable
 
     /**
      * Returns Attribute Min Value.
-     *
      * The desired minimum value for the search attribute (inclusive).
      */
     public function getAttributeMinValue(): ?int
     {
-        return $this->attributeMinValue;
+        if (count($this->attributeMinValue) == 0) {
+            return null;
+        }
+        return $this->attributeMinValue['value'];
     }
 
     /**
      * Sets Attribute Min Value.
-     *
      * The desired minimum value for the search attribute (inclusive).
      *
      * @maps attribute_min_value
      */
     public function setAttributeMinValue(?int $attributeMinValue): void
     {
-        $this->attributeMinValue = $attributeMinValue;
+        $this->attributeMinValue['value'] = $attributeMinValue;
+    }
+
+    /**
+     * Unsets Attribute Min Value.
+     * The desired minimum value for the search attribute (inclusive).
+     */
+    public function unsetAttributeMinValue(): void
+    {
+        $this->attributeMinValue = [];
     }
 
     /**
      * Returns Attribute Max Value.
-     *
      * The desired maximum value for the search attribute (inclusive).
      */
     public function getAttributeMaxValue(): ?int
     {
-        return $this->attributeMaxValue;
+        if (count($this->attributeMaxValue) == 0) {
+            return null;
+        }
+        return $this->attributeMaxValue['value'];
     }
 
     /**
      * Sets Attribute Max Value.
-     *
      * The desired maximum value for the search attribute (inclusive).
      *
      * @maps attribute_max_value
      */
     public function setAttributeMaxValue(?int $attributeMaxValue): void
     {
-        $this->attributeMaxValue = $attributeMaxValue;
+        $this->attributeMaxValue['value'] = $attributeMaxValue;
+    }
+
+    /**
+     * Unsets Attribute Max Value.
+     * The desired maximum value for the search attribute (inclusive).
+     */
+    public function unsetAttributeMaxValue(): void
+    {
+        $this->attributeMaxValue = [];
     }
 
     /**
@@ -115,11 +133,11 @@ class CatalogQueryRange implements \JsonSerializable
     {
         $json = [];
         $json['attribute_name']          = $this->attributeName;
-        if (isset($this->attributeMinValue)) {
-            $json['attribute_min_value'] = $this->attributeMinValue;
+        if (!empty($this->attributeMinValue)) {
+            $json['attribute_min_value'] = $this->attributeMinValue['value'];
         }
-        if (isset($this->attributeMaxValue)) {
-            $json['attribute_max_value'] = $this->attributeMaxValue;
+        if (!empty($this->attributeMaxValue)) {
+            $json['attribute_max_value'] = $this->attributeMaxValue['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

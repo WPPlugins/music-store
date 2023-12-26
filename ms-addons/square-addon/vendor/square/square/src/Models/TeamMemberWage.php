@@ -18,14 +18,14 @@ class TeamMemberWage implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $teamMemberId;
+    private $teamMemberId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $title;
+    private $title = [];
 
     /**
      * @var Money|null
@@ -33,8 +33,17 @@ class TeamMemberWage implements \JsonSerializable
     private $hourlyRate;
 
     /**
+     * @var array
+     */
+    private $jobId = [];
+
+    /**
+     * @var array
+     */
+    private $tipEligible = [];
+
+    /**
      * Returns Id.
-     *
      * The UUID for this object.
      */
     public function getId(): ?string
@@ -44,7 +53,6 @@ class TeamMemberWage implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The UUID for this object.
      *
      * @maps id
@@ -56,51 +64,70 @@ class TeamMemberWage implements \JsonSerializable
 
     /**
      * Returns Team Member Id.
-     *
      * The `TeamMember` that this wage is assigned to.
      */
     public function getTeamMemberId(): ?string
     {
-        return $this->teamMemberId;
+        if (count($this->teamMemberId) == 0) {
+            return null;
+        }
+        return $this->teamMemberId['value'];
     }
 
     /**
      * Sets Team Member Id.
-     *
      * The `TeamMember` that this wage is assigned to.
      *
      * @maps team_member_id
      */
     public function setTeamMemberId(?string $teamMemberId): void
     {
-        $this->teamMemberId = $teamMemberId;
+        $this->teamMemberId['value'] = $teamMemberId;
+    }
+
+    /**
+     * Unsets Team Member Id.
+     * The `TeamMember` that this wage is assigned to.
+     */
+    public function unsetTeamMemberId(): void
+    {
+        $this->teamMemberId = [];
     }
 
     /**
      * Returns Title.
-     *
      * The job title that this wage relates to.
      */
     public function getTitle(): ?string
     {
-        return $this->title;
+        if (count($this->title) == 0) {
+            return null;
+        }
+        return $this->title['value'];
     }
 
     /**
      * Sets Title.
-     *
      * The job title that this wage relates to.
      *
      * @maps title
      */
     public function setTitle(?string $title): void
     {
-        $this->title = $title;
+        $this->title['value'] = $title;
+    }
+
+    /**
+     * Unsets Title.
+     * The job title that this wage relates to.
+     */
+    public function unsetTitle(): void
+    {
+        $this->title = [];
     }
 
     /**
      * Returns Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -116,7 +143,6 @@ class TeamMemberWage implements \JsonSerializable
 
     /**
      * Sets Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -130,6 +156,73 @@ class TeamMemberWage implements \JsonSerializable
     public function setHourlyRate(?Money $hourlyRate): void
     {
         $this->hourlyRate = $hourlyRate;
+    }
+
+    /**
+     * Returns Job Id.
+     * An identifier for the job that this wage relates to. This cannot be
+     * used to retrieve the job.
+     */
+    public function getJobId(): ?string
+    {
+        if (count($this->jobId) == 0) {
+            return null;
+        }
+        return $this->jobId['value'];
+    }
+
+    /**
+     * Sets Job Id.
+     * An identifier for the job that this wage relates to. This cannot be
+     * used to retrieve the job.
+     *
+     * @maps job_id
+     */
+    public function setJobId(?string $jobId): void
+    {
+        $this->jobId['value'] = $jobId;
+    }
+
+    /**
+     * Unsets Job Id.
+     * An identifier for the job that this wage relates to. This cannot be
+     * used to retrieve the job.
+     */
+    public function unsetJobId(): void
+    {
+        $this->jobId = [];
+    }
+
+    /**
+     * Returns Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     */
+    public function getTipEligible(): ?bool
+    {
+        if (count($this->tipEligible) == 0) {
+            return null;
+        }
+        return $this->tipEligible['value'];
+    }
+
+    /**
+     * Sets Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     *
+     * @maps tip_eligible
+     */
+    public function setTipEligible(?bool $tipEligible): void
+    {
+        $this->tipEligible['value'] = $tipEligible;
+    }
+
+    /**
+     * Unsets Tip Eligible.
+     * Whether team members are eligible for tips when working this job.
+     */
+    public function unsetTipEligible(): void
+    {
+        $this->tipEligible = [];
     }
 
     /**
@@ -147,14 +240,20 @@ class TeamMemberWage implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']             = $this->id;
         }
-        if (isset($this->teamMemberId)) {
-            $json['team_member_id'] = $this->teamMemberId;
+        if (!empty($this->teamMemberId)) {
+            $json['team_member_id'] = $this->teamMemberId['value'];
         }
-        if (isset($this->title)) {
-            $json['title']          = $this->title;
+        if (!empty($this->title)) {
+            $json['title']          = $this->title['value'];
         }
         if (isset($this->hourlyRate)) {
             $json['hourly_rate']    = $this->hourlyRate;
+        }
+        if (!empty($this->jobId)) {
+            $json['job_id']         = $this->jobId['value'];
+        }
+        if (!empty($this->tipEligible)) {
+            $json['tip_eligible']   = $this->tipEligible['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -17,13 +17,12 @@ class TeamMemberAssignedLocations implements \JsonSerializable
     private $assignmentType;
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $locationIds;
+    private $locationIds = [];
 
     /**
      * Returns Assignment Type.
-     *
      * Enumerates the possible assignment types that the team member can have.
      */
     public function getAssignmentType(): ?string
@@ -33,7 +32,6 @@ class TeamMemberAssignedLocations implements \JsonSerializable
 
     /**
      * Sets Assignment Type.
-     *
      * Enumerates the possible assignment types that the team member can have.
      *
      * @maps assignment_type
@@ -45,20 +43,21 @@ class TeamMemberAssignedLocations implements \JsonSerializable
 
     /**
      * Returns Location Ids.
-     *
-     * The locations that the team member is assigned to.
+     * The explicit locations that the team member is assigned to.
      *
      * @return string[]|null
      */
     public function getLocationIds(): ?array
     {
-        return $this->locationIds;
+        if (count($this->locationIds) == 0) {
+            return null;
+        }
+        return $this->locationIds['value'];
     }
 
     /**
      * Sets Location Ids.
-     *
-     * The locations that the team member is assigned to.
+     * The explicit locations that the team member is assigned to.
      *
      * @maps location_ids
      *
@@ -66,7 +65,16 @@ class TeamMemberAssignedLocations implements \JsonSerializable
      */
     public function setLocationIds(?array $locationIds): void
     {
-        $this->locationIds = $locationIds;
+        $this->locationIds['value'] = $locationIds;
+    }
+
+    /**
+     * Unsets Location Ids.
+     * The explicit locations that the team member is assigned to.
+     */
+    public function unsetLocationIds(): void
+    {
+        $this->locationIds = [];
     }
 
     /**
@@ -84,8 +92,8 @@ class TeamMemberAssignedLocations implements \JsonSerializable
         if (isset($this->assignmentType)) {
             $json['assignment_type'] = $this->assignmentType;
         }
-        if (isset($this->locationIds)) {
-            $json['location_ids']    = $this->locationIds;
+        if (!empty($this->locationIds)) {
+            $json['location_ids']    = $this->locationIds['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

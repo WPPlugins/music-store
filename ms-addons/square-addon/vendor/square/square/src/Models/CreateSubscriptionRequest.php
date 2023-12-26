@@ -23,9 +23,9 @@ class CreateSubscriptionRequest implements \JsonSerializable
     private $locationId;
 
     /**
-     * @var string
+     * @var string|null
      */
-    private $planId;
+    private $planVariationId;
 
     /**
      * @var string
@@ -68,26 +68,33 @@ class CreateSubscriptionRequest implements \JsonSerializable
     private $source;
 
     /**
+     * @var int|null
+     */
+    private $monthlyBillingAnchorDate;
+
+    /**
+     * @var Phase[]|null
+     */
+    private $phases;
+
+    /**
      * @param string $locationId
-     * @param string $planId
      * @param string $customerId
      */
-    public function __construct(string $locationId, string $planId, string $customerId)
+    public function __construct(string $locationId, string $customerId)
     {
         $this->locationId = $locationId;
-        $this->planId = $planId;
         $this->customerId = $customerId;
     }
 
     /**
      * Returns Idempotency Key.
-     *
      * A unique string that identifies this `CreateSubscription` request.
      * If you do not provide a unique string (or provide an empty string as the value),
      * the endpoint treats each request as independent.
      *
-     * For more information, see [Idempotency keys](https://developer.squareup.com/docs/working-with-
-     * apis/idempotency).
+     * For more information, see [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-
+     * api-patterns/idempotency).
      */
     public function getIdempotencyKey(): ?string
     {
@@ -96,13 +103,12 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A unique string that identifies this `CreateSubscription` request.
      * If you do not provide a unique string (or provide an empty string as the value),
      * the endpoint treats each request as independent.
      *
-     * For more information, see [Idempotency keys](https://developer.squareup.com/docs/working-with-
-     * apis/idempotency).
+     * For more information, see [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-
+     * api-patterns/idempotency).
      *
      * @maps idempotency_key
      */
@@ -113,7 +119,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The ID of the location the subscription is associated with.
      */
     public function getLocationId(): string
@@ -123,7 +128,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
      * The ID of the location the subscription is associated with.
      *
      * @required
@@ -135,40 +139,30 @@ class CreateSubscriptionRequest implements \JsonSerializable
     }
 
     /**
-     * Returns Plan Id.
-     *
-     * The ID of the subscription plan created using the Catalog API.
-     * For more information, see
-     * [Set Up and Manage a Subscription Plan](https://developer.squareup.com/docs/subscriptions-api/setup-
-     * plan) and
-     * [Subscriptions Walkthrough](https://developer.squareup.com/docs/subscriptions-api/walkthrough).
+     * Returns Plan Variation Id.
+     * The ID of the [subscription plan variation](https://developer.squareup.com/docs/subscriptions-
+     * api/plans-and-variations#plan-variations) created using the Catalog API.
      */
-    public function getPlanId(): string
+    public function getPlanVariationId(): ?string
     {
-        return $this->planId;
+        return $this->planVariationId;
     }
 
     /**
-     * Sets Plan Id.
+     * Sets Plan Variation Id.
+     * The ID of the [subscription plan variation](https://developer.squareup.com/docs/subscriptions-
+     * api/plans-and-variations#plan-variations) created using the Catalog API.
      *
-     * The ID of the subscription plan created using the Catalog API.
-     * For more information, see
-     * [Set Up and Manage a Subscription Plan](https://developer.squareup.com/docs/subscriptions-api/setup-
-     * plan) and
-     * [Subscriptions Walkthrough](https://developer.squareup.com/docs/subscriptions-api/walkthrough).
-     *
-     * @required
-     * @maps plan_id
+     * @maps plan_variation_id
      */
-    public function setPlanId(string $planId): void
+    public function setPlanVariationId(?string $planVariationId): void
     {
-        $this->planId = $planId;
+        $this->planVariationId = $planVariationId;
     }
 
     /**
      * Returns Customer Id.
-     *
-     * The ID of the [customer]($m/Customer) subscribing to the subscription plan.
+     * The ID of the [customer](entity:Customer) subscribing to the subscription plan variation.
      */
     public function getCustomerId(): string
     {
@@ -177,8 +171,7 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Customer Id.
-     *
-     * The ID of the [customer]($m/Customer) subscribing to the subscription plan.
+     * The ID of the [customer](entity:Customer) subscribing to the subscription plan variation.
      *
      * @required
      * @maps customer_id
@@ -190,7 +183,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Start Date.
-     *
      * The `YYYY-MM-DD`-formatted date to start the subscription.
      * If it is unspecified, the subscription starts immediately.
      */
@@ -201,7 +193,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Start Date.
-     *
      * The `YYYY-MM-DD`-formatted date to start the subscription.
      * If it is unspecified, the subscription starts immediately.
      *
@@ -214,10 +205,9 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Canceled Date.
-     *
      * The `YYYY-MM-DD`-formatted date when the newly created subscription is scheduled for cancellation.
      *
-     * This date overrides the cancellation date set in the plan configuration.
+     * This date overrides the cancellation date set in the plan variation configuration.
      * If the cancellation date is earlier than the end date of a subscription cycle, the subscription
      * stops
      * at the canceled date and the subscriber is sent a prorated invoice at the beginning of the canceled
@@ -236,10 +226,9 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Canceled Date.
-     *
      * The `YYYY-MM-DD`-formatted date when the newly created subscription is scheduled for cancellation.
      *
-     * This date overrides the cancellation date set in the plan configuration.
+     * This date overrides the cancellation date set in the plan variation configuration.
      * If the cancellation date is earlier than the end date of a subscription cycle, the subscription
      * stops
      * at the canceled date and the subscriber is sent a prorated invoice at the beginning of the canceled
@@ -260,7 +249,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Tax Percentage.
-     *
      * The tax to add when billing the subscription.
      * The percentage is expressed in decimal form, using a `'.'` as the decimal
      * separator and without a `'%'` sign. For example, a value of 7.5
@@ -273,7 +261,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Tax Percentage.
-     *
      * The tax to add when billing the subscription.
      * The percentage is expressed in decimal form, using a `'.'` as the decimal
      * separator and without a `'%'` sign. For example, a value of 7.5
@@ -288,7 +275,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Price Override Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -304,7 +290,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Price Override Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -322,11 +307,9 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Card Id.
-     *
-     * The ID of the [subscriber's]($m/Customer) [card]($m/Card) to charge.
-     * If it is not specified, the subscriber receives an invoice via email. For an example to
-     * create a customer profile for a subscriber and add a card on file, see [Subscriptions
-     * Walkthrough](https://developer.squareup.com/docs/subscriptions-api/walkthrough).
+     * The ID of the [subscriber's](entity:Customer) [card](entity:Card) to charge.
+     * If it is not specified, the subscriber receives an invoice via email with a link to pay for their
+     * subscription.
      */
     public function getCardId(): ?string
     {
@@ -335,11 +318,9 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Card Id.
-     *
-     * The ID of the [subscriber's]($m/Customer) [card]($m/Card) to charge.
-     * If it is not specified, the subscriber receives an invoice via email. For an example to
-     * create a customer profile for a subscriber and add a card on file, see [Subscriptions
-     * Walkthrough](https://developer.squareup.com/docs/subscriptions-api/walkthrough).
+     * The ID of the [subscriber's](entity:Customer) [card](entity:Card) to charge.
+     * If it is not specified, the subscriber receives an invoice via email with a link to pay for their
+     * subscription.
      *
      * @maps card_id
      */
@@ -350,7 +331,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Timezone.
-     *
      * The timezone that is used in date calculations for the subscription. If unset, defaults to
      * the location timezone. If a timezone is not configured for the location, defaults to
      * "America/New_York".
@@ -365,7 +345,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Timezone.
-     *
      * The timezone that is used in date calculations for the subscription. If unset, defaults to
      * the location timezone. If a timezone is not configured for the location, defaults to
      * "America/New_York".
@@ -382,7 +361,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Returns Source.
-     *
      * The origination details of the subscription.
      */
     public function getSource(): ?SubscriptionSource
@@ -392,7 +370,6 @@ class CreateSubscriptionRequest implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * The origination details of the subscription.
      *
      * @maps source
@@ -400,6 +377,50 @@ class CreateSubscriptionRequest implements \JsonSerializable
     public function setSource(?SubscriptionSource $source): void
     {
         $this->source = $source;
+    }
+
+    /**
+     * Returns Monthly Billing Anchor Date.
+     * The day-of-the-month to change the billing date to.
+     */
+    public function getMonthlyBillingAnchorDate(): ?int
+    {
+        return $this->monthlyBillingAnchorDate;
+    }
+
+    /**
+     * Sets Monthly Billing Anchor Date.
+     * The day-of-the-month to change the billing date to.
+     *
+     * @maps monthly_billing_anchor_date
+     */
+    public function setMonthlyBillingAnchorDate(?int $monthlyBillingAnchorDate): void
+    {
+        $this->monthlyBillingAnchorDate = $monthlyBillingAnchorDate;
+    }
+
+    /**
+     * Returns Phases.
+     * array of phases for this subscription
+     *
+     * @return Phase[]|null
+     */
+    public function getPhases(): ?array
+    {
+        return $this->phases;
+    }
+
+    /**
+     * Sets Phases.
+     * array of phases for this subscription
+     *
+     * @maps phases
+     *
+     * @param Phase[]|null $phases
+     */
+    public function setPhases(?array $phases): void
+    {
+        $this->phases = $phases;
     }
 
     /**
@@ -415,31 +436,39 @@ class CreateSubscriptionRequest implements \JsonSerializable
     {
         $json = [];
         if (isset($this->idempotencyKey)) {
-            $json['idempotency_key']      = $this->idempotencyKey;
+            $json['idempotency_key']             = $this->idempotencyKey;
         }
-        $json['location_id']              = $this->locationId;
-        $json['plan_id']                  = $this->planId;
-        $json['customer_id']              = $this->customerId;
+        $json['location_id']                     = $this->locationId;
+        if (isset($this->planVariationId)) {
+            $json['plan_variation_id']           = $this->planVariationId;
+        }
+        $json['customer_id']                     = $this->customerId;
         if (isset($this->startDate)) {
-            $json['start_date']           = $this->startDate;
+            $json['start_date']                  = $this->startDate;
         }
         if (isset($this->canceledDate)) {
-            $json['canceled_date']        = $this->canceledDate;
+            $json['canceled_date']               = $this->canceledDate;
         }
         if (isset($this->taxPercentage)) {
-            $json['tax_percentage']       = $this->taxPercentage;
+            $json['tax_percentage']              = $this->taxPercentage;
         }
         if (isset($this->priceOverrideMoney)) {
-            $json['price_override_money'] = $this->priceOverrideMoney;
+            $json['price_override_money']        = $this->priceOverrideMoney;
         }
         if (isset($this->cardId)) {
-            $json['card_id']              = $this->cardId;
+            $json['card_id']                     = $this->cardId;
         }
         if (isset($this->timezone)) {
-            $json['timezone']             = $this->timezone;
+            $json['timezone']                    = $this->timezone;
         }
         if (isset($this->source)) {
-            $json['source']               = $this->source;
+            $json['source']                      = $this->source;
+        }
+        if (isset($this->monthlyBillingAnchorDate)) {
+            $json['monthly_billing_anchor_date'] = $this->monthlyBillingAnchorDate;
+        }
+        if (isset($this->phases)) {
+            $json['phases']                      = $this->phases;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

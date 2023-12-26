@@ -17,14 +17,14 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
     private $recipient;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $expiresAt;
+    private $expiresAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $autoCompleteDuration;
+    private $autoCompleteDuration = [];
 
     /**
      * @var string|null
@@ -32,24 +32,24 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
     private $scheduleType;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $pickupAt;
+    private $pickupAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $pickupWindowDuration;
+    private $pickupWindowDuration = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $prepTimeDuration;
+    private $prepTimeDuration = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $note;
+    private $note = [];
 
     /**
      * @var string|null
@@ -87,14 +87,14 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
     private $canceledAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cancelReason;
+    private $cancelReason = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $isCurbsidePickup;
+    private $isCurbsidePickup = [];
 
     /**
      * @var OrderFulfillmentPickupDetailsCurbsidePickupDetails|null
@@ -103,8 +103,7 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Recipient.
-     *
-     * Contains information about the recipient of a fulfillment.
+     * Information about the fulfillment recipient.
      */
     public function getRecipient(): ?OrderFulfillmentRecipient
     {
@@ -113,8 +112,7 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Recipient.
-     *
-     * Contains information about the recipient of a fulfillment.
+     * Information about the fulfillment recipient.
      *
      * @maps recipient
      */
@@ -125,7 +123,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Expires At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment expires if it is not accepted. The timestamp must be in RFC 3339
      * format
@@ -136,12 +133,14 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
      */
     public function getExpiresAt(): ?string
     {
-        return $this->expiresAt;
+        if (count($this->expiresAt) == 0) {
+            return null;
+        }
+        return $this->expiresAt['value'];
     }
 
     /**
      * Sets Expires At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when this fulfillment expires if it is not accepted. The timestamp must be in RFC 3339
      * format
@@ -154,42 +153,67 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
      */
     public function setExpiresAt(?string $expiresAt): void
     {
-        $this->expiresAt = $expiresAt;
+        $this->expiresAt['value'] = $expiresAt;
+    }
+
+    /**
+     * Unsets Expires At.
+     * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
+     * indicating when this fulfillment expires if it is not accepted. The timestamp must be in RFC 3339
+     * format
+     * (for example, "2016-09-04T23:59:33.123Z"). The expiration time can only be set up to 7 days in the
+     * future.
+     * If `expires_at` is not set, this pickup fulfillment is automatically accepted when
+     * placed.
+     */
+    public function unsetExpiresAt(): void
+    {
+        $this->expiresAt = [];
     }
 
     /**
      * Returns Auto Complete Duration.
-     *
      * The duration of time after which an open and accepted pickup fulfillment
      * is automatically moved to the `COMPLETED` state. The duration must be in RFC 3339
      * format (for example, "P1W3D").
-     *
      * If not set, this pickup fulfillment remains accepted until it is canceled or completed.
      */
     public function getAutoCompleteDuration(): ?string
     {
-        return $this->autoCompleteDuration;
+        if (count($this->autoCompleteDuration) == 0) {
+            return null;
+        }
+        return $this->autoCompleteDuration['value'];
     }
 
     /**
      * Sets Auto Complete Duration.
-     *
      * The duration of time after which an open and accepted pickup fulfillment
      * is automatically moved to the `COMPLETED` state. The duration must be in RFC 3339
      * format (for example, "P1W3D").
-     *
      * If not set, this pickup fulfillment remains accepted until it is canceled or completed.
      *
      * @maps auto_complete_duration
      */
     public function setAutoCompleteDuration(?string $autoCompleteDuration): void
     {
-        $this->autoCompleteDuration = $autoCompleteDuration;
+        $this->autoCompleteDuration['value'] = $autoCompleteDuration;
+    }
+
+    /**
+     * Unsets Auto Complete Duration.
+     * The duration of time after which an open and accepted pickup fulfillment
+     * is automatically moved to the `COMPLETED` state. The duration must be in RFC 3339
+     * format (for example, "P1W3D").
+     * If not set, this pickup fulfillment remains accepted until it is canceled or completed.
+     */
+    public function unsetAutoCompleteDuration(): void
+    {
+        $this->autoCompleteDuration = [];
     }
 
     /**
      * Returns Schedule Type.
-     *
      * The schedule type of the pickup fulfillment.
      */
     public function getScheduleType(): ?string
@@ -199,7 +223,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Schedule Type.
-     *
      * The schedule type of the pickup fulfillment.
      *
      * @maps schedule_type
@@ -211,26 +234,25 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Pickup At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * that represents the start of the pickup window. Must be in RFC 3339 timestamp format, e.g.,
      * "2016-09-04T23:59:33.123Z".
-     *
      * For fulfillments with the schedule type `ASAP`, this is automatically set
      * to the current time plus the expected duration to prepare the fulfillment.
      */
     public function getPickupAt(): ?string
     {
-        return $this->pickupAt;
+        if (count($this->pickupAt) == 0) {
+            return null;
+        }
+        return $this->pickupAt['value'];
     }
 
     /**
      * Sets Pickup At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * that represents the start of the pickup window. Must be in RFC 3339 timestamp format, e.g.,
      * "2016-09-04T23:59:33.123Z".
-     *
      * For fulfillments with the schedule type `ASAP`, this is automatically set
      * to the current time plus the expected duration to prepare the fulfillment.
      *
@@ -238,24 +260,38 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
      */
     public function setPickupAt(?string $pickupAt): void
     {
-        $this->pickupAt = $pickupAt;
+        $this->pickupAt['value'] = $pickupAt;
+    }
+
+    /**
+     * Unsets Pickup At.
+     * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
+     * that represents the start of the pickup window. Must be in RFC 3339 timestamp format, e.g.,
+     * "2016-09-04T23:59:33.123Z".
+     * For fulfillments with the schedule type `ASAP`, this is automatically set
+     * to the current time plus the expected duration to prepare the fulfillment.
+     */
+    public function unsetPickupAt(): void
+    {
+        $this->pickupAt = [];
     }
 
     /**
      * Returns Pickup Window Duration.
-     *
      * The window of time in which the order should be picked up after the `pickup_at` timestamp.
      * Must be in RFC 3339 duration format, e.g., "P1W3D". Can be used as an
      * informational guideline for merchants.
      */
     public function getPickupWindowDuration(): ?string
     {
-        return $this->pickupWindowDuration;
+        if (count($this->pickupWindowDuration) == 0) {
+            return null;
+        }
+        return $this->pickupWindowDuration['value'];
     }
 
     /**
      * Sets Pickup Window Duration.
-     *
      * The window of time in which the order should be picked up after the `pickup_at` timestamp.
      * Must be in RFC 3339 duration format, e.g., "P1W3D". Can be used as an
      * informational guideline for merchants.
@@ -264,23 +300,35 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
      */
     public function setPickupWindowDuration(?string $pickupWindowDuration): void
     {
-        $this->pickupWindowDuration = $pickupWindowDuration;
+        $this->pickupWindowDuration['value'] = $pickupWindowDuration;
+    }
+
+    /**
+     * Unsets Pickup Window Duration.
+     * The window of time in which the order should be picked up after the `pickup_at` timestamp.
+     * Must be in RFC 3339 duration format, e.g., "P1W3D". Can be used as an
+     * informational guideline for merchants.
+     */
+    public function unsetPickupWindowDuration(): void
+    {
+        $this->pickupWindowDuration = [];
     }
 
     /**
      * Returns Prep Time Duration.
-     *
      * The duration of time it takes to prepare this fulfillment.
      * The duration must be in RFC 3339 format (for example, "P1W3D").
      */
     public function getPrepTimeDuration(): ?string
     {
-        return $this->prepTimeDuration;
+        if (count($this->prepTimeDuration) == 0) {
+            return null;
+        }
+        return $this->prepTimeDuration['value'];
     }
 
     /**
      * Sets Prep Time Duration.
-     *
      * The duration of time it takes to prepare this fulfillment.
      * The duration must be in RFC 3339 format (for example, "P1W3D").
      *
@@ -288,36 +336,56 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
      */
     public function setPrepTimeDuration(?string $prepTimeDuration): void
     {
-        $this->prepTimeDuration = $prepTimeDuration;
+        $this->prepTimeDuration['value'] = $prepTimeDuration;
+    }
+
+    /**
+     * Unsets Prep Time Duration.
+     * The duration of time it takes to prepare this fulfillment.
+     * The duration must be in RFC 3339 format (for example, "P1W3D").
+     */
+    public function unsetPrepTimeDuration(): void
+    {
+        $this->prepTimeDuration = [];
     }
 
     /**
      * Returns Note.
-     *
-     * A note meant to provide additional instructions about the pickup
+     * A note to provide additional instructions about the pickup
      * fulfillment displayed in the Square Point of Sale application and set by the API.
      */
     public function getNote(): ?string
     {
-        return $this->note;
+        if (count($this->note) == 0) {
+            return null;
+        }
+        return $this->note['value'];
     }
 
     /**
      * Sets Note.
-     *
-     * A note meant to provide additional instructions about the pickup
+     * A note to provide additional instructions about the pickup
      * fulfillment displayed in the Square Point of Sale application and set by the API.
      *
      * @maps note
      */
     public function setNote(?string $note): void
     {
-        $this->note = $note;
+        $this->note['value'] = $note;
+    }
+
+    /**
+     * Unsets Note.
+     * A note to provide additional instructions about the pickup
+     * fulfillment displayed in the Square Point of Sale application and set by the API.
+     */
+    public function unsetNote(): void
+    {
+        $this->note = [];
     }
 
     /**
      * Returns Placed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was placed. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -329,7 +397,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Placed At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was placed. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -343,7 +410,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Accepted At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was accepted. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -355,7 +421,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Accepted At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was accepted. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -369,7 +434,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Rejected At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was rejected. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -381,7 +445,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Rejected At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was rejected. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -395,7 +458,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Ready At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment is marked as ready for pickup. The timestamp must be in RFC 3339
      * format
@@ -408,7 +470,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Ready At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment is marked as ready for pickup. The timestamp must be in RFC 3339
      * format
@@ -423,7 +484,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Expired At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment expired. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -435,7 +495,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Expired At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment expired. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -449,7 +508,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Picked up At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was picked up by the recipient. The timestamp must be in RFC 3339
      * format
@@ -462,7 +520,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Picked up At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was picked up by the recipient. The timestamp must be in RFC 3339
      * format
@@ -477,7 +534,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Canceled At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was canceled. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -489,7 +545,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Canceled At.
-     *
      * The [timestamp](https://developer.squareup.com/docs/build-basics/working-with-dates)
      * indicating when the fulfillment was canceled. The timestamp must be in RFC 3339 format
      * (for example, "2016-09-04T23:59:33.123Z").
@@ -503,51 +558,70 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Returns Cancel Reason.
-     *
      * A description of why the pickup was canceled. The maximum length: 100 characters.
      */
     public function getCancelReason(): ?string
     {
-        return $this->cancelReason;
+        if (count($this->cancelReason) == 0) {
+            return null;
+        }
+        return $this->cancelReason['value'];
     }
 
     /**
      * Sets Cancel Reason.
-     *
      * A description of why the pickup was canceled. The maximum length: 100 characters.
      *
      * @maps cancel_reason
      */
     public function setCancelReason(?string $cancelReason): void
     {
-        $this->cancelReason = $cancelReason;
+        $this->cancelReason['value'] = $cancelReason;
+    }
+
+    /**
+     * Unsets Cancel Reason.
+     * A description of why the pickup was canceled. The maximum length: 100 characters.
+     */
+    public function unsetCancelReason(): void
+    {
+        $this->cancelReason = [];
     }
 
     /**
      * Returns Is Curbside Pickup.
-     *
      * If set to `true`, indicates that this pickup order is for curbside pickup, not in-store pickup.
      */
     public function getIsCurbsidePickup(): ?bool
     {
-        return $this->isCurbsidePickup;
+        if (count($this->isCurbsidePickup) == 0) {
+            return null;
+        }
+        return $this->isCurbsidePickup['value'];
     }
 
     /**
      * Sets Is Curbside Pickup.
-     *
      * If set to `true`, indicates that this pickup order is for curbside pickup, not in-store pickup.
      *
      * @maps is_curbside_pickup
      */
     public function setIsCurbsidePickup(?bool $isCurbsidePickup): void
     {
-        $this->isCurbsidePickup = $isCurbsidePickup;
+        $this->isCurbsidePickup['value'] = $isCurbsidePickup;
+    }
+
+    /**
+     * Unsets Is Curbside Pickup.
+     * If set to `true`, indicates that this pickup order is for curbside pickup, not in-store pickup.
+     */
+    public function unsetIsCurbsidePickup(): void
+    {
+        $this->isCurbsidePickup = [];
     }
 
     /**
      * Returns Curbside Pickup Details.
-     *
      * Specific details for curbside pickup.
      */
     public function getCurbsidePickupDetails(): ?OrderFulfillmentPickupDetailsCurbsidePickupDetails
@@ -557,7 +631,6 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
 
     /**
      * Sets Curbside Pickup Details.
-     *
      * Specific details for curbside pickup.
      *
      * @maps curbside_pickup_details
@@ -583,26 +656,26 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
         if (isset($this->recipient)) {
             $json['recipient']               = $this->recipient;
         }
-        if (isset($this->expiresAt)) {
-            $json['expires_at']              = $this->expiresAt;
+        if (!empty($this->expiresAt)) {
+            $json['expires_at']              = $this->expiresAt['value'];
         }
-        if (isset($this->autoCompleteDuration)) {
-            $json['auto_complete_duration']  = $this->autoCompleteDuration;
+        if (!empty($this->autoCompleteDuration)) {
+            $json['auto_complete_duration']  = $this->autoCompleteDuration['value'];
         }
         if (isset($this->scheduleType)) {
             $json['schedule_type']           = $this->scheduleType;
         }
-        if (isset($this->pickupAt)) {
-            $json['pickup_at']               = $this->pickupAt;
+        if (!empty($this->pickupAt)) {
+            $json['pickup_at']               = $this->pickupAt['value'];
         }
-        if (isset($this->pickupWindowDuration)) {
-            $json['pickup_window_duration']  = $this->pickupWindowDuration;
+        if (!empty($this->pickupWindowDuration)) {
+            $json['pickup_window_duration']  = $this->pickupWindowDuration['value'];
         }
-        if (isset($this->prepTimeDuration)) {
-            $json['prep_time_duration']      = $this->prepTimeDuration;
+        if (!empty($this->prepTimeDuration)) {
+            $json['prep_time_duration']      = $this->prepTimeDuration['value'];
         }
-        if (isset($this->note)) {
-            $json['note']                    = $this->note;
+        if (!empty($this->note)) {
+            $json['note']                    = $this->note['value'];
         }
         if (isset($this->placedAt)) {
             $json['placed_at']               = $this->placedAt;
@@ -625,11 +698,11 @@ class OrderFulfillmentPickupDetails implements \JsonSerializable
         if (isset($this->canceledAt)) {
             $json['canceled_at']             = $this->canceledAt;
         }
-        if (isset($this->cancelReason)) {
-            $json['cancel_reason']           = $this->cancelReason;
+        if (!empty($this->cancelReason)) {
+            $json['cancel_reason']           = $this->cancelReason['value'];
         }
-        if (isset($this->isCurbsidePickup)) {
-            $json['is_curbside_pickup']      = $this->isCurbsidePickup;
+        if (!empty($this->isCurbsidePickup)) {
+            $json['is_curbside_pickup']      = $this->isCurbsidePickup['value'];
         }
         if (isset($this->curbsidePickupDetails)) {
             $json['curbside_pickup_details'] = $this->curbsidePickupDetails;

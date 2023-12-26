@@ -12,29 +12,29 @@ use stdClass;
 class OrderReturnLineItemModifier implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $sourceModifierUid;
+    private $sourceModifierUid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $catalogObjectId;
+    private $catalogObjectId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var Money|null
@@ -47,41 +47,57 @@ class OrderReturnLineItemModifier implements \JsonSerializable
     private $totalPriceMoney;
 
     /**
+     * @var array
+     */
+    private $quantity = [];
+
+    /**
      * Returns Uid.
-     *
      * A unique ID that identifies the return modifier only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the return modifier only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the return modifier only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Source Modifier Uid.
-     *
      * The modifier `uid` from the order's line item that contains the
      * original sale of this line item modifier.
      */
     public function getSourceModifierUid(): ?string
     {
-        return $this->sourceModifierUid;
+        if (count($this->sourceModifierUid) == 0) {
+            return null;
+        }
+        return $this->sourceModifierUid['value'];
     }
 
     /**
      * Sets Source Modifier Uid.
-     *
      * The modifier `uid` from the order's line item that contains the
      * original sale of this line item modifier.
      *
@@ -89,78 +105,117 @@ class OrderReturnLineItemModifier implements \JsonSerializable
      */
     public function setSourceModifierUid(?string $sourceModifierUid): void
     {
-        $this->sourceModifierUid = $sourceModifierUid;
+        $this->sourceModifierUid['value'] = $sourceModifierUid;
+    }
+
+    /**
+     * Unsets Source Modifier Uid.
+     * The modifier `uid` from the order's line item that contains the
+     * original sale of this line item modifier.
+     */
+    public function unsetSourceModifierUid(): void
+    {
+        $this->sourceModifierUid = [];
     }
 
     /**
      * Returns Catalog Object Id.
-     *
-     * The catalog object ID referencing [CatalogModifier]($m/CatalogModifier).
+     * The catalog object ID referencing [CatalogModifier](entity:CatalogModifier).
      */
     public function getCatalogObjectId(): ?string
     {
-        return $this->catalogObjectId;
+        if (count($this->catalogObjectId) == 0) {
+            return null;
+        }
+        return $this->catalogObjectId['value'];
     }
 
     /**
      * Sets Catalog Object Id.
-     *
-     * The catalog object ID referencing [CatalogModifier]($m/CatalogModifier).
+     * The catalog object ID referencing [CatalogModifier](entity:CatalogModifier).
      *
      * @maps catalog_object_id
      */
     public function setCatalogObjectId(?string $catalogObjectId): void
     {
-        $this->catalogObjectId = $catalogObjectId;
+        $this->catalogObjectId['value'] = $catalogObjectId;
+    }
+
+    /**
+     * Unsets Catalog Object Id.
+     * The catalog object ID referencing [CatalogModifier](entity:CatalogModifier).
+     */
+    public function unsetCatalogObjectId(): void
+    {
+        $this->catalogObjectId = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The version of the catalog object that this line item modifier references.
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The version of the catalog object that this line item modifier references.
      *
      * @maps catalog_version
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The version of the catalog object that this line item modifier references.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
     }
 
     /**
      * Returns Name.
-     *
      * The name of the item modifier.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The name of the item modifier.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the item modifier.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Base Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -176,7 +231,6 @@ class OrderReturnLineItemModifier implements \JsonSerializable
 
     /**
      * Sets Base Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -194,7 +248,6 @@ class OrderReturnLineItemModifier implements \JsonSerializable
 
     /**
      * Returns Total Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -210,7 +263,6 @@ class OrderReturnLineItemModifier implements \JsonSerializable
 
     /**
      * Sets Total Price Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -227,6 +279,56 @@ class OrderReturnLineItemModifier implements \JsonSerializable
     }
 
     /**
+     * Returns Quantity.
+     * The quantity of the line item modifier. The modifier quantity can be 0 or more.
+     * For example, suppose a restaurant offers a cheeseburger on the menu. When a buyer orders
+     * this item, the restaurant records the purchase by creating an `Order` object with a line item
+     * for a burger. The line item includes a line item modifier: the name is cheese and the quantity
+     * is 1. The buyer has the option to order extra cheese (or no cheese). If the buyer chooses
+     * the extra cheese option, the modifier quantity increases to 2. If the buyer does not want
+     * any cheese, the modifier quantity is set to 0.
+     */
+    public function getQuantity(): ?string
+    {
+        if (count($this->quantity) == 0) {
+            return null;
+        }
+        return $this->quantity['value'];
+    }
+
+    /**
+     * Sets Quantity.
+     * The quantity of the line item modifier. The modifier quantity can be 0 or more.
+     * For example, suppose a restaurant offers a cheeseburger on the menu. When a buyer orders
+     * this item, the restaurant records the purchase by creating an `Order` object with a line item
+     * for a burger. The line item includes a line item modifier: the name is cheese and the quantity
+     * is 1. The buyer has the option to order extra cheese (or no cheese). If the buyer chooses
+     * the extra cheese option, the modifier quantity increases to 2. If the buyer does not want
+     * any cheese, the modifier quantity is set to 0.
+     *
+     * @maps quantity
+     */
+    public function setQuantity(?string $quantity): void
+    {
+        $this->quantity['value'] = $quantity;
+    }
+
+    /**
+     * Unsets Quantity.
+     * The quantity of the line item modifier. The modifier quantity can be 0 or more.
+     * For example, suppose a restaurant offers a cheeseburger on the menu. When a buyer orders
+     * this item, the restaurant records the purchase by creating an `Order` object with a line item
+     * for a burger. The line item includes a line item modifier: the name is cheese and the quantity
+     * is 1. The buyer has the option to order extra cheese (or no cheese). If the buyer chooses
+     * the extra cheese option, the modifier quantity increases to 2. If the buyer does not want
+     * any cheese, the modifier quantity is set to 0.
+     */
+    public function unsetQuantity(): void
+    {
+        $this->quantity = [];
+    }
+
+    /**
      * Encode this object to JSON
      *
      * @param bool $asArrayWhenEmpty Whether to serialize this model as an array whenever no fields
@@ -238,26 +340,29 @@ class OrderReturnLineItemModifier implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']                 = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']                 = $this->uid['value'];
         }
-        if (isset($this->sourceModifierUid)) {
-            $json['source_modifier_uid'] = $this->sourceModifierUid;
+        if (!empty($this->sourceModifierUid)) {
+            $json['source_modifier_uid'] = $this->sourceModifierUid['value'];
         }
-        if (isset($this->catalogObjectId)) {
-            $json['catalog_object_id']   = $this->catalogObjectId;
+        if (!empty($this->catalogObjectId)) {
+            $json['catalog_object_id']   = $this->catalogObjectId['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version']     = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version']     = $this->catalogVersion['value'];
         }
-        if (isset($this->name)) {
-            $json['name']                = $this->name;
+        if (!empty($this->name)) {
+            $json['name']                = $this->name['value'];
         }
         if (isset($this->basePriceMoney)) {
             $json['base_price_money']    = $this->basePriceMoney;
         }
         if (isset($this->totalPriceMoney)) {
             $json['total_price_money']   = $this->totalPriceMoney;
+        }
+        if (!empty($this->quantity)) {
+            $json['quantity']            = $this->quantity['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

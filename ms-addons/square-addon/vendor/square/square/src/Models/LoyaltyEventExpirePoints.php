@@ -33,8 +33,7 @@ class LoyaltyEventExpirePoints implements \JsonSerializable
 
     /**
      * Returns Loyalty Program Id.
-     *
-     * The Square-assigned ID of the [loyalty program]($m/LoyaltyProgram).
+     * The Square-assigned ID of the [loyalty program](entity:LoyaltyProgram).
      */
     public function getLoyaltyProgramId(): string
     {
@@ -43,8 +42,7 @@ class LoyaltyEventExpirePoints implements \JsonSerializable
 
     /**
      * Sets Loyalty Program Id.
-     *
-     * The Square-assigned ID of the [loyalty program]($m/LoyaltyProgram).
+     * The Square-assigned ID of the [loyalty program](entity:LoyaltyProgram).
      *
      * @required
      * @maps loyalty_program_id
@@ -56,7 +54,6 @@ class LoyaltyEventExpirePoints implements \JsonSerializable
 
     /**
      * Returns Points.
-     *
      * The number of points expired.
      */
     public function getPoints(): int
@@ -66,7 +63,6 @@ class LoyaltyEventExpirePoints implements \JsonSerializable
 
     /**
      * Sets Points.
-     *
      * The number of points expired.
      *
      * @required

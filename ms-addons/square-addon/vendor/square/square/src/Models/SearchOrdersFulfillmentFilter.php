@@ -7,42 +7,43 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Filter based on [order fulfillment]($m/OrderFulfillment) information.
+ * Filter based on [order fulfillment]($m/Fulfillment) information.
  */
 class SearchOrdersFulfillmentFilter implements \JsonSerializable
 {
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $fulfillmentTypes;
+    private $fulfillmentTypes = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $fulfillmentStates;
+    private $fulfillmentStates = [];
 
     /**
      * Returns Fulfillment Types.
-     *
-     * A list of [fulfillment types]($m/OrderFulfillmentType) to filter
+     * A list of [fulfillment types](entity:FulfillmentType) to filter
      * for. The list returns orders if any of its fulfillments match any of the fulfillment types
      * listed in this field.
-     * See [OrderFulfillmentType](#type-orderfulfillmenttype) for possible values
+     * See [FulfillmentType](#type-fulfillmenttype) for possible values
      *
      * @return string[]|null
      */
     public function getFulfillmentTypes(): ?array
     {
-        return $this->fulfillmentTypes;
+        if (count($this->fulfillmentTypes) == 0) {
+            return null;
+        }
+        return $this->fulfillmentTypes['value'];
     }
 
     /**
      * Sets Fulfillment Types.
-     *
-     * A list of [fulfillment types]($m/OrderFulfillmentType) to filter
+     * A list of [fulfillment types](entity:FulfillmentType) to filter
      * for. The list returns orders if any of its fulfillments match any of the fulfillment types
      * listed in this field.
-     * See [OrderFulfillmentType](#type-orderfulfillmenttype) for possible values
+     * See [FulfillmentType](#type-fulfillmenttype) for possible values
      *
      * @maps fulfillment_types
      *
@@ -50,31 +51,44 @@ class SearchOrdersFulfillmentFilter implements \JsonSerializable
      */
     public function setFulfillmentTypes(?array $fulfillmentTypes): void
     {
-        $this->fulfillmentTypes = $fulfillmentTypes;
+        $this->fulfillmentTypes['value'] = $fulfillmentTypes;
+    }
+
+    /**
+     * Unsets Fulfillment Types.
+     * A list of [fulfillment types](entity:FulfillmentType) to filter
+     * for. The list returns orders if any of its fulfillments match any of the fulfillment types
+     * listed in this field.
+     * See [FulfillmentType](#type-fulfillmenttype) for possible values
+     */
+    public function unsetFulfillmentTypes(): void
+    {
+        $this->fulfillmentTypes = [];
     }
 
     /**
      * Returns Fulfillment States.
-     *
-     * A list of [fulfillment states]($m/OrderFulfillmentState) to filter
+     * A list of [fulfillment states](entity:FulfillmentState) to filter
      * for. The list returns orders if any of its fulfillments match any of the
      * fulfillment states listed in this field.
-     * See [OrderFulfillmentState](#type-orderfulfillmentstate) for possible values
+     * See [FulfillmentState](#type-fulfillmentstate) for possible values
      *
      * @return string[]|null
      */
     public function getFulfillmentStates(): ?array
     {
-        return $this->fulfillmentStates;
+        if (count($this->fulfillmentStates) == 0) {
+            return null;
+        }
+        return $this->fulfillmentStates['value'];
     }
 
     /**
      * Sets Fulfillment States.
-     *
-     * A list of [fulfillment states]($m/OrderFulfillmentState) to filter
+     * A list of [fulfillment states](entity:FulfillmentState) to filter
      * for. The list returns orders if any of its fulfillments match any of the
      * fulfillment states listed in this field.
-     * See [OrderFulfillmentState](#type-orderfulfillmentstate) for possible values
+     * See [FulfillmentState](#type-fulfillmentstate) for possible values
      *
      * @maps fulfillment_states
      *
@@ -82,7 +96,19 @@ class SearchOrdersFulfillmentFilter implements \JsonSerializable
      */
     public function setFulfillmentStates(?array $fulfillmentStates): void
     {
-        $this->fulfillmentStates = $fulfillmentStates;
+        $this->fulfillmentStates['value'] = $fulfillmentStates;
+    }
+
+    /**
+     * Unsets Fulfillment States.
+     * A list of [fulfillment states](entity:FulfillmentState) to filter
+     * for. The list returns orders if any of its fulfillments match any of the
+     * fulfillment states listed in this field.
+     * See [FulfillmentState](#type-fulfillmentstate) for possible values
+     */
+    public function unsetFulfillmentStates(): void
+    {
+        $this->fulfillmentStates = [];
     }
 
     /**
@@ -97,11 +123,11 @@ class SearchOrdersFulfillmentFilter implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->fulfillmentTypes)) {
-            $json['fulfillment_types']  = $this->fulfillmentTypes;
+        if (!empty($this->fulfillmentTypes)) {
+            $json['fulfillment_types']  = $this->fulfillmentTypes['value'];
         }
-        if (isset($this->fulfillmentStates)) {
-            $json['fulfillment_states'] = $this->fulfillmentStates;
+        if (!empty($this->fulfillmentStates)) {
+            $json['fulfillment_states'] = $this->fulfillmentStates['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

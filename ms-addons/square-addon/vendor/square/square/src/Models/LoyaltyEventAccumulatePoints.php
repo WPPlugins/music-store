@@ -17,19 +17,18 @@ class LoyaltyEventAccumulatePoints implements \JsonSerializable
     private $loyaltyProgramId;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $points;
+    private $points = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $orderId;
+    private $orderId = [];
 
     /**
      * Returns Loyalty Program Id.
-     *
-     * The ID of the [loyalty program]($m/LoyaltyProgram).
+     * The ID of the [loyalty program](entity:LoyaltyProgram).
      */
     public function getLoyaltyProgramId(): ?string
     {
@@ -38,8 +37,7 @@ class LoyaltyEventAccumulatePoints implements \JsonSerializable
 
     /**
      * Sets Loyalty Program Id.
-     *
-     * The ID of the [loyalty program]($m/LoyaltyProgram).
+     * The ID of the [loyalty program](entity:LoyaltyProgram).
      *
      * @maps loyalty_program_id
      */
@@ -50,48 +48,69 @@ class LoyaltyEventAccumulatePoints implements \JsonSerializable
 
     /**
      * Returns Points.
-     *
      * The number of points accumulated by the event.
      */
     public function getPoints(): ?int
     {
-        return $this->points;
+        if (count($this->points) == 0) {
+            return null;
+        }
+        return $this->points['value'];
     }
 
     /**
      * Sets Points.
-     *
      * The number of points accumulated by the event.
      *
      * @maps points
      */
     public function setPoints(?int $points): void
     {
-        $this->points = $points;
+        $this->points['value'] = $points;
+    }
+
+    /**
+     * Unsets Points.
+     * The number of points accumulated by the event.
+     */
+    public function unsetPoints(): void
+    {
+        $this->points = [];
     }
 
     /**
      * Returns Order Id.
-     *
-     * The ID of the [order]($m/Order) for which the buyer accumulated the points.
+     * The ID of the [order](entity:Order) for which the buyer accumulated the points.
      * This field is returned only if the Orders API is used to process orders.
      */
     public function getOrderId(): ?string
     {
-        return $this->orderId;
+        if (count($this->orderId) == 0) {
+            return null;
+        }
+        return $this->orderId['value'];
     }
 
     /**
      * Sets Order Id.
-     *
-     * The ID of the [order]($m/Order) for which the buyer accumulated the points.
+     * The ID of the [order](entity:Order) for which the buyer accumulated the points.
      * This field is returned only if the Orders API is used to process orders.
      *
      * @maps order_id
      */
     public function setOrderId(?string $orderId): void
     {
-        $this->orderId = $orderId;
+        $this->orderId['value'] = $orderId;
+    }
+
+    /**
+     * Unsets Order Id.
+     * The ID of the [order](entity:Order) for which the buyer accumulated the points.
+     * This field is returned only if the Orders API is used to process orders.
+     */
+    public function unsetOrderId(): void
+    {
+        $this->orderId = [];
     }
 
     /**
@@ -109,11 +128,11 @@ class LoyaltyEventAccumulatePoints implements \JsonSerializable
         if (isset($this->loyaltyProgramId)) {
             $json['loyalty_program_id'] = $this->loyaltyProgramId;
         }
-        if (isset($this->points)) {
-            $json['points']             = $this->points;
+        if (!empty($this->points)) {
+            $json['points']             = $this->points['value'];
         }
-        if (isset($this->orderId)) {
-            $json['order_id']           = $this->orderId;
+        if (!empty($this->orderId)) {
+            $json['order_id']           = $this->orderId['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

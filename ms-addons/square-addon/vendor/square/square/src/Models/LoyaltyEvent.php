@@ -79,6 +79,11 @@ class LoyaltyEvent implements \JsonSerializable
     private $otherEvent;
 
     /**
+     * @var LoyaltyEventAccumulatePromotionPoints|null
+     */
+    private $accumulatePromotionPoints;
+
+    /**
      * @param string $id
      * @param string $type
      * @param string $createdAt
@@ -96,7 +101,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The Square-assigned ID of the loyalty event.
      */
     public function getId(): string
@@ -106,7 +110,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The Square-assigned ID of the loyalty event.
      *
      * @required
@@ -119,7 +122,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Type.
-     *
      * The type of the loyalty event.
      */
     public function getType(): string
@@ -129,7 +131,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * The type of the loyalty event.
      *
      * @required
@@ -142,7 +143,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp when the event was created, in RFC 3339 format.
      */
     public function getCreatedAt(): string
@@ -152,7 +152,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp when the event was created, in RFC 3339 format.
      *
      * @required
@@ -165,7 +164,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Accumulate Points.
-     *
      * Provides metadata when the event `type` is `ACCUMULATE_POINTS`.
      */
     public function getAccumulatePoints(): ?LoyaltyEventAccumulatePoints
@@ -175,7 +173,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Accumulate Points.
-     *
      * Provides metadata when the event `type` is `ACCUMULATE_POINTS`.
      *
      * @maps accumulate_points
@@ -187,7 +184,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Create Reward.
-     *
      * Provides metadata when the event `type` is `CREATE_REWARD`.
      */
     public function getCreateReward(): ?LoyaltyEventCreateReward
@@ -197,7 +193,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Create Reward.
-     *
      * Provides metadata when the event `type` is `CREATE_REWARD`.
      *
      * @maps create_reward
@@ -209,7 +204,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Redeem Reward.
-     *
      * Provides metadata when the event `type` is `REDEEM_REWARD`.
      */
     public function getRedeemReward(): ?LoyaltyEventRedeemReward
@@ -219,7 +213,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Redeem Reward.
-     *
      * Provides metadata when the event `type` is `REDEEM_REWARD`.
      *
      * @maps redeem_reward
@@ -231,7 +224,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Delete Reward.
-     *
      * Provides metadata when the event `type` is `DELETE_REWARD`.
      */
     public function getDeleteReward(): ?LoyaltyEventDeleteReward
@@ -241,7 +233,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Delete Reward.
-     *
      * Provides metadata when the event `type` is `DELETE_REWARD`.
      *
      * @maps delete_reward
@@ -253,7 +244,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Adjust Points.
-     *
      * Provides metadata when the event `type` is `ADJUST_POINTS`.
      */
     public function getAdjustPoints(): ?LoyaltyEventAdjustPoints
@@ -263,7 +253,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Adjust Points.
-     *
      * Provides metadata when the event `type` is `ADJUST_POINTS`.
      *
      * @maps adjust_points
@@ -275,8 +264,7 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Loyalty Account Id.
-     *
-     * The ID of the [loyalty account]($m/LoyaltyAccount) in which the event occurred.
+     * The ID of the [loyalty account](entity:LoyaltyAccount) associated with the event.
      */
     public function getLoyaltyAccountId(): string
     {
@@ -285,8 +273,7 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Loyalty Account Id.
-     *
-     * The ID of the [loyalty account]($m/LoyaltyAccount) in which the event occurred.
+     * The ID of the [loyalty account](entity:LoyaltyAccount) associated with the event.
      *
      * @required
      * @maps loyalty_account_id
@@ -298,8 +285,7 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
-     * The ID of the [location]($m/Location) where the event occurred.
+     * The ID of the [location](entity:Location) where the event occurred.
      */
     public function getLocationId(): ?string
     {
@@ -308,8 +294,7 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
-     * The ID of the [location]($m/Location) where the event occurred.
+     * The ID of the [location](entity:Location) where the event occurred.
      *
      * @maps location_id
      */
@@ -320,7 +305,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Source.
-     *
      * Defines whether the event was generated by the Square Point of Sale.
      */
     public function getSource(): string
@@ -330,7 +314,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * Defines whether the event was generated by the Square Point of Sale.
      *
      * @required
@@ -343,7 +326,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Expire Points.
-     *
      * Provides metadata when the event `type` is `EXPIRE_POINTS`.
      */
     public function getExpirePoints(): ?LoyaltyEventExpirePoints
@@ -353,7 +335,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Expire Points.
-     *
      * Provides metadata when the event `type` is `EXPIRE_POINTS`.
      *
      * @maps expire_points
@@ -365,7 +346,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Returns Other Event.
-     *
      * Provides metadata when the event `type` is `OTHER`.
      */
     public function getOtherEvent(): ?LoyaltyEventOther
@@ -375,7 +355,6 @@ class LoyaltyEvent implements \JsonSerializable
 
     /**
      * Sets Other Event.
-     *
      * Provides metadata when the event `type` is `OTHER`.
      *
      * @maps other_event
@@ -383,6 +362,27 @@ class LoyaltyEvent implements \JsonSerializable
     public function setOtherEvent(?LoyaltyEventOther $otherEvent): void
     {
         $this->otherEvent = $otherEvent;
+    }
+
+    /**
+     * Returns Accumulate Promotion Points.
+     * Provides metadata when the event `type` is `ACCUMULATE_PROMOTION_POINTS`.
+     */
+    public function getAccumulatePromotionPoints(): ?LoyaltyEventAccumulatePromotionPoints
+    {
+        return $this->accumulatePromotionPoints;
+    }
+
+    /**
+     * Sets Accumulate Promotion Points.
+     * Provides metadata when the event `type` is `ACCUMULATE_PROMOTION_POINTS`.
+     *
+     * @maps accumulate_promotion_points
+     */
+    public function setAccumulatePromotionPoints(
+        ?LoyaltyEventAccumulatePromotionPoints $accumulatePromotionPoints
+    ): void {
+        $this->accumulatePromotionPoints = $accumulatePromotionPoints;
     }
 
     /**
@@ -397,34 +397,37 @@ class LoyaltyEvent implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        $json['id']                    = $this->id;
-        $json['type']                  = $this->type;
-        $json['created_at']            = $this->createdAt;
+        $json['id']                              = $this->id;
+        $json['type']                            = $this->type;
+        $json['created_at']                      = $this->createdAt;
         if (isset($this->accumulatePoints)) {
-            $json['accumulate_points'] = $this->accumulatePoints;
+            $json['accumulate_points']           = $this->accumulatePoints;
         }
         if (isset($this->createReward)) {
-            $json['create_reward']     = $this->createReward;
+            $json['create_reward']               = $this->createReward;
         }
         if (isset($this->redeemReward)) {
-            $json['redeem_reward']     = $this->redeemReward;
+            $json['redeem_reward']               = $this->redeemReward;
         }
         if (isset($this->deleteReward)) {
-            $json['delete_reward']     = $this->deleteReward;
+            $json['delete_reward']               = $this->deleteReward;
         }
         if (isset($this->adjustPoints)) {
-            $json['adjust_points']     = $this->adjustPoints;
+            $json['adjust_points']               = $this->adjustPoints;
         }
-        $json['loyalty_account_id']    = $this->loyaltyAccountId;
+        $json['loyalty_account_id']              = $this->loyaltyAccountId;
         if (isset($this->locationId)) {
-            $json['location_id']       = $this->locationId;
+            $json['location_id']                 = $this->locationId;
         }
-        $json['source']                = $this->source;
+        $json['source']                          = $this->source;
         if (isset($this->expirePoints)) {
-            $json['expire_points']     = $this->expirePoints;
+            $json['expire_points']               = $this->expirePoints;
         }
         if (isset($this->otherEvent)) {
-            $json['other_event']       = $this->otherEvent;
+            $json['other_event']                 = $this->otherEvent;
+        }
+        if (isset($this->accumulatePromotionPoints)) {
+            $json['accumulate_promotion_points'] = $this->accumulatePromotionPoints;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

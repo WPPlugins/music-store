@@ -30,8 +30,12 @@ class ListCustomersResponse implements \JsonSerializable
     private $cursor;
 
     /**
+     * @var int|null
+     */
+    private $count;
+
+    /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -43,7 +47,6 @@ class ListCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -57,8 +60,10 @@ class ListCustomersResponse implements \JsonSerializable
 
     /**
      * Returns Customers.
-     *
-     * An array of `Customer` objects that match the provided query.
+     * The customer profiles associated with the Square account or an empty object (`{}`) if none are found.
+     * Only customer profiles with public information (`given_name`, `family_name`, `company_name`,
+     * `email_address`, or
+     * `phone_number`) are included in the response.
      *
      * @return Customer[]|null
      */
@@ -69,8 +74,10 @@ class ListCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Customers.
-     *
-     * An array of `Customer` objects that match the provided query.
+     * The customer profiles associated with the Square account or an empty object (`{}`) if none are found.
+     * Only customer profiles with public information (`given_name`, `family_name`, `company_name`,
+     * `email_address`, or
+     * `phone_number`) are included in the response.
      *
      * @maps customers
      *
@@ -83,7 +90,6 @@ class ListCustomersResponse implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * A pagination cursor to retrieve the next set of results for the
      * original query. A cursor is only present if the request succeeded and additional results
      * are available.
@@ -98,7 +104,6 @@ class ListCustomersResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * A pagination cursor to retrieve the next set of results for the
      * original query. A cursor is only present if the request succeeded and additional results
      * are available.
@@ -111,6 +116,34 @@ class ListCustomersResponse implements \JsonSerializable
     public function setCursor(?string $cursor): void
     {
         $this->cursor = $cursor;
+    }
+
+    /**
+     * Returns Count.
+     * The total count of customers associated with the Square account. Only customer profiles with public
+     * information
+     * (`given_name`, `family_name`, `company_name`, `email_address`, or `phone_number`) are counted. This
+     * field is present
+     * only if `count` is set to `true` in the request.
+     */
+    public function getCount(): ?int
+    {
+        return $this->count;
+    }
+
+    /**
+     * Sets Count.
+     * The total count of customers associated with the Square account. Only customer profiles with public
+     * information
+     * (`given_name`, `family_name`, `company_name`, `email_address`, or `phone_number`) are counted. This
+     * field is present
+     * only if `count` is set to `true` in the request.
+     *
+     * @maps count
+     */
+    public function setCount(?int $count): void
+    {
+        $this->count = $count;
     }
 
     /**
@@ -133,6 +166,9 @@ class ListCustomersResponse implements \JsonSerializable
         }
         if (isset($this->cursor)) {
             $json['cursor']    = $this->cursor;
+        }
+        if (isset($this->count)) {
+            $json['count']     = $this->count;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

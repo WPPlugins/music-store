@@ -30,17 +30,16 @@ class SearchSubscriptionsRequest implements \JsonSerializable
     /**
      * @var string[]|null
      */
-    private $mInclude;
+    private $include;
 
     /**
      * Returns Cursor.
-     *
      * When the total number of resulting subscriptions exceeds the limit of a paged response,
      * specify the cursor returned from a preceding response here to fetch the next set of results.
      * If the cursor is unset, the response contains the last page of the results.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/working-with-
-     * apis/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      */
     public function getCursor(): ?string
     {
@@ -49,13 +48,12 @@ class SearchSubscriptionsRequest implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * When the total number of resulting subscriptions exceeds the limit of a paged response,
      * specify the cursor returned from a preceding response here to fetch the next set of results.
      * If the cursor is unset, the response contains the last page of the results.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/working-with-
-     * apis/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      *
      * @maps cursor
      */
@@ -66,7 +64,6 @@ class SearchSubscriptionsRequest implements \JsonSerializable
 
     /**
      * Returns Limit.
-     *
      * The upper limit on the number of subscriptions to return
      * in a paged response.
      */
@@ -77,7 +74,6 @@ class SearchSubscriptionsRequest implements \JsonSerializable
 
     /**
      * Sets Limit.
-     *
      * The upper limit on the number of subscriptions to return
      * in a paged response.
      *
@@ -90,7 +86,6 @@ class SearchSubscriptionsRequest implements \JsonSerializable
 
     /**
      * Returns Query.
-     *
      * Represents a query, consisting of specified query expressions, used to search for subscriptions.
      */
     public function getQuery(): ?SearchSubscriptionsQuery
@@ -100,7 +95,6 @@ class SearchSubscriptionsRequest implements \JsonSerializable
 
     /**
      * Sets Query.
-     *
      * Represents a query, consisting of specified query expressions, used to search for subscriptions.
      *
      * @maps query
@@ -111,8 +105,7 @@ class SearchSubscriptionsRequest implements \JsonSerializable
     }
 
     /**
-     * Returns M Include.
-     *
+     * Returns Include.
      * An option to include related information in the response.
      *
      * The supported values are:
@@ -121,14 +114,13 @@ class SearchSubscriptionsRequest implements \JsonSerializable
      *
      * @return string[]|null
      */
-    public function getMInclude(): ?array
+    public function getInclude(): ?array
     {
-        return $this->mInclude;
+        return $this->include;
     }
 
     /**
-     * Sets M Include.
-     *
+     * Sets Include.
      * An option to include related information in the response.
      *
      * The supported values are:
@@ -137,11 +129,11 @@ class SearchSubscriptionsRequest implements \JsonSerializable
      *
      * @maps include
      *
-     * @param string[]|null $mInclude
+     * @param string[]|null $include
      */
-    public function setMInclude(?array $mInclude): void
+    public function setInclude(?array $include): void
     {
-        $this->mInclude = $mInclude;
+        $this->include = $include;
     }
 
     /**
@@ -165,8 +157,8 @@ class SearchSubscriptionsRequest implements \JsonSerializable
         if (isset($this->query)) {
             $json['query']   = $this->query;
         }
-        if (isset($this->mInclude)) {
-            $json['include'] = $this->mInclude;
+        if (isset($this->include)) {
+            $json['include'] = $this->include;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

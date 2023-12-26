@@ -14,57 +14,77 @@ use stdClass;
 class CatalogObjectReference implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $objectId;
+    private $objectId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
 
     /**
      * Returns Object Id.
-     *
      * The ID of the referenced object.
      */
     public function getObjectId(): ?string
     {
-        return $this->objectId;
+        if (count($this->objectId) == 0) {
+            return null;
+        }
+        return $this->objectId['value'];
     }
 
     /**
      * Sets Object Id.
-     *
      * The ID of the referenced object.
      *
      * @maps object_id
      */
     public function setObjectId(?string $objectId): void
     {
-        $this->objectId = $objectId;
+        $this->objectId['value'] = $objectId;
+    }
+
+    /**
+     * Unsets Object Id.
+     * The ID of the referenced object.
+     */
+    public function unsetObjectId(): void
+    {
+        $this->objectId = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The version of the object.
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The version of the object.
      *
      * @maps catalog_version
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The version of the object.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
     }
 
     /**
@@ -79,11 +99,11 @@ class CatalogObjectReference implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->objectId)) {
-            $json['object_id']       = $this->objectId;
+        if (!empty($this->objectId)) {
+            $json['object_id']       = $this->objectId['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version'] = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version'] = $this->catalogVersion['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -17,24 +17,24 @@ class V1UpdateOrderRequest implements \JsonSerializable
     private $action;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $shippedTrackingNumber;
+    private $shippedTrackingNumber = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $completedNote;
+    private $completedNote = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $refundedNote;
+    private $refundedNote = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $canceledNote;
+    private $canceledNote = [];
 
     /**
      * @param string $action
@@ -65,90 +65,130 @@ class V1UpdateOrderRequest implements \JsonSerializable
 
     /**
      * Returns Shipped Tracking Number.
-     *
      * The tracking number of the shipment associated with the order. Only valid if action is COMPLETE.
      */
     public function getShippedTrackingNumber(): ?string
     {
-        return $this->shippedTrackingNumber;
+        if (count($this->shippedTrackingNumber) == 0) {
+            return null;
+        }
+        return $this->shippedTrackingNumber['value'];
     }
 
     /**
      * Sets Shipped Tracking Number.
-     *
      * The tracking number of the shipment associated with the order. Only valid if action is COMPLETE.
      *
      * @maps shipped_tracking_number
      */
     public function setShippedTrackingNumber(?string $shippedTrackingNumber): void
     {
-        $this->shippedTrackingNumber = $shippedTrackingNumber;
+        $this->shippedTrackingNumber['value'] = $shippedTrackingNumber;
+    }
+
+    /**
+     * Unsets Shipped Tracking Number.
+     * The tracking number of the shipment associated with the order. Only valid if action is COMPLETE.
+     */
+    public function unsetShippedTrackingNumber(): void
+    {
+        $this->shippedTrackingNumber = [];
     }
 
     /**
      * Returns Completed Note.
-     *
      * A merchant-specified note about the completion of the order. Only valid if action is COMPLETE.
      */
     public function getCompletedNote(): ?string
     {
-        return $this->completedNote;
+        if (count($this->completedNote) == 0) {
+            return null;
+        }
+        return $this->completedNote['value'];
     }
 
     /**
      * Sets Completed Note.
-     *
      * A merchant-specified note about the completion of the order. Only valid if action is COMPLETE.
      *
      * @maps completed_note
      */
     public function setCompletedNote(?string $completedNote): void
     {
-        $this->completedNote = $completedNote;
+        $this->completedNote['value'] = $completedNote;
+    }
+
+    /**
+     * Unsets Completed Note.
+     * A merchant-specified note about the completion of the order. Only valid if action is COMPLETE.
+     */
+    public function unsetCompletedNote(): void
+    {
+        $this->completedNote = [];
     }
 
     /**
      * Returns Refunded Note.
-     *
      * A merchant-specified note about the refunding of the order. Only valid if action is REFUND.
      */
     public function getRefundedNote(): ?string
     {
-        return $this->refundedNote;
+        if (count($this->refundedNote) == 0) {
+            return null;
+        }
+        return $this->refundedNote['value'];
     }
 
     /**
      * Sets Refunded Note.
-     *
      * A merchant-specified note about the refunding of the order. Only valid if action is REFUND.
      *
      * @maps refunded_note
      */
     public function setRefundedNote(?string $refundedNote): void
     {
-        $this->refundedNote = $refundedNote;
+        $this->refundedNote['value'] = $refundedNote;
+    }
+
+    /**
+     * Unsets Refunded Note.
+     * A merchant-specified note about the refunding of the order. Only valid if action is REFUND.
+     */
+    public function unsetRefundedNote(): void
+    {
+        $this->refundedNote = [];
     }
 
     /**
      * Returns Canceled Note.
-     *
      * A merchant-specified note about the canceling of the order. Only valid if action is CANCEL.
      */
     public function getCanceledNote(): ?string
     {
-        return $this->canceledNote;
+        if (count($this->canceledNote) == 0) {
+            return null;
+        }
+        return $this->canceledNote['value'];
     }
 
     /**
      * Sets Canceled Note.
-     *
      * A merchant-specified note about the canceling of the order. Only valid if action is CANCEL.
      *
      * @maps canceled_note
      */
     public function setCanceledNote(?string $canceledNote): void
     {
-        $this->canceledNote = $canceledNote;
+        $this->canceledNote['value'] = $canceledNote;
+    }
+
+    /**
+     * Unsets Canceled Note.
+     * A merchant-specified note about the canceling of the order. Only valid if action is CANCEL.
+     */
+    public function unsetCanceledNote(): void
+    {
+        $this->canceledNote = [];
     }
 
     /**
@@ -164,17 +204,17 @@ class V1UpdateOrderRequest implements \JsonSerializable
     {
         $json = [];
         $json['action']                      = $this->action;
-        if (isset($this->shippedTrackingNumber)) {
-            $json['shipped_tracking_number'] = $this->shippedTrackingNumber;
+        if (!empty($this->shippedTrackingNumber)) {
+            $json['shipped_tracking_number'] = $this->shippedTrackingNumber['value'];
         }
-        if (isset($this->completedNote)) {
-            $json['completed_note']          = $this->completedNote;
+        if (!empty($this->completedNote)) {
+            $json['completed_note']          = $this->completedNote['value'];
         }
-        if (isset($this->refundedNote)) {
-            $json['refunded_note']           = $this->refundedNote;
+        if (!empty($this->refundedNote)) {
+            $json['refunded_note']           = $this->refundedNote['value'];
         }
-        if (isset($this->canceledNote)) {
-            $json['canceled_note']           = $this->canceledNote;
+        if (!empty($this->canceledNote)) {
+            $json['canceled_note']           = $this->canceledNote['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

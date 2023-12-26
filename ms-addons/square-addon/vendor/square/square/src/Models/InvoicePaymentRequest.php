@@ -9,7 +9,8 @@ use stdClass;
 /**
  * Represents a payment request for an [invoice]($m/Invoice). Invoices can specify a maximum
  * of 13 payment requests, with up to 12 `INSTALLMENT` request types. For more information,
- * see [Payment requests](https://developer.squareup.com/docs/invoices-api/overview#payment-requests).
+ * see [Configuring payment requests](https://developer.squareup.com/docs/invoices-api/create-publish-
+ * invoices#payment-requests).
  *
  * Adding `INSTALLMENT` payment requests to an invoice requires an
  * [Invoices Plus subscription](https://developer.squareup.com/docs/invoices-api/overview#invoices-plus-
@@ -18,9 +19,9 @@ use stdClass;
 class InvoicePaymentRequest implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
      * @var string|null
@@ -33,9 +34,9 @@ class InvoicePaymentRequest implements \JsonSerializable
     private $requestType;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $dueDate;
+    private $dueDate = [];
 
     /**
      * @var Money|null
@@ -43,14 +44,14 @@ class InvoicePaymentRequest implements \JsonSerializable
     private $fixedAmountRequestedMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $percentageRequested;
+    private $percentageRequested = [];
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $tippingEnabled;
+    private $tippingEnabled = [];
 
     /**
      * @var string|null
@@ -58,14 +59,14 @@ class InvoicePaymentRequest implements \JsonSerializable
     private $automaticPaymentSource;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cardId;
+    private $cardId = [];
 
     /**
-     * @var InvoicePaymentReminder[]|null
+     * @var array
      */
-    private $reminders;
+    private $reminders = [];
 
     /**
      * @var Money|null
@@ -84,29 +85,38 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
-     * The Square-generated ID of the payment request in an [invoice]($m/Invoice).
+     * The Square-generated ID of the payment request in an [invoice](entity:Invoice).
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
-     * The Square-generated ID of the payment request in an [invoice]($m/Invoice).
+     * The Square-generated ID of the payment request in an [invoice](entity:Invoice).
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * The Square-generated ID of the payment request in an [invoice](entity:Invoice).
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Request Method.
-     *
      * Specifies the action for Square to take for processing the invoice. For example,
      * email the invoice, charge a customer's card on file, or do nothing. DEPRECATED at
      * version 2021-01-21. The corresponding `request_method` field is replaced by the
@@ -119,7 +129,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Request Method.
-     *
      * Specifies the action for Square to take for processing the invoice. For example,
      * email the invoice, charge a customer's card on file, or do nothing. DEPRECATED at
      * version 2021-01-21. The corresponding `request_method` field is replaced by the
@@ -134,9 +143,9 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Request Type.
-     *
      * Indicates the type of the payment request. For more information, see
-     * [Payment requests](https://developer.squareup.com/docs/invoices-api/overview#payment-requests).
+     * [Configuring payment requests](https://developer.squareup.com/docs/invoices-api/create-publish-
+     * invoices#payment-requests).
      */
     public function getRequestType(): ?string
     {
@@ -145,9 +154,9 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Request Type.
-     *
      * Indicates the type of the payment request. For more information, see
-     * [Payment requests](https://developer.squareup.com/docs/invoices-api/overview#payment-requests).
+     * [Configuring payment requests](https://developer.squareup.com/docs/invoices-api/create-publish-
+     * invoices#payment-requests).
      *
      * @maps request_type
      */
@@ -158,10 +167,11 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Due Date.
-     *
      * The due date (in the invoice's time zone) for the payment request, in `YYYY-MM-DD` format. This
      * field
-     * is required to create a payment request.
+     * is required to create a payment request. If an `automatic_payment_source` is defined for the request,
+     * Square
+     * charges the payment source on this date.
      *
      * After this date, the invoice becomes overdue. For example, a payment `due_date` of 2021-03-09 with a
      * `timezone`
@@ -171,15 +181,19 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function getDueDate(): ?string
     {
-        return $this->dueDate;
+        if (count($this->dueDate) == 0) {
+            return null;
+        }
+        return $this->dueDate['value'];
     }
 
     /**
      * Sets Due Date.
-     *
      * The due date (in the invoice's time zone) for the payment request, in `YYYY-MM-DD` format. This
      * field
-     * is required to create a payment request.
+     * is required to create a payment request. If an `automatic_payment_source` is defined for the request,
+     * Square
+     * charges the payment source on this date.
      *
      * After this date, the invoice becomes overdue. For example, a payment `due_date` of 2021-03-09 with a
      * `timezone`
@@ -191,12 +205,30 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function setDueDate(?string $dueDate): void
     {
-        $this->dueDate = $dueDate;
+        $this->dueDate['value'] = $dueDate;
+    }
+
+    /**
+     * Unsets Due Date.
+     * The due date (in the invoice's time zone) for the payment request, in `YYYY-MM-DD` format. This
+     * field
+     * is required to create a payment request. If an `automatic_payment_source` is defined for the request,
+     * Square
+     * charges the payment source on this date.
+     *
+     * After this date, the invoice becomes overdue. For example, a payment `due_date` of 2021-03-09 with a
+     * `timezone`
+     * of America/Los\_Angeles becomes overdue at midnight on March 9 in America/Los\_Angeles (which equals
+     * a UTC
+     * timestamp of 2021-03-10T08:00:00Z).
+     */
+    public function unsetDueDate(): void
+    {
+        $this->dueDate = [];
     }
 
     /**
      * Returns Fixed Amount Requested Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -212,7 +244,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Fixed Amount Requested Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -230,7 +261,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Percentage Requested.
-     *
      * Specifies the amount for the payment request in percentage:
      *
      * - When the payment `request_type` is `DEPOSIT`, it is the percentage of the order's total amount.
@@ -243,12 +273,14 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function getPercentageRequested(): ?string
     {
-        return $this->percentageRequested;
+        if (count($this->percentageRequested) == 0) {
+            return null;
+        }
+        return $this->percentageRequested['value'];
     }
 
     /**
      * Sets Percentage Requested.
-     *
      * Specifies the amount for the payment request in percentage:
      *
      * - When the payment `request_type` is `DEPOSIT`, it is the percentage of the order's total amount.
@@ -263,12 +295,28 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function setPercentageRequested(?string $percentageRequested): void
     {
-        $this->percentageRequested = $percentageRequested;
+        $this->percentageRequested['value'] = $percentageRequested;
+    }
+
+    /**
+     * Unsets Percentage Requested.
+     * Specifies the amount for the payment request in percentage:
+     *
+     * - When the payment `request_type` is `DEPOSIT`, it is the percentage of the order's total amount.
+     * - When the payment `request_type` is `INSTALLMENT`, it is the percentage of the order's total less
+     * the deposit, if requested. The sum of the `percentage_requested` in all installment
+     * payment requests must be equal to 100.
+     *
+     * You cannot specify this when the payment `request_type` is `BALANCE` or when the
+     * payment request specifies the `fixed_amount_requested_money` field.
+     */
+    public function unsetPercentageRequested(): void
+    {
+        $this->percentageRequested = [];
     }
 
     /**
      * Returns Tipping Enabled.
-     *
      * If set to true, the Square-hosted invoice page (the `public_url` field of the invoice)
      * provides a place for the customer to pay a tip.
      *
@@ -277,12 +325,14 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function getTippingEnabled(): ?bool
     {
-        return $this->tippingEnabled;
+        if (count($this->tippingEnabled) == 0) {
+            return null;
+        }
+        return $this->tippingEnabled['value'];
     }
 
     /**
      * Sets Tipping Enabled.
-     *
      * If set to true, the Square-hosted invoice page (the `public_url` field of the invoice)
      * provides a place for the customer to pay a tip.
      *
@@ -293,12 +343,24 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function setTippingEnabled(?bool $tippingEnabled): void
     {
-        $this->tippingEnabled = $tippingEnabled;
+        $this->tippingEnabled['value'] = $tippingEnabled;
+    }
+
+    /**
+     * Unsets Tipping Enabled.
+     * If set to true, the Square-hosted invoice page (the `public_url` field of the invoice)
+     * provides a place for the customer to pay a tip.
+     *
+     * This field is allowed only on the final payment request
+     * and the payment `request_type` must be `BALANCE` or `INSTALLMENT`.
+     */
+    public function unsetTippingEnabled(): void
+    {
+        $this->tippingEnabled = [];
     }
 
     /**
      * Returns Automatic Payment Source.
-     *
      * Indicates the automatic payment method for an [invoice payment request]($m/InvoicePaymentRequest).
      */
     public function getAutomaticPaymentSource(): ?string
@@ -308,7 +370,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Automatic Payment Source.
-     *
      * Indicates the automatic payment method for an [invoice payment request]($m/InvoicePaymentRequest).
      *
      * @maps automatic_payment_source
@@ -320,45 +381,61 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Card Id.
-     *
      * The ID of the credit or debit card on file to charge for the payment request. To get the cards on
      * file for a customer,
-     * call [ListCards]($e/Cards/ListCards) and include the `customer_id` of the invoice recipient.
+     * call [ListCards](api-endpoint:Cards-ListCards) and include the `customer_id` of the invoice
+     * recipient.
      */
     public function getCardId(): ?string
     {
-        return $this->cardId;
+        if (count($this->cardId) == 0) {
+            return null;
+        }
+        return $this->cardId['value'];
     }
 
     /**
      * Sets Card Id.
-     *
      * The ID of the credit or debit card on file to charge for the payment request. To get the cards on
      * file for a customer,
-     * call [ListCards]($e/Cards/ListCards) and include the `customer_id` of the invoice recipient.
+     * call [ListCards](api-endpoint:Cards-ListCards) and include the `customer_id` of the invoice
+     * recipient.
      *
      * @maps card_id
      */
     public function setCardId(?string $cardId): void
     {
-        $this->cardId = $cardId;
+        $this->cardId['value'] = $cardId;
+    }
+
+    /**
+     * Unsets Card Id.
+     * The ID of the credit or debit card on file to charge for the payment request. To get the cards on
+     * file for a customer,
+     * call [ListCards](api-endpoint:Cards-ListCards) and include the `customer_id` of the invoice
+     * recipient.
+     */
+    public function unsetCardId(): void
+    {
+        $this->cardId = [];
     }
 
     /**
      * Returns Reminders.
-     *
      * A list of one or more reminders to send for the payment request.
      *
      * @return InvoicePaymentReminder[]|null
      */
     public function getReminders(): ?array
     {
-        return $this->reminders;
+        if (count($this->reminders) == 0) {
+            return null;
+        }
+        return $this->reminders['value'];
     }
 
     /**
      * Sets Reminders.
-     *
      * A list of one or more reminders to send for the payment request.
      *
      * @maps reminders
@@ -367,12 +444,20 @@ class InvoicePaymentRequest implements \JsonSerializable
      */
     public function setReminders(?array $reminders): void
     {
-        $this->reminders = $reminders;
+        $this->reminders['value'] = $reminders;
+    }
+
+    /**
+     * Unsets Reminders.
+     * A list of one or more reminders to send for the payment request.
+     */
+    public function unsetReminders(): void
+    {
+        $this->reminders = [];
     }
 
     /**
      * Returns Computed Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -388,7 +473,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Computed Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -406,7 +490,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Total Completed Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -422,7 +505,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Total Completed Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -440,7 +522,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Returns Rounding Adjustment Included Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -456,7 +537,6 @@ class InvoicePaymentRequest implements \JsonSerializable
 
     /**
      * Sets Rounding Adjustment Included Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -484,8 +564,8 @@ class InvoicePaymentRequest implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']                                = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']                                = $this->uid['value'];
         }
         if (isset($this->requestMethod)) {
             $json['request_method']                     = $this->requestMethod;
@@ -493,26 +573,26 @@ class InvoicePaymentRequest implements \JsonSerializable
         if (isset($this->requestType)) {
             $json['request_type']                       = $this->requestType;
         }
-        if (isset($this->dueDate)) {
-            $json['due_date']                           = $this->dueDate;
+        if (!empty($this->dueDate)) {
+            $json['due_date']                           = $this->dueDate['value'];
         }
         if (isset($this->fixedAmountRequestedMoney)) {
             $json['fixed_amount_requested_money']       = $this->fixedAmountRequestedMoney;
         }
-        if (isset($this->percentageRequested)) {
-            $json['percentage_requested']               = $this->percentageRequested;
+        if (!empty($this->percentageRequested)) {
+            $json['percentage_requested']               = $this->percentageRequested['value'];
         }
-        if (isset($this->tippingEnabled)) {
-            $json['tipping_enabled']                    = $this->tippingEnabled;
+        if (!empty($this->tippingEnabled)) {
+            $json['tipping_enabled']                    = $this->tippingEnabled['value'];
         }
         if (isset($this->automaticPaymentSource)) {
             $json['automatic_payment_source']           = $this->automaticPaymentSource;
         }
-        if (isset($this->cardId)) {
-            $json['card_id']                            = $this->cardId;
+        if (!empty($this->cardId)) {
+            $json['card_id']                            = $this->cardId['value'];
         }
-        if (isset($this->reminders)) {
-            $json['reminders']                          = $this->reminders;
+        if (!empty($this->reminders)) {
+            $json['reminders']                          = $this->reminders['value'];
         }
         if (isset($this->computedAmountMoney)) {
             $json['computed_amount_money']              = $this->computedAmountMoney;

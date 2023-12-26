@@ -4,23 +4,55 @@ declare(strict_types=1);
 
 namespace Square\Apis;
 
-use Square\Exceptions\ApiException;
-use Square\ApiHelper;
-use Square\ConfigurationInterface;
-use Square\Models;
+use Core\Request\Parameters\BodyParam;
+use Core\Request\Parameters\HeaderParam;
+use Core\Request\Parameters\QueryParam;
+use Core\Request\Parameters\TemplateParam;
+use CoreInterfaces\Core\Request\RequestMethod;
 use Square\Http\ApiResponse;
-use Square\Http\HttpRequest;
-use Square\Http\HttpResponse;
-use Square\Http\HttpMethod;
-use Square\Http\HttpContext;
-use Square\Http\HttpCallBack;
-use Unirest\Request;
+use Square\Models\CreateDeviceCodeRequest;
+use Square\Models\CreateDeviceCodeResponse;
+use Square\Models\GetDeviceCodeResponse;
+use Square\Models\GetDeviceResponse;
+use Square\Models\ListDeviceCodesResponse;
+use Square\Models\ListDevicesResponse;
 
 class DevicesApi extends BaseApi
 {
-    public function __construct(ConfigurationInterface $config, array $authManagers, ?HttpCallBack $httpCallBack)
-    {
-        parent::__construct($config, $authManagers, $httpCallBack);
+    /**
+     * List devices associated with the merchant. Currently, only Terminal API
+     * devices are supported.
+     *
+     * @param string|null $cursor A pagination cursor returned by a previous call to this endpoint.
+     *        Provide this cursor to retrieve the next set of results for the original query.
+     *        See [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     *        patterns/pagination) for more information.
+     * @param string|null $sortOrder The order in which results are listed. - `ASC` - Oldest to
+     *        newest.
+     *        - `DESC` - Newest to oldest (default).
+     * @param int|null $limit The number of results to return in a single page.
+     * @param string|null $locationId If present, only returns devices at the target location.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function listDevices(
+        ?string $cursor = null,
+        ?string $sortOrder = null,
+        ?int $limit = null,
+        ?string $locationId = null
+    ): ApiResponse {
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/devices')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('sort_order', $sortOrder),
+                QueryParam::init('limit', $limit),
+                QueryParam::init('location_id', $locationId)
+            );
+
+        $_resHandler = $this->responseHandler()->type(ListDevicesResponse::class)->returnApiResponse();
+
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -41,8 +73,6 @@ class DevicesApi extends BaseApi
      *        Returns DeviceCodes of status `PAIRED` and `UNPAIRED` if empty.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function listDeviceCodes(
         ?string $cursor = null,
@@ -50,137 +80,38 @@ class DevicesApi extends BaseApi
         ?string $productType = null,
         ?string $status = null
     ): ApiResponse {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/devices/codes';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/devices/codes')
+            ->auth('global')
+            ->parameters(
+                QueryParam::init('cursor', $cursor),
+                QueryParam::init('location_id', $locationId),
+                QueryParam::init('product_type', $productType),
+                QueryParam::init('status', $status)
+            );
 
-        //process optional query parameters
-        ApiHelper::appendUrlWithQueryParameters($_queryBuilder, [
-            'cursor'       => $cursor,
-            'location_id'  => $locationId,
-            'product_type' => $productType,
-            'status'       => $status,
-        ]);
+        $_resHandler = $this->responseHandler()->type(ListDeviceCodesResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
-
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'ListDeviceCodesResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
      * Creates a DeviceCode that can be used to login to a Square Terminal device to enter the connected
      * terminal mode.
      *
-     * @param Models\CreateDeviceCodeRequest $body An object containing the fields to POST for the
-     *        request.
-     *
+     * @param CreateDeviceCodeRequest $body An object containing the fields to POST for the request.
      *        See the corresponding object definition for field details.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
-    public function createDeviceCode(Models\CreateDeviceCodeRequest $body): ApiResponse
+    public function createDeviceCode(CreateDeviceCodeRequest $body): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/devices/codes';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::POST, '/v2/devices/codes')
+            ->auth('global')
+            ->parameters(HeaderParam::init('Content-Type', 'application/json'), BodyParam::init($body));
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        $_resHandler = $this->responseHandler()->type(CreateDeviceCodeResponse::class)->returnApiResponse();
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion(),
-            'Content-Type'    => 'application/json'
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
-
-        //json encode body
-        $_bodyJson = ApiHelper::serialize($body);
-
-        $_httpRequest = new HttpRequest(HttpMethod::POST, $_headers, $_queryUrl);
-
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::post($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders(), $_bodyJson);
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'CreateDeviceCodeResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 
     /**
@@ -189,66 +120,33 @@ class DevicesApi extends BaseApi
      * @param string $id The unique identifier for the device code.
      *
      * @return ApiResponse Response from the API call
-     *
-     * @throws ApiException Thrown if API call fails
      */
     public function getDeviceCode(string $id): ApiResponse
     {
-        //prepare query string for API call
-        $_queryBuilder = '/v2/devices/codes/{id}';
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/devices/codes/{id}')
+            ->auth('global')
+            ->parameters(TemplateParam::init('id', $id));
 
-        //process optional query parameters
-        $_queryBuilder = ApiHelper::appendUrlWithTemplateParameters($_queryBuilder, [
-            'id' => $id,
-        ]);
+        $_resHandler = $this->responseHandler()->type(GetDeviceCodeResponse::class)->returnApiResponse();
 
-        //validate and preprocess url
-        $_queryUrl = ApiHelper::cleanUrl($this->config->getBaseUri() . $_queryBuilder);
+        return $this->execute($_reqBuilder, $_resHandler);
+    }
 
-        //prepare headers
-        $_headers = [
-            'user-agent'    => $this->internalUserAgent,
-            'Accept'        => 'application/json',
-            'Square-Version' => $this->config->getSquareVersion()
-        ];
-        $_headers = ApiHelper::mergeHeaders($_headers, $this->config->getAdditionalHeaders());
+    /**
+     * Retrieves Device with the associated `device_id`.
+     *
+     * @param string $deviceId The unique ID for the desired `Device`.
+     *
+     * @return ApiResponse Response from the API call
+     */
+    public function getDevice(string $deviceId): ApiResponse
+    {
+        $_reqBuilder = $this->requestBuilder(RequestMethod::GET, '/v2/devices/{device_id}')
+            ->auth('global')
+            ->parameters(TemplateParam::init('device_id', $deviceId));
 
-        $_httpRequest = new HttpRequest(HttpMethod::GET, $_headers, $_queryUrl);
+        $_resHandler = $this->responseHandler()->type(GetDeviceResponse::class)->returnApiResponse();
 
-        // Apply authorization to request
-        $this->getAuthManager('global')->apply($_httpRequest);
-
-        //call on-before Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnBeforeRequest($_httpRequest);
-        }
-
-        // and invoke the API call request to fetch the response
-        try {
-            $response = Request::get($_httpRequest->getQueryUrl(), $_httpRequest->getHeaders());
-        } catch (\Unirest\Exception $ex) {
-            throw new ApiException($ex->getMessage(), $_httpRequest);
-        }
-
-
-        $_httpResponse = new HttpResponse($response->code, $response->headers, $response->raw_body);
-        $_httpContext = new HttpContext($_httpRequest, $_httpResponse);
-
-        //call on-after Http callback
-        if ($this->getHttpCallBack() != null) {
-            $this->getHttpCallBack()->callOnAfterRequest($_httpContext);
-        }
-
-        if (!$this->isValidResponse($_httpResponse)) {
-            return ApiResponse::createFromContext($response->body, null, $_httpContext);
-        }
-
-        $deserializedResponse = ApiHelper::mapClass(
-            $_httpRequest,
-            $_httpResponse,
-            $response->body,
-            'GetDeviceCodeResponse'
-        );
-        return ApiResponse::createFromContext($response->body, $deserializedResponse, $_httpContext);
+        return $this->execute($_reqBuilder, $_resHandler);
     }
 }

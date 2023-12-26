@@ -30,12 +30,11 @@ class CreateDeviceCodeRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A unique string that identifies this CreateDeviceCode request. Keys can
      * be any valid string but must be unique for every CreateDeviceCode request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      */
     public function getIdempotencyKey(): string
     {
@@ -44,12 +43,11 @@ class CreateDeviceCodeRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A unique string that identifies this CreateDeviceCode request. Keys can
      * be any valid string but must be unique for every CreateDeviceCode request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      *
      * @required
      * @maps idempotency_key

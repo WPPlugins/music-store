@@ -17,29 +17,29 @@ use stdClass;
 class OrderReturnDiscount implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $sourceDiscountUid;
+    private $sourceDiscountUid = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $catalogObjectId;
+    private $catalogObjectId = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $catalogVersion;
+    private $catalogVersion = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var string|null
@@ -47,9 +47,9 @@ class OrderReturnDiscount implements \JsonSerializable
     private $type;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $percentage;
+    private $percentage = [];
 
     /**
      * @var Money|null
@@ -68,117 +68,166 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
      * A unique ID that identifies the returned discount only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the returned discount only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the returned discount only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Source Discount Uid.
-     *
      * The discount `uid` from the order that contains the original application of this discount.
      */
     public function getSourceDiscountUid(): ?string
     {
-        return $this->sourceDiscountUid;
+        if (count($this->sourceDiscountUid) == 0) {
+            return null;
+        }
+        return $this->sourceDiscountUid['value'];
     }
 
     /**
      * Sets Source Discount Uid.
-     *
      * The discount `uid` from the order that contains the original application of this discount.
      *
      * @maps source_discount_uid
      */
     public function setSourceDiscountUid(?string $sourceDiscountUid): void
     {
-        $this->sourceDiscountUid = $sourceDiscountUid;
+        $this->sourceDiscountUid['value'] = $sourceDiscountUid;
+    }
+
+    /**
+     * Unsets Source Discount Uid.
+     * The discount `uid` from the order that contains the original application of this discount.
+     */
+    public function unsetSourceDiscountUid(): void
+    {
+        $this->sourceDiscountUid = [];
     }
 
     /**
      * Returns Catalog Object Id.
-     *
-     * The catalog object ID referencing [CatalogDiscount]($m/CatalogDiscount).
+     * The catalog object ID referencing [CatalogDiscount](entity:CatalogDiscount).
      */
     public function getCatalogObjectId(): ?string
     {
-        return $this->catalogObjectId;
+        if (count($this->catalogObjectId) == 0) {
+            return null;
+        }
+        return $this->catalogObjectId['value'];
     }
 
     /**
      * Sets Catalog Object Id.
-     *
-     * The catalog object ID referencing [CatalogDiscount]($m/CatalogDiscount).
+     * The catalog object ID referencing [CatalogDiscount](entity:CatalogDiscount).
      *
      * @maps catalog_object_id
      */
     public function setCatalogObjectId(?string $catalogObjectId): void
     {
-        $this->catalogObjectId = $catalogObjectId;
+        $this->catalogObjectId['value'] = $catalogObjectId;
+    }
+
+    /**
+     * Unsets Catalog Object Id.
+     * The catalog object ID referencing [CatalogDiscount](entity:CatalogDiscount).
+     */
+    public function unsetCatalogObjectId(): void
+    {
+        $this->catalogObjectId = [];
     }
 
     /**
      * Returns Catalog Version.
-     *
      * The version of the catalog object that this discount references.
      */
     public function getCatalogVersion(): ?int
     {
-        return $this->catalogVersion;
+        if (count($this->catalogVersion) == 0) {
+            return null;
+        }
+        return $this->catalogVersion['value'];
     }
 
     /**
      * Sets Catalog Version.
-     *
      * The version of the catalog object that this discount references.
      *
      * @maps catalog_version
      */
     public function setCatalogVersion(?int $catalogVersion): void
     {
-        $this->catalogVersion = $catalogVersion;
+        $this->catalogVersion['value'] = $catalogVersion;
+    }
+
+    /**
+     * Unsets Catalog Version.
+     * The version of the catalog object that this discount references.
+     */
+    public function unsetCatalogVersion(): void
+    {
+        $this->catalogVersion = [];
     }
 
     /**
      * Returns Name.
-     *
      * The discount's name.
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
      * The discount's name.
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The discount's name.
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Type.
-     *
      * Indicates how the discount is applied to the associated line item or order.
      */
     public function getType(): ?string
@@ -188,7 +237,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * Indicates how the discount is applied to the associated line item or order.
      *
      * @maps type
@@ -200,7 +248,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Returns Percentage.
-     *
      * The percentage of the tax, as a string representation of a decimal number.
      * A value of `"7.25"` corresponds to a percentage of 7.25%.
      *
@@ -208,12 +255,14 @@ class OrderReturnDiscount implements \JsonSerializable
      */
     public function getPercentage(): ?string
     {
-        return $this->percentage;
+        if (count($this->percentage) == 0) {
+            return null;
+        }
+        return $this->percentage['value'];
     }
 
     /**
      * Sets Percentage.
-     *
      * The percentage of the tax, as a string representation of a decimal number.
      * A value of `"7.25"` corresponds to a percentage of 7.25%.
      *
@@ -223,12 +272,23 @@ class OrderReturnDiscount implements \JsonSerializable
      */
     public function setPercentage(?string $percentage): void
     {
-        $this->percentage = $percentage;
+        $this->percentage['value'] = $percentage;
+    }
+
+    /**
+     * Unsets Percentage.
+     * The percentage of the tax, as a string representation of a decimal number.
+     * A value of `"7.25"` corresponds to a percentage of 7.25%.
+     *
+     * `percentage` is not set for amount-based discounts.
+     */
+    public function unsetPercentage(): void
+    {
+        $this->percentage = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -244,7 +304,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -262,7 +321,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Returns Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -278,7 +336,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Sets Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -296,7 +353,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Returns Scope.
-     *
      * Indicates whether this is a line-item or order-level discount.
      */
     public function getScope(): ?string
@@ -306,7 +362,6 @@ class OrderReturnDiscount implements \JsonSerializable
 
     /**
      * Sets Scope.
-     *
      * Indicates whether this is a line-item or order-level discount.
      *
      * @maps scope
@@ -328,26 +383,26 @@ class OrderReturnDiscount implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']                 = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']                 = $this->uid['value'];
         }
-        if (isset($this->sourceDiscountUid)) {
-            $json['source_discount_uid'] = $this->sourceDiscountUid;
+        if (!empty($this->sourceDiscountUid)) {
+            $json['source_discount_uid'] = $this->sourceDiscountUid['value'];
         }
-        if (isset($this->catalogObjectId)) {
-            $json['catalog_object_id']   = $this->catalogObjectId;
+        if (!empty($this->catalogObjectId)) {
+            $json['catalog_object_id']   = $this->catalogObjectId['value'];
         }
-        if (isset($this->catalogVersion)) {
-            $json['catalog_version']     = $this->catalogVersion;
+        if (!empty($this->catalogVersion)) {
+            $json['catalog_version']     = $this->catalogVersion['value'];
         }
-        if (isset($this->name)) {
-            $json['name']                = $this->name;
+        if (!empty($this->name)) {
+            $json['name']                = $this->name['value'];
         }
         if (isset($this->type)) {
             $json['type']                = $this->type;
         }
-        if (isset($this->percentage)) {
-            $json['percentage']          = $this->percentage;
+        if (!empty($this->percentage)) {
+            $json['percentage']          = $this->percentage['value'];
         }
         if (isset($this->amountMoney)) {
             $json['amount_money']        = $this->amountMoney;

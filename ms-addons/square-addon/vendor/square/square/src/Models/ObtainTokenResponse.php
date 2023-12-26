@@ -59,9 +59,13 @@ class ObtainTokenResponse implements \JsonSerializable
     private $errors;
 
     /**
+     * @var string|null
+     */
+    private $refreshTokenExpiresAt;
+
+    /**
      * Returns Access Token.
-     *
-     * A valid OAuth access token. OAuth access tokens are 64 bytes long.
+     * A valid OAuth access token.
      * Provide the access token in a header with every request to Connect API
      * endpoints. For more information, see [OAuth API: Walkthrough](https://developer.squareup.
      * com/docs/oauth-api/walkthrough).
@@ -73,8 +77,7 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Access Token.
-     *
-     * A valid OAuth access token. OAuth access tokens are 64 bytes long.
+     * A valid OAuth access token.
      * Provide the access token in a header with every request to Connect API
      * endpoints. For more information, see [OAuth API: Walkthrough](https://developer.squareup.
      * com/docs/oauth-api/walkthrough).
@@ -88,7 +91,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Token Type.
-     *
      * This value is always _bearer_.
      */
     public function getTokenType(): ?string
@@ -98,7 +100,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Token Type.
-     *
      * This value is always _bearer_.
      *
      * @maps token_type
@@ -110,7 +111,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Expires At.
-     *
      * The date when the `access_token` expires, in [ISO 8601](http://www.iso.
      * org/iso/home/standards/iso8601.htm) format.
      */
@@ -121,7 +121,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Expires At.
-     *
      * The date when the `access_token` expires, in [ISO 8601](http://www.iso.
      * org/iso/home/standards/iso8601.htm) format.
      *
@@ -134,7 +133,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Merchant Id.
-     *
      * The ID of the authorizing merchant's business.
      */
     public function getMerchantId(): ?string
@@ -144,7 +142,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Merchant Id.
-     *
      * The ID of the authorizing merchant's business.
      *
      * @maps merchant_id
@@ -156,7 +153,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Subscription Id.
-     *
      * __LEGACY FIELD__. The ID of a subscription plan the merchant signed up
      * for. The ID is only present if the merchant signed up for a subscription plan during authorization.
      */
@@ -167,7 +163,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Subscription Id.
-     *
      * __LEGACY FIELD__. The ID of a subscription plan the merchant signed up
      * for. The ID is only present if the merchant signed up for a subscription plan during authorization.
      *
@@ -180,7 +175,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Plan Id.
-     *
      * __LEGACY FIELD__. The ID of the subscription plan the merchant signed
      * up for. The ID is only present if the merchant signed up for a subscription plan during
      * authorization.
@@ -192,7 +186,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Plan Id.
-     *
      * __LEGACY FIELD__. The ID of the subscription plan the merchant signed
      * up for. The ID is only present if the merchant signed up for a subscription plan during
      * authorization.
@@ -206,7 +199,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Id Token.
-     *
      * The OpenID token belonging to this person. This token is only present if the
      * OPENID scope is included in the authorization request.
      */
@@ -217,7 +209,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Id Token.
-     *
      * The OpenID token belonging to this person. This token is only present if the
      * OPENID scope is included in the authorization request.
      *
@@ -230,8 +221,7 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Refresh Token.
-     *
-     * A refresh token. OAuth refresh tokens are 64 bytes long.
+     * A refresh token.
      * For more information, see [Refresh, Revoke, and Limit the Scope of OAuth Tokens](https://developer.
      * squareup.com/docs/oauth-api/refresh-revoke-limit-scope).
      */
@@ -242,8 +232,7 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Refresh Token.
-     *
-     * A refresh token. OAuth refresh tokens are 64 bytes long.
+     * A refresh token.
      * For more information, see [Refresh, Revoke, and Limit the Scope of OAuth Tokens](https://developer.
      * squareup.com/docs/oauth-api/refresh-revoke-limit-scope).
      *
@@ -256,7 +245,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Short Lived.
-     *
      * A Boolean indicating that the access token is a short-lived access token.
      * The short-lived access token returned in the response expires in 24 hours.
      */
@@ -267,7 +255,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Short Lived.
-     *
      * A Boolean indicating that the access token is a short-lived access token.
      * The short-lived access token returned in the response expires in 24 hours.
      *
@@ -280,7 +267,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -292,7 +278,6 @@ class ObtainTokenResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -302,6 +287,28 @@ class ObtainTokenResponse implements \JsonSerializable
     public function setErrors(?array $errors): void
     {
         $this->errors = $errors;
+    }
+
+    /**
+     * Returns Refresh Token Expires At.
+     * The date when the `refresh_token` expires, in [ISO 8601](http://www.iso.
+     * org/iso/home/standards/iso8601.htm) format.
+     */
+    public function getRefreshTokenExpiresAt(): ?string
+    {
+        return $this->refreshTokenExpiresAt;
+    }
+
+    /**
+     * Sets Refresh Token Expires At.
+     * The date when the `refresh_token` expires, in [ISO 8601](http://www.iso.
+     * org/iso/home/standards/iso8601.htm) format.
+     *
+     * @maps refresh_token_expires_at
+     */
+    public function setRefreshTokenExpiresAt(?string $refreshTokenExpiresAt): void
+    {
+        $this->refreshTokenExpiresAt = $refreshTokenExpiresAt;
     }
 
     /**
@@ -317,34 +324,37 @@ class ObtainTokenResponse implements \JsonSerializable
     {
         $json = [];
         if (isset($this->accessToken)) {
-            $json['access_token']    = $this->accessToken;
+            $json['access_token']             = $this->accessToken;
         }
         if (isset($this->tokenType)) {
-            $json['token_type']      = $this->tokenType;
+            $json['token_type']               = $this->tokenType;
         }
         if (isset($this->expiresAt)) {
-            $json['expires_at']      = $this->expiresAt;
+            $json['expires_at']               = $this->expiresAt;
         }
         if (isset($this->merchantId)) {
-            $json['merchant_id']     = $this->merchantId;
+            $json['merchant_id']              = $this->merchantId;
         }
         if (isset($this->subscriptionId)) {
-            $json['subscription_id'] = $this->subscriptionId;
+            $json['subscription_id']          = $this->subscriptionId;
         }
         if (isset($this->planId)) {
-            $json['plan_id']         = $this->planId;
+            $json['plan_id']                  = $this->planId;
         }
         if (isset($this->idToken)) {
-            $json['id_token']        = $this->idToken;
+            $json['id_token']                 = $this->idToken;
         }
         if (isset($this->refreshToken)) {
-            $json['refresh_token']   = $this->refreshToken;
+            $json['refresh_token']            = $this->refreshToken;
         }
         if (isset($this->shortLived)) {
-            $json['short_lived']     = $this->shortLived;
+            $json['short_lived']              = $this->shortLived;
         }
         if (isset($this->errors)) {
-            $json['errors']          = $this->errors;
+            $json['errors']                   = $this->errors;
+        }
+        if (isset($this->refreshTokenExpiresAt)) {
+            $json['refresh_token_expires_at'] = $this->refreshTokenExpiresAt;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -8,7 +8,7 @@ use stdClass;
 
 /**
  * Defines the fields that are included in the response body of
- * a request to the [Charge]($e/Transactions/Charge) endpoint.
+ * a request to the [Charge](api-endpoint:Transactions-Charge) endpoint.
  *
  * One of `errors` or `transaction` is present in a given response (never both).
  */
@@ -26,7 +26,6 @@ class ChargeResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -38,7 +37,6 @@ class ChargeResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -52,7 +50,6 @@ class ChargeResponse implements \JsonSerializable
 
     /**
      * Returns Transaction.
-     *
      * Represents a transaction processed with Square, either with the
      * Connect API or with Square Point of Sale.
      *
@@ -66,7 +63,6 @@ class ChargeResponse implements \JsonSerializable
 
     /**
      * Sets Transaction.
-     *
      * Represents a transaction processed with Square, either with the
      * Connect API or with Square Point of Sale.
      *

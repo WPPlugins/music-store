@@ -30,12 +30,11 @@ class CreateTerminalCheckoutRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A unique string that identifies this `CreateCheckout` request. Keys can be any valid string but
      * must be unique for every `CreateCheckout` request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      */
     public function getIdempotencyKey(): string
     {
@@ -44,12 +43,11 @@ class CreateTerminalCheckoutRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A unique string that identifies this `CreateCheckout` request. Keys can be any valid string but
      * must be unique for every `CreateCheckout` request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      *
      * @required
      * @maps idempotency_key
@@ -61,6 +59,7 @@ class CreateTerminalCheckoutRequest implements \JsonSerializable
 
     /**
      * Returns Checkout.
+     * Represents a checkout processed by the Square Terminal.
      */
     public function getCheckout(): TerminalCheckout
     {
@@ -69,6 +68,7 @@ class CreateTerminalCheckoutRequest implements \JsonSerializable
 
     /**
      * Sets Checkout.
+     * Represents a checkout processed by the Square Terminal.
      *
      * @required
      * @maps checkout

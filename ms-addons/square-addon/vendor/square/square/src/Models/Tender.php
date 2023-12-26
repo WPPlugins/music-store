@@ -17,14 +17,14 @@ class Tender implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $transactionId;
+    private $transactionId = [];
 
     /**
      * @var string|null
@@ -32,9 +32,9 @@ class Tender implements \JsonSerializable
     private $createdAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $note;
+    private $note = [];
 
     /**
      * @var Money|null
@@ -52,9 +52,9 @@ class Tender implements \JsonSerializable
     private $processingFeeMoney;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $customerId;
+    private $customerId = [];
 
     /**
      * @var string
@@ -72,14 +72,29 @@ class Tender implements \JsonSerializable
     private $cashDetails;
 
     /**
-     * @var AdditionalRecipient[]|null
+     * @var TenderBankAccountDetails|null
      */
-    private $additionalRecipients;
+    private $bankAccountDetails;
 
     /**
-     * @var string|null
+     * @var TenderBuyNowPayLaterDetails|null
      */
-    private $paymentId;
+    private $buyNowPayLaterDetails;
+
+    /**
+     * @var TenderSquareAccountDetails|null
+     */
+    private $squareAccountDetails;
+
+    /**
+     * @var array
+     */
+    private $additionalRecipients = [];
+
+    /**
+     * @var array
+     */
+    private $paymentId = [];
 
     /**
      * @param string $type
@@ -91,8 +106,7 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
-     * The tender's unique ID.
+     * The tender's unique ID. It is the associated payment ID.
      */
     public function getId(): ?string
     {
@@ -101,8 +115,7 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
-     * The tender's unique ID.
+     * The tender's unique ID. It is the associated payment ID.
      *
      * @maps id
      */
@@ -113,51 +126,70 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The ID of the transaction's associated location.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * The ID of the transaction's associated location.
      *
      * @maps location_id
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The ID of the transaction's associated location.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Transaction Id.
-     *
      * The ID of the tender's associated transaction.
      */
     public function getTransactionId(): ?string
     {
-        return $this->transactionId;
+        if (count($this->transactionId) == 0) {
+            return null;
+        }
+        return $this->transactionId['value'];
     }
 
     /**
      * Sets Transaction Id.
-     *
      * The ID of the tender's associated transaction.
      *
      * @maps transaction_id
      */
     public function setTransactionId(?string $transactionId): void
     {
-        $this->transactionId = $transactionId;
+        $this->transactionId['value'] = $transactionId;
+    }
+
+    /**
+     * Unsets Transaction Id.
+     * The ID of the tender's associated transaction.
+     */
+    public function unsetTransactionId(): void
+    {
+        $this->transactionId = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The timestamp for when the tender was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -167,7 +199,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp for when the tender was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -179,29 +210,38 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Note.
-     *
      * An optional note associated with the tender at the time of payment.
      */
     public function getNote(): ?string
     {
-        return $this->note;
+        if (count($this->note) == 0) {
+            return null;
+        }
+        return $this->note['value'];
     }
 
     /**
      * Sets Note.
-     *
      * An optional note associated with the tender at the time of payment.
      *
      * @maps note
      */
     public function setNote(?string $note): void
     {
-        $this->note = $note;
+        $this->note['value'] = $note;
+    }
+
+    /**
+     * Unsets Note.
+     * An optional note associated with the tender at the time of payment.
+     */
+    public function unsetNote(): void
+    {
+        $this->note = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -217,7 +257,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -235,7 +274,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Tip Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -251,7 +289,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Tip Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -269,7 +306,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Processing Fee Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -285,7 +321,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Processing Fee Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -303,18 +338,19 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Customer Id.
-     *
      * If the tender is associated with a customer or represents a customer's card on file,
      * this is the ID of the associated customer.
      */
     public function getCustomerId(): ?string
     {
-        return $this->customerId;
+        if (count($this->customerId) == 0) {
+            return null;
+        }
+        return $this->customerId['value'];
     }
 
     /**
      * Sets Customer Id.
-     *
      * If the tender is associated with a customer or represents a customer's card on file,
      * this is the ID of the associated customer.
      *
@@ -322,12 +358,21 @@ class Tender implements \JsonSerializable
      */
     public function setCustomerId(?string $customerId): void
     {
-        $this->customerId = $customerId;
+        $this->customerId['value'] = $customerId;
+    }
+
+    /**
+     * Unsets Customer Id.
+     * If the tender is associated with a customer or represents a customer's card on file,
+     * this is the ID of the associated customer.
+     */
+    public function unsetCustomerId(): void
+    {
+        $this->customerId = [];
     }
 
     /**
      * Returns Type.
-     *
      * Indicates a tender's type.
      */
     public function getType(): string
@@ -337,7 +382,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * Indicates a tender's type.
      *
      * @required
@@ -350,7 +394,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Card Details.
-     *
      * Represents additional details of a tender with `type` `CARD` or `SQUARE_GIFT_CARD`
      */
     public function getCardDetails(): ?TenderCardDetails
@@ -360,7 +403,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Card Details.
-     *
      * Represents additional details of a tender with `type` `CARD` or `SQUARE_GIFT_CARD`
      *
      * @maps card_details
@@ -372,7 +414,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Returns Cash Details.
-     *
      * Represents the details of a tender with `type` `CASH`.
      */
     public function getCashDetails(): ?TenderCashDetails
@@ -382,7 +423,6 @@ class Tender implements \JsonSerializable
 
     /**
      * Sets Cash Details.
-     *
      * Represents the details of a tender with `type` `CASH`.
      *
      * @maps cash_details
@@ -393,8 +433,73 @@ class Tender implements \JsonSerializable
     }
 
     /**
-     * Returns Additional Recipients.
+     * Returns Bank Account Details.
+     * Represents the details of a tender with `type` `BANK_ACCOUNT`.
      *
+     * See [BankAccountPaymentDetails]($m/BankAccountPaymentDetails)
+     * for more exposed details of a bank account payment.
+     */
+    public function getBankAccountDetails(): ?TenderBankAccountDetails
+    {
+        return $this->bankAccountDetails;
+    }
+
+    /**
+     * Sets Bank Account Details.
+     * Represents the details of a tender with `type` `BANK_ACCOUNT`.
+     *
+     * See [BankAccountPaymentDetails]($m/BankAccountPaymentDetails)
+     * for more exposed details of a bank account payment.
+     *
+     * @maps bank_account_details
+     */
+    public function setBankAccountDetails(?TenderBankAccountDetails $bankAccountDetails): void
+    {
+        $this->bankAccountDetails = $bankAccountDetails;
+    }
+
+    /**
+     * Returns Buy Now Pay Later Details.
+     * Represents the details of a tender with `type` `BUY_NOW_PAY_LATER`.
+     */
+    public function getBuyNowPayLaterDetails(): ?TenderBuyNowPayLaterDetails
+    {
+        return $this->buyNowPayLaterDetails;
+    }
+
+    /**
+     * Sets Buy Now Pay Later Details.
+     * Represents the details of a tender with `type` `BUY_NOW_PAY_LATER`.
+     *
+     * @maps buy_now_pay_later_details
+     */
+    public function setBuyNowPayLaterDetails(?TenderBuyNowPayLaterDetails $buyNowPayLaterDetails): void
+    {
+        $this->buyNowPayLaterDetails = $buyNowPayLaterDetails;
+    }
+
+    /**
+     * Returns Square Account Details.
+     * Represents the details of a tender with `type` `SQUARE_ACCOUNT`.
+     */
+    public function getSquareAccountDetails(): ?TenderSquareAccountDetails
+    {
+        return $this->squareAccountDetails;
+    }
+
+    /**
+     * Sets Square Account Details.
+     * Represents the details of a tender with `type` `SQUARE_ACCOUNT`.
+     *
+     * @maps square_account_details
+     */
+    public function setSquareAccountDetails(?TenderSquareAccountDetails $squareAccountDetails): void
+    {
+        $this->squareAccountDetails = $squareAccountDetails;
+    }
+
+    /**
+     * Returns Additional Recipients.
      * Additional recipients (other than the merchant) receiving a portion of this tender.
      * For example, fees assessed on the purchase by a third party integration.
      *
@@ -402,12 +507,14 @@ class Tender implements \JsonSerializable
      */
     public function getAdditionalRecipients(): ?array
     {
-        return $this->additionalRecipients;
+        if (count($this->additionalRecipients) == 0) {
+            return null;
+        }
+        return $this->additionalRecipients['value'];
     }
 
     /**
      * Sets Additional Recipients.
-     *
      * Additional recipients (other than the merchant) receiving a portion of this tender.
      * For example, fees assessed on the purchase by a third party integration.
      *
@@ -417,31 +524,52 @@ class Tender implements \JsonSerializable
      */
     public function setAdditionalRecipients(?array $additionalRecipients): void
     {
-        $this->additionalRecipients = $additionalRecipients;
+        $this->additionalRecipients['value'] = $additionalRecipients;
+    }
+
+    /**
+     * Unsets Additional Recipients.
+     * Additional recipients (other than the merchant) receiving a portion of this tender.
+     * For example, fees assessed on the purchase by a third party integration.
+     */
+    public function unsetAdditionalRecipients(): void
+    {
+        $this->additionalRecipients = [];
     }
 
     /**
      * Returns Payment Id.
-     *
-     * The ID of the [Payment]($m/Payment) that corresponds to this tender.
+     * The ID of the [Payment](entity:Payment) that corresponds to this tender.
      * This value is only present for payments created with the v2 Payments API.
      */
     public function getPaymentId(): ?string
     {
-        return $this->paymentId;
+        if (count($this->paymentId) == 0) {
+            return null;
+        }
+        return $this->paymentId['value'];
     }
 
     /**
      * Sets Payment Id.
-     *
-     * The ID of the [Payment]($m/Payment) that corresponds to this tender.
+     * The ID of the [Payment](entity:Payment) that corresponds to this tender.
      * This value is only present for payments created with the v2 Payments API.
      *
      * @maps payment_id
      */
     public function setPaymentId(?string $paymentId): void
     {
-        $this->paymentId = $paymentId;
+        $this->paymentId['value'] = $paymentId;
+    }
+
+    /**
+     * Unsets Payment Id.
+     * The ID of the [Payment](entity:Payment) that corresponds to this tender.
+     * This value is only present for payments created with the v2 Payments API.
+     */
+    public function unsetPaymentId(): void
+    {
+        $this->paymentId = [];
     }
 
     /**
@@ -457,44 +585,53 @@ class Tender implements \JsonSerializable
     {
         $json = [];
         if (isset($this->id)) {
-            $json['id']                    = $this->id;
+            $json['id']                        = $this->id;
         }
-        if (isset($this->locationId)) {
-            $json['location_id']           = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id']               = $this->locationId['value'];
         }
-        if (isset($this->transactionId)) {
-            $json['transaction_id']        = $this->transactionId;
+        if (!empty($this->transactionId)) {
+            $json['transaction_id']            = $this->transactionId['value'];
         }
         if (isset($this->createdAt)) {
-            $json['created_at']            = $this->createdAt;
+            $json['created_at']                = $this->createdAt;
         }
-        if (isset($this->note)) {
-            $json['note']                  = $this->note;
+        if (!empty($this->note)) {
+            $json['note']                      = $this->note['value'];
         }
         if (isset($this->amountMoney)) {
-            $json['amount_money']          = $this->amountMoney;
+            $json['amount_money']              = $this->amountMoney;
         }
         if (isset($this->tipMoney)) {
-            $json['tip_money']             = $this->tipMoney;
+            $json['tip_money']                 = $this->tipMoney;
         }
         if (isset($this->processingFeeMoney)) {
-            $json['processing_fee_money']  = $this->processingFeeMoney;
+            $json['processing_fee_money']      = $this->processingFeeMoney;
         }
-        if (isset($this->customerId)) {
-            $json['customer_id']           = $this->customerId;
+        if (!empty($this->customerId)) {
+            $json['customer_id']               = $this->customerId['value'];
         }
-        $json['type']                      = $this->type;
+        $json['type']                          = $this->type;
         if (isset($this->cardDetails)) {
-            $json['card_details']          = $this->cardDetails;
+            $json['card_details']              = $this->cardDetails;
         }
         if (isset($this->cashDetails)) {
-            $json['cash_details']          = $this->cashDetails;
+            $json['cash_details']              = $this->cashDetails;
         }
-        if (isset($this->additionalRecipients)) {
-            $json['additional_recipients'] = $this->additionalRecipients;
+        if (isset($this->bankAccountDetails)) {
+            $json['bank_account_details']      = $this->bankAccountDetails;
         }
-        if (isset($this->paymentId)) {
-            $json['payment_id']            = $this->paymentId;
+        if (isset($this->buyNowPayLaterDetails)) {
+            $json['buy_now_pay_later_details'] = $this->buyNowPayLaterDetails;
+        }
+        if (isset($this->squareAccountDetails)) {
+            $json['square_account_details']    = $this->squareAccountDetails;
+        }
+        if (!empty($this->additionalRecipients)) {
+            $json['additional_recipients']     = $this->additionalRecipients['value'];
+        }
+        if (!empty($this->paymentId)) {
+            $json['payment_id']                = $this->paymentId['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

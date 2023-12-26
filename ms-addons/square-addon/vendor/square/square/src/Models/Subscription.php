@@ -7,11 +7,10 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents a subscription to a subscription plan by a subscriber.
+ * Represents a subscription purchased by a customer.
  *
- * For an overview of the `Subscription` type, see
- * [Subscription object](https://developer.squareup.com/docs/subscriptions-api/overview#subscription-
- * object-overview).
+ * For more information, see
+ * [Manage Subscriptions](https://developer.squareup.com/docs/subscriptions-api/manage-subscriptions).
  */
 class Subscription implements \JsonSerializable
 {
@@ -28,7 +27,7 @@ class Subscription implements \JsonSerializable
     /**
      * @var string|null
      */
-    private $planId;
+    private $planVariationId;
 
     /**
      * @var string|null
@@ -41,9 +40,9 @@ class Subscription implements \JsonSerializable
     private $startDate;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $canceledDate;
+    private $canceledDate = [];
 
     /**
      * @var string|null
@@ -56,9 +55,9 @@ class Subscription implements \JsonSerializable
     private $status;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $taxPercentage;
+    private $taxPercentage = [];
 
     /**
      * @var string[]|null
@@ -81,9 +80,9 @@ class Subscription implements \JsonSerializable
     private $createdAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $cardId;
+    private $cardId = [];
 
     /**
      * @var string|null
@@ -96,13 +95,22 @@ class Subscription implements \JsonSerializable
     private $source;
 
     /**
-     * @var SubscriptionAction[]|null
+     * @var array
      */
-    private $actions;
+    private $actions = [];
+
+    /**
+     * @var int|null
+     */
+    private $monthlyBillingAnchorDate;
+
+    /**
+     * @var Phase[]|null
+     */
+    private $phases;
 
     /**
      * Returns Id.
-     *
      * The Square-assigned ID of the subscription.
      */
     public function getId(): ?string
@@ -112,7 +120,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The Square-assigned ID of the subscription.
      *
      * @maps id
@@ -124,7 +131,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Location Id.
-     *
      * The ID of the location associated with the subscription.
      */
     public function getLocationId(): ?string
@@ -134,7 +140,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Location Id.
-     *
      * The ID of the location associated with the subscription.
      *
      * @maps location_id
@@ -145,31 +150,28 @@ class Subscription implements \JsonSerializable
     }
 
     /**
-     * Returns Plan Id.
-     *
-     * The ID of the subscribed-to [subscription plan]($m/CatalogSubscriptionPlan).
+     * Returns Plan Variation Id.
+     * The ID of the subscribed-to [subscription plan variation](entity:CatalogSubscriptionPlanVariation).
      */
-    public function getPlanId(): ?string
+    public function getPlanVariationId(): ?string
     {
-        return $this->planId;
+        return $this->planVariationId;
     }
 
     /**
-     * Sets Plan Id.
+     * Sets Plan Variation Id.
+     * The ID of the subscribed-to [subscription plan variation](entity:CatalogSubscriptionPlanVariation).
      *
-     * The ID of the subscribed-to [subscription plan]($m/CatalogSubscriptionPlan).
-     *
-     * @maps plan_id
+     * @maps plan_variation_id
      */
-    public function setPlanId(?string $planId): void
+    public function setPlanVariationId(?string $planVariationId): void
     {
-        $this->planId = $planId;
+        $this->planVariationId = $planVariationId;
     }
 
     /**
      * Returns Customer Id.
-     *
-     * The ID of the subscribing [customer]($m/Customer) profile.
+     * The ID of the subscribing [customer](entity:Customer) profile.
      */
     public function getCustomerId(): ?string
     {
@@ -178,8 +180,7 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Customer Id.
-     *
-     * The ID of the subscribing [customer]($m/Customer) profile.
+     * The ID of the subscribing [customer](entity:Customer) profile.
      *
      * @maps customer_id
      */
@@ -190,7 +191,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Start Date.
-     *
      * The `YYYY-MM-DD`-formatted date (for example, 2013-01-15) to start the subscription.
      */
     public function getStartDate(): ?string
@@ -200,7 +200,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Start Date.
-     *
      * The `YYYY-MM-DD`-formatted date (for example, 2013-01-15) to start the subscription.
      *
      * @maps start_date
@@ -212,7 +211,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Canceled Date.
-     *
      * The `YYYY-MM-DD`-formatted date (for example, 2013-01-15) to cancel the subscription,
      * when the subscription status changes to `CANCELED` and the subscription billing stops.
      *
@@ -222,12 +220,14 @@ class Subscription implements \JsonSerializable
      */
     public function getCanceledDate(): ?string
     {
-        return $this->canceledDate;
+        if (count($this->canceledDate) == 0) {
+            return null;
+        }
+        return $this->canceledDate['value'];
     }
 
     /**
      * Sets Canceled Date.
-     *
      * The `YYYY-MM-DD`-formatted date (for example, 2013-01-15) to cancel the subscription,
      * when the subscription status changes to `CANCELED` and the subscription billing stops.
      *
@@ -239,12 +239,25 @@ class Subscription implements \JsonSerializable
      */
     public function setCanceledDate(?string $canceledDate): void
     {
-        $this->canceledDate = $canceledDate;
+        $this->canceledDate['value'] = $canceledDate;
+    }
+
+    /**
+     * Unsets Canceled Date.
+     * The `YYYY-MM-DD`-formatted date (for example, 2013-01-15) to cancel the subscription,
+     * when the subscription status changes to `CANCELED` and the subscription billing stops.
+     *
+     * If this field is not set, the subscription ends according its subscription plan.
+     *
+     * This field cannot be updated, other than being cleared.
+     */
+    public function unsetCanceledDate(): void
+    {
+        $this->canceledDate = [];
     }
 
     /**
      * Returns Charged Through Date.
-     *
      * The `YYYY-MM-DD`-formatted date up to when the subscriber is invoiced for the
      * subscription.
      *
@@ -262,7 +275,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Charged Through Date.
-     *
      * The `YYYY-MM-DD`-formatted date up to when the subscriber is invoiced for the
      * subscription.
      *
@@ -282,7 +294,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Status.
-     *
      * Supported subscription statuses.
      */
     public function getStatus(): ?string
@@ -292,7 +303,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Supported subscription statuses.
      *
      * @maps status
@@ -304,7 +314,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Tax Percentage.
-     *
      * The tax amount applied when billing the subscription. The
      * percentage is expressed in decimal form, using a `'.'` as the decimal
      * separator and without a `'%'` sign. For example, a value of `7.5`
@@ -312,12 +321,14 @@ class Subscription implements \JsonSerializable
      */
     public function getTaxPercentage(): ?string
     {
-        return $this->taxPercentage;
+        if (count($this->taxPercentage) == 0) {
+            return null;
+        }
+        return $this->taxPercentage['value'];
     }
 
     /**
      * Sets Tax Percentage.
-     *
      * The tax amount applied when billing the subscription. The
      * percentage is expressed in decimal form, using a `'.'` as the decimal
      * separator and without a `'%'` sign. For example, a value of `7.5`
@@ -327,15 +338,26 @@ class Subscription implements \JsonSerializable
      */
     public function setTaxPercentage(?string $taxPercentage): void
     {
-        $this->taxPercentage = $taxPercentage;
+        $this->taxPercentage['value'] = $taxPercentage;
+    }
+
+    /**
+     * Unsets Tax Percentage.
+     * The tax amount applied when billing the subscription. The
+     * percentage is expressed in decimal form, using a `'.'` as the decimal
+     * separator and without a `'%'` sign. For example, a value of `7.5`
+     * corresponds to 7.5%.
+     */
+    public function unsetTaxPercentage(): void
+    {
+        $this->taxPercentage = [];
     }
 
     /**
      * Returns Invoice Ids.
-     *
-     * The IDs of the [invoices]($m/Invoice) created for the
+     * The IDs of the [invoices](entity:Invoice) created for the
      * subscription, listed in order when the invoices were created
-     * (oldest invoices appear first).
+     * (newest invoices appear first).
      *
      * @return string[]|null
      */
@@ -346,10 +368,9 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Invoice Ids.
-     *
-     * The IDs of the [invoices]($m/Invoice) created for the
+     * The IDs of the [invoices](entity:Invoice) created for the
      * subscription, listed in order when the invoices were created
-     * (oldest invoices appear first).
+     * (newest invoices appear first).
      *
      * @maps invoice_ids
      *
@@ -362,7 +383,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Price Override Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -378,7 +398,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Price Override Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -396,7 +415,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * The version of the object. When updating an object, the version
      * supplied must match the version in the database, otherwise the write will
      * be rejected as conflicting.
@@ -408,7 +426,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The version of the object. When updating an object, the version
      * supplied must match the version in the database, otherwise the write will
      * be rejected as conflicting.
@@ -422,7 +439,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp when the subscription was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -432,7 +448,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp when the subscription was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -444,31 +459,41 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Card Id.
-     *
-     * The ID of the [subscriber's]($m/Customer) [card]($m/Card)
+     * The ID of the [subscriber's](entity:Customer) [card](entity:Card)
      * used to charge for the subscription.
      */
     public function getCardId(): ?string
     {
-        return $this->cardId;
+        if (count($this->cardId) == 0) {
+            return null;
+        }
+        return $this->cardId['value'];
     }
 
     /**
      * Sets Card Id.
-     *
-     * The ID of the [subscriber's]($m/Customer) [card]($m/Card)
+     * The ID of the [subscriber's](entity:Customer) [card](entity:Card)
      * used to charge for the subscription.
      *
      * @maps card_id
      */
     public function setCardId(?string $cardId): void
     {
-        $this->cardId = $cardId;
+        $this->cardId['value'] = $cardId;
+    }
+
+    /**
+     * Unsets Card Id.
+     * The ID of the [subscriber's](entity:Customer) [card](entity:Card)
+     * used to charge for the subscription.
+     */
+    public function unsetCardId(): void
+    {
+        $this->cardId = [];
     }
 
     /**
      * Returns Timezone.
-     *
      * Timezone that will be used in date calculations for the subscription.
      * Defaults to the timezone of the location based on `location_id`.
      * Format: the IANA Timezone Database identifier for the location timezone (for example,
@@ -481,7 +506,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Timezone.
-     *
      * Timezone that will be used in date calculations for the subscription.
      * Defaults to the timezone of the location based on `location_id`.
      * Format: the IANA Timezone Database identifier for the location timezone (for example,
@@ -496,7 +520,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Source.
-     *
      * The origination details of the subscription.
      */
     public function getSource(): ?SubscriptionSource
@@ -506,7 +529,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Sets Source.
-     *
      * The origination details of the subscription.
      *
      * @maps source
@@ -518,7 +540,6 @@ class Subscription implements \JsonSerializable
 
     /**
      * Returns Actions.
-     *
      * The list of scheduled actions on this subscription. It is set only in the response from
      * [RetrieveSubscription]($e/Subscriptions/RetrieveSubscription) with the query parameter
      * of `include=actions` or from
@@ -529,12 +550,14 @@ class Subscription implements \JsonSerializable
      */
     public function getActions(): ?array
     {
-        return $this->actions;
+        if (count($this->actions) == 0) {
+            return null;
+        }
+        return $this->actions['value'];
     }
 
     /**
      * Sets Actions.
-     *
      * The list of scheduled actions on this subscription. It is set only in the response from
      * [RetrieveSubscription]($e/Subscriptions/RetrieveSubscription) with the query parameter
      * of `include=actions` or from
@@ -547,7 +570,64 @@ class Subscription implements \JsonSerializable
      */
     public function setActions(?array $actions): void
     {
-        $this->actions = $actions;
+        $this->actions['value'] = $actions;
+    }
+
+    /**
+     * Unsets Actions.
+     * The list of scheduled actions on this subscription. It is set only in the response from
+     * [RetrieveSubscription]($e/Subscriptions/RetrieveSubscription) with the query parameter
+     * of `include=actions` or from
+     * [SearchSubscriptions]($e/Subscriptions/SearchSubscriptions) with the input parameter
+     * of `include:["actions"]`.
+     */
+    public function unsetActions(): void
+    {
+        $this->actions = [];
+    }
+
+    /**
+     * Returns Monthly Billing Anchor Date.
+     * The day of the month on which the subscription will issue invoices and publish orders.
+     */
+    public function getMonthlyBillingAnchorDate(): ?int
+    {
+        return $this->monthlyBillingAnchorDate;
+    }
+
+    /**
+     * Sets Monthly Billing Anchor Date.
+     * The day of the month on which the subscription will issue invoices and publish orders.
+     *
+     * @maps monthly_billing_anchor_date
+     */
+    public function setMonthlyBillingAnchorDate(?int $monthlyBillingAnchorDate): void
+    {
+        $this->monthlyBillingAnchorDate = $monthlyBillingAnchorDate;
+    }
+
+    /**
+     * Returns Phases.
+     * array of phases for this subscription
+     *
+     * @return Phase[]|null
+     */
+    public function getPhases(): ?array
+    {
+        return $this->phases;
+    }
+
+    /**
+     * Sets Phases.
+     * array of phases for this subscription
+     *
+     * @maps phases
+     *
+     * @param Phase[]|null $phases
+     */
+    public function setPhases(?array $phases): void
+    {
+        $this->phases = $phases;
     }
 
     /**
@@ -563,55 +643,61 @@ class Subscription implements \JsonSerializable
     {
         $json = [];
         if (isset($this->id)) {
-            $json['id']                   = $this->id;
+            $json['id']                          = $this->id;
         }
         if (isset($this->locationId)) {
-            $json['location_id']          = $this->locationId;
+            $json['location_id']                 = $this->locationId;
         }
-        if (isset($this->planId)) {
-            $json['plan_id']              = $this->planId;
+        if (isset($this->planVariationId)) {
+            $json['plan_variation_id']           = $this->planVariationId;
         }
         if (isset($this->customerId)) {
-            $json['customer_id']          = $this->customerId;
+            $json['customer_id']                 = $this->customerId;
         }
         if (isset($this->startDate)) {
-            $json['start_date']           = $this->startDate;
+            $json['start_date']                  = $this->startDate;
         }
-        if (isset($this->canceledDate)) {
-            $json['canceled_date']        = $this->canceledDate;
+        if (!empty($this->canceledDate)) {
+            $json['canceled_date']               = $this->canceledDate['value'];
         }
         if (isset($this->chargedThroughDate)) {
-            $json['charged_through_date'] = $this->chargedThroughDate;
+            $json['charged_through_date']        = $this->chargedThroughDate;
         }
         if (isset($this->status)) {
-            $json['status']               = $this->status;
+            $json['status']                      = $this->status;
         }
-        if (isset($this->taxPercentage)) {
-            $json['tax_percentage']       = $this->taxPercentage;
+        if (!empty($this->taxPercentage)) {
+            $json['tax_percentage']              = $this->taxPercentage['value'];
         }
         if (isset($this->invoiceIds)) {
-            $json['invoice_ids']          = $this->invoiceIds;
+            $json['invoice_ids']                 = $this->invoiceIds;
         }
         if (isset($this->priceOverrideMoney)) {
-            $json['price_override_money'] = $this->priceOverrideMoney;
+            $json['price_override_money']        = $this->priceOverrideMoney;
         }
         if (isset($this->version)) {
-            $json['version']              = $this->version;
+            $json['version']                     = $this->version;
         }
         if (isset($this->createdAt)) {
-            $json['created_at']           = $this->createdAt;
+            $json['created_at']                  = $this->createdAt;
         }
-        if (isset($this->cardId)) {
-            $json['card_id']              = $this->cardId;
+        if (!empty($this->cardId)) {
+            $json['card_id']                     = $this->cardId['value'];
         }
         if (isset($this->timezone)) {
-            $json['timezone']             = $this->timezone;
+            $json['timezone']                    = $this->timezone;
         }
         if (isset($this->source)) {
-            $json['source']               = $this->source;
+            $json['source']                      = $this->source;
         }
-        if (isset($this->actions)) {
-            $json['actions']              = $this->actions;
+        if (!empty($this->actions)) {
+            $json['actions']                     = $this->actions['value'];
+        }
+        if (isset($this->monthlyBillingAnchorDate)) {
+            $json['monthly_billing_anchor_date'] = $this->monthlyBillingAnchorDate;
+        }
+        if (isset($this->phases)) {
+            $json['phases']                      = $this->phases;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

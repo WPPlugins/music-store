@@ -24,11 +24,33 @@ namespace apimatic\jsonmapper;
 class TypeCombination
 {
     /**
+     * String format of this typeCombinator group.
+     *
+     * @var string
+     */
+    private $_format;
+
+    /**
      * Name of this typeCombinator group i.e. oneOf/anyOf.
      *
      * @var string
      */
     private $_groupName;
+
+    /**
+     * Name of discriminator field for this typeCombinator group.
+     *
+     * @var string
+     */
+    private $_discriminatorField;
+
+    /**
+     * Mapping of each discriminator value on types in this typeCombinator group.
+     * i.e. [typeName => discriminatorValue]
+     *
+     * @var array
+     */
+    private $_discriminatorMapping = [];
 
     /**
      * Array of string types or TypeCombination objects
@@ -48,15 +70,28 @@ class TypeCombination
     /**
      * Private constructor for TypeCombination class
      *
+     * @param string   $format        string format value
      * @param string   $groupName     group name value
      * @param array    $types         types value
      * @param string[] $deserializers deserializers value
      */
-    private function __construct($groupName, $types, $deserializers)
+    private function __construct($format, $groupName, $types, $deserializers)
     {
+        $this->_format = $format;
         $this->_groupName = $groupName;
         $this->_types = $types;
         $this->_deserializers = $deserializers;
+        $this->_insertDiscriminators();
+    }
+
+    /**
+     * String format of this typeCombinator group.
+     *
+     * @return string
+     */
+    public function getFormat()
+    {
+        return $this->_format;
     }
 
     /**
@@ -91,41 +126,137 @@ class TypeCombination
     }
 
     /**
-     * Converts the given typeCombination into its string format.
+     * Get discriminator info as an array (if exists)
      *
-     * @param TypeCombination|string $type  Combined type/Single type.
-     * @param string                 $start string to be appended in the start
-     * @param string                 $end   string to be appended in the end
+     * @param string               $type              String type to search
+     *                                                discriminators
+     * @param array<string,string> $discriminatorSubs Map of actual discriminator
+     *                                                values where keys contain
+     *                                                substituted values in the
+     *                                                typeGroup string, Default: []
      *
-     * @return string
+     * @return array|null An array with format: discriminatorFieldName
+     *                    as element 1 and discriminatorValue as
+     *                    element 2
      */
-    public static function generateTypeString($type, $start = '', $end = '')
+    public function getDiscriminator($type, $discriminatorSubs = [])
     {
-        if (is_string($type)) {
-            return $type;
+        if (!isset($this->_discriminatorField)
+            || !isset($this->_discriminatorMapping[$type])
+        ) {
+            return null;
         }
-        if ($type->getGroupName() == 'array') {
-            return self::generateTypeString(
-                $type->getTypes()[0],
-                $start,
-                '[]' . $end
-            );
+        $fieldName = $this->_discriminatorField;
+        if (isset($discriminatorSubs[$fieldName])) {
+            $fieldName = $discriminatorSubs[$fieldName];
         }
-        if ($type->getGroupName() == 'map') {
-            return self::generateTypeString(
-                $type->getTypes()[0],
-                $start . 'array<string,',
-                '>' . $end
-            );
+        $discValue = $this->_discriminatorMapping[$type];
+        if (isset($discriminatorSubs[$discValue])) {
+            $discValue = $discriminatorSubs[$discValue];
         }
-        $flatten = [];
-        array_map(
-            function ($a) use (&$flatten) {
-                $flatten[] = self::generateTypeString($a);
-            },
-            $type->getTypes()
+        return [$fieldName, $discValue];
+    }
+
+    /**
+     * Extract innermost oneof/anyof group hidden inside array/map
+     * type group
+     *
+     * @return TypeCombination
+     */
+    public function extractOneOfAnyOfGroup()
+    {
+        $innerType = $this->getTypes()[0];
+        if (in_array($this->getGroupName(), ["array", "map"])
+            && $innerType instanceof TypeCombination
+        ) {
+            return $innerType->extractOneOfAnyOfGroup();
+        }
+        return $this;
+    }
+
+    /**
+     * Extract all internal groups similar to the given group as a list of
+     * TypeCombination objects, it will only return similar array/map groups
+     *
+     * @param TypeCombination $group All inner groups similar to this array/map
+     *                               type group will be extracted
+     *
+     * @return TypeCombination[] A list of similar TypeCombination objects
+     */
+    public function extractSimilar($group)
+    {
+        $result = [];
+        if (!in_array($this->getGroupName(), ["array", "map"])) {
+            // if group is neither array nor map then call extractSimilar for
+            // each of the internal groups
+            foreach ($this->getTypes() as $typ) {
+                if ($typ instanceof TypeCombination) {
+                    $result = array_merge($result, $typ->extractSimilar($group));
+                }
+            }
+        } elseif ($group->getGroupName() == $this->getGroupName()) {
+            // if groupName is same then check inner group type
+            $internal = $this->getTypes()[0];
+            $group = $group->getTypes()[0];
+            if (in_array($group->getGroupName(), ["array", "map"])) {
+                // if inner group is array/map then return result after
+                // extraction of groups similar to innerGroup
+                $result = $internal->extractSimilar($group);
+            } else {
+                // if inner group is oneof/anyof then only extract $internal
+                $result = [$internal];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * Extract type info like: isMap, isArray, and inner type for maps/arrays.
+     *
+     * @param string $type Type to be checked and extracted for information.
+     *
+     * @return array An array with type info in the format:
+     *               (bool isMap, bool isArray, string $internalType).
+     */
+    public static function extractTypeInfo($type)
+    {
+        $mapStart = 'array<string,';
+        // Check if container is array or map?
+        $isMap = substr($type, -1) == '>' && strpos($type, $mapStart) === 0;
+        $isArray = substr($type, -2) == '[]';
+        // Extracting inner type for arrays/maps
+        // Inner type will be same as actual type for non-container type
+        $innerType = $isMap ? substr($type, strlen($mapStart), -1)
+            : ($isArray ? substr($type, 0, -2) : $type);
+        return [$isMap, $isArray, $innerType];
+    }
+
+    /**
+     * Create an oneof/anyof TypeCombination instance, by specifying inner types
+     *
+     * @param array  $types i.e. (TypeCombination,string)[]
+     * @param string $gName group name value (anyof, oneof),
+     *                      Default: anyof
+     *
+     * @return TypeCombination
+     */
+    public static function with($types, $gName = 'anyof')
+    {
+        $format = join(
+            ',',
+            array_map(
+                function ($t) {
+                    return is_string($t) ? $t : $t->getFormat();
+                },
+                $types
+            )
         );
-        return "$start(" . join(',', $flatten) . ")$end";
+        return new self(
+            "$gName($format)",
+            $gName,
+            $types,
+            []
+        );
     }
 
     /**
@@ -134,48 +265,36 @@ class TypeCombination
      * while deserializing factory methods can be obtained by
      * getDeserializers() and group name can be obtained from getGroupName()
      *
-     * @param string    $typeGroup    Format of multiple types i.e. oneOf(int,bool)[]
-     *                                onyOf(int[],bool,anyOf(string,float)[],...),
-     *                                array<string,oneOf(int,float)[]>, here []
+     * @param string   $typeGroup     Format of multiple types i.e oneOf(int,bool)[],
+     *                                onyOf(int[], bool,anyOf(string,float)[],...),
+     *                                array<string,oneOf(int,float)[]> here []
      *                                represents array types, and array<string,T>
      *                                represents map types, oneOf/anyOf are group
      *                                names, while default group name is anyOf.
-     * @param string[]  $deserializer Callable factory methods for the property
-     * @param int|false $start        Start index of types in group, default: false.
-     * @param int|false $end          Ending index of types in group, default: false.
+     * @param string[] $deserializers Callable factory methods for the property,
+     *                                Default: []
      *
      * @return TypeCombination
      */
-    public static function generateTypeCombination(
-        $typeGroup,
-        $deserializer,
-        $start = false,
-        $end = false
-    ) {
+    public static function withFormat($typeGroup, $deserializers = [])
+    {
         $groupName = 'anyOf';
-        $start = $start == false ? strpos($typeGroup, '(') : $start;
-        $end = $end == false ? strrpos($typeGroup, ')') : $end;
+        $start = strpos($typeGroup, '(');
+        $end = strrpos($typeGroup, ')');
         if ($start !== false && $end !== false) {
-            if (substr($typeGroup, -2) == '[]') {
+            list($isMap, $isArray, $innerType) = self::extractTypeInfo($typeGroup);
+            if ($isMap || $isArray) {
                 return self::_createTypeGroup(
-                    'array',
-                    substr($typeGroup, 0, -2),
-                    $deserializer
-                );
-            }
-            if (substr($typeGroup, -1) == '>' 
-                && strpos($typeGroup, 'array<string,') === 0
-            ) {
-                return self::_createTypeGroup(
-                    'map',
-                    substr($typeGroup, strlen('array<string,'), -1),
-                    $deserializer
+                    $isMap ? 'map' : 'array',
+                    $innerType,
+                    $deserializers
                 );
             }
             $name = substr($typeGroup, 0, $start);
             $groupName = empty($name) ? $groupName : $name;
             $typeGroup = substr($typeGroup, $start + 1, -1);
         }
+        $format = "($typeGroup)";
         $types = [];
         $type = '';
         $groupCount = 0;
@@ -187,32 +306,33 @@ class TypeCombination
                 $groupCount--;
             }
             if ($c == ',' && $groupCount == 0) {
-                self::_insertType($types, $type, $deserializer);
+                self::_insertType($types, $type, $deserializers);
                 $type = '';
                 continue;
             }
             $type .= $c;
         }
-        self::_insertType($types, $type, $deserializer);
-        return new self($groupName, $types, $deserializer);
+        self::_insertType($types, $type, $deserializers);
+        return new self($format, $groupName, $types, $deserializers);
     }
 
     /**
      * Creates a TypeCombination object with the given name and inner
      * types group that must be another typeCombination object
      *
-     * @param string   $name           Group name for the outer typeCombination
-     *                                 object.
-     * @param string   $innerTypeGroup typeGroup to be created and inserted
-     * @param string[] $deserializers  deserializer for the type group
+     * @param string   $name          Group name for the typeCombination object.
+     * @param string   $type          typeGroup to be created and inserted.
+     * @param string[] $deserializers deserializer for the type group.
      *
      * @return TypeCombination
      */
-    private static function _createTypeGroup($name, $innerTypeGroup, $deserializers)
+    private static function _createTypeGroup($name, $type, $deserializers)
     {
+        $format = $name == 'map' ? "array<string,$type>" : $type . '[]';
         return new self(
+            $format,
             $name,
-            [self::generateTypeCombination($innerTypeGroup, $deserializers)],
+            [self::withFormat($type, $deserializers)],
             $deserializers
         );
     }
@@ -229,18 +349,59 @@ class TypeCombination
      */
     private static function _insertType(&$types, $type, $deserializers)
     {
-        $start = strpos($type, '(');
-        $end = strrpos($type, ')');
-        if ($start !== false && $end !== false) {
-            $type = self::generateTypeCombination(
-                $type,
-                $deserializers,
-                $start,
-                $end
-            );
+        $type = trim($type);
+        if (strpos($type, '(') !== false && strrpos($type, ')') !== false) {
+            // If type is Grouped, creating TypeCombination instance for it
+            $type = self::withFormat($type, $deserializers);
         }
         if (!empty($type)) {
-            array_push($types, $type);
+            $types[] = $type;
         }
+    }
+
+    /**
+     * Insert discriminator and discriminators mapping from group and
+     * type names.
+     *
+     * @return void
+     */
+    private function _insertDiscriminators()
+    {
+        list($this->_groupName, $this->_discriminatorField)
+            = self::_extractDiscriminator($this->_groupName);
+        $this->_types = array_map(
+            function ($type) {
+                if (!is_string($type)) {
+                    return $type;
+                }
+                list($type, $discriminator) = self::_extractDiscriminator($type);
+                $this->_discriminatorMapping[$type] = $discriminator;
+                return $type;
+            },
+            $this->_types
+        );
+        if (isset($this->_discriminatorField)) {
+            $this->_format .= '{' . $this->_discriminatorField . '}';
+        }
+    }
+
+    /**
+     * Extract type discriminator.
+     *
+     * @param string $type Type to be checked and extracted for discriminator.
+     *
+     * @return array An array with type info in the format:
+     *               (string $typeWithoutDiscriminator, string? discriminator).
+     */
+    private function _extractDiscriminator($type)
+    {
+        $start = strpos($type, '{');
+        $end = strpos($type, '}');
+        $discriminator = null;
+        if ($start !== false && $end !== false) {
+            $discriminator = substr($type, $start + 1, $end - strlen($type));
+            $type = substr($type, 0, $start) . substr($type, $end + 1);
+        }
+        return [$type, $discriminator];
     }
 }

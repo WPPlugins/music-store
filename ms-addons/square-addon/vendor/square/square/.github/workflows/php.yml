@@ -12,11 +12,11 @@ jobs:
       SQUARE_ENVIRONMENT: sandbox
       SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_SANDBOX_TOKEN }}
 
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        php-versions: ["7.2", "7.3", "7.4", "8.0"]
+        php-versions: ["7.4", "8.0", "8.1"]
         phpunit-versions: ["8.5.8"]
 
     steps:
@@ -43,9 +43,6 @@ jobs:
       - name: Run test suite
         run: composer run test
 
-      - name: Run test suite
-        run: composer run analyze
-
   labeler:
     needs: build
     if: ${{ github.event_name == 'pull_request' }}
@@ -64,4 +61,3 @@ jobs:
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           MERGE_LABELS: "automerge,automerge-branch,automerge-author"
-

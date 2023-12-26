@@ -12,9 +12,9 @@ use stdClass;
 class CatalogCustomAttributeDefinitionSelectionConfigCustomAttributeSelection implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
      * @var string
@@ -31,29 +31,38 @@ class CatalogCustomAttributeDefinitionSelectionConfigCustomAttributeSelection im
 
     /**
      * Returns Uid.
-     *
      * Unique ID set by Square.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * Unique ID set by Square.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * Unique ID set by Square.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Name.
-     *
      * Selection name, unique within `allowed_selections`.
      */
     public function getName(): string
@@ -63,7 +72,6 @@ class CatalogCustomAttributeDefinitionSelectionConfigCustomAttributeSelection im
 
     /**
      * Sets Name.
-     *
      * Selection name, unique within `allowed_selections`.
      *
      * @required
@@ -86,8 +94,8 @@ class CatalogCustomAttributeDefinitionSelectionConfigCustomAttributeSelection im
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid'] = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid'] = $this->uid['value'];
         }
         $json['name']    = $this->name;
         $json = array_filter($json, function ($val) {

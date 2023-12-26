@@ -7,7 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Represents an output from a call to [BulkCreateVendors.]($e/Vendors/BulkCreateVendors)
+ * Represents an output from a call to [BulkCreateVendors]($e/Vendors/BulkCreateVendors).
  */
 class BulkCreateVendorsResponse implements \JsonSerializable
 {
@@ -23,7 +23,6 @@ class BulkCreateVendorsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -35,7 +34,6 @@ class BulkCreateVendorsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -49,12 +47,11 @@ class BulkCreateVendorsResponse implements \JsonSerializable
 
     /**
      * Returns Responses.
-     *
-     * A set of [CreateVendorResponse]($m/CreateVendorResponse) objects encapsulating successfully created
-     * [Vendor]($m/Vendor)
+     * A set of [CreateVendorResponse](entity:CreateVendorResponse) objects encapsulating successfully
+     * created [Vendor](entity:Vendor)
      * objects or error responses for failed attempts. The set is represented by
-     * a collection of idempotency-key/`Vendor`-object or idempotency-key/error-object pairs. The impotency
-     * keys correspond to those specified
+     * a collection of idempotency-key/`Vendor`-object or idempotency-key/error-object pairs. The
+     * idempotency keys correspond to those specified
      * in the input.
      *
      * @return array<string,CreateVendorResponse>|null
@@ -66,12 +63,11 @@ class BulkCreateVendorsResponse implements \JsonSerializable
 
     /**
      * Sets Responses.
-     *
-     * A set of [CreateVendorResponse]($m/CreateVendorResponse) objects encapsulating successfully created
-     * [Vendor]($m/Vendor)
+     * A set of [CreateVendorResponse](entity:CreateVendorResponse) objects encapsulating successfully
+     * created [Vendor](entity:Vendor)
      * objects or error responses for failed attempts. The set is represented by
-     * a collection of idempotency-key/`Vendor`-object or idempotency-key/error-object pairs. The impotency
-     * keys correspond to those specified
+     * a collection of idempotency-key/`Vendor`-object or idempotency-key/error-object pairs. The
+     * idempotency keys correspond to those specified
      * in the input.
      *
      * @maps responses

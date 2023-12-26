@@ -12,14 +12,14 @@ use stdClass;
 class ProcessingFee implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $effectiveAt;
+    private $effectiveAt = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $type;
+    private $type = [];
 
     /**
      * @var Money|null
@@ -28,51 +28,70 @@ class ProcessingFee implements \JsonSerializable
 
     /**
      * Returns Effective At.
-     *
      * The timestamp of when the fee takes effect, in RFC 3339 format.
      */
     public function getEffectiveAt(): ?string
     {
-        return $this->effectiveAt;
+        if (count($this->effectiveAt) == 0) {
+            return null;
+        }
+        return $this->effectiveAt['value'];
     }
 
     /**
      * Sets Effective At.
-     *
      * The timestamp of when the fee takes effect, in RFC 3339 format.
      *
      * @maps effective_at
      */
     public function setEffectiveAt(?string $effectiveAt): void
     {
-        $this->effectiveAt = $effectiveAt;
+        $this->effectiveAt['value'] = $effectiveAt;
+    }
+
+    /**
+     * Unsets Effective At.
+     * The timestamp of when the fee takes effect, in RFC 3339 format.
+     */
+    public function unsetEffectiveAt(): void
+    {
+        $this->effectiveAt = [];
     }
 
     /**
      * Returns Type.
-     *
      * The type of fee assessed or adjusted. The fee type can be `INITIAL` or `ADJUSTMENT`.
      */
     public function getType(): ?string
     {
-        return $this->type;
+        if (count($this->type) == 0) {
+            return null;
+        }
+        return $this->type['value'];
     }
 
     /**
      * Sets Type.
-     *
      * The type of fee assessed or adjusted. The fee type can be `INITIAL` or `ADJUSTMENT`.
      *
      * @maps type
      */
     public function setType(?string $type): void
     {
-        $this->type = $type;
+        $this->type['value'] = $type;
+    }
+
+    /**
+     * Unsets Type.
+     * The type of fee assessed or adjusted. The fee type can be `INITIAL` or `ADJUSTMENT`.
+     */
+    public function unsetType(): void
+    {
+        $this->type = [];
     }
 
     /**
      * Returns Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -88,7 +107,6 @@ class ProcessingFee implements \JsonSerializable
 
     /**
      * Sets Amount Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -116,11 +134,11 @@ class ProcessingFee implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->effectiveAt)) {
-            $json['effective_at'] = $this->effectiveAt;
+        if (!empty($this->effectiveAt)) {
+            $json['effective_at'] = $this->effectiveAt['value'];
         }
-        if (isset($this->type)) {
-            $json['type']         = $this->type;
+        if (!empty($this->type)) {
+            $json['type']         = $this->type['value'];
         }
         if (isset($this->amountMoney)) {
             $json['amount_money'] = $this->amountMoney;

@@ -8,7 +8,7 @@ use stdClass;
 
 /**
  * Defines the fields that are included in the response body of
- * a request to the [CaptureTransaction]($e/Transactions/CaptureTransaction) endpoint.
+ * a request to the [CaptureTransaction](api-endpoint:Transactions-CaptureTransaction) endpoint.
  */
 class CaptureTransactionResponse implements \JsonSerializable
 {
@@ -19,7 +19,6 @@ class CaptureTransactionResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -31,7 +30,6 @@ class CaptureTransactionResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors

@@ -17,9 +17,9 @@ class CatalogModifierOverride implements \JsonSerializable
     private $modifierId;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $onByDefault;
+    private $onByDefault = [];
 
     /**
      * @param string $modifierId
@@ -31,7 +31,6 @@ class CatalogModifierOverride implements \JsonSerializable
 
     /**
      * Returns Modifier Id.
-     *
      * The ID of the `CatalogModifier` whose default behavior is being overridden.
      */
     public function getModifierId(): string
@@ -41,7 +40,6 @@ class CatalogModifierOverride implements \JsonSerializable
 
     /**
      * Sets Modifier Id.
-     *
      * The ID of the `CatalogModifier` whose default behavior is being overridden.
      *
      * @required
@@ -54,24 +52,34 @@ class CatalogModifierOverride implements \JsonSerializable
 
     /**
      * Returns On by Default.
-     *
      * If `true`, this `CatalogModifier` should be selected by default for this `CatalogItem`.
      */
     public function getOnByDefault(): ?bool
     {
-        return $this->onByDefault;
+        if (count($this->onByDefault) == 0) {
+            return null;
+        }
+        return $this->onByDefault['value'];
     }
 
     /**
      * Sets On by Default.
-     *
      * If `true`, this `CatalogModifier` should be selected by default for this `CatalogItem`.
      *
      * @maps on_by_default
      */
     public function setOnByDefault(?bool $onByDefault): void
     {
-        $this->onByDefault = $onByDefault;
+        $this->onByDefault['value'] = $onByDefault;
+    }
+
+    /**
+     * Unsets On by Default.
+     * If `true`, this `CatalogModifier` should be selected by default for this `CatalogItem`.
+     */
+    public function unsetOnByDefault(): void
+    {
+        $this->onByDefault = [];
     }
 
     /**
@@ -87,8 +95,8 @@ class CatalogModifierOverride implements \JsonSerializable
     {
         $json = [];
         $json['modifier_id']       = $this->modifierId;
-        if (isset($this->onByDefault)) {
-            $json['on_by_default'] = $this->onByDefault;
+        if (!empty($this->onByDefault)) {
+            $json['on_by_default'] = $this->onByDefault['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

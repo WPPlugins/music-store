@@ -12,24 +12,35 @@ use stdClass;
 class DigitalWalletDetails implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $status;
+    private $status = [];
+
+    /**
+     * @var array
+     */
+    private $brand = [];
+
+    /**
+     * @var CashAppDetails|null
+     */
+    private $cashAppDetails;
 
     /**
      * Returns Status.
-     *
      * The status of the `WALLET` payment. The status can be `AUTHORIZED`, `CAPTURED`, `VOIDED`, or
      * `FAILED`.
      */
     public function getStatus(): ?string
     {
-        return $this->status;
+        if (count($this->status) == 0) {
+            return null;
+        }
+        return $this->status['value'];
     }
 
     /**
      * Sets Status.
-     *
      * The status of the `WALLET` payment. The status can be `AUTHORIZED`, `CAPTURED`, `VOIDED`, or
      * `FAILED`.
      *
@@ -37,7 +48,69 @@ class DigitalWalletDetails implements \JsonSerializable
      */
     public function setStatus(?string $status): void
     {
-        $this->status = $status;
+        $this->status['value'] = $status;
+    }
+
+    /**
+     * Unsets Status.
+     * The status of the `WALLET` payment. The status can be `AUTHORIZED`, `CAPTURED`, `VOIDED`, or
+     * `FAILED`.
+     */
+    public function unsetStatus(): void
+    {
+        $this->status = [];
+    }
+
+    /**
+     * Returns Brand.
+     * The brand used for the `WALLET` payment. The brand can be `CASH_APP`, `PAYPAY` or `UNKNOWN`.
+     */
+    public function getBrand(): ?string
+    {
+        if (count($this->brand) == 0) {
+            return null;
+        }
+        return $this->brand['value'];
+    }
+
+    /**
+     * Sets Brand.
+     * The brand used for the `WALLET` payment. The brand can be `CASH_APP`, `PAYPAY` or `UNKNOWN`.
+     *
+     * @maps brand
+     */
+    public function setBrand(?string $brand): void
+    {
+        $this->brand['value'] = $brand;
+    }
+
+    /**
+     * Unsets Brand.
+     * The brand used for the `WALLET` payment. The brand can be `CASH_APP`, `PAYPAY` or `UNKNOWN`.
+     */
+    public function unsetBrand(): void
+    {
+        $this->brand = [];
+    }
+
+    /**
+     * Returns Cash App Details.
+     * Additional details about `WALLET` type payments with the `brand` of `CASH_APP`.
+     */
+    public function getCashAppDetails(): ?CashAppDetails
+    {
+        return $this->cashAppDetails;
+    }
+
+    /**
+     * Sets Cash App Details.
+     * Additional details about `WALLET` type payments with the `brand` of `CASH_APP`.
+     *
+     * @maps cash_app_details
+     */
+    public function setCashAppDetails(?CashAppDetails $cashAppDetails): void
+    {
+        $this->cashAppDetails = $cashAppDetails;
     }
 
     /**
@@ -52,8 +125,14 @@ class DigitalWalletDetails implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->status)) {
-            $json['status'] = $this->status;
+        if (!empty($this->status)) {
+            $json['status']           = $this->status['value'];
+        }
+        if (!empty($this->brand)) {
+            $json['brand']            = $this->brand['value'];
+        }
+        if (isset($this->cashAppDetails)) {
+            $json['cash_app_details'] = $this->cashAppDetails;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

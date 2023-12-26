@@ -28,8 +28,8 @@ class ErrorCategory
     public const INVALID_REQUEST_ERROR = 'INVALID_REQUEST_ERROR';
 
     /**
-     * Your application reached the Square API rate limit. You might receive this error if your
-     * application sends a high number of requests
+     * Your application reached the Square API rate limit. You might receive this error if your application
+     * sends a high number of requests
      * to Square APIs in a short period of time.
      *
      * Your application should monitor responses for `429 RATE_LIMITED` errors and use a retry mechanism
@@ -55,4 +55,9 @@ class ErrorCategory
      * An error occurred when checking a merchant subscription status
      */
     public const MERCHANT_SUBSCRIPTION_ERROR = 'MERCHANT_SUBSCRIPTION_ERROR';
+
+    /**
+     * An error that is returned from an external vendor's API
+     */
+    public const EXTERNAL_VENDOR_ERROR = 'EXTERNAL_VENDOR_ERROR';
 }

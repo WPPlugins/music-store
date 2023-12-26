@@ -30,7 +30,6 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * request among all your requests. A common way to create
      * a valid idempotency key is to use a Universally unique
@@ -40,8 +39,8 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
      * you can reattempt it with the same idempotency key without
      * worrying about creating duplicate objects.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * for more information.
      */
     public function getIdempotencyKey(): string
     {
@@ -50,7 +49,6 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A value you specify that uniquely identifies this
      * request among all your requests. A common way to create
      * a valid idempotency key is to use a Universally unique
@@ -60,8 +58,8 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
      * you can reattempt it with the same idempotency key without
      * worrying about creating duplicate objects.
      *
-     * See [Idempotency](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency](https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency)
+     * for more information.
      *
      * @required
      * @maps idempotency_key
@@ -73,7 +71,6 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Returns Batches.
-     *
      * A batch of CatalogObjects to be inserted/updated atomically.
      * The objects within a batch will be inserted in an all-or-nothing fashion, i.e., if an error occurs
      * attempting to insert or update an object within a batch, the entire batch will be rejected. However,
@@ -109,7 +106,6 @@ class BatchUpsertCatalogObjectsRequest implements \JsonSerializable
 
     /**
      * Sets Batches.
-     *
      * A batch of CatalogObjects to be inserted/updated atomically.
      * The objects within a batch will be inserted in an all-or-nothing fashion, i.e., if an error occurs
      * attempting to insert or update an object within a batch, the entire batch will be rejected. However,

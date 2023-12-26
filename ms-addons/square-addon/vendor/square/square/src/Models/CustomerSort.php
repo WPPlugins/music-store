@@ -7,7 +7,8 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * Specifies how searched customers profiles are sorted, including the sort key and sort order.
+ * Represents the sorting criteria in a [search query]($m/CustomerQuery) that defines how to sort
+ * customer profiles returned in [SearchCustomers]($e/Customers/SearchCustomers) results.
  */
 class CustomerSort implements \JsonSerializable
 {
@@ -23,7 +24,6 @@ class CustomerSort implements \JsonSerializable
 
     /**
      * Returns Field.
-     *
      * Specifies customer attributes as the sort key to customer profiles returned from a search.
      */
     public function getField(): ?string
@@ -33,7 +33,6 @@ class CustomerSort implements \JsonSerializable
 
     /**
      * Sets Field.
-     *
      * Specifies customer attributes as the sort key to customer profiles returned from a search.
      *
      * @maps field
@@ -45,7 +44,6 @@ class CustomerSort implements \JsonSerializable
 
     /**
      * Returns Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getOrder(): ?string
@@ -55,7 +53,6 @@ class CustomerSort implements \JsonSerializable
 
     /**
      * Sets Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps order

@@ -6,12 +6,15 @@ namespace Square\Models;
 
 use stdClass;
 
+/**
+ * A seller's business booking profile, including booking policy, appointment settings, etc.
+ */
 class BusinessBookingProfile implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $sellerId;
+    private $sellerId = [];
 
     /**
      * @var string|null
@@ -19,9 +22,9 @@ class BusinessBookingProfile implements \JsonSerializable
     private $createdAt;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $bookingEnabled;
+    private $bookingEnabled = [];
 
     /**
      * @var string|null
@@ -34,9 +37,9 @@ class BusinessBookingProfile implements \JsonSerializable
     private $bookingPolicy;
 
     /**
-     * @var bool|null
+     * @var array
      */
-    private $allowUserCancel;
+    private $allowUserCancel = [];
 
     /**
      * @var BusinessAppointmentSettings|null
@@ -44,30 +47,44 @@ class BusinessBookingProfile implements \JsonSerializable
     private $businessAppointmentSettings;
 
     /**
+     * @var array
+     */
+    private $supportSellerLevelWrites = [];
+
+    /**
      * Returns Seller Id.
-     *
      * The ID of the seller, obtainable using the Merchants API.
      */
     public function getSellerId(): ?string
     {
-        return $this->sellerId;
+        if (count($this->sellerId) == 0) {
+            return null;
+        }
+        return $this->sellerId['value'];
     }
 
     /**
      * Sets Seller Id.
-     *
      * The ID of the seller, obtainable using the Merchants API.
      *
      * @maps seller_id
      */
     public function setSellerId(?string $sellerId): void
     {
-        $this->sellerId = $sellerId;
+        $this->sellerId['value'] = $sellerId;
+    }
+
+    /**
+     * Unsets Seller Id.
+     * The ID of the seller, obtainable using the Merchants API.
+     */
+    public function unsetSellerId(): void
+    {
+        $this->sellerId = [];
     }
 
     /**
      * Returns Created At.
-     *
      * The RFC 3339 timestamp specifying the booking's creation time.
      */
     public function getCreatedAt(): ?string
@@ -77,7 +94,6 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The RFC 3339 timestamp specifying the booking's creation time.
      *
      * @maps created_at
@@ -89,29 +105,38 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Returns Booking Enabled.
-     *
      * Indicates whether the seller is open for booking.
      */
     public function getBookingEnabled(): ?bool
     {
-        return $this->bookingEnabled;
+        if (count($this->bookingEnabled) == 0) {
+            return null;
+        }
+        return $this->bookingEnabled['value'];
     }
 
     /**
      * Sets Booking Enabled.
-     *
      * Indicates whether the seller is open for booking.
      *
      * @maps booking_enabled
      */
     public function setBookingEnabled(?bool $bookingEnabled): void
     {
-        $this->bookingEnabled = $bookingEnabled;
+        $this->bookingEnabled['value'] = $bookingEnabled;
+    }
+
+    /**
+     * Unsets Booking Enabled.
+     * Indicates whether the seller is open for booking.
+     */
+    public function unsetBookingEnabled(): void
+    {
+        $this->bookingEnabled = [];
     }
 
     /**
      * Returns Customer Timezone Choice.
-     *
      * Choices of customer-facing time zone used for bookings.
      */
     public function getCustomerTimezoneChoice(): ?string
@@ -121,7 +146,6 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Sets Customer Timezone Choice.
-     *
      * Choices of customer-facing time zone used for bookings.
      *
      * @maps customer_timezone_choice
@@ -133,7 +157,6 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Returns Booking Policy.
-     *
      * Policies for accepting bookings.
      */
     public function getBookingPolicy(): ?string
@@ -143,7 +166,6 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Sets Booking Policy.
-     *
      * Policies for accepting bookings.
      *
      * @maps booking_policy
@@ -155,29 +177,38 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Returns Allow User Cancel.
-     *
      * Indicates whether customers can cancel or reschedule their own bookings (`true`) or not (`false`).
      */
     public function getAllowUserCancel(): ?bool
     {
-        return $this->allowUserCancel;
+        if (count($this->allowUserCancel) == 0) {
+            return null;
+        }
+        return $this->allowUserCancel['value'];
     }
 
     /**
      * Sets Allow User Cancel.
-     *
      * Indicates whether customers can cancel or reschedule their own bookings (`true`) or not (`false`).
      *
      * @maps allow_user_cancel
      */
     public function setAllowUserCancel(?bool $allowUserCancel): void
     {
-        $this->allowUserCancel = $allowUserCancel;
+        $this->allowUserCancel['value'] = $allowUserCancel;
+    }
+
+    /**
+     * Unsets Allow User Cancel.
+     * Indicates whether customers can cancel or reschedule their own bookings (`true`) or not (`false`).
+     */
+    public function unsetAllowUserCancel(): void
+    {
+        $this->allowUserCancel = [];
     }
 
     /**
      * Returns Business Appointment Settings.
-     *
      * The service appointment settings, including where and how the service is provided.
      */
     public function getBusinessAppointmentSettings(): ?BusinessAppointmentSettings
@@ -187,7 +218,6 @@ class BusinessBookingProfile implements \JsonSerializable
 
     /**
      * Sets Business Appointment Settings.
-     *
      * The service appointment settings, including where and how the service is provided.
      *
      * @maps business_appointment_settings
@@ -195,6 +225,41 @@ class BusinessBookingProfile implements \JsonSerializable
     public function setBusinessAppointmentSettings(?BusinessAppointmentSettings $businessAppointmentSettings): void
     {
         $this->businessAppointmentSettings = $businessAppointmentSettings;
+    }
+
+    /**
+     * Returns Support Seller Level Writes.
+     * Indicates whether the seller's subscription to Square Appointments supports creating, updating or
+     * canceling an appointment through the API (`true`) or not (`false`) using seller permission.
+     */
+    public function getSupportSellerLevelWrites(): ?bool
+    {
+        if (count($this->supportSellerLevelWrites) == 0) {
+            return null;
+        }
+        return $this->supportSellerLevelWrites['value'];
+    }
+
+    /**
+     * Sets Support Seller Level Writes.
+     * Indicates whether the seller's subscription to Square Appointments supports creating, updating or
+     * canceling an appointment through the API (`true`) or not (`false`) using seller permission.
+     *
+     * @maps support_seller_level_writes
+     */
+    public function setSupportSellerLevelWrites(?bool $supportSellerLevelWrites): void
+    {
+        $this->supportSellerLevelWrites['value'] = $supportSellerLevelWrites;
+    }
+
+    /**
+     * Unsets Support Seller Level Writes.
+     * Indicates whether the seller's subscription to Square Appointments supports creating, updating or
+     * canceling an appointment through the API (`true`) or not (`false`) using seller permission.
+     */
+    public function unsetSupportSellerLevelWrites(): void
+    {
+        $this->supportSellerLevelWrites = [];
     }
 
     /**
@@ -209,14 +274,14 @@ class BusinessBookingProfile implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->sellerId)) {
-            $json['seller_id']                     = $this->sellerId;
+        if (!empty($this->sellerId)) {
+            $json['seller_id']                     = $this->sellerId['value'];
         }
         if (isset($this->createdAt)) {
             $json['created_at']                    = $this->createdAt;
         }
-        if (isset($this->bookingEnabled)) {
-            $json['booking_enabled']               = $this->bookingEnabled;
+        if (!empty($this->bookingEnabled)) {
+            $json['booking_enabled']               = $this->bookingEnabled['value'];
         }
         if (isset($this->customerTimezoneChoice)) {
             $json['customer_timezone_choice']      = $this->customerTimezoneChoice;
@@ -224,11 +289,14 @@ class BusinessBookingProfile implements \JsonSerializable
         if (isset($this->bookingPolicy)) {
             $json['booking_policy']                = $this->bookingPolicy;
         }
-        if (isset($this->allowUserCancel)) {
-            $json['allow_user_cancel']             = $this->allowUserCancel;
+        if (!empty($this->allowUserCancel)) {
+            $json['allow_user_cancel']             = $this->allowUserCancel['value'];
         }
         if (isset($this->businessAppointmentSettings)) {
             $json['business_appointment_settings'] = $this->businessAppointmentSettings;
+        }
+        if (!empty($this->supportSellerLevelWrites)) {
+            $json['support_seller_level_writes']   = $this->supportSellerLevelWrites['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -22,9 +22,9 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
     private $points;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $reason;
+    private $reason = [];
 
     /**
      * @param int $points
@@ -36,8 +36,7 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
 
     /**
      * Returns Loyalty Program Id.
-     *
-     * The Square-assigned ID of the [loyalty program]($m/LoyaltyProgram).
+     * The Square-assigned ID of the [loyalty program](entity:LoyaltyProgram).
      */
     public function getLoyaltyProgramId(): ?string
     {
@@ -46,8 +45,7 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
 
     /**
      * Sets Loyalty Program Id.
-     *
-     * The Square-assigned ID of the [loyalty program]($m/LoyaltyProgram).
+     * The Square-assigned ID of the [loyalty program](entity:LoyaltyProgram).
      *
      * @maps loyalty_program_id
      */
@@ -58,7 +56,6 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
 
     /**
      * Returns Points.
-     *
      * The number of points added or removed.
      */
     public function getPoints(): int
@@ -68,7 +65,6 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
 
     /**
      * Sets Points.
-     *
      * The number of points added or removed.
      *
      * @required
@@ -81,24 +77,34 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
 
     /**
      * Returns Reason.
-     *
      * The reason for the adjustment of points.
      */
     public function getReason(): ?string
     {
-        return $this->reason;
+        if (count($this->reason) == 0) {
+            return null;
+        }
+        return $this->reason['value'];
     }
 
     /**
      * Sets Reason.
-     *
      * The reason for the adjustment of points.
      *
      * @maps reason
      */
     public function setReason(?string $reason): void
     {
-        $this->reason = $reason;
+        $this->reason['value'] = $reason;
+    }
+
+    /**
+     * Unsets Reason.
+     * The reason for the adjustment of points.
+     */
+    public function unsetReason(): void
+    {
+        $this->reason = [];
     }
 
     /**
@@ -117,8 +123,8 @@ class LoyaltyEventAdjustPoints implements \JsonSerializable
             $json['loyalty_program_id'] = $this->loyaltyProgramId;
         }
         $json['points']                 = $this->points;
-        if (isset($this->reason)) {
-            $json['reason']             = $this->reason;
+        if (!empty($this->reason)) {
+            $json['reason']             = $this->reason['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

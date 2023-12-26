@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Square\Models;
 
+/**
+ * Indicates the reason for unblocking a [gift card]($m/GiftCard).
+ */
 class GiftCardActivityUnblockReason
 {
     /**

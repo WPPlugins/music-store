@@ -1,7 +1,7 @@
 <?php
 /*
 Documentation: https://github.com/square/connect-api-examples/tree/master/connect-examples/v2/php_payment
-			   https://docs.connect.squareup.com/payments/online-payments
+				https://docs.connect.squareup.com/payments/online-payments
 */
 if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 	class MUSIC_STORE_SQUARE_ADDON {
@@ -20,7 +20,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 		} // End init
 
 		public function __construct() {
-			 $this->licenses        = array();
+			$this->licenses         = array();
 			$this->default_settings = array(
 				'enabled'            => 0,
 				'square_key'         => '',
@@ -30,11 +30,10 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 			);
 
 			if ( ! is_admin() ) {
-				add_action( 'musicstore_calling_payment_gateway', array( $this, 'payment_gateway_integration' ), 10, 2 );
+				add_action( 'musicstore_calling_payment_gateway', array( $this, 'send_to_square' ), 10, 2 );
 				add_action( 'musicstore_checking_payment', array( $this, 'check_payment' ), 1 );
 				add_filter( 'musicstore_payment_gateway_enabled', array( $this, 'is_enabled' ), 10 );
 				add_filter( 'musicstore_payment_gateway_list', array( $this, 'populate_list' ), 10 );
-				add_action( 'wp_footer', array( $this, 'square_form' ), 10 );
 			} else {
 				add_action( 'musicstore_settings_page', array( &$this, 'show_settings' ), 11 );
 				add_action( 'musicstore_save_settings', array( &$this, 'save_settings' ), 11 );
@@ -56,6 +55,18 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 				music_store_set_license( $license_type, $this->licenses );
 			}
 		} // End _set_license
+
+		private function _exit() {
+			remove_all_actions( 'shutdown' );
+			exit;
+		} // End _exit
+
+		private function _log( $message, $print = false ) {
+			error_log( $message );
+			if ( $print ) {
+				print $message;
+			}
+		} // End _log
 
 		/************************************** PUBLIC METHODS  **************************************/
 
@@ -91,7 +102,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 							<td><input type="text" name="square_label" style="width:100%;" value="<?php print esc_attr( ! empty( $settings['label'] ) ? $settings['label'] : '' ); ?>" /></td>
 						</tr>
 						<tr>
-							<th scope="row">Squareup.com <?php esc_html_e( 'Application ID', 'music-store' ); ?></th>
+							<th scope="row">Squareup.com <?php esc_html_e( 'Location ID', 'music-store' ); ?></th>
 							<td>
 								<input type="text" name="square_key" style="width:100%;" value="<?php echo esc_attr( $settings['square_key'] ); ?>" />
 							</td>
@@ -117,7 +128,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 								</select>
 							</td>
 						</tr>
-				   </table>
+					</table>
 				</div>
 			</div>
 			<?php
@@ -137,124 +148,7 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 
 		/************************ PUBLIC METHODS  *****************************/
 
-		/**
-		 * Inserts banks and Check if the Optional is enabled in the form, and inserts radiobutton
-		 */
-		public function square_form() {
-			 global $music_store_settings;
-
-			if ( $this->is_enabled( false ) ) {
-				$settings = $this->_settings();
-				if ( ! empty( $settings['square_key'] ) && ! empty( $settings['square_accesstoken'] ) ) {
-					?>
-					<link rel="stylesheet" type="text/css" href="<?php print esc_url( plugins_url( '/square-addon/css/sq-payment-form.css', __FILE__ ) ); // phpcs:ignore WordPress.WP.EnqueuedResources ?>">
-					<script type="text/javascript" src="https://js.<?php print $settings['mode'] ? 'squareup' : 'squareupsandbox'; // phpcs:ignore WordPress.WP.EnqueuedResources ?>.com/v2/paymentform"></script>
-					<script type="text/javascript" src="<?php print esc_url( plugins_url( '/square-addon/js/ms-square.js', __FILE__ ) ); // phpcs:ignore WordPress.WP.EnqueuedResources ?>"></script>
-					<script>
-						var ms_square_form_template = ''+
-						'<div class="sq-payment-form" style="visibility:hidden;">'+
-						'	<div class="sq-close-form"><a href="javascript:void(0);">X</a></div>'+
-						'	<div class="sq-field">'+
-						'	  	<label class="sq-label"><?php print esc_js( __( 'Email', 'music-store' ) ); ?></label>'+
-						'	  	<div id="sq-email"><input type="email" id="ms_email" name="ms_email" class="sq-input" placeholder="<?php esc_attr_e( 'Required email', 'music-store' ); ?>" /></div>'+
-						'	</div>'+
-						'	<div id="sq-walletbox">'+
-						'  		<button id="sq-google-pay" class="button-google-pay"></button>'+
-						'  		<button id="sq-apple-pay" class="sq-apple-pay"></button>'+
-						'  		<button id="sq-masterpass" class="sq-masterpass"></button>'+
-						'  		<div class="sq-wallet-divider">'+
-						'			<span class="sq-wallet-divider__text"><?php print esc_js( __( 'Or', 'music-store' ) ); ?></span>'+
-						'  		</div>'+
-						'	</div>'+
-						'	<div id="sq-ccbox">'+
-						'		<div class="sq-field">'+
-						'	  		<label class="sq-label"><?php print esc_js( __( 'Card Number', 'music-store' ) ); ?></label>'+
-						'	  		<div id="sq-card-number"></div>'+
-						'		</div>'+
-						'		<div class="sq-field-wrapper">'+
-						'	  		<div class="sq-field sq-field--in-wrapper">'+
-						'				<label class="sq-label">CVV</label>'+
-						'				<div id="sq-cvv"></div>'+
-						'	  		</div>'+
-						'	  		<div class="sq-field sq-field--in-wrapper">'+
-						'				<label class="sq-label"><?php print esc_js( __( 'Expiration', 'music-store' ) ); ?></label>'+
-						'				<div id="sq-expiration-date"></div>'+
-						'	  		</div>'+
-						'		</div>'+
-						'		<button id="sq-creditcard" class="sq-button" onclick="msOnGetCardNonce(event)"></button>'+
-						'		<div id="error"></div>'+
-						'		<input type="hidden" id="card-nonce" name="sqnonce">'+
-						'	</div>'+
-						'</div>';
-
-						window.applicationId = "<?php print esc_js( $settings['square_key'] ); ?>";
-						jQuery(window).on('load', function(){
-							var $ = jQuery,
-								ms_buy_now_square = ('ms_buy_now' in window) ? ms_buy_now : function(){ return true; };
-							window['ms_buy_now'] = function(e, p){
-								var o = $(e),
-									f = o.closest('form'),
-									l = f.find('select');
-								ms_form = f;
-								if(!l.length || 'square' == l.val())
-								{
-									if(ms_buy_now_square(e, p))
-									{
-										if(typeof ms_loading_square_form != 'undefined')
-										{
-											return false;
-										}
-										else
-										{
-											$('.sq-payment-form').remove();
-											ms_loading_square_form = 1;
-										}
-										$.ajax({
-											dataType: 'json',
-											method: 'POST',
-											url: f.attr('action'),
-											data: f.serialize(),
-											headers: {'X-Alt-Referer': document.referrer},
-											success: function(data)
-											{
-												if(
-													typeof data == 'object' &&
-													'name' in data &&
-													'amount' in data
-												)
-												{
-													var currency = '<?php echo esc_js( strtolower( ( ! empty( $music_store_settings['ms_paypal_currency'] ) ) ? $music_store_settings['ms_paypal_currency'] : 'usd' ) ); ?>',
-														amount = parseFloat(data['amount']);
-
-													$('body').append(ms_square_form_template).find('#sq-creditcard').html((amount/100).toFixed(2)+currency);
-													ms_square_form_generator(
-														data['name'],
-														parseFloat(data['amount']),
-														currency,
-														data['notifyurl'],
-														data['returnurl']
-													);
-												}
-											}
-										});
-									}
-									return false;
-								}
-								else
-								{
-									return ms_buy_now_square(e, p);
-								}
-							};
-							jQuery(document).on('click', '.ms-purchase-button', function(){return ms_buy_now(this);});
-						});
-					</script>
-					<?php
-				}
-			}
-		} // End square_form
-
-
-		public function payment_gateway_integration( $amount, $purchase_settings ) {
+		public function send_to_square( $amount, $purchase_settings ) {
 			global $music_store_settings;
 
 			if (
@@ -273,11 +167,11 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 				}
 				$amount   = round( $amount * 100, 0 );
 				$settings = $this->_settings();
-				$currency = strtolower( ( ! empty( $music_store_settings['ms_paypal_currency'] ) ) ? $music_store_settings['ms_paypal_currency'] : 'usd' );
+				$currency = strtoupper( ( ! empty( $music_store_settings['ms_paypal_currency'] ) ) ? $music_store_settings['ms_paypal_currency'] : 'usd' );
 
 				$purchase_id = ( ! empty( $purchase_settings['id'] ) ) ? $purchase_settings['id'] : '';
+				$products_id = '';
 				$baseurl     = $purchase_settings['baseurl'];
-				$returnurl   = $purchase_settings['returnurl'] . '&purchase_id=' . $purchase_id;
 				$cancelurl   = $purchase_settings['cancelurl'];
 
 				if ( ! empty( $purchase_settings['products'] ) ) {
@@ -288,30 +182,84 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 				$coupon_code = ( ! empty( $purchase_settings['coupon'] ) ) ? '|ms_coupon_code=' . $purchase_settings['coupon'] : '';
 				$buyer       = ( 0 != ( $user_id = get_current_user_id() ) ) ? '|buyer_id=' . $user_id : ''; // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 
-				$output = array(
+				error_reporting( E_ERROR | E_PARSE );
+
+				if ( ! class_exists( '\Square\SquareClient' ) ) {
+					require_once __DIR__ . '/square-addon/vendor/autoload.php';
+				}
+
+				$data = array(
 					'amount'    => $amount,
-					'baseurl'   => $baseurl,
-					'returnurl' => $returnurl,
 					'name'      => sanitize_text_field( $item_name ),
-					'notifyurl' => apply_filters( 'musicstore_notify_url', $baseurl . '|pid=' . $products_id . '|purchase_id=' . $purchase_id . '|rtn_act=purchased_product_music_store' . $coupon_code . $buyer ),
+					'notifyurl' => apply_filters( 'musicstore_notify_url', $baseurl . '|pid=' . $products_id . '|purchase_id=' . $purchase_id . '|rtn_act=purchased_product_music_store' . $coupon_code . $buyer . '&ms_square_ipncheck=1' ),
 				);
 
-				// If there is not the token, returns a json with teh amount information
-				if ( ! headers_sent() ) {
-					header( 'Content-Type: application/json' );
+				$client = new \Square\SquareClient(
+					array(
+						'accessToken' => $settings['square_accesstoken'],
+						'environment' => $settings['mode'] ? \Square\Environment::PRODUCTION : \Square\Environment::SANDBOX,
+					)
+				);
+
+				try {
+					$checkout_api = $client->getCheckoutApi();
+
+					$money = new \Square\Models\Money();
+					$money->setCurrency( $currency );
+					$money->setAmount( $data['amount'] );
+
+					$item = new \Square\Models\OrderLineItem( 1 );
+					$item->setName( $data['name'] );
+					$item->setBasePriceMoney( $money );
+
+					$order = new \Square\Models\Order( $settings['square_key'] );
+					$order->setLineItems( array( $item ) );
+
+					$create_order_request = new \Square\Models\CreateOrderRequest();
+					$create_order_request->setOrder( $order );
+
+					$checkout_request = new \Square\Models\CreateCheckoutRequest( uniqid(), $create_order_request );
+					$checkout_request->setRedirectUrl( $data['notifyurl'] );
+					$response = $checkout_api->createCheckout( $settings['square_key'], $checkout_request );
+				} catch ( \Square\Exceptions\ApiException $e ) {
+					$this->_log( 'Caught exception!<br/><strong>Response body:</strong><br/><pre>' . print_r( $e->getMessage(), true ) . '</pre>', true );
+					$this->_exit();
 				}
-				print json_encode( $output );
-				exit;
+
+				if ( $response->isError() ) {
+					$error_message = 'Api response has Errors<ul>';
+					$errors        = $response->getErrors();
+					foreach ( $errors as $error ) {
+						$error_message .= '<li>❌ ' . $error->getDetail() . '</li>';
+					}
+					$error_message .= '</ul>';
+					$this->_log( $error_message, true );
+					$this->_exit();
+				}
+
+				// This redirects to the Square hosted checkout page
+				if ( ! headers_sent() ) {
+					header( 'Location: ' . $response->getResult()->getCheckout()->getCheckoutPageUrl() );
+				} else {
+					print '<script>document.location.href="' . esc_js( $response->getResult()->getCheckout()->getCheckoutPageUrl() ) . '";</script>';
+				}
+
+				$this->_exit();
 			}
-		} // End payment_gateway_integration
+		} // End send_to_square
 
 		public function check_payment() {
 			global $music_store_settings, $wpdb;
 
 			if (
 				$this->is_enabled( false ) &&
-				isset( $_REQUEST['ms_square_ipncheck'] )
+				isset( $_REQUEST['ms_square_ipncheck'] ) &&
+				isset( $_REQUEST['checkoutId'] ) &&
+				isset( $_REQUEST['transactionId'] )
 			) {
+				$checkoutId    = sanitize_text_field( wp_unslash( $_GET['checkoutId'] ) );
+				$transactionId = sanitize_text_field( wp_unslash( $_GET['transactionId'] ) );
+
 				$settings = $this->_settings();
 				if ( ! empty( $settings['square_key'] ) && ! empty( $settings['square_accesstoken'] ) ) {
 					try {
@@ -358,8 +306,6 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 							$percent       = 0;
 							$discount_note = '';
 							$base_price    = 0;
-							$payer_email   = ( ! empty( $_REQUEST['payer_email'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['payer_email'] ) ) : '';
-							$item_name     = ( ! empty( $_REQUEST['item_name'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['item_name'] ) ) : '';
 
 							// Walking the products list to get the determine the price applied
 							foreach ( $products as $i => $product ) {
@@ -420,99 +366,124 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 
 							$access_token = $settings['square_accesstoken'];
 
-							$api_client = new \Square\SquareClient(
+							$client = new \Square\SquareClient(
 								array(
 									'accessToken' => $access_token,
 									'environment' => ( $settings['mode'] ? \Square\Environment::PRODUCTION : \Square\Environment::SANDBOX ),
 								)
 							);
 
-							$nonce        = sanitize_text_field( wp_unslash( $_REQUEST['ms_square_ipncheck'] ) );
-							$payments_api = $api_client->getPaymentsApi();
+							$ordersApi = $client->getOrdersApi();
 
-							$money = new \Square\Models\Money();
-							$money->setAmount( $amount );
-							$money->setCurrency( $music_store_settings['ms_paypal_currency'] );
-
-							$create_payment_request = new \Square\Models\CreatePaymentRequest( $nonce, uniqid(), $money );
+							$body_orderIds = array( $transactionId );
+							$body          = new Square\Models\BatchRetrieveOrdersRequest( $body_orderIds );
+							$body->setLocationId( $settings['square_key'] );
 
 							try {
-								$result = $payments_api->createPayment( $create_payment_request );
-								if ( $result->isError() ) {
-									echo 'Api response has Errors';
-									echo wp_kses_post( $result->getErrors() );
-									exit();
-								}
-							} catch ( ApiException $e ) {
-								echo 'Caught exception!<br>';
-								echo wp_kses_post( $e->getMessage() );
-								exit();
-							}
+								$apiResponse = $ordersApi->batchRetrieveOrders( $body );
+								if ( $apiResponse->isSuccess() ) {
+									$batchRetrieveOrdersResponse = $apiResponse->getResult();
+									$orders                      = $batchRetrieveOrdersResponse->getOrders();
+									if ( count( $orders ) ) {
+										$order = $orders[0];
+										if ( $order->getState() == 'COMPLETED' && count( $lineItems = $order->getLineItems() ) ) {
+											$item_name   = $lineItems[0]->getName();
+											$user        = ! empty( $ipn_parameters['buyer_id'] ) && is_numeric( $ipn_parameters['buyer_id'] ) ? get_userdata( intval( $ipn_parameters['buyer_id'] ) ) : false;
+											$payer_email = ( $user ) ? $user->user_email : '';
+											$money       = $order->getTotalMoney();
+											if ( $amount <= $money->getAmount() ) {
+												$payment_gateway_data = json_encode( $order );
 
-							$payment_gateway_data = json_encode( $result );
+												// Register the purchase
+												foreach ( $products as $product ) {
+													$note = strip_tags( ( ( ! empty( $product->discount_applied ) ) ? $product->discount_applied : '' ) . $discount_note );
 
-							// Register the purchase
-							foreach ( $products as $product ) {
-								$note = strip_tags( ( ( ! empty( $product->discount_applied ) ) ? $product->discount_applied : '' ) . $discount_note );
+													if (
+														function_exists( 'music_store_register_purchase' ) &&
+														music_store_register_purchase(
+															$product->product_id,
+															$purchase_id,
+															$payer_email,
+															round( $product->final_price * ( 100 - $percent ) / 100, 2 ),
+															$payment_gateway_data,
+															$note
+														)
+													) {
+														if ( $product->exclusive_price_applied ) {
+															$wpdb->query(
+																$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1, purchased_exclusively=1 WHERE id=%d', $product->product_id )
+															);
+															$wpdb->query(
+																$wpdb->prepare( 'UPDATE ' . $wpdb->posts . " SET post_status='pexclusively' WHERE ID=%d", $product->product_id )
+															);
+														} else {
+															$wpdb->query(
+																$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', $product->product_id )
+															);
+														}
+													}
+												}
+												if ( function_exists( 'music_store_removeCart' ) ) {
+													music_store_removeCart( $purchase_id );
+												}
+												if ( function_exists( 'music_store_send_emails' ) ) {
+													music_store_send_emails(
+														array(
+															'item_name'     => $item_name,
+															'currency'      => $music_store_settings['ms_paypal_currency'],
+															'purchase_id'   => $purchase_id,
+															'amount'        => number_format( $amount / 100, 2 ),
+															'payer_email'   => $payer_email,
+														),
+														$this->licenses
+													);
+												}
 
-								if (
-									function_exists( 'music_store_register_purchase' ) &&
-									music_store_register_purchase(
-										$product->product_id,
-										$purchase_id,
-										( ! empty( $payer_email ) ) ? $payer_email : $result->payment->id,
-										round( $product->final_price * ( 100 - $percent ) / 100, 2 ),
-										$payment_gateway_data,
-										$note
-									)
-								) {
-									if ( $product->exclusive_price_applied ) {
-										$wpdb->query(
-											$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1, purchased_exclusively=1 WHERE id=%d', $product->product_id ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-										);
-										$wpdb->query(
-											$wpdb->prepare( 'UPDATE ' . $wpdb->posts . " SET post_status='pexclusively' WHERE ID=%d", $product->product_id ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-										);
-									} else {
-										$wpdb->query(
-											$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', $product->product_id ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-										);
+												$_POST['ms_purchase_id']    = $purchase_id;
+												$_POST['ms_payment_amount'] = number_format( $amount / 100, 2 );
+
+												do_action( 'musicstore_payment_received', $_POST, $products );
+
+												// Redirects the user to the download page
+												$returnurl  = $GLOBALS['music_store']->_ms_create_pages( 'ms-download-page', 'Download Page' );
+												$returnurl .= ( ( strpos( $returnurl, '?' ) === false ) ? '?' : '&' ) . 'ms-action=download';
+												$returnurl .= '&purchase_id=' . $purchase_id;
+
+												if ( ! empty( $returnurl ) ) {
+
+													if ( ! headers_sent() ) {
+														header( 'Location: ' . $returnurl );
+													} else {
+														print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $returnurl ) ) . '";</script>';
+													}
+													$this->_exit();
+												}
+											}
+										}
 									}
+								} else {
+									$error_message = 'Api response has Errors<ul>';
+									$errors        = $apiResponse->getErrors();
+									foreach ( $errors as $error ) {
+										$error_message .= '<li>❌ ' . wp_kses_post( $error->getDetail() ) . '</li>';
+									}
+									$error_message .= '</ul>';
+									$this->_log( $error_message, true );
+									$this->_exit();
 								}
+							} catch ( Exception $e ) {
+								$this->_log( '<pre>' . print_r( wp_kses_post( $e->getMessage() ), true ) . '</pre>', true );
+								$this->_exit();
 							}
-							if ( function_exists( 'music_store_removeCart' ) ) {
-								music_store_removeCart( $purchase_id );
-							}
-							if ( ! empty( $payer_email ) && function_exists( 'music_store_send_emails' ) ) {
-								music_store_send_emails(
-									array(
-										'item_name'   => $item_name,
-										'currency'    => $music_store_settings['ms_paypal_currency'],
-										'purchase_id' => $purchase_id,
-										'amount'      => number_format( $amount / 100, 2 ),
-										'payer_email' => $payer_email,
-									),
-									$this->licenses
-								);
-							}
-
-							$_POST['ms_purchase_id']    = $purchase_id;
-							$_POST['ms_payment_amount'] = number_format( $amount / 100, 2 );
-
-							do_action( 'musicstore_payment_received', $_POST, $products ); // phpcs:ignore WordPress.Security.NonceVerification
-
-							echo 'ok';
-							exit;
-
 						} catch ( \SquareConnect\ApiException $e ) {
 								echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $e->getResponseBody()->errors[0]->detail ) . '</strong></p>';
 								echo '<p>' . wp_kses_post( __( 'Please <a href="javascript:window.history.back();">go back and try again</a>', 'music-store' ) ) . '</p>';
-								exit;
+								$this->_exit();
 						}
 					} catch ( Exception $e ) {
 						echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $e->getMessage() ) . '</strong></p>';
 						echo '<p>' . wp_kses_post( __( 'Please <a href="javascript:window.history.back();">go back and try again</a>', 'music-store' ) ) . '</p>';
-						exit;
+						$this->_exit();
 					}
 				}
 			}

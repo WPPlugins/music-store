@@ -9,11 +9,6 @@ use stdClass;
 class ListCashDrawerShiftsResponse implements \JsonSerializable
 {
     /**
-     * @var CashDrawerShiftSummary[]|null
-     */
-    private $items;
-
-    /**
      * @var string|null
      */
     private $cursor;
@@ -24,36 +19,12 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
     private $errors;
 
     /**
-     * Returns Items.
-     *
-     * A collection of CashDrawerShiftSummary objects for shifts that match
-     * the query.
-     *
-     * @return CashDrawerShiftSummary[]|null
+     * @var CashDrawerShiftSummary[]|null
      */
-    public function getItems(): ?array
-    {
-        return $this->items;
-    }
-
-    /**
-     * Sets Items.
-     *
-     * A collection of CashDrawerShiftSummary objects for shifts that match
-     * the query.
-     *
-     * @maps items
-     *
-     * @param CashDrawerShiftSummary[]|null $items
-     */
-    public function setItems(?array $items): void
-    {
-        $this->items = $items;
-    }
+    private $cashDrawerShifts;
 
     /**
      * Returns Cursor.
-     *
      * Opaque cursor for fetching the next page of results. Cursor is not
      * present in the last page of results.
      */
@@ -64,7 +35,6 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * Opaque cursor for fetching the next page of results. Cursor is not
      * present in the last page of results.
      *
@@ -77,7 +47,6 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -89,7 +58,6 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -99,6 +67,32 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
     public function setErrors(?array $errors): void
     {
         $this->errors = $errors;
+    }
+
+    /**
+     * Returns Cash Drawer Shifts.
+     * A collection of CashDrawerShiftSummary objects for shifts that match
+     * the query.
+     *
+     * @return CashDrawerShiftSummary[]|null
+     */
+    public function getCashDrawerShifts(): ?array
+    {
+        return $this->cashDrawerShifts;
+    }
+
+    /**
+     * Sets Cash Drawer Shifts.
+     * A collection of CashDrawerShiftSummary objects for shifts that match
+     * the query.
+     *
+     * @maps cash_drawer_shifts
+     *
+     * @param CashDrawerShiftSummary[]|null $cashDrawerShifts
+     */
+    public function setCashDrawerShifts(?array $cashDrawerShifts): void
+    {
+        $this->cashDrawerShifts = $cashDrawerShifts;
     }
 
     /**
@@ -113,14 +107,14 @@ class ListCashDrawerShiftsResponse implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->items)) {
-            $json['items']  = $this->items;
-        }
         if (isset($this->cursor)) {
-            $json['cursor'] = $this->cursor;
+            $json['cursor']             = $this->cursor;
         }
         if (isset($this->errors)) {
-            $json['errors'] = $this->errors;
+            $json['errors']             = $this->errors;
+        }
+        if (isset($this->cashDrawerShifts)) {
+            $json['cash_drawer_shifts'] = $this->cashDrawerShifts;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

@@ -17,9 +17,9 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
     private $attributeName;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $initialAttributeValue;
+    private $initialAttributeValue = [];
 
     /**
      * @var string|null
@@ -36,7 +36,6 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
 
     /**
      * Returns Attribute Name.
-     *
      * The attribute whose value is used as the sort key.
      */
     public function getAttributeName(): string
@@ -46,7 +45,6 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
 
     /**
      * Sets Attribute Name.
-     *
      * The attribute whose value is used as the sort key.
      *
      * @required
@@ -59,19 +57,20 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
 
     /**
      * Returns Initial Attribute Value.
-     *
      * The first attribute value to be returned by the query. Ascending sorts will return only
      * objects with this value or greater, while descending sorts will return only objects with this value
      * or less. If unset, start at the beginning (for ascending sorts) or end (for descending sorts).
      */
     public function getInitialAttributeValue(): ?string
     {
-        return $this->initialAttributeValue;
+        if (count($this->initialAttributeValue) == 0) {
+            return null;
+        }
+        return $this->initialAttributeValue['value'];
     }
 
     /**
      * Sets Initial Attribute Value.
-     *
      * The first attribute value to be returned by the query. Ascending sorts will return only
      * objects with this value or greater, while descending sorts will return only objects with this value
      * or less. If unset, start at the beginning (for ascending sorts) or end (for descending sorts).
@@ -80,12 +79,22 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
      */
     public function setInitialAttributeValue(?string $initialAttributeValue): void
     {
-        $this->initialAttributeValue = $initialAttributeValue;
+        $this->initialAttributeValue['value'] = $initialAttributeValue;
+    }
+
+    /**
+     * Unsets Initial Attribute Value.
+     * The first attribute value to be returned by the query. Ascending sorts will return only
+     * objects with this value or greater, while descending sorts will return only objects with this value
+     * or less. If unset, start at the beginning (for ascending sorts) or end (for descending sorts).
+     */
+    public function unsetInitialAttributeValue(): void
+    {
+        $this->initialAttributeValue = [];
     }
 
     /**
      * Returns Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getSortOrder(): ?string
@@ -95,7 +104,6 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
 
     /**
      * Sets Sort Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps sort_order
@@ -118,8 +126,8 @@ class CatalogQuerySortedAttribute implements \JsonSerializable
     {
         $json = [];
         $json['attribute_name']              = $this->attributeName;
-        if (isset($this->initialAttributeValue)) {
-            $json['initial_attribute_value'] = $this->initialAttributeValue;
+        if (!empty($this->initialAttributeValue)) {
+            $json['initial_attribute_value'] = $this->initialAttributeValue['value'];
         }
         if (isset($this->sortOrder)) {
             $json['sort_order']              = $this->sortOrder;

@@ -7,8 +7,7 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * A response that includes the loyalty event that
- * resulted from the successful API call.
+ * Represents an [AdjustLoyaltyPoints]($e/Loyalty/AdjustLoyaltyPoints) request.
  */
 class AdjustLoyaltyPointsResponse implements \JsonSerializable
 {
@@ -24,7 +23,6 @@ class AdjustLoyaltyPointsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @return Error[]|null
@@ -36,7 +34,6 @@ class AdjustLoyaltyPointsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Any errors that occurred during the request.
      *
      * @maps errors
@@ -50,7 +47,6 @@ class AdjustLoyaltyPointsResponse implements \JsonSerializable
 
     /**
      * Returns Event.
-     *
      * Provides information about a loyalty event.
      * For more information, see [Search for Balance-Changing Loyalty Events](https://developer.squareup.
      * com/docs/loyalty-api/loyalty-events).
@@ -62,7 +58,6 @@ class AdjustLoyaltyPointsResponse implements \JsonSerializable
 
     /**
      * Sets Event.
-     *
      * Provides information about a loyalty event.
      * For more information, see [Search for Balance-Changing Loyalty Events](https://developer.squareup.
      * com/docs/loyalty-api/loyalty-events).

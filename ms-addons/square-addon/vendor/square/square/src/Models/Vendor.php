@@ -27,9 +27,9 @@ class Vendor implements \JsonSerializable
     private $updatedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $name;
+    private $name = [];
 
     /**
      * @var Address|null
@@ -37,19 +37,19 @@ class Vendor implements \JsonSerializable
     private $address;
 
     /**
-     * @var VendorContact[]|null
+     * @var array
      */
-    private $contacts;
+    private $contacts = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $accountNumber;
+    private $accountNumber = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $note;
+    private $note = [];
 
     /**
      * @var int|null
@@ -63,9 +63,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
-     * A unique Square-generated ID for the [Vendor]($m/Vendor).
-     * This field is required when attempting to update a [Vendor]($m/Vendor).
+     * A unique Square-generated ID for the [Vendor](entity:Vendor).
+     * This field is required when attempting to update a [Vendor](entity:Vendor).
      */
     public function getId(): ?string
     {
@@ -74,9 +73,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
-     * A unique Square-generated ID for the [Vendor]($m/Vendor).
-     * This field is required when attempting to update a [Vendor]($m/Vendor).
+     * A unique Square-generated ID for the [Vendor](entity:Vendor).
+     * This field is required when attempting to update a [Vendor](entity:Vendor).
      *
      * @maps id
      */
@@ -87,9 +85,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * An RFC 3339-formatted timestamp that indicates when the
-     * [Vendor]($m/Vendor) was created.
+     * [Vendor](entity:Vendor) was created.
      */
     public function getCreatedAt(): ?string
     {
@@ -98,9 +95,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * An RFC 3339-formatted timestamp that indicates when the
-     * [Vendor]($m/Vendor) was created.
+     * [Vendor](entity:Vendor) was created.
      *
      * @maps created_at
      */
@@ -111,9 +107,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * An RFC 3339-formatted timestamp that indicates when the
-     * [Vendor]($m/Vendor) was last updated.
+     * [Vendor](entity:Vendor) was last updated.
      */
     public function getUpdatedAt(): ?string
     {
@@ -122,9 +117,8 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * An RFC 3339-formatted timestamp that indicates when the
-     * [Vendor]($m/Vendor) was last updated.
+     * [Vendor](entity:Vendor) was last updated.
      *
      * @maps updated_at
      */
@@ -135,31 +129,41 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
-     * The name of the [Vendor]($m/Vendor).
-     * This field is required when attempting to create or update a [Vendor]($m/Vendor).
+     * The name of the [Vendor](entity:Vendor).
+     * This field is required when attempting to create or update a [Vendor](entity:Vendor).
      */
     public function getName(): ?string
     {
-        return $this->name;
+        if (count($this->name) == 0) {
+            return null;
+        }
+        return $this->name['value'];
     }
 
     /**
      * Sets Name.
-     *
-     * The name of the [Vendor]($m/Vendor).
-     * This field is required when attempting to create or update a [Vendor]($m/Vendor).
+     * The name of the [Vendor](entity:Vendor).
+     * This field is required when attempting to create or update a [Vendor](entity:Vendor).
      *
      * @maps name
      */
     public function setName(?string $name): void
     {
-        $this->name = $name;
+        $this->name['value'] = $name;
+    }
+
+    /**
+     * Unsets Name.
+     * The name of the [Vendor](entity:Vendor).
+     * This field is required when attempting to create or update a [Vendor](entity:Vendor).
+     */
+    public function unsetName(): void
+    {
+        $this->name = [];
     }
 
     /**
      * Returns Address.
-     *
      * Represents a postal address in a country.
      * For more information, see [Working with Addresses](https://developer.squareup.com/docs/build-
      * basics/working-with-addresses).
@@ -171,7 +175,6 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Address.
-     *
      * Represents a postal address in a country.
      * For more information, see [Working with Addresses](https://developer.squareup.com/docs/build-
      * basics/working-with-addresses).
@@ -185,20 +188,21 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Contacts.
-     *
-     * The contacts of the [Vendor]($m/Vendor).
+     * The contacts of the [Vendor](entity:Vendor).
      *
      * @return VendorContact[]|null
      */
     public function getContacts(): ?array
     {
-        return $this->contacts;
+        if (count($this->contacts) == 0) {
+            return null;
+        }
+        return $this->contacts['value'];
     }
 
     /**
      * Sets Contacts.
-     *
-     * The contacts of the [Vendor]($m/Vendor).
+     * The contacts of the [Vendor](entity:Vendor).
      *
      * @maps contacts
      *
@@ -206,57 +210,85 @@ class Vendor implements \JsonSerializable
      */
     public function setContacts(?array $contacts): void
     {
-        $this->contacts = $contacts;
+        $this->contacts['value'] = $contacts;
+    }
+
+    /**
+     * Unsets Contacts.
+     * The contacts of the [Vendor](entity:Vendor).
+     */
+    public function unsetContacts(): void
+    {
+        $this->contacts = [];
     }
 
     /**
      * Returns Account Number.
-     *
-     * The account number of the [Vendor]($m/Vendor).
+     * The account number of the [Vendor](entity:Vendor).
      */
     public function getAccountNumber(): ?string
     {
-        return $this->accountNumber;
+        if (count($this->accountNumber) == 0) {
+            return null;
+        }
+        return $this->accountNumber['value'];
     }
 
     /**
      * Sets Account Number.
-     *
-     * The account number of the [Vendor]($m/Vendor).
+     * The account number of the [Vendor](entity:Vendor).
      *
      * @maps account_number
      */
     public function setAccountNumber(?string $accountNumber): void
     {
-        $this->accountNumber = $accountNumber;
+        $this->accountNumber['value'] = $accountNumber;
+    }
+
+    /**
+     * Unsets Account Number.
+     * The account number of the [Vendor](entity:Vendor).
+     */
+    public function unsetAccountNumber(): void
+    {
+        $this->accountNumber = [];
     }
 
     /**
      * Returns Note.
-     *
-     * A note detailing information about the [Vendor]($m/Vendor).
+     * A note detailing information about the [Vendor](entity:Vendor).
      */
     public function getNote(): ?string
     {
-        return $this->note;
+        if (count($this->note) == 0) {
+            return null;
+        }
+        return $this->note['value'];
     }
 
     /**
      * Sets Note.
-     *
-     * A note detailing information about the [Vendor]($m/Vendor).
+     * A note detailing information about the [Vendor](entity:Vendor).
      *
      * @maps note
      */
     public function setNote(?string $note): void
     {
-        $this->note = $note;
+        $this->note['value'] = $note;
+    }
+
+    /**
+     * Unsets Note.
+     * A note detailing information about the [Vendor](entity:Vendor).
+     */
+    public function unsetNote(): void
+    {
+        $this->note = [];
     }
 
     /**
      * Returns Version.
-     *
-     * The version of the [Vendor]($m/Vendor).
+     * The version of the [Vendor](entity:Vendor).
      */
     public function getVersion(): ?int
     {
@@ -265,8 +297,7 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
-     * The version of the [Vendor]($m/Vendor).
+     * The version of the [Vendor](entity:Vendor).
      *
      * @maps version
      */
@@ -277,7 +308,6 @@ class Vendor implements \JsonSerializable
 
     /**
      * Returns Status.
-     *
      * The status of the [Vendor]($m/Vendor),
      * whether a [Vendor]($m/Vendor) is active or inactive.
      */
@@ -288,7 +318,6 @@ class Vendor implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * The status of the [Vendor]($m/Vendor),
      * whether a [Vendor]($m/Vendor) is active or inactive.
      *
@@ -320,20 +349,20 @@ class Vendor implements \JsonSerializable
         if (isset($this->updatedAt)) {
             $json['updated_at']     = $this->updatedAt;
         }
-        if (isset($this->name)) {
-            $json['name']           = $this->name;
+        if (!empty($this->name)) {
+            $json['name']           = $this->name['value'];
         }
         if (isset($this->address)) {
             $json['address']        = $this->address;
         }
-        if (isset($this->contacts)) {
-            $json['contacts']       = $this->contacts;
+        if (!empty($this->contacts)) {
+            $json['contacts']       = $this->contacts['value'];
         }
-        if (isset($this->accountNumber)) {
-            $json['account_number'] = $this->accountNumber;
+        if (!empty($this->accountNumber)) {
+            $json['account_number'] = $this->accountNumber['value'];
         }
-        if (isset($this->note)) {
-            $json['note']           = $this->note;
+        if (!empty($this->note)) {
+            $json['note']           = $this->note['value'];
         }
         if (isset($this->version)) {
             $json['version']        = $this->version;

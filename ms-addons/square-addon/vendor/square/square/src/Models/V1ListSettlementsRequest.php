@@ -14,19 +14,19 @@ class V1ListSettlementsRequest implements \JsonSerializable
     private $order;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $beginTime;
+    private $beginTime = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endTime;
+    private $endTime = [];
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $limit;
+    private $limit = [];
 
     /**
      * @var string|null
@@ -34,13 +34,12 @@ class V1ListSettlementsRequest implements \JsonSerializable
     private $status;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $batchToken;
+    private $batchToken = [];
 
     /**
      * Returns Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      */
     public function getOrder(): ?string
@@ -50,7 +49,6 @@ class V1ListSettlementsRequest implements \JsonSerializable
 
     /**
      * Sets Order.
-     *
      * The order (e.g., chronological or alphabetical) in which results from a request are returned.
      *
      * @maps order
@@ -62,19 +60,20 @@ class V1ListSettlementsRequest implements \JsonSerializable
 
     /**
      * Returns Begin Time.
-     *
      * The beginning of the requested reporting period, in ISO 8601 format. If this value is before January
      * 1, 2013 (2013-01-01T00:00:00Z), this endpoint returns an error. Default value: The current time
      * minus one year.
      */
     public function getBeginTime(): ?string
     {
-        return $this->beginTime;
+        if (count($this->beginTime) == 0) {
+            return null;
+        }
+        return $this->beginTime['value'];
     }
 
     /**
      * Sets Begin Time.
-     *
      * The beginning of the requested reporting period, in ISO 8601 format. If this value is before January
      * 1, 2013 (2013-01-01T00:00:00Z), this endpoint returns an error. Default value: The current time
      * minus one year.
@@ -83,23 +82,35 @@ class V1ListSettlementsRequest implements \JsonSerializable
      */
     public function setBeginTime(?string $beginTime): void
     {
-        $this->beginTime = $beginTime;
+        $this->beginTime['value'] = $beginTime;
+    }
+
+    /**
+     * Unsets Begin Time.
+     * The beginning of the requested reporting period, in ISO 8601 format. If this value is before January
+     * 1, 2013 (2013-01-01T00:00:00Z), this endpoint returns an error. Default value: The current time
+     * minus one year.
+     */
+    public function unsetBeginTime(): void
+    {
+        $this->beginTime = [];
     }
 
     /**
      * Returns End Time.
-     *
      * The end of the requested reporting period, in ISO 8601 format. If this value is more than one year
      * greater than begin_time, this endpoint returns an error. Default value: The current time.
      */
     public function getEndTime(): ?string
     {
-        return $this->endTime;
+        if (count($this->endTime) == 0) {
+            return null;
+        }
+        return $this->endTime['value'];
     }
 
     /**
      * Sets End Time.
-     *
      * The end of the requested reporting period, in ISO 8601 format. If this value is more than one year
      * greater than begin_time, this endpoint returns an error. Default value: The current time.
      *
@@ -107,29 +118,49 @@ class V1ListSettlementsRequest implements \JsonSerializable
      */
     public function setEndTime(?string $endTime): void
     {
-        $this->endTime = $endTime;
+        $this->endTime['value'] = $endTime;
+    }
+
+    /**
+     * Unsets End Time.
+     * The end of the requested reporting period, in ISO 8601 format. If this value is more than one year
+     * greater than begin_time, this endpoint returns an error. Default value: The current time.
+     */
+    public function unsetEndTime(): void
+    {
+        $this->endTime = [];
     }
 
     /**
      * Returns Limit.
-     *
      * The maximum number of settlements to return in a single response. This value cannot exceed 200.
      */
     public function getLimit(): ?int
     {
-        return $this->limit;
+        if (count($this->limit) == 0) {
+            return null;
+        }
+        return $this->limit['value'];
     }
 
     /**
      * Sets Limit.
-     *
      * The maximum number of settlements to return in a single response. This value cannot exceed 200.
      *
      * @maps limit
      */
     public function setLimit(?int $limit): void
     {
-        $this->limit = $limit;
+        $this->limit['value'] = $limit;
+    }
+
+    /**
+     * Unsets Limit.
+     * The maximum number of settlements to return in a single response. This value cannot exceed 200.
+     */
+    public function unsetLimit(): void
+    {
+        $this->limit = [];
     }
 
     /**
@@ -152,18 +183,19 @@ class V1ListSettlementsRequest implements \JsonSerializable
 
     /**
      * Returns Batch Token.
-     *
      * A pagination cursor to retrieve the next set of results for your
      * original query to the endpoint.
      */
     public function getBatchToken(): ?string
     {
-        return $this->batchToken;
+        if (count($this->batchToken) == 0) {
+            return null;
+        }
+        return $this->batchToken['value'];
     }
 
     /**
      * Sets Batch Token.
-     *
      * A pagination cursor to retrieve the next set of results for your
      * original query to the endpoint.
      *
@@ -171,7 +203,17 @@ class V1ListSettlementsRequest implements \JsonSerializable
      */
     public function setBatchToken(?string $batchToken): void
     {
-        $this->batchToken = $batchToken;
+        $this->batchToken['value'] = $batchToken;
+    }
+
+    /**
+     * Unsets Batch Token.
+     * A pagination cursor to retrieve the next set of results for your
+     * original query to the endpoint.
+     */
+    public function unsetBatchToken(): void
+    {
+        $this->batchToken = [];
     }
 
     /**
@@ -189,20 +231,20 @@ class V1ListSettlementsRequest implements \JsonSerializable
         if (isset($this->order)) {
             $json['order']       = $this->order;
         }
-        if (isset($this->beginTime)) {
-            $json['begin_time']  = $this->beginTime;
+        if (!empty($this->beginTime)) {
+            $json['begin_time']  = $this->beginTime['value'];
         }
-        if (isset($this->endTime)) {
-            $json['end_time']    = $this->endTime;
+        if (!empty($this->endTime)) {
+            $json['end_time']    = $this->endTime['value'];
         }
-        if (isset($this->limit)) {
-            $json['limit']       = $this->limit;
+        if (!empty($this->limit)) {
+            $json['limit']       = $this->limit['value'];
         }
         if (isset($this->status)) {
             $json['status']      = $this->status;
         }
-        if (isset($this->batchToken)) {
-            $json['batch_token'] = $this->batchToken;
+        if (!empty($this->batchToken)) {
+            $json['batch_token'] = $this->batchToken['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

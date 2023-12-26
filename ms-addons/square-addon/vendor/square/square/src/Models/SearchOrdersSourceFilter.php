@@ -12,14 +12,13 @@ use stdClass;
 class SearchOrdersSourceFilter implements \JsonSerializable
 {
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $sourceNames;
+    private $sourceNames = [];
 
     /**
      * Returns Source Names.
-     *
-     * Filters by the [Source]($m/OrderSource) `name`. The filter returns any orders
+     * Filters by the [Source](entity:OrderSource) `name`. The filter returns any orders
      * with a `source.name` that matches any of the listed source names.
      *
      * Max: 10 source names.
@@ -28,13 +27,15 @@ class SearchOrdersSourceFilter implements \JsonSerializable
      */
     public function getSourceNames(): ?array
     {
-        return $this->sourceNames;
+        if (count($this->sourceNames) == 0) {
+            return null;
+        }
+        return $this->sourceNames['value'];
     }
 
     /**
      * Sets Source Names.
-     *
-     * Filters by the [Source]($m/OrderSource) `name`. The filter returns any orders
+     * Filters by the [Source](entity:OrderSource) `name`. The filter returns any orders
      * with a `source.name` that matches any of the listed source names.
      *
      * Max: 10 source names.
@@ -45,7 +46,19 @@ class SearchOrdersSourceFilter implements \JsonSerializable
      */
     public function setSourceNames(?array $sourceNames): void
     {
-        $this->sourceNames = $sourceNames;
+        $this->sourceNames['value'] = $sourceNames;
+    }
+
+    /**
+     * Unsets Source Names.
+     * Filters by the [Source](entity:OrderSource) `name`. The filter returns any orders
+     * with a `source.name` that matches any of the listed source names.
+     *
+     * Max: 10 source names.
+     */
+    public function unsetSourceNames(): void
+    {
+        $this->sourceNames = [];
     }
 
     /**
@@ -60,8 +73,8 @@ class SearchOrdersSourceFilter implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->sourceNames)) {
-            $json['source_names'] = $this->sourceNames;
+        if (!empty($this->sourceNames)) {
+            $json['source_names'] = $this->sourceNames['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

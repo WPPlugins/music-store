@@ -18,14 +18,14 @@ class PayOrderRequest implements \JsonSerializable
     private $idempotencyKey;
 
     /**
-     * @var int|null
+     * @var array
      */
-    private $orderVersion;
+    private $orderVersion = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $paymentIds;
+    private $paymentIds = [];
 
     /**
      * @param string $idempotencyKey
@@ -37,7 +37,6 @@ class PayOrderRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A value you specify that uniquely identifies this request among requests you have sent. If
      * you are unsure whether a particular payment request was completed successfully, you can reattempt
      * it with the same idempotency key without worrying about duplicate payments.
@@ -52,7 +51,6 @@ class PayOrderRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A value you specify that uniquely identifies this request among requests you have sent. If
      * you are unsure whether a particular payment request was completed successfully, you can reattempt
      * it with the same idempotency key without worrying about duplicate payments.
@@ -70,43 +68,54 @@ class PayOrderRequest implements \JsonSerializable
 
     /**
      * Returns Order Version.
-     *
      * The version of the order being paid. If not supplied, the latest version will be paid.
      */
     public function getOrderVersion(): ?int
     {
-        return $this->orderVersion;
+        if (count($this->orderVersion) == 0) {
+            return null;
+        }
+        return $this->orderVersion['value'];
     }
 
     /**
      * Sets Order Version.
-     *
      * The version of the order being paid. If not supplied, the latest version will be paid.
      *
      * @maps order_version
      */
     public function setOrderVersion(?int $orderVersion): void
     {
-        $this->orderVersion = $orderVersion;
+        $this->orderVersion['value'] = $orderVersion;
+    }
+
+    /**
+     * Unsets Order Version.
+     * The version of the order being paid. If not supplied, the latest version will be paid.
+     */
+    public function unsetOrderVersion(): void
+    {
+        $this->orderVersion = [];
     }
 
     /**
      * Returns Payment Ids.
-     *
-     * The IDs of the [payments]($m/Payment) to collect.
+     * The IDs of the [payments](entity:Payment) to collect.
      * The payment total must match the order total.
      *
      * @return string[]|null
      */
     public function getPaymentIds(): ?array
     {
-        return $this->paymentIds;
+        if (count($this->paymentIds) == 0) {
+            return null;
+        }
+        return $this->paymentIds['value'];
     }
 
     /**
      * Sets Payment Ids.
-     *
-     * The IDs of the [payments]($m/Payment) to collect.
+     * The IDs of the [payments](entity:Payment) to collect.
      * The payment total must match the order total.
      *
      * @maps payment_ids
@@ -115,7 +124,17 @@ class PayOrderRequest implements \JsonSerializable
      */
     public function setPaymentIds(?array $paymentIds): void
     {
-        $this->paymentIds = $paymentIds;
+        $this->paymentIds['value'] = $paymentIds;
+    }
+
+    /**
+     * Unsets Payment Ids.
+     * The IDs of the [payments](entity:Payment) to collect.
+     * The payment total must match the order total.
+     */
+    public function unsetPaymentIds(): void
+    {
+        $this->paymentIds = [];
     }
 
     /**
@@ -131,11 +150,11 @@ class PayOrderRequest implements \JsonSerializable
     {
         $json = [];
         $json['idempotency_key']   = $this->idempotencyKey;
-        if (isset($this->orderVersion)) {
-            $json['order_version'] = $this->orderVersion;
+        if (!empty($this->orderVersion)) {
+            $json['order_version'] = $this->orderVersion['value'];
         }
-        if (isset($this->paymentIds)) {
-            $json['payment_ids']   = $this->paymentIds;
+        if (!empty($this->paymentIds)) {
+            $json['payment_ids']   = $this->paymentIds['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

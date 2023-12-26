@@ -36,7 +36,6 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Returns Query.
-     *
      * Describes query criteria for searching invoices.
      */
     public function getQuery(): InvoiceQuery
@@ -46,7 +45,6 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Sets Query.
-     *
      * Describes query criteria for searching invoices.
      *
      * @required
@@ -59,7 +57,6 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Returns Limit.
-     *
      * The maximum number of invoices to return (200 is the maximum `limit`).
      * If not provided, the server uses a default limit of 100 invoices.
      */
@@ -70,7 +67,6 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Sets Limit.
-     *
      * The maximum number of invoices to return (200 is the maximum `limit`).
      * If not provided, the server uses a default limit of 100 invoices.
      *
@@ -83,12 +79,11 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this cursor to retrieve the next set of results for your original query.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/working-with-
-     * apis/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      */
     public function getCursor(): ?string
     {
@@ -97,12 +92,11 @@ class SearchInvoicesRequest implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * A pagination cursor returned by a previous call to this endpoint.
      * Provide this cursor to retrieve the next set of results for your original query.
      *
-     * For more information, see [Pagination](https://developer.squareup.com/docs/working-with-
-     * apis/pagination).
+     * For more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/pagination).
      *
      * @maps cursor
      */

@@ -312,6 +312,25 @@ class ErrorCode
     public const INVALID_DATE = 'INVALID_DATE';
 
     /**
+     * The API request references an unsupported country.
+     */
+    public const UNSUPPORTED_COUNTRY = 'UNSUPPORTED_COUNTRY';
+
+    /**
+     * The API request references an unsupported currency.
+     */
+    public const UNSUPPORTED_CURRENCY = 'UNSUPPORTED_CURRENCY';
+
+    /**
+     * The payment was declined by the card issuer during an Apple Tap to Pay (TTP)
+     * transaction with a request for the card's PIN. This code will be returned alongside
+     * `CARD_DECLINED_VERIFICATION_REQUIRED` as a supplemental error, and will include an
+     * issuer-provided token in the `details` field that is needed to initiate the PIN
+     * collection flow on the iOS device.
+     */
+    public const APPLE_TTP_PIN_TOKEN = 'APPLE_TTP_PIN_TOKEN';
+
+    /**
      * The card issuer declined the request because the card is expired.
      */
     public const CARD_EXPIRED = 'CARD_EXPIRED';
@@ -353,6 +372,12 @@ class ErrorCode
      * The credit card cannot be validated based on the provided details.
      */
     public const INVALID_CARD = 'INVALID_CARD';
+
+    /**
+     * The payment was declined because there was a payment amount mismatch.
+     * The money amount Square was expecting does not match the amount provided.
+     */
+    public const PAYMENT_AMOUNT_MISMATCH = 'PAYMENT_AMOUNT_MISMATCH';
 
     /**
      * Square received a decline without any additional information.
@@ -417,7 +442,8 @@ class ErrorCode
 
     /**
      * The card issuer declined the request because the issuer requires voice authorization from the
-     * cardholder.
+     * cardholder. The seller should ask the customer to contact the card issuing bank to authorize the
+     * payment.
      */
     public const VOICE_FAILURE = 'VOICE_FAILURE';
 
@@ -525,7 +551,7 @@ class ErrorCode
     public const CARD_TOKEN_EXPIRED = 'CARD_TOKEN_EXPIRED';
 
     /**
-     * The provided card token (nonce) was already used to process payment.
+     * The provided card token (nonce) was already used to process the payment or refund.
      */
     public const CARD_TOKEN_USED = 'CARD_TOKEN_USED';
 
@@ -535,7 +561,7 @@ class ErrorCode
     public const AMOUNT_TOO_HIGH = 'AMOUNT_TOO_HIGH';
 
     /**
-     * The API request references an unsupported instrument type/
+     * The API request references an unsupported instrument type.
      */
     public const UNSUPPORTED_INSTRUMENT_TYPE = 'UNSUPPORTED_INSTRUMENT_TYPE';
 
@@ -550,8 +576,9 @@ class ErrorCode
     public const REFUND_ALREADY_PENDING = 'REFUND_ALREADY_PENDING';
 
     /**
-     * The payment is not refundable. For example, a previous refund has
-     * already been rejected and no new refunds can be accepted.
+     * The payment is not refundable. For example, the payment has been disputed and is no longer eligible
+     * for
+     * refunds.
      */
     public const PAYMENT_NOT_REFUNDABLE = 'PAYMENT_NOT_REFUNDABLE';
 
@@ -559,6 +586,11 @@ class ErrorCode
      * Request failed - The card issuer declined the refund.
      */
     public const REFUND_DECLINED = 'REFUND_DECLINED';
+
+    /**
+     * The Square account does not have the permissions to process this refund.
+     */
+    public const INSUFFICIENT_PERMISSIONS_FOR_REFUND = 'INSUFFICIENT_PERMISSIONS_FOR_REFUND';
 
     /**
      * Generic error - the provided card data is invalid.
@@ -633,6 +665,36 @@ class ErrorCode
     public const API_VERSION_INCOMPATIBLE = 'API_VERSION_INCOMPATIBLE';
 
     /**
+     * The transaction requires that a card be present.
+     */
+    public const CARD_PRESENCE_REQUIRED = 'CARD_PRESENCE_REQUIRED';
+
+    /**
+     * The API request references an unsupported source type.
+     */
+    public const UNSUPPORTED_SOURCE_TYPE = 'UNSUPPORTED_SOURCE_TYPE';
+
+    /**
+     * The provided card does not match what is expected.
+     */
+    public const CARD_MISMATCH = 'CARD_MISMATCH';
+
+    /**
+     * Generic plaid error
+     */
+    public const PLAID_ERROR = 'PLAID_ERROR';
+
+    /**
+     * Plaid error - ITEM_LOGIN_REQUIRED
+     */
+    public const PLAID_ERROR_ITEM_LOGIN_REQUIRED = 'PLAID_ERROR_ITEM_LOGIN_REQUIRED';
+
+    /**
+     * Plaid error - RATE_LIMIT
+     */
+    public const PLAID_ERROR_RATE_LIMIT = 'PLAID_ERROR_RATE_LIMIT';
+
+    /**
      * The card was declined.
      */
     public const CARD_DECLINED = 'CARD_DECLINED';
@@ -682,6 +744,11 @@ class ErrorCode
      * The card issuer declined the refund.
      */
     public const RESERVATION_DECLINED = 'RESERVATION_DECLINED';
+
+    /**
+     * The body parameter is not recognized by the requested endpoint.
+     */
+    public const UNKNOWN_BODY_PARAMETER = 'UNKNOWN_BODY_PARAMETER';
 
     /**
      * Not Found - a general error occurred.

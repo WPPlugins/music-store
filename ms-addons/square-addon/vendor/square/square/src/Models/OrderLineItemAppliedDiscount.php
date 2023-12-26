@@ -17,9 +17,9 @@ use stdClass;
 class OrderLineItemAppliedDiscount implements \JsonSerializable
 {
     /**
-     * @var string|null
+     * @var array
      */
-    private $uid;
+    private $uid = [];
 
     /**
      * @var string
@@ -41,29 +41,38 @@ class OrderLineItemAppliedDiscount implements \JsonSerializable
 
     /**
      * Returns Uid.
-     *
      * A unique ID that identifies the applied discount only within this order.
      */
     public function getUid(): ?string
     {
-        return $this->uid;
+        if (count($this->uid) == 0) {
+            return null;
+        }
+        return $this->uid['value'];
     }
 
     /**
      * Sets Uid.
-     *
      * A unique ID that identifies the applied discount only within this order.
      *
      * @maps uid
      */
     public function setUid(?string $uid): void
     {
-        $this->uid = $uid;
+        $this->uid['value'] = $uid;
+    }
+
+    /**
+     * Unsets Uid.
+     * A unique ID that identifies the applied discount only within this order.
+     */
+    public function unsetUid(): void
+    {
+        $this->uid = [];
     }
 
     /**
      * Returns Discount Uid.
-     *
      * The `uid` of the discount that the applied discount represents. It must
      * reference a discount present in the `order.discounts` field.
      *
@@ -77,7 +86,6 @@ class OrderLineItemAppliedDiscount implements \JsonSerializable
 
     /**
      * Sets Discount Uid.
-     *
      * The `uid` of the discount that the applied discount represents. It must
      * reference a discount present in the `order.discounts` field.
      *
@@ -94,7 +102,6 @@ class OrderLineItemAppliedDiscount implements \JsonSerializable
 
     /**
      * Returns Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -110,7 +117,6 @@ class OrderLineItemAppliedDiscount implements \JsonSerializable
 
     /**
      * Sets Applied Money.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -138,8 +144,8 @@ class OrderLineItemAppliedDiscount implements \JsonSerializable
     public function jsonSerialize(bool $asArrayWhenEmpty = false)
     {
         $json = [];
-        if (isset($this->uid)) {
-            $json['uid']           = $this->uid;
+        if (!empty($this->uid)) {
+            $json['uid']           = $this->uid['value'];
         }
         $json['discount_uid']      = $this->discountUid;
         if (isset($this->appliedMoney)) {

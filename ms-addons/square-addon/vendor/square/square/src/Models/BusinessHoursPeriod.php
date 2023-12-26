@@ -17,18 +17,17 @@ class BusinessHoursPeriod implements \JsonSerializable
     private $dayOfWeek;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $startLocalTime;
+    private $startLocalTime = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endLocalTime;
+    private $endLocalTime = [];
 
     /**
      * Returns Day of Week.
-     *
      * Indicates the specific day  of the week.
      */
     public function getDayOfWeek(): ?string
@@ -38,7 +37,6 @@ class BusinessHoursPeriod implements \JsonSerializable
 
     /**
      * Sets Day of Week.
-     *
      * Indicates the specific day  of the week.
      *
      * @maps day_of_week
@@ -50,54 +48,78 @@ class BusinessHoursPeriod implements \JsonSerializable
 
     /**
      * Returns Start Local Time.
-     *
      * The start time of a business hours period, specified in local time using partial-time
      * RFC 3339 format. For example, `8:30:00` for a period starting at 8:30 in the morning.
-     * Note that the seconds value will always be :00, but it is appended for conformance to the RFC.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
      */
     public function getStartLocalTime(): ?string
     {
-        return $this->startLocalTime;
+        if (count($this->startLocalTime) == 0) {
+            return null;
+        }
+        return $this->startLocalTime['value'];
     }
 
     /**
      * Sets Start Local Time.
-     *
      * The start time of a business hours period, specified in local time using partial-time
      * RFC 3339 format. For example, `8:30:00` for a period starting at 8:30 in the morning.
-     * Note that the seconds value will always be :00, but it is appended for conformance to the RFC.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
      *
      * @maps start_local_time
      */
     public function setStartLocalTime(?string $startLocalTime): void
     {
-        $this->startLocalTime = $startLocalTime;
+        $this->startLocalTime['value'] = $startLocalTime;
+    }
+
+    /**
+     * Unsets Start Local Time.
+     * The start time of a business hours period, specified in local time using partial-time
+     * RFC 3339 format. For example, `8:30:00` for a period starting at 8:30 in the morning.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
+     */
+    public function unsetStartLocalTime(): void
+    {
+        $this->startLocalTime = [];
     }
 
     /**
      * Returns End Local Time.
-     *
      * The end time of a business hours period, specified in local time using partial-time
      * RFC 3339 format. For example, `21:00:00` for a period ending at 9:00 in the evening.
-     * Note that the seconds value will always be :00, but it is appended for conformance to the RFC.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
      */
     public function getEndLocalTime(): ?string
     {
-        return $this->endLocalTime;
+        if (count($this->endLocalTime) == 0) {
+            return null;
+        }
+        return $this->endLocalTime['value'];
     }
 
     /**
      * Sets End Local Time.
-     *
      * The end time of a business hours period, specified in local time using partial-time
      * RFC 3339 format. For example, `21:00:00` for a period ending at 9:00 in the evening.
-     * Note that the seconds value will always be :00, but it is appended for conformance to the RFC.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
      *
      * @maps end_local_time
      */
     public function setEndLocalTime(?string $endLocalTime): void
     {
-        $this->endLocalTime = $endLocalTime;
+        $this->endLocalTime['value'] = $endLocalTime;
+    }
+
+    /**
+     * Unsets End Local Time.
+     * The end time of a business hours period, specified in local time using partial-time
+     * RFC 3339 format. For example, `21:00:00` for a period ending at 9:00 in the evening.
+     * Note that the seconds value is always :00, but it is appended for conformance to the RFC.
+     */
+    public function unsetEndLocalTime(): void
+    {
+        $this->endLocalTime = [];
     }
 
     /**
@@ -115,11 +137,11 @@ class BusinessHoursPeriod implements \JsonSerializable
         if (isset($this->dayOfWeek)) {
             $json['day_of_week']      = $this->dayOfWeek;
         }
-        if (isset($this->startLocalTime)) {
-            $json['start_local_time'] = $this->startLocalTime;
+        if (!empty($this->startLocalTime)) {
+            $json['start_local_time'] = $this->startLocalTime['value'];
         }
-        if (isset($this->endLocalTime)) {
-            $json['end_local_time']   = $this->endLocalTime;
+        if (!empty($this->endLocalTime)) {
+            $json['end_local_time']   = $this->endLocalTime['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

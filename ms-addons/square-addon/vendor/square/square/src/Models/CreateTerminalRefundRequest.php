@@ -28,12 +28,11 @@ class CreateTerminalRefundRequest implements \JsonSerializable
 
     /**
      * Returns Idempotency Key.
-     *
      * A unique string that identifies this `CreateRefund` request. Keys can be any valid string but
      * must be unique for every `CreateRefund` request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      */
     public function getIdempotencyKey(): string
     {
@@ -42,12 +41,11 @@ class CreateTerminalRefundRequest implements \JsonSerializable
 
     /**
      * Sets Idempotency Key.
-     *
      * A unique string that identifies this `CreateRefund` request. Keys can be any valid string but
      * must be unique for every `CreateRefund` request.
      *
-     * See [Idempotency keys](https://developer.squareup.com/docs/basics/api101/idempotency) for more
-     * information.
+     * See [Idempotency keys](https://developer.squareup.com/docs/build-basics/common-api-
+     * patterns/idempotency) for more information.
      *
      * @required
      * @maps idempotency_key
@@ -59,6 +57,8 @@ class CreateTerminalRefundRequest implements \JsonSerializable
 
     /**
      * Returns Refund.
+     * Represents a payment refund processed by the Square Terminal. Only supports Interac (Canadian debit
+     * network) payment refunds.
      */
     public function getRefund(): ?TerminalRefund
     {
@@ -67,6 +67,8 @@ class CreateTerminalRefundRequest implements \JsonSerializable
 
     /**
      * Sets Refund.
+     * Represents a payment refund processed by the Square Terminal. Only supports Interac (Canadian debit
+     * network) payment refunds.
      *
      * @maps refund
      */

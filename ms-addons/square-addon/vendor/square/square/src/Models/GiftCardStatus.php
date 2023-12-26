@@ -26,8 +26,8 @@ class GiftCardStatus
 
     /**
      * The gift card is pending activation.
-     * This is the state when a gift card is initially created. You must activate the gift card
-     * before you can use it.
+     * This is the initial state when a gift card is created. You must activate the gift card
+     * before it can be used.
      */
     public const PENDING = 'PENDING';
 }

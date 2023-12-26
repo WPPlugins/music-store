@@ -2,9 +2,14 @@
 JsonMapper - map nested JSON structures onto PHP classes
 ********************************************************
 
+.. image:: https://img.shields.io/packagist/v/apimatic/jsonmapper.svg?style=flat
+   :target: https://packagist.org/packages/apimatic/jsonmapper
+.. image:: https://img.shields.io/packagist/dm/apimatic/jsonmapper.svg?style=flat
+   :target: https://packagist.org/packages/apimatic/jsonmapper
 .. image:: https://github.com/apimatic/jsonmapper/workflows/Tests/badge.svg
    :target: https://github.com/apimatic/jsonmapper/actions?query=workflow%3ATests
-   :align: right
+.. image:: https://img.shields.io/packagist/l/apimatic/jsonmapper.svg?style=flat
+   :target: https://packagist.org/packages/apimatic/jsonmapper
 
 Takes data retrieved from a JSON__ web service and converts them
 into nested object and arrays - using your own model classes.
@@ -17,7 +22,9 @@ gives you, but for JSON.
 Note that it does not rely on any schema, only your class definitions.
 
 Type detection works by parsing ``@var`` docblock annotations of
-class properties, as well as type hints in setter methods.
+class properties, as well as type hints in setter methods. If docblock comments,
+or comments in general are discarded through some configuration setting like ``opcache.save_comments=0``,
+or any other similar configuration, an exception is thrown, blocking any further operation.
 
 You do not have to modify your model classes by adding JSON specific code;
 it works automatically by parsing already-existing docblocks.
@@ -460,23 +467,25 @@ type of objects by examining the ``discriminatorType`` value.
 Installation
 ============
 
-via PEAR
-========
-From our `PEAR channel`__::
+Supported PHP Versions
+======================
+- PHP 5.6
+- PHP 7.0
+- PHP 7.1
+- PHP 7.2
+- PHP 7.4
+- PHP 8.0
+- PHP 8.1
+- PHP 8.2
 
-    $ pear channel-discover pear.nrdev.de
-    $ pear install nr/jsonmapper-alpha
 
-__ http://pear.nrdev.de/
-
-
-via Composer
+Install the Package
 ============
 From Packagist__::
 
-    $ composer require netresearch/jsonmapper
+    $ composer require apimatic/jsonmapper
 
-__ https://packagist.org/packages/netresearch/jsonmapper
+__ https://packagist.org/packages/apimatic/jsonmapper
 
 
 ================

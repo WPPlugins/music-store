@@ -27,9 +27,9 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
     private $name;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $description;
+    private $description = [];
 
     /**
      * @var SourceApplication|null
@@ -72,9 +72,9 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
     private $customAttributeUsageCount;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $key;
+    private $key = [];
 
     /**
      * @param string $type
@@ -90,7 +90,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Type.
-     *
      * Defines the possible types for a custom attribute.
      */
     public function getType(): string
@@ -100,7 +99,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Type.
-     *
      * Defines the possible types for a custom attribute.
      *
      * @required
@@ -113,7 +111,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Name.
-     *
      * The name of this definition for API and seller-facing UI purposes.
      * The name must be unique within the (merchant, application) pair. Required.
      * May not be empty and may not exceed 255 characters. Can be modified after creation.
@@ -125,7 +122,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Name.
-     *
      * The name of this definition for API and seller-facing UI purposes.
      * The name must be unique within the (merchant, application) pair. Required.
      * May not be empty and may not exceed 255 characters. Can be modified after creation.
@@ -140,18 +136,19 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Description.
-     *
      * Seller-oriented description of the meaning of this Custom Attribute,
      * any constraints that the seller should observe, etc. May be displayed as a tooltip in Square UIs.
      */
     public function getDescription(): ?string
     {
-        return $this->description;
+        if (count($this->description) == 0) {
+            return null;
+        }
+        return $this->description['value'];
     }
 
     /**
      * Sets Description.
-     *
      * Seller-oriented description of the meaning of this Custom Attribute,
      * any constraints that the seller should observe, etc. May be displayed as a tooltip in Square UIs.
      *
@@ -159,13 +156,22 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
      */
     public function setDescription(?string $description): void
     {
-        $this->description = $description;
+        $this->description['value'] = $description;
+    }
+
+    /**
+     * Unsets Description.
+     * Seller-oriented description of the meaning of this Custom Attribute,
+     * any constraints that the seller should observe, etc. May be displayed as a tooltip in Square UIs.
+     */
+    public function unsetDescription(): void
+    {
+        $this->description = [];
     }
 
     /**
      * Returns Source Application.
-     *
-     * Provides information about the application used to generate a change.
+     * Represents information about the application used to generate a change.
      */
     public function getSourceApplication(): ?SourceApplication
     {
@@ -174,8 +180,7 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Source Application.
-     *
-     * Provides information about the application used to generate a change.
+     * Represents information about the application used to generate a change.
      *
      * @maps source_application
      */
@@ -186,9 +191,9 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Allowed Object Types.
-     *
-     * The set of Catalog Object Types that this Custom Attribute may be applied to.
-     * Currently, only `ITEM` and `ITEM_VARIATION` are allowed. At least one type must be included.
+     * The set of `CatalogObject` types that this custom atttribute may be applied to.
+     * Currently, only `ITEM`, `ITEM_VARIATION`, and `MODIFIER` are allowed. At least one type must be
+     * included.
      * See [CatalogObjectType](#type-catalogobjecttype) for possible values
      *
      * @return string[]
@@ -200,9 +205,9 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Allowed Object Types.
-     *
-     * The set of Catalog Object Types that this Custom Attribute may be applied to.
-     * Currently, only `ITEM` and `ITEM_VARIATION` are allowed. At least one type must be included.
+     * The set of `CatalogObject` types that this custom atttribute may be applied to.
+     * Currently, only `ITEM`, `ITEM_VARIATION`, and `MODIFIER` are allowed. At least one type must be
+     * included.
      * See [CatalogObjectType](#type-catalogobjecttype) for possible values
      *
      * @required
@@ -217,7 +222,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Seller Visibility.
-     *
      * Defines the visibility of a custom attribute to sellers in Square
      * client applications, Square APIs or in Square UIs (including Square Point
      * of Sale applications and Square Dashboard).
@@ -229,7 +233,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Seller Visibility.
-     *
      * Defines the visibility of a custom attribute to sellers in Square
      * client applications, Square APIs or in Square UIs (including Square Point
      * of Sale applications and Square Dashboard).
@@ -243,7 +246,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns App Visibility.
-     *
      * Defines the visibility of a custom attribute to applications other than their
      * creating application.
      */
@@ -254,7 +256,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets App Visibility.
-     *
      * Defines the visibility of a custom attribute to applications other than their
      * creating application.
      *
@@ -267,7 +268,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns String Config.
-     *
      * Configuration associated with Custom Attribute Definitions of type `STRING`.
      */
     public function getStringConfig(): ?CatalogCustomAttributeDefinitionStringConfig
@@ -277,7 +277,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets String Config.
-     *
      * Configuration associated with Custom Attribute Definitions of type `STRING`.
      *
      * @maps string_config
@@ -307,7 +306,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Selection Config.
-     *
      * Configuration associated with `SELECTION`-type custom attribute definitions.
      */
     public function getSelectionConfig(): ?CatalogCustomAttributeDefinitionSelectionConfig
@@ -317,7 +315,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Selection Config.
-     *
      * Configuration associated with `SELECTION`-type custom attribute definitions.
      *
      * @maps selection_config
@@ -329,8 +326,7 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Custom Attribute Usage Count.
-     *
-     * __Read-only.__ The number of custom attributes that reference this
+     * The number of custom attributes that reference this
      * custom attribute definition. Set by the server in response to a ListCatalog
      * request with `include_counts` set to `true`.  If the actual count is greater
      * than 100, `custom_attribute_usage_count` will be set to `100`.
@@ -342,8 +338,7 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Sets Custom Attribute Usage Count.
-     *
-     * __Read-only.__ The number of custom attributes that reference this
+     * The number of custom attributes that reference this
      * custom attribute definition. Set by the server in response to a ListCatalog
      * request with `include_counts` set to `true`.  If the actual count is greater
      * than 100, `custom_attribute_usage_count` will be set to `100`.
@@ -357,7 +352,6 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
 
     /**
      * Returns Key.
-     *
      * The name of the desired custom attribute key that can be used to access
      * the custom attribute value on catalog objects. Cannot be modified after the
      * custom attribute definition has been created.
@@ -365,12 +359,14 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
      */
     public function getKey(): ?string
     {
-        return $this->key;
+        if (count($this->key) == 0) {
+            return null;
+        }
+        return $this->key['value'];
     }
 
     /**
      * Sets Key.
-     *
      * The name of the desired custom attribute key that can be used to access
      * the custom attribute value on catalog objects. Cannot be modified after the
      * custom attribute definition has been created.
@@ -380,7 +376,19 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
      */
     public function setKey(?string $key): void
     {
-        $this->key = $key;
+        $this->key['value'] = $key;
+    }
+
+    /**
+     * Unsets Key.
+     * The name of the desired custom attribute key that can be used to access
+     * the custom attribute value on catalog objects. Cannot be modified after the
+     * custom attribute definition has been created.
+     * Must be between 1 and 60 characters, and may only contain the characters `[a-zA-Z0-9_-]`.
+     */
+    public function unsetKey(): void
+    {
+        $this->key = [];
     }
 
     /**
@@ -397,8 +405,8 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
         $json = [];
         $json['type']                             = $this->type;
         $json['name']                             = $this->name;
-        if (isset($this->description)) {
-            $json['description']                  = $this->description;
+        if (!empty($this->description)) {
+            $json['description']                  = $this->description['value'];
         }
         if (isset($this->sourceApplication)) {
             $json['source_application']           = $this->sourceApplication;
@@ -422,8 +430,8 @@ class CatalogCustomAttributeDefinition implements \JsonSerializable
         if (isset($this->customAttributeUsageCount)) {
             $json['custom_attribute_usage_count'] = $this->customAttributeUsageCount;
         }
-        if (isset($this->key)) {
-            $json['key']                          = $this->key;
+        if (!empty($this->key)) {
+            $json['key']                          = $this->key['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

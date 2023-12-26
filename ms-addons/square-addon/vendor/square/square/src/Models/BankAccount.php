@@ -49,24 +49,24 @@ class BankAccount implements \JsonSerializable
     private $primaryBankIdentificationNumber;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $secondaryBankIdentificationNumber;
+    private $secondaryBankIdentificationNumber = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $debitMandateReferenceId;
+    private $debitMandateReferenceId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $locationId;
+    private $locationId = [];
 
     /**
      * @var string
@@ -84,9 +84,9 @@ class BankAccount implements \JsonSerializable
     private $debitable;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $fingerprint;
+    private $fingerprint = [];
 
     /**
      * @var int|null
@@ -94,9 +94,9 @@ class BankAccount implements \JsonSerializable
     private $version;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $bankName;
+    private $bankName = [];
 
     /**
      * @param string $id
@@ -136,7 +136,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The unique, Square-issued identifier for the bank account.
      */
     public function getId(): string
@@ -146,7 +145,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The unique, Square-issued identifier for the bank account.
      *
      * @required
@@ -159,7 +157,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Account Number Suffix.
-     *
      * The last few digits of the account number.
      */
     public function getAccountNumberSuffix(): string
@@ -169,7 +166,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Account Number Suffix.
-     *
      * The last few digits of the account number.
      *
      * @required
@@ -182,7 +178,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Country.
-     *
      * Indicates the country associated with another entity, such as a business.
      * Values are in [ISO 3166-1-alpha-2 format](http://www.iso.org/iso/home/standards/country_codes.htm).
      */
@@ -193,7 +188,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Country.
-     *
      * Indicates the country associated with another entity, such as a business.
      * Values are in [ISO 3166-1-alpha-2 format](http://www.iso.org/iso/home/standards/country_codes.htm).
      *
@@ -207,7 +201,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Currency.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      */
@@ -218,7 +211,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Currency.
-     *
      * Indicates the associated currency for an amount of money. Values correspond
      * to [ISO 4217](https://wikipedia.org/wiki/ISO_4217).
      *
@@ -232,7 +224,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Account Type.
-     *
      * Indicates the financial purpose of the bank account.
      */
     public function getAccountType(): string
@@ -242,7 +233,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Account Type.
-     *
      * Indicates the financial purpose of the bank account.
      *
      * @required
@@ -255,7 +245,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Holder Name.
-     *
      * Name of the account holder. This name must match the name
      * on the targeted bank account record.
      */
@@ -266,7 +255,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Holder Name.
-     *
      * Name of the account holder. This name must match the name
      * on the targeted bank account record.
      *
@@ -280,7 +268,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Primary Bank Identification Number.
-     *
      * Primary identifier for the bank. For more information, see
      * [Bank Accounts API](https://developer.squareup.com/docs/bank-accounts-api).
      */
@@ -291,7 +278,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Primary Bank Identification Number.
-     *
      * Primary identifier for the bank. For more information, see
      * [Bank Accounts API](https://developer.squareup.com/docs/bank-accounts-api).
      *
@@ -305,18 +291,19 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Secondary Bank Identification Number.
-     *
      * Secondary identifier for the bank. For more information, see
      * [Bank Accounts API](https://developer.squareup.com/docs/bank-accounts-api).
      */
     public function getSecondaryBankIdentificationNumber(): ?string
     {
-        return $this->secondaryBankIdentificationNumber;
+        if (count($this->secondaryBankIdentificationNumber) == 0) {
+            return null;
+        }
+        return $this->secondaryBankIdentificationNumber['value'];
     }
 
     /**
      * Sets Secondary Bank Identification Number.
-     *
      * Secondary identifier for the bank. For more information, see
      * [Bank Accounts API](https://developer.squareup.com/docs/bank-accounts-api).
      *
@@ -324,23 +311,34 @@ class BankAccount implements \JsonSerializable
      */
     public function setSecondaryBankIdentificationNumber(?string $secondaryBankIdentificationNumber): void
     {
-        $this->secondaryBankIdentificationNumber = $secondaryBankIdentificationNumber;
+        $this->secondaryBankIdentificationNumber['value'] = $secondaryBankIdentificationNumber;
+    }
+
+    /**
+     * Unsets Secondary Bank Identification Number.
+     * Secondary identifier for the bank. For more information, see
+     * [Bank Accounts API](https://developer.squareup.com/docs/bank-accounts-api).
+     */
+    public function unsetSecondaryBankIdentificationNumber(): void
+    {
+        $this->secondaryBankIdentificationNumber = [];
     }
 
     /**
      * Returns Debit Mandate Reference Id.
-     *
      * Reference identifier that will be displayed to UK bank account owners
      * when collecting direct debit authorization. Only required for UK bank accounts.
      */
     public function getDebitMandateReferenceId(): ?string
     {
-        return $this->debitMandateReferenceId;
+        if (count($this->debitMandateReferenceId) == 0) {
+            return null;
+        }
+        return $this->debitMandateReferenceId['value'];
     }
 
     /**
      * Sets Debit Mandate Reference Id.
-     *
      * Reference identifier that will be displayed to UK bank account owners
      * when collecting direct debit authorization. Only required for UK bank accounts.
      *
@@ -348,23 +346,34 @@ class BankAccount implements \JsonSerializable
      */
     public function setDebitMandateReferenceId(?string $debitMandateReferenceId): void
     {
-        $this->debitMandateReferenceId = $debitMandateReferenceId;
+        $this->debitMandateReferenceId['value'] = $debitMandateReferenceId;
+    }
+
+    /**
+     * Unsets Debit Mandate Reference Id.
+     * Reference identifier that will be displayed to UK bank account owners
+     * when collecting direct debit authorization. Only required for UK bank accounts.
+     */
+    public function unsetDebitMandateReferenceId(): void
+    {
+        $this->debitMandateReferenceId = [];
     }
 
     /**
      * Returns Reference Id.
-     *
      * Client-provided identifier for linking the banking account to an entity
      * in a third-party system (for example, a bank account number or a user identifier).
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
-     *
      * Client-provided identifier for linking the banking account to an entity
      * in a third-party system (for example, a bank account number or a user identifier).
      *
@@ -372,34 +381,53 @@ class BankAccount implements \JsonSerializable
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * Client-provided identifier for linking the banking account to an entity
+     * in a third-party system (for example, a bank account number or a user identifier).
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Location Id.
-     *
      * The location to which the bank account belongs.
      */
     public function getLocationId(): ?string
     {
-        return $this->locationId;
+        if (count($this->locationId) == 0) {
+            return null;
+        }
+        return $this->locationId['value'];
     }
 
     /**
      * Sets Location Id.
-     *
      * The location to which the bank account belongs.
      *
      * @maps location_id
      */
     public function setLocationId(?string $locationId): void
     {
-        $this->locationId = $locationId;
+        $this->locationId['value'] = $locationId;
+    }
+
+    /**
+     * Unsets Location Id.
+     * The location to which the bank account belongs.
+     */
+    public function unsetLocationId(): void
+    {
+        $this->locationId = [];
     }
 
     /**
      * Returns Status.
-     *
      * Indicates the current verification status of a `BankAccount` object.
      */
     public function getStatus(): string
@@ -409,7 +437,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Indicates the current verification status of a `BankAccount` object.
      *
      * @required
@@ -422,7 +449,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Creditable.
-     *
      * Indicates whether it is possible for Square to send money to this bank account.
      */
     public function getCreditable(): bool
@@ -432,7 +458,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Creditable.
-     *
      * Indicates whether it is possible for Square to send money to this bank account.
      *
      * @required
@@ -445,7 +470,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Debitable.
-     *
      * Indicates whether it is possible for Square to take money from this
      * bank account.
      */
@@ -456,7 +480,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Debitable.
-     *
      * Indicates whether it is possible for Square to take money from this
      * bank account.
      *
@@ -470,19 +493,20 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Fingerprint.
-     *
      * A Square-assigned, unique identifier for the bank account based on the
      * account information. The account fingerprint can be used to compare account
      * entries and determine if the they represent the same real-world bank account.
      */
     public function getFingerprint(): ?string
     {
-        return $this->fingerprint;
+        if (count($this->fingerprint) == 0) {
+            return null;
+        }
+        return $this->fingerprint['value'];
     }
 
     /**
      * Sets Fingerprint.
-     *
      * A Square-assigned, unique identifier for the bank account based on the
      * account information. The account fingerprint can be used to compare account
      * entries and determine if the they represent the same real-world bank account.
@@ -491,12 +515,22 @@ class BankAccount implements \JsonSerializable
      */
     public function setFingerprint(?string $fingerprint): void
     {
-        $this->fingerprint = $fingerprint;
+        $this->fingerprint['value'] = $fingerprint;
+    }
+
+    /**
+     * Unsets Fingerprint.
+     * A Square-assigned, unique identifier for the bank account based on the
+     * account information. The account fingerprint can be used to compare account
+     * entries and determine if the they represent the same real-world bank account.
+     */
+    public function unsetFingerprint(): void
+    {
+        $this->fingerprint = [];
     }
 
     /**
      * Returns Version.
-     *
      * The current version of the `BankAccount`.
      */
     public function getVersion(): ?int
@@ -506,7 +540,6 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The current version of the `BankAccount`.
      *
      * @maps version
@@ -518,18 +551,19 @@ class BankAccount implements \JsonSerializable
 
     /**
      * Returns Bank Name.
-     *
      * Read only. Name of actual financial institution.
      * For example "Bank of America".
      */
     public function getBankName(): ?string
     {
-        return $this->bankName;
+        if (count($this->bankName) == 0) {
+            return null;
+        }
+        return $this->bankName['value'];
     }
 
     /**
      * Sets Bank Name.
-     *
      * Read only. Name of actual financial institution.
      * For example "Bank of America".
      *
@@ -537,7 +571,17 @@ class BankAccount implements \JsonSerializable
      */
     public function setBankName(?string $bankName): void
     {
-        $this->bankName = $bankName;
+        $this->bankName['value'] = $bankName;
+    }
+
+    /**
+     * Unsets Bank Name.
+     * Read only. Name of actual financial institution.
+     * For example "Bank of America".
+     */
+    public function unsetBankName(): void
+    {
+        $this->bankName = [];
     }
 
     /**
@@ -559,29 +603,29 @@ class BankAccount implements \JsonSerializable
         $json['account_type']                             = $this->accountType;
         $json['holder_name']                              = $this->holderName;
         $json['primary_bank_identification_number']       = $this->primaryBankIdentificationNumber;
-        if (isset($this->secondaryBankIdentificationNumber)) {
-            $json['secondary_bank_identification_number'] = $this->secondaryBankIdentificationNumber;
+        if (!empty($this->secondaryBankIdentificationNumber)) {
+            $json['secondary_bank_identification_number'] = $this->secondaryBankIdentificationNumber['value'];
         }
-        if (isset($this->debitMandateReferenceId)) {
-            $json['debit_mandate_reference_id']           = $this->debitMandateReferenceId;
+        if (!empty($this->debitMandateReferenceId)) {
+            $json['debit_mandate_reference_id']           = $this->debitMandateReferenceId['value'];
         }
-        if (isset($this->referenceId)) {
-            $json['reference_id']                         = $this->referenceId;
+        if (!empty($this->referenceId)) {
+            $json['reference_id']                         = $this->referenceId['value'];
         }
-        if (isset($this->locationId)) {
-            $json['location_id']                          = $this->locationId;
+        if (!empty($this->locationId)) {
+            $json['location_id']                          = $this->locationId['value'];
         }
         $json['status']                                   = $this->status;
         $json['creditable']                               = $this->creditable;
         $json['debitable']                                = $this->debitable;
-        if (isset($this->fingerprint)) {
-            $json['fingerprint']                          = $this->fingerprint;
+        if (!empty($this->fingerprint)) {
+            $json['fingerprint']                          = $this->fingerprint['value'];
         }
         if (isset($this->version)) {
             $json['version']                              = $this->version;
         }
-        if (isset($this->bankName)) {
-            $json['bank_name']                            = $this->bankName;
+        if (!empty($this->bankName)) {
+            $json['bank_name']                            = $this->bankName['value'];
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

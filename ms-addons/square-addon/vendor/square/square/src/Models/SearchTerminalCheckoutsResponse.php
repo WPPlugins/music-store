@@ -25,7 +25,6 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Returns Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @return Error[]|null
@@ -37,7 +36,6 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Sets Errors.
-     *
      * Information about errors encountered during the request.
      *
      * @maps errors
@@ -51,7 +49,6 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Returns Checkouts.
-     *
      * The requested search result of `TerminalCheckout` objects.
      *
      * @return TerminalCheckout[]|null
@@ -63,7 +60,6 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Sets Checkouts.
-     *
      * The requested search result of `TerminalCheckout` objects.
      *
      * @maps checkouts
@@ -77,11 +73,11 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Returns Cursor.
-     *
      * The pagination cursor to be used in a subsequent request. If empty,
      * this is the final response.
      *
-     * See [Pagination](https://developer.squareup.com/docs/basics/api101/pagination) for more information.
+     * See [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination)
+     * for more information.
      */
     public function getCursor(): ?string
     {
@@ -90,11 +86,11 @@ class SearchTerminalCheckoutsResponse implements \JsonSerializable
 
     /**
      * Sets Cursor.
-     *
      * The pagination cursor to be used in a subsequent request. If empty,
      * this is the final response.
      *
-     * See [Pagination](https://developer.squareup.com/docs/basics/api101/pagination) for more information.
+     * See [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination)
+     * for more information.
      *
      * @maps cursor
      */

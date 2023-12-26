@@ -7,9 +7,9 @@ namespace Square\Models;
 use stdClass;
 
 /**
- * The hourly wage rate that an employee earns on a `Shift` for doing the job
- * specified by the `title` property of this object. Deprecated at version 2020-08-26. Use
- * `TeamMemberWage` instead.
+ * The hourly wage rate that an employee earns on a `Shift` for doing the job specified by the `title`
+ * property of this object. Deprecated at version 2020-08-26. Use [TeamMemberWage](entity:
+ * TeamMemberWage).
  */
 class EmployeeWage implements \JsonSerializable
 {
@@ -19,14 +19,14 @@ class EmployeeWage implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $employeeId;
+    private $employeeId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $title;
+    private $title = [];
 
     /**
      * @var Money|null
@@ -35,7 +35,6 @@ class EmployeeWage implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * The UUID for this object.
      */
     public function getId(): ?string
@@ -45,7 +44,6 @@ class EmployeeWage implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The UUID for this object.
      *
      * @maps id
@@ -57,51 +55,70 @@ class EmployeeWage implements \JsonSerializable
 
     /**
      * Returns Employee Id.
-     *
      * The `Employee` that this wage is assigned to.
      */
     public function getEmployeeId(): ?string
     {
-        return $this->employeeId;
+        if (count($this->employeeId) == 0) {
+            return null;
+        }
+        return $this->employeeId['value'];
     }
 
     /**
      * Sets Employee Id.
-     *
      * The `Employee` that this wage is assigned to.
      *
      * @maps employee_id
      */
     public function setEmployeeId(?string $employeeId): void
     {
-        $this->employeeId = $employeeId;
+        $this->employeeId['value'] = $employeeId;
+    }
+
+    /**
+     * Unsets Employee Id.
+     * The `Employee` that this wage is assigned to.
+     */
+    public function unsetEmployeeId(): void
+    {
+        $this->employeeId = [];
     }
 
     /**
      * Returns Title.
-     *
      * The job title that this wage relates to.
      */
     public function getTitle(): ?string
     {
-        return $this->title;
+        if (count($this->title) == 0) {
+            return null;
+        }
+        return $this->title['value'];
     }
 
     /**
      * Sets Title.
-     *
      * The job title that this wage relates to.
      *
      * @maps title
      */
     public function setTitle(?string $title): void
     {
-        $this->title = $title;
+        $this->title['value'] = $title;
+    }
+
+    /**
+     * Unsets Title.
+     * The job title that this wage relates to.
+     */
+    public function unsetTitle(): void
+    {
+        $this->title = [];
     }
 
     /**
      * Returns Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -117,7 +134,6 @@ class EmployeeWage implements \JsonSerializable
 
     /**
      * Sets Hourly Rate.
-     *
      * Represents an amount of money. `Money` fields can be signed or unsigned.
      * Fields that do not explicitly define whether they are signed or unsigned are
      * considered unsigned and can only hold positive amounts. For signed fields, the
@@ -148,11 +164,11 @@ class EmployeeWage implements \JsonSerializable
         if (isset($this->id)) {
             $json['id']          = $this->id;
         }
-        if (isset($this->employeeId)) {
-            $json['employee_id'] = $this->employeeId;
+        if (!empty($this->employeeId)) {
+            $json['employee_id'] = $this->employeeId['value'];
         }
-        if (isset($this->title)) {
-            $json['title']       = $this->title;
+        if (!empty($this->title)) {
+            $json['title']       = $this->title['value'];
         }
         if (isset($this->hourlyRate)) {
             $json['hourly_rate'] = $this->hourlyRate;

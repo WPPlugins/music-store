@@ -19,19 +19,19 @@ class Shift implements \JsonSerializable
     private $id;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $employeeId;
+    private $employeeId = [];
 
     /**
-     * @var string|null
+     * @var string
      */
     private $locationId;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $timezone;
+    private $timezone = [];
 
     /**
      * @var string
@@ -39,9 +39,9 @@ class Shift implements \JsonSerializable
     private $startAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $endAt;
+    private $endAt = [];
 
     /**
      * @var ShiftWage|null
@@ -49,9 +49,9 @@ class Shift implements \JsonSerializable
     private $wage;
 
     /**
-     * @var MBreak[]|null
+     * @var array
      */
-    private $breaks;
+    private $breaks = [];
 
     /**
      * @var string|null
@@ -74,21 +74,27 @@ class Shift implements \JsonSerializable
     private $updatedAt;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $teamMemberId;
+    private $teamMemberId = [];
 
     /**
+     * @var Money|null
+     */
+    private $declaredCashTipMoney;
+
+    /**
+     * @param string $locationId
      * @param string $startAt
      */
-    public function __construct(string $startAt)
+    public function __construct(string $locationId, string $startAt)
     {
+        $this->locationId = $locationId;
         $this->startAt = $startAt;
     }
 
     /**
      * Returns Id.
-     *
      * The UUID for this object.
      */
     public function getId(): ?string
@@ -98,7 +104,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * The UUID for this object.
      *
      * @maps id
@@ -110,18 +115,19 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Employee Id.
-     *
      * The ID of the employee this shift belongs to. DEPRECATED at version 2020-08-26. Use `team_member_id`
      * instead.
      */
     public function getEmployeeId(): ?string
     {
-        return $this->employeeId;
+        if (count($this->employeeId) == 0) {
+            return null;
+        }
+        return $this->employeeId['value'];
     }
 
     /**
      * Sets Employee Id.
-     *
      * The ID of the employee this shift belongs to. DEPRECATED at version 2020-08-26. Use `team_member_id`
      * instead.
      *
@@ -129,48 +135,58 @@ class Shift implements \JsonSerializable
      */
     public function setEmployeeId(?string $employeeId): void
     {
-        $this->employeeId = $employeeId;
+        $this->employeeId['value'] = $employeeId;
+    }
+
+    /**
+     * Unsets Employee Id.
+     * The ID of the employee this shift belongs to. DEPRECATED at version 2020-08-26. Use `team_member_id`
+     * instead.
+     */
+    public function unsetEmployeeId(): void
+    {
+        $this->employeeId = [];
     }
 
     /**
      * Returns Location Id.
-     *
      * The ID of the location this shift occurred at. The location should be based on
      * where the employee clocked in.
      */
-    public function getLocationId(): ?string
+    public function getLocationId(): string
     {
         return $this->locationId;
     }
 
     /**
      * Sets Location Id.
-     *
      * The ID of the location this shift occurred at. The location should be based on
      * where the employee clocked in.
      *
+     * @required
      * @maps location_id
      */
-    public function setLocationId(?string $locationId): void
+    public function setLocationId(string $locationId): void
     {
         $this->locationId = $locationId;
     }
 
     /**
      * Returns Timezone.
-     *
      * The read-only convenience value that is calculated from the location based
      * on the `location_id`. Format: the IANA timezone database identifier for the
      * location timezone.
      */
     public function getTimezone(): ?string
     {
-        return $this->timezone;
+        if (count($this->timezone) == 0) {
+            return null;
+        }
+        return $this->timezone['value'];
     }
 
     /**
      * Sets Timezone.
-     *
      * The read-only convenience value that is calculated from the location based
      * on the `location_id`. Format: the IANA timezone database identifier for the
      * location timezone.
@@ -179,12 +195,22 @@ class Shift implements \JsonSerializable
      */
     public function setTimezone(?string $timezone): void
     {
-        $this->timezone = $timezone;
+        $this->timezone['value'] = $timezone;
+    }
+
+    /**
+     * Unsets Timezone.
+     * The read-only convenience value that is calculated from the location based
+     * on the `location_id`. Format: the IANA timezone database identifier for the
+     * location timezone.
+     */
+    public function unsetTimezone(): void
+    {
+        $this->timezone = [];
     }
 
     /**
      * Returns Start At.
-     *
      * RFC 3339; shifted to the location timezone + offset. Precision up to the
      * minute is respected; seconds are truncated.
      */
@@ -195,7 +221,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Start At.
-     *
      * RFC 3339; shifted to the location timezone + offset. Precision up to the
      * minute is respected; seconds are truncated.
      *
@@ -209,18 +234,19 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns End At.
-     *
      * RFC 3339; shifted to the timezone + offset. Precision up to the minute is
      * respected; seconds are truncated.
      */
     public function getEndAt(): ?string
     {
-        return $this->endAt;
+        if (count($this->endAt) == 0) {
+            return null;
+        }
+        return $this->endAt['value'];
     }
 
     /**
      * Sets End At.
-     *
      * RFC 3339; shifted to the timezone + offset. Precision up to the minute is
      * respected; seconds are truncated.
      *
@@ -228,12 +254,21 @@ class Shift implements \JsonSerializable
      */
     public function setEndAt(?string $endAt): void
     {
-        $this->endAt = $endAt;
+        $this->endAt['value'] = $endAt;
+    }
+
+    /**
+     * Unsets End At.
+     * RFC 3339; shifted to the timezone + offset. Precision up to the minute is
+     * respected; seconds are truncated.
+     */
+    public function unsetEndAt(): void
+    {
+        $this->endAt = [];
     }
 
     /**
      * Returns Wage.
-     *
      * The hourly wage rate used to compensate an employee for this shift.
      */
     public function getWage(): ?ShiftWage
@@ -243,7 +278,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Wage.
-     *
      * The hourly wage rate used to compensate an employee for this shift.
      *
      * @maps wage
@@ -255,19 +289,20 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Breaks.
-     *
      * A list of all the paid or unpaid breaks that were taken during this shift.
      *
      * @return MBreak[]|null
      */
     public function getBreaks(): ?array
     {
-        return $this->breaks;
+        if (count($this->breaks) == 0) {
+            return null;
+        }
+        return $this->breaks['value'];
     }
 
     /**
      * Sets Breaks.
-     *
      * A list of all the paid or unpaid breaks that were taken during this shift.
      *
      * @maps breaks
@@ -276,12 +311,20 @@ class Shift implements \JsonSerializable
      */
     public function setBreaks(?array $breaks): void
     {
-        $this->breaks = $breaks;
+        $this->breaks['value'] = $breaks;
+    }
+
+    /**
+     * Unsets Breaks.
+     * A list of all the paid or unpaid breaks that were taken during this shift.
+     */
+    public function unsetBreaks(): void
+    {
+        $this->breaks = [];
     }
 
     /**
      * Returns Status.
-     *
      * Enumerates the possible status of a `Shift`.
      */
     public function getStatus(): ?string
@@ -291,7 +334,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Status.
-     *
      * Enumerates the possible status of a `Shift`.
      *
      * @maps status
@@ -303,7 +345,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Version.
-     *
      * Used for resolving concurrency issues. The request fails if the version
      * provided does not match the server version at the time of the request. If not provided,
      * Square executes a blind write; potentially overwriting data from another
@@ -316,7 +357,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * Used for resolving concurrency issues. The request fails if the version
      * provided does not match the server version at the time of the request. If not provided,
      * Square executes a blind write; potentially overwriting data from another
@@ -331,7 +371,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * A read-only timestamp in RFC 3339 format; presented in UTC.
      */
     public function getCreatedAt(): ?string
@@ -341,7 +380,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * A read-only timestamp in RFC 3339 format; presented in UTC.
      *
      * @maps created_at
@@ -353,7 +391,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * A read-only timestamp in RFC 3339 format; presented in UTC.
      */
     public function getUpdatedAt(): ?string
@@ -363,7 +400,6 @@ class Shift implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * A read-only timestamp in RFC 3339 format; presented in UTC.
      *
      * @maps updated_at
@@ -375,24 +411,66 @@ class Shift implements \JsonSerializable
 
     /**
      * Returns Team Member Id.
-     *
      * The ID of the team member this shift belongs to. Replaced `employee_id` at version "2020-08-26".
      */
     public function getTeamMemberId(): ?string
     {
-        return $this->teamMemberId;
+        if (count($this->teamMemberId) == 0) {
+            return null;
+        }
+        return $this->teamMemberId['value'];
     }
 
     /**
      * Sets Team Member Id.
-     *
      * The ID of the team member this shift belongs to. Replaced `employee_id` at version "2020-08-26".
      *
      * @maps team_member_id
      */
     public function setTeamMemberId(?string $teamMemberId): void
     {
-        $this->teamMemberId = $teamMemberId;
+        $this->teamMemberId['value'] = $teamMemberId;
+    }
+
+    /**
+     * Unsets Team Member Id.
+     * The ID of the team member this shift belongs to. Replaced `employee_id` at version "2020-08-26".
+     */
+    public function unsetTeamMemberId(): void
+    {
+        $this->teamMemberId = [];
+    }
+
+    /**
+     * Returns Declared Cash Tip Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     */
+    public function getDeclaredCashTipMoney(): ?Money
+    {
+        return $this->declaredCashTipMoney;
+    }
+
+    /**
+     * Sets Declared Cash Tip Money.
+     * Represents an amount of money. `Money` fields can be signed or unsigned.
+     * Fields that do not explicitly define whether they are signed or unsigned are
+     * considered unsigned and can only hold positive amounts. For signed fields, the
+     * sign of the value indicates the purpose of the money transfer. See
+     * [Working with Monetary Amounts](https://developer.squareup.com/docs/build-basics/working-with-
+     * monetary-amounts)
+     * for more information.
+     *
+     * @maps declared_cash_tip_money
+     */
+    public function setDeclaredCashTipMoney(?Money $declaredCashTipMoney): void
+    {
+        $this->declaredCashTipMoney = $declaredCashTipMoney;
     }
 
     /**
@@ -408,41 +486,42 @@ class Shift implements \JsonSerializable
     {
         $json = [];
         if (isset($this->id)) {
-            $json['id']             = $this->id;
+            $json['id']                      = $this->id;
         }
-        if (isset($this->employeeId)) {
-            $json['employee_id']    = $this->employeeId;
+        if (!empty($this->employeeId)) {
+            $json['employee_id']             = $this->employeeId['value'];
         }
-        if (isset($this->locationId)) {
-            $json['location_id']    = $this->locationId;
+        $json['location_id']                 = $this->locationId;
+        if (!empty($this->timezone)) {
+            $json['timezone']                = $this->timezone['value'];
         }
-        if (isset($this->timezone)) {
-            $json['timezone']       = $this->timezone;
-        }
-        $json['start_at']           = $this->startAt;
-        if (isset($this->endAt)) {
-            $json['end_at']         = $this->endAt;
+        $json['start_at']                    = $this->startAt;
+        if (!empty($this->endAt)) {
+            $json['end_at']                  = $this->endAt['value'];
         }
         if (isset($this->wage)) {
-            $json['wage']           = $this->wage;
+            $json['wage']                    = $this->wage;
         }
-        if (isset($this->breaks)) {
-            $json['breaks']         = $this->breaks;
+        if (!empty($this->breaks)) {
+            $json['breaks']                  = $this->breaks['value'];
         }
         if (isset($this->status)) {
-            $json['status']         = $this->status;
+            $json['status']                  = $this->status;
         }
         if (isset($this->version)) {
-            $json['version']        = $this->version;
+            $json['version']                 = $this->version;
         }
         if (isset($this->createdAt)) {
-            $json['created_at']     = $this->createdAt;
+            $json['created_at']              = $this->createdAt;
         }
         if (isset($this->updatedAt)) {
-            $json['updated_at']     = $this->updatedAt;
+            $json['updated_at']              = $this->updatedAt;
         }
-        if (isset($this->teamMemberId)) {
-            $json['team_member_id'] = $this->teamMemberId;
+        if (!empty($this->teamMemberId)) {
+            $json['team_member_id']          = $this->teamMemberId['value'];
+        }
+        if (isset($this->declaredCashTipMoney)) {
+            $json['declared_cash_tip_money'] = $this->declaredCashTipMoney;
         }
         $json = array_filter($json, function ($val) {
             return $val !== null;

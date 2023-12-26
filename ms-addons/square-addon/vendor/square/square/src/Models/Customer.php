@@ -27,34 +27,34 @@ class Customer implements \JsonSerializable
     private $updatedAt;
 
     /**
-     * @var Card[]|null
+     * @var array
      */
-    private $cards;
+    private $cards = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $givenName;
+    private $givenName = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $familyName;
+    private $familyName = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $nickname;
+    private $nickname = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $companyName;
+    private $companyName = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $emailAddress;
+    private $emailAddress = [];
 
     /**
      * @var Address|null
@@ -62,24 +62,24 @@ class Customer implements \JsonSerializable
     private $address;
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $phoneNumber;
+    private $phoneNumber = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $birthday;
+    private $birthday = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $referenceId;
+    private $referenceId = [];
 
     /**
-     * @var string|null
+     * @var array
      */
-    private $note;
+    private $note = [];
 
     /**
      * @var CustomerPreferences|null
@@ -92,14 +92,14 @@ class Customer implements \JsonSerializable
     private $creationSource;
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $groupIds;
+    private $groupIds = [];
 
     /**
-     * @var string[]|null
+     * @var array
      */
-    private $segmentIds;
+    private $segmentIds = [];
 
     /**
      * @var int|null
@@ -113,12 +113,11 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Id.
-     *
      * A unique Square-assigned ID for the customer profile.
      *
      * If you need this ID for an API request, use the ID returned when you created the customer profile or
-     * call the [SearchCustomers]($e/Customers/SearchCustomers)
-     * or [ListCustomers]($e/Customers/ListCustomers) endpoint.
+     * call the [SearchCustomers](api-endpoint:Customers-SearchCustomers)
+     * or [ListCustomers](api-endpoint:Customers-ListCustomers) endpoint.
      */
     public function getId(): ?string
     {
@@ -127,12 +126,11 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Id.
-     *
      * A unique Square-assigned ID for the customer profile.
      *
      * If you need this ID for an API request, use the ID returned when you created the customer profile or
-     * call the [SearchCustomers]($e/Customers/SearchCustomers)
-     * or [ListCustomers]($e/Customers/ListCustomers) endpoint.
+     * call the [SearchCustomers](api-endpoint:Customers-SearchCustomers)
+     * or [ListCustomers](api-endpoint:Customers-ListCustomers) endpoint.
      *
      * @maps id
      */
@@ -143,7 +141,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Created At.
-     *
      * The timestamp when the customer profile was created, in RFC 3339 format.
      */
     public function getCreatedAt(): ?string
@@ -153,7 +150,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Created At.
-     *
      * The timestamp when the customer profile was created, in RFC 3339 format.
      *
      * @maps created_at
@@ -165,7 +161,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Updated At.
-     *
      * The timestamp when the customer profile was last updated, in RFC 3339 format.
      */
     public function getUpdatedAt(): ?string
@@ -175,7 +170,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Updated At.
-     *
      * The timestamp when the customer profile was last updated, in RFC 3339 format.
      *
      * @maps updated_at
@@ -187,12 +181,11 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Cards.
-     *
      * Payment details of the credit, debit, and gift cards stored on file for the customer profile.
      *
-     * DEPRECATED at version 2021-06-16. Replaced by calling [ListCards]($e/Cards/ListCards) (for credit
-     * and debit cards on file)
-     * or [ListGiftCards]($e/GiftCards/ListGiftCards) (for gift cards on file) and including the
+     * DEPRECATED at version 2021-06-16. Replaced by calling [ListCards](api-endpoint:Cards-ListCards) (for
+     * credit and debit cards on file)
+     * or [ListGiftCards](api-endpoint:GiftCards-ListGiftCards) (for gift cards on file) and including the
      * `customer_id` query parameter.
      * For more information, see [Migration notes](https://developer.squareup.com/docs/customers-api/what-
      * it-does#migrate-customer-cards).
@@ -201,17 +194,19 @@ class Customer implements \JsonSerializable
      */
     public function getCards(): ?array
     {
-        return $this->cards;
+        if (count($this->cards) == 0) {
+            return null;
+        }
+        return $this->cards['value'];
     }
 
     /**
      * Sets Cards.
-     *
      * Payment details of the credit, debit, and gift cards stored on file for the customer profile.
      *
-     * DEPRECATED at version 2021-06-16. Replaced by calling [ListCards]($e/Cards/ListCards) (for credit
-     * and debit cards on file)
-     * or [ListGiftCards]($e/GiftCards/ListGiftCards) (for gift cards on file) and including the
+     * DEPRECATED at version 2021-06-16. Replaced by calling [ListCards](api-endpoint:Cards-ListCards) (for
+     * credit and debit cards on file)
+     * or [ListGiftCards](api-endpoint:GiftCards-ListGiftCards) (for gift cards on file) and including the
      * `customer_id` query parameter.
      * For more information, see [Migration notes](https://developer.squareup.com/docs/customers-api/what-
      * it-does#migrate-customer-cards).
@@ -222,122 +217,187 @@ class Customer implements \JsonSerializable
      */
     public function setCards(?array $cards): void
     {
-        $this->cards = $cards;
+        $this->cards['value'] = $cards;
+    }
+
+    /**
+     * Unsets Cards.
+     * Payment details of the credit, debit, and gift cards stored on file for the customer profile.
+     *
+     * DEPRECATED at version 2021-06-16. Replaced by calling [ListCards](api-endpoint:Cards-ListCards) (for
+     * credit and debit cards on file)
+     * or [ListGiftCards](api-endpoint:GiftCards-ListGiftCards) (for gift cards on file) and including the
+     * `customer_id` query parameter.
+     * For more information, see [Migration notes](https://developer.squareup.com/docs/customers-api/what-
+     * it-does#migrate-customer-cards).
+     */
+    public function unsetCards(): void
+    {
+        $this->cards = [];
     }
 
     /**
      * Returns Given Name.
-     *
      * The given name (that is, the first name) associated with the customer profile.
      */
     public function getGivenName(): ?string
     {
-        return $this->givenName;
+        if (count($this->givenName) == 0) {
+            return null;
+        }
+        return $this->givenName['value'];
     }
 
     /**
      * Sets Given Name.
-     *
      * The given name (that is, the first name) associated with the customer profile.
      *
      * @maps given_name
      */
     public function setGivenName(?string $givenName): void
     {
-        $this->givenName = $givenName;
+        $this->givenName['value'] = $givenName;
+    }
+
+    /**
+     * Unsets Given Name.
+     * The given name (that is, the first name) associated with the customer profile.
+     */
+    public function unsetGivenName(): void
+    {
+        $this->givenName = [];
     }
 
     /**
      * Returns Family Name.
-     *
      * The family name (that is, the last name) associated with the customer profile.
      */
     public function getFamilyName(): ?string
     {
-        return $this->familyName;
+        if (count($this->familyName) == 0) {
+            return null;
+        }
+        return $this->familyName['value'];
     }
 
     /**
      * Sets Family Name.
-     *
      * The family name (that is, the last name) associated with the customer profile.
      *
      * @maps family_name
      */
     public function setFamilyName(?string $familyName): void
     {
-        $this->familyName = $familyName;
+        $this->familyName['value'] = $familyName;
+    }
+
+    /**
+     * Unsets Family Name.
+     * The family name (that is, the last name) associated with the customer profile.
+     */
+    public function unsetFamilyName(): void
+    {
+        $this->familyName = [];
     }
 
     /**
      * Returns Nickname.
-     *
      * A nickname for the customer profile.
      */
     public function getNickname(): ?string
     {
-        return $this->nickname;
+        if (count($this->nickname) == 0) {
+            return null;
+        }
+        return $this->nickname['value'];
     }
 
     /**
      * Sets Nickname.
-     *
      * A nickname for the customer profile.
      *
      * @maps nickname
      */
     public function setNickname(?string $nickname): void
     {
-        $this->nickname = $nickname;
+        $this->nickname['value'] = $nickname;
+    }
+
+    /**
+     * Unsets Nickname.
+     * A nickname for the customer profile.
+     */
+    public function unsetNickname(): void
+    {
+        $this->nickname = [];
     }
 
     /**
      * Returns Company Name.
-     *
      * A business name associated with the customer profile.
      */
     public function getCompanyName(): ?string
     {
-        return $this->companyName;
+        if (count($this->companyName) == 0) {
+            return null;
+        }
+        return $this->companyName['value'];
     }
 
     /**
      * Sets Company Name.
-     *
      * A business name associated with the customer profile.
      *
      * @maps company_name
      */
     public function setCompanyName(?string $companyName): void
     {
-        $this->companyName = $companyName;
+        $this->companyName['value'] = $companyName;
+    }
+
+    /**
+     * Unsets Company Name.
+     * A business name associated with the customer profile.
+     */
+    public function unsetCompanyName(): void
+    {
+        $this->companyName = [];
     }
 
     /**
      * Returns Email Address.
-     *
      * The email address associated with the customer profile.
      */
     public function getEmailAddress(): ?string
     {
-        return $this->emailAddress;
+        if (count($this->emailAddress) == 0) {
+            return null;
+        }
+        return $this->emailAddress['value'];
     }
 
     /**
      * Sets Email Address.
-     *
      * The email address associated with the customer profile.
      *
      * @maps email_address
      */
     public function setEmailAddress(?string $emailAddress): void
     {
-        $this->emailAddress = $emailAddress;
+        $this->emailAddress['value'] = $emailAddress;
+    }
+
+    /**
+     * Unsets Email Address.
+     * The email address associated with the customer profile.
+     */
+    public function unsetEmailAddress(): void
+    {
+        $this->emailAddress = [];
     }
 
     /**
      * Returns Address.
-     *
      * Represents a postal address in a country.
      * For more information, see [Working with Addresses](https://developer.squareup.com/docs/build-
      * basics/working-with-addresses).
@@ -349,7 +409,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Address.
-     *
      * Represents a postal address in a country.
      * For more information, see [Working with Addresses](https://developer.squareup.com/docs/build-
      * basics/working-with-addresses).
@@ -363,70 +422,89 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Phone Number.
-     *
-     * The phone number associated with the customer profile. A phone number can contain 9–16 digits, with
-     * an optional `+` prefix.
+     * The phone number associated with the customer profile.
      */
     public function getPhoneNumber(): ?string
     {
-        return $this->phoneNumber;
+        if (count($this->phoneNumber) == 0) {
+            return null;
+        }
+        return $this->phoneNumber['value'];
     }
 
     /**
      * Sets Phone Number.
-     *
-     * The phone number associated with the customer profile. A phone number can contain 9–16 digits, with
-     * an optional `+` prefix.
+     * The phone number associated with the customer profile.
      *
      * @maps phone_number
      */
     public function setPhoneNumber(?string $phoneNumber): void
     {
-        $this->phoneNumber = $phoneNumber;
+        $this->phoneNumber['value'] = $phoneNumber;
+    }
+
+    /**
+     * Unsets Phone Number.
+     * The phone number associated with the customer profile.
+     */
+    public function unsetPhoneNumber(): void
+    {
+        $this->phoneNumber = [];
     }
 
     /**
      * Returns Birthday.
-     *
-     * The birthday associated with the customer profile, in RFC 3339 format. The year is optional. The
-     * timezone and time are not allowed.
-     * For example, `0000-09-21T00:00:00-00:00` represents a birthday on September 21 and `1998-09-21T00:00:
-     * 00-00:00` represents a birthday on September 21, 1998.
+     * The birthday associated with the customer profile, in `YYYY-MM-DD` format. For example, `1998-09-
+     * 21`
+     * represents September 21, 1998, and `0000-09-21` represents September 21 (without a birth year).
      */
     public function getBirthday(): ?string
     {
-        return $this->birthday;
+        if (count($this->birthday) == 0) {
+            return null;
+        }
+        return $this->birthday['value'];
     }
 
     /**
      * Sets Birthday.
-     *
-     * The birthday associated with the customer profile, in RFC 3339 format. The year is optional. The
-     * timezone and time are not allowed.
-     * For example, `0000-09-21T00:00:00-00:00` represents a birthday on September 21 and `1998-09-21T00:00:
-     * 00-00:00` represents a birthday on September 21, 1998.
+     * The birthday associated with the customer profile, in `YYYY-MM-DD` format. For example, `1998-09-
+     * 21`
+     * represents September 21, 1998, and `0000-09-21` represents September 21 (without a birth year).
      *
      * @maps birthday
      */
     public function setBirthday(?string $birthday): void
     {
-        $this->birthday = $birthday;
+        $this->birthday['value'] = $birthday;
+    }
+
+    /**
+     * Unsets Birthday.
+     * The birthday associated with the customer profile, in `YYYY-MM-DD` format. For example, `1998-09-
+     * 21`
+     * represents September 21, 1998, and `0000-09-21` represents September 21 (without a birth year).
+     */
+    public function unsetBirthday(): void
+    {
+        $this->birthday = [];
     }
 
     /**
      * Returns Reference Id.
-     *
      * An optional second ID used to associate the customer profile with an
      * entity in another system.
      */
     public function getReferenceId(): ?string
     {
-        return $this->referenceId;
+        if (count($this->referenceId) == 0) {
+            return null;
+        }
+        return $this->referenceId['value'];
     }
 
     /**
      * Sets Reference Id.
-     *
      * An optional second ID used to associate the customer profile with an
      * entity in another system.
      *
@@ -434,34 +512,53 @@ class Customer implements \JsonSerializable
      */
     public function setReferenceId(?string $referenceId): void
     {
-        $this->referenceId = $referenceId;
+        $this->referenceId['value'] = $referenceId;
+    }
+
+    /**
+     * Unsets Reference Id.
+     * An optional second ID used to associate the customer profile with an
+     * entity in another system.
+     */
+    public function unsetReferenceId(): void
+    {
+        $this->referenceId = [];
     }
 
     /**
      * Returns Note.
-     *
      * A custom note associated with the customer profile.
      */
     public function getNote(): ?string
     {
-        return $this->note;
+        if (count($this->note) == 0) {
+            return null;
+        }
+        return $this->note['value'];
     }
 
     /**
      * Sets Note.
-     *
      * A custom note associated with the customer profile.
      *
      * @maps note
      */
     public function setNote(?string $note): void
     {
-        $this->note = $note;
+        $this->note['value'] = $note;
+    }
+
+    /**
+     * Unsets Note.
+     * A custom note associated with the customer profile.
+     */
+    public function unsetNote(): void
+    {
+        $this->note = [];
     }
 
     /**
      * Returns Preferences.
-     *
      * Represents communication preferences for the customer profile.
      */
     public function getPreferences(): ?CustomerPreferences
@@ -471,7 +568,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Preferences.
-     *
      * Represents communication preferences for the customer profile.
      *
      * @maps preferences
@@ -483,7 +579,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Creation Source.
-     *
      * Indicates the method used to create the customer profile.
      */
     public function getCreationSource(): ?string
@@ -493,7 +588,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Creation Source.
-     *
      * Indicates the method used to create the customer profile.
      *
      * @maps creation_source
@@ -505,20 +599,21 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Group Ids.
-     *
-     * The IDs of customer groups the customer belongs to.
+     * The IDs of [customer groups](entity:CustomerGroup) the customer belongs to.
      *
      * @return string[]|null
      */
     public function getGroupIds(): ?array
     {
-        return $this->groupIds;
+        if (count($this->groupIds) == 0) {
+            return null;
+        }
+        return $this->groupIds['value'];
     }
 
     /**
      * Sets Group Ids.
-     *
-     * The IDs of customer groups the customer belongs to.
+     * The IDs of [customer groups](entity:CustomerGroup) the customer belongs to.
      *
      * @maps group_ids
      *
@@ -526,25 +621,35 @@ class Customer implements \JsonSerializable
      */
     public function setGroupIds(?array $groupIds): void
     {
-        $this->groupIds = $groupIds;
+        $this->groupIds['value'] = $groupIds;
+    }
+
+    /**
+     * Unsets Group Ids.
+     * The IDs of [customer groups](entity:CustomerGroup) the customer belongs to.
+     */
+    public function unsetGroupIds(): void
+    {
+        $this->groupIds = [];
     }
 
     /**
      * Returns Segment Ids.
-     *
-     * The IDs of segments the customer belongs to.
+     * The IDs of [customer segments](entity:CustomerSegment) the customer belongs to.
      *
      * @return string[]|null
      */
     public function getSegmentIds(): ?array
     {
-        return $this->segmentIds;
+        if (count($this->segmentIds) == 0) {
+            return null;
+        }
+        return $this->segmentIds['value'];
     }
 
     /**
      * Sets Segment Ids.
-     *
-     * The IDs of segments the customer belongs to.
+     * The IDs of [customer segments](entity:CustomerSegment) the customer belongs to.
      *
      * @maps segment_ids
      *
@@ -552,12 +657,20 @@ class Customer implements \JsonSerializable
      */
     public function setSegmentIds(?array $segmentIds): void
     {
-        $this->segmentIds = $segmentIds;
+        $this->segmentIds['value'] = $segmentIds;
+    }
+
+    /**
+     * Unsets Segment Ids.
+     * The IDs of [customer segments](entity:CustomerSegment) the customer belongs to.
+     */
+    public function unsetSegmentIds(): void
+    {
+        $this->segmentIds = [];
     }
 
     /**
      * Returns Version.
-     *
      * The Square-assigned version number of the customer profile. The version number is incremented each
      * time an update is committed to the customer profile, except for changes to customer segment
      * membership and cards on file.
@@ -569,7 +682,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Version.
-     *
      * The Square-assigned version number of the customer profile. The version number is incremented each
      * time an update is committed to the customer profile, except for changes to customer segment
      * membership and cards on file.
@@ -583,7 +695,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Returns Tax Ids.
-     *
      * Represents the tax ID associated with a [customer profile]($m/Customer). The corresponding `tax_ids`
      * field is available only for customers of sellers in EU countries or the United Kingdom.
      * For more information, see [Customer tax IDs](https://developer.squareup.com/docs/customers-api/what-
@@ -596,7 +707,6 @@ class Customer implements \JsonSerializable
 
     /**
      * Sets Tax Ids.
-     *
      * Represents the tax ID associated with a [customer profile]($m/Customer). The corresponding `tax_ids`
      * field is available only for customers of sellers in EU countries or the United Kingdom.
      * For more information, see [Customer tax IDs](https://developer.squareup.com/docs/customers-api/what-
@@ -630,38 +740,38 @@ class Customer implements \JsonSerializable
         if (isset($this->updatedAt)) {
             $json['updated_at']      = $this->updatedAt;
         }
-        if (isset($this->cards)) {
-            $json['cards']           = $this->cards;
+        if (!empty($this->cards)) {
+            $json['cards']           = $this->cards['value'];
         }
-        if (isset($this->givenName)) {
-            $json['given_name']      = $this->givenName;
+        if (!empty($this->givenName)) {
+            $json['given_name']      = $this->givenName['value'];
         }
-        if (isset($this->familyName)) {
-            $json['family_name']     = $this->familyName;
+        if (!empty($this->familyName)) {
+            $json['family_name']     = $this->familyName['value'];
         }
-        if (isset($this->nickname)) {
-            $json['nickname']        = $this->nickname;
+        if (!empty($this->nickname)) {
+            $json['nickname']        = $this->nickname['value'];
         }
-        if (isset($this->companyName)) {
-            $json['company_name']    = $this->companyName;
+        if (!empty($this->companyName)) {
+            $json['company_name']    = $this->companyName['value'];
         }
-        if (isset($this->emailAddress)) {
-            $json['email_address']   = $this->emailAddress;
+        if (!empty($this->emailAddress)) {
+            $json['email_address']   = $this->emailAddress['value'];
         }
         if (isset($this->address)) {
             $json['address']         = $this->address;
         }
-        if (isset($this->phoneNumber)) {
-            $json['phone_number']    = $this->phoneNumber;
+        if (!empty($this->phoneNumber)) {
+            $json['phone_number']    = $this->phoneNumber['value'];
         }
-        if (isset($this->birthday)) {
-            $json['birthday']        = $this->birthday;
+        if (!empty($this->birthday)) {
+            $json['birthday']        = $this->birthday['value'];
         }
-        if (isset($this->referenceId)) {
-            $json['reference_id']    = $this->referenceId;
+        if (!empty($this->referenceId)) {
+            $json['reference_id']    = $this->referenceId['value'];
         }
-        if (isset($this->note)) {
-            $json['note']            = $this->note;
+        if (!empty($this->note)) {
+            $json['note']            = $this->note['value'];
         }
         if (isset($this->preferences)) {
             $json['preferences']     = $this->preferences;
@@ -669,11 +779,11 @@ class Customer implements \JsonSerializable
         if (isset($this->creationSource)) {
             $json['creation_source'] = $this->creationSource;
         }
-        if (isset($this->groupIds)) {
-            $json['group_ids']       = $this->groupIds;
+        if (!empty($this->groupIds)) {
+            $json['group_ids']       = $this->groupIds['value'];
         }
-        if (isset($this->segmentIds)) {
-            $json['segment_ids']     = $this->segmentIds;
+        if (!empty($this->segmentIds)) {
+            $json['segment_ids']     = $this->segmentIds['value'];
         }
         if (isset($this->version)) {
             $json['version']         = $this->version;
