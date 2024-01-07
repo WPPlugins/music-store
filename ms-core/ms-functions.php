@@ -70,7 +70,6 @@ function music_store_is_local( $file ) {
 	// Easy Check
 	if ( defined( 'ABSPATH' ) ) {
 		$path_component = parse_url( $file, PHP_URL_PATH );
-		$path_component = str_replace('/wp62', '', $path_component);
 		$path = rtrim( ABSPATH, '/' ) . '/' . ltrim( $path_component, '/' );
 		if ( file_exists( $path ) ) {
 			return $path;
