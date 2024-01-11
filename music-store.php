@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.8
+Version: 1.1.9
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.8';
+		public static $version = '1.1.9';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -196,6 +196,27 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$this->user_id = get_current_user_id();
 
 			add_action('save_post', array(&$this, 'save_data'), 10, 3);
+			add_filter('musicstore_notify_url', function( $url ){
+				$url_parse = parse_url( $url );
+
+				if ( ! empty( $url_parse['query'] ) ) {
+					wp_parse_str( $url_parse['query'], $args );
+
+					if ( ! empty( $args['ms-action'] ) ) {
+						$transient_id = uniqid( 'ms-ipn-', true );
+						set_transient( $transient_id, $args['ms-action'], 24 * 60 *60 );
+						$args['ms-action'] = $transient_id;
+						$url_parse['query'] = build_query( $args );
+
+						$url = $url_parse['scheme'] . '://' . $url_parse['host'] .
+							( ! empty( $url_parse['port'] ) ? ':' . $url_parse['port'] : '' ) .
+							( ! empty( $url_parse['path'] ) ? $url_parse['path'] : '' ) .
+							( ! empty( $url_parse['query'] ) ? '?' . $url_parse['query'] : '' ) .
+							( ! empty( $url_parse['fragment'] ) ? '#' . $url_parse['fragment'] : '' );
+					}
+				}
+				return $url;
+			}, 99);
 
 			if ( ! is_admin() ) {
 				global $wpdb;
@@ -280,7 +301,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							exit;
 							break;
 						default:
-							if ( stripos( sanitize_text_field( wp_unslash( $_REQUEST['ms-action'] ) ), 'ipn|' ) !== false ) {
+							$ms_action = sanitize_text_field( wp_unslash( $_REQUEST['ms-action'] ) );
+							if(
+								stripos($ms_action,'ipn|') !== false ||
+								( $_GET['ms-action'] = get_transient( $ms_action ) ) !== false
+							)
+							{
+								delete_transient( $ms_action );
 								if ( $music_store_settings['ms_debug_payment'] ) {
 									try {
 										if ( ! empty( $_GET ) ) {

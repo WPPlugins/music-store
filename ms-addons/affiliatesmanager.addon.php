@@ -8,7 +8,7 @@ if ( ! class_exists( 'MS_AffiliatesManager' ) ) {
 				add_action( 'musicstore_settings_page', array( &$this, 'show_settings' ), 11 );
 				add_action( 'musicstore_save_settings', array( &$this, 'save_settings' ), 11 );
 			} else {
-				add_action( 'musicstore_notify_url', array( &$this, 'musicstore_notify_url' ) );
+				add_filter( 'musicstore_notify_url', array( &$this, 'musicstore_notify_url' ) );
 				add_action( 'musicstore_payment_received', array( &$this, 'musicstore_payment_received' ), 11, 2 );
 			}
 		}

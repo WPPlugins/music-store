@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.9 =
+
+* Modifies the integration with payment gateways.
+
 = 1.1.8 =
 
 * Modifies the module that identifies local audio files.
@@ -663,7 +667,3 @@ A: The plugin allows searching by taxonomies.
 = 1.1.5 =
 
 * Implements new attributes in the music_store, music_store_product, and music_store_product_list shortcodes for hiding covers, artists, albums, popularity, and genres.
-
-= 1.1.4 =
-
-* Modifies the [music_store_purchased_list] shortcode to display a login dialog if the visitor is not registered.
