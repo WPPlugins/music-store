@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.9
+Version: 1.1.10
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.9';
+		public static $version = '1.1.10';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -3271,6 +3271,23 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		 * Replace the music_store shortcode with correct items
 		 */
 		public function load_store( $atts, $content, $tag ) {
+
+			$aux = function( $v ) {
+				$resul = [];
+
+				$v = strval( $v );
+				$v = explode( ',', $v );
+
+				foreach( $v as $v_item ) {
+					$v_item = trim( $v_item );
+					if ( empty( $v_item ) ) continue;
+					if ( 'all' == $v_item ) return [];
+					$result[] = $v_item;
+				}
+
+				return $result;
+			};
+
 			global $wpdb, $music_store_settings;
 
 			$page_id = 'ms_page_' . get_the_ID();
@@ -3306,6 +3323,15 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$atts
 				)
 			);
+
+			$genre_ref = [];
+			if ( isset( $atts['genre'] ) )  $genre_ref = $aux( $atts['genre'] );
+
+			$artist_ref = [];
+			if ( isset( $atts['artist'] ) )  $artist_ref = $aux( $atts['artist'] );
+
+			$album_ref = [];
+			if ( isset( $atts['album'] ) )  $album_ref = $aux( $atts['album'] );
 
 			// Extract query_string variables correcting music store attributes
 			if (
@@ -3388,60 +3414,137 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			$_limit = '';
 
-			if ( 'all' !== $artist || 'all' !== $genre || 'all' !== $album ) {
-				// Load the taxonomy tables
-				if ( 'all' !== $genre ) {
-					$_from .= ', ' . $wpdb->prefix . 'term_taxonomy as taxonomy, ' . $wpdb->prefix . 'term_relationships as term_relationships, ' . $wpdb->prefix . 'terms as terms';
+			// Load the taxonomy tables
+			if ( $genre !== 'all' || ! empty( $genre_ref ) ) {
 
-					$_where .= ' AND taxonomy.term_taxonomy_id=term_relationships.term_taxonomy_id AND term_relationships.object_id=posts.ID AND taxonomy.term_id=terms.term_id ';
+				$_from .= ", ".$wpdb->prefix."term_taxonomy as taxonomy, ".$wpdb->prefix."term_relationships as term_relationships, ".$wpdb->prefix."terms as terms";
 
-					// Search for genres assigned directly to the posts
-					$_where   .= "AND taxonomy.taxonomy='ms_genre' AND (";
-					$genre     = explode( ',', $genre );
-					$connector = '';
+				$_where .= " AND taxonomy.term_taxonomy_id=term_relationships.term_taxonomy_id AND term_relationships.object_id=posts.ID AND taxonomy.term_id=terms.term_id ";
+
+				// Search for genres assigned directly to the posts
+				$_where .= "AND taxonomy.taxonomy='ms_genre' ";
+
+				if ( $genre != 'all' ) {
+
+					$_where .= "AND (";
+
+					$genre = explode(',', $genre);
+					$connector = "";
 					foreach ( $genre as $genre_e ) {
-						$genre_e = trim( $genre_e );
+						$genre_e = trim($genre_e);
 						if ( ! empty( $genre_e ) ) {
 							if ( is_numeric( $genre_e ) ) {
-								$_where .= $connector . "terms.term_id=$genre_e";
+								$_where .= $connector."terms.term_id=$genre_e";
 							} else {
-								$_where .= $connector . $wpdb->prepare( 'terms.slug=%s', $genre_e );
+								$_where .= $connector.$wpdb->prepare("terms.slug=%s", $genre_e);
 							}
-							$connector = ' OR ';
+							$connector = " OR ";
 						}
 					}
-					$_where .= ')';
+
+					$_where .= ")";
 				}
 
-				if ( 'all' !== $artist ) {
-					$_from .= ', ' . $wpdb->prefix . 'term_taxonomy as taxonomy1, ' . $wpdb->prefix . 'term_relationships as term_relationships1, ' . $wpdb->prefix . 'terms as terms1';
+				if ( ! empty( $genre_ref ) ) {
 
-					$_where .= ' AND taxonomy1.term_taxonomy_id=term_relationships1.term_taxonomy_id AND term_relationships1.object_id=posts.ID AND taxonomy1.term_id=terms1.term_id ';
-
-					// Search for artist assigned directly to the posts
-					$_where .= "AND taxonomy1.taxonomy='ms_artist' AND ";
-					if ( is_numeric( $artist ) ) {
-						$_where .= $wpdb->prepare( 'terms1.term_id=%d', $artist );
-					} else {
-						$_where .= $wpdb->prepare( 'terms1.slug=%s', $artist );
+					$_where .= "AND (";
+					$connector = "";
+					foreach ( $genre_ref as $genre_e ) {
+						$genre_e = trim($genre_e);
+						if ( ! empty( $genre_e ) ) {
+							if ( is_numeric( $genre_e ) ) {
+								$_where .= $connector."terms.term_id=$genre_e";
+							} else {
+								$_where .= $connector.$wpdb->prepare("terms.slug=%s", $genre_e);
+							}
+							$connector = " OR ";
+						}
 					}
+
+					$_where .= ")";
 				}
-
-				if ( 'all' !== $album ) {
-					$_from .= ', ' . $wpdb->prefix . 'term_taxonomy as taxonomy2, ' . $wpdb->prefix . 'term_relationships as term_relationships2, ' . $wpdb->prefix . 'terms as terms2';
-
-					$_where .= ' AND taxonomy2.term_taxonomy_id=term_relationships2.term_taxonomy_id AND term_relationships2.object_id=posts.ID AND taxonomy2.term_id=terms2.term_id ';
-
-					// Search for albums assigned directly to the posts
-					$_where .= "AND taxonomy2.taxonomy='ms_album' AND ";
-					if ( is_numeric( $album ) ) {
-						$_where .= $wpdb->prepare( 'terms2.term_id=%d', $album );
-					} else {
-						$_where .= $wpdb->prepare( 'terms2.slug=%s', $album );
-					}
-				}
-				// End taxonomies
 			}
+
+			if ( $artist !== 'all' || ! empty( $artist_ref ) ) {
+
+				$_from .= ", ".$wpdb->prefix."term_taxonomy as taxonomy1, ".$wpdb->prefix."term_relationships as term_relationships1, ".$wpdb->prefix."terms as terms1";
+
+				$_where .= " AND taxonomy1.term_taxonomy_id=term_relationships1.term_taxonomy_id AND term_relationships1.object_id=posts.ID AND taxonomy1.term_id=terms1.term_id ";
+
+				// Search for artist assigned directly to the posts
+				$_where .= "AND taxonomy1.taxonomy='ms_artist' ";
+
+				if ( $artist !== 'all' ) {
+
+					$_where .= "AND ";
+
+					if ( is_numeric( $artist ) ) {
+						$_where .= "terms1.term_id=$artist";
+					} else {
+						$_where .= $wpdb->prepare("terms1.slug=%s", $artist);
+					}
+				}
+
+				if ( ! empty( $artist_ref ) ) {
+
+					$_where .= "AND (";
+					$connector = "";
+					foreach ( $artist_ref as $artist_e ) {
+						$artist_e = trim($artist_e);
+						if ( ! empty( $artist_e ) ) {
+							if ( is_numeric( $artist_e ) ) {
+								$_where .= $connector."terms1.term_id=$artist_e";
+							} else {
+								$_where .= $connector.$wpdb->prepare("terms1.slug=%s", $artist_e);
+							}
+							$connector = " OR ";
+						}
+					}
+
+					$_where .= ")";
+				}
+			}
+
+			if ( $album !== 'all' || ! empty( $album_ref ) ) {
+
+				$_from .= ", ".$wpdb->prefix."term_taxonomy as taxonomy2, ".$wpdb->prefix."term_relationships as term_relationships2, ".$wpdb->prefix."terms as terms2";
+
+				$_where .= " AND taxonomy2.term_taxonomy_id=term_relationships2.term_taxonomy_id AND term_relationships2.object_id=posts.ID AND taxonomy2.term_id=terms2.term_id ";
+
+				// Search for albums assigned directly to the posts
+				$_where .= "AND taxonomy2.taxonomy='ms_album' ";
+
+				if ( $album !== 'all' ) {
+
+					$_where .= "AND ";
+
+					if ( is_numeric( $album ) ) {
+						$_where .= "terms2.term_id=$album";
+					} else {
+						$_where .= $wpdb->prepare("terms2.slug=%s", $album);
+					}
+				}
+
+				if ( ! empty( $album_ref ) ) {
+
+					$_where .= "AND (";
+					$connector = "";
+					foreach ( $album_ref as $album_e ) {
+						$album_e = trim($album_e);
+						if ( ! empty( $album_e ) ) {
+							if ( is_numeric( $album_e ) ) {
+								$_where .= $connector."terms2.term_id=$album_e";
+							} else {
+								$_where .= $connector.$wpdb->prepare("terms2.slug=%s", $album_e);
+							}
+							$connector = " OR ";
+						}
+					}
+
+					$_where .= ")";
+				}
+			}
+			// End taxonomies
 
 			$_where .= ' AND (';
 
@@ -3562,6 +3665,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					}
 
 					foreach ( $genres as $genre_item ) {
+						if (
+							! empty( $genre_ref ) &&
+							! in_array( $genre_item->slug, $genre_ref ) &&
+							! in_array( $genre_item->term_id, $genre_ref )
+						) continue;
 						$header .= "<option value='" . esc_attr( $genre_item->slug ) . "' " . ( ( in_array( $genre_item->slug, $genre ) || in_array( $genre_item->term_id, $genre ) ) ? 'SELECTED' : '' ) . '>' . music_store_strip_tags( $genre_item->name, true ) . '</option>';
 					}
 					$header .= '</select></span>';
@@ -3573,6 +3681,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							';
 					$albums  = get_terms( 'ms_album' );
 					foreach ( $albums as $album_item ) {
+						if (
+							! empty( $album_ref ) &&
+							! in_array( $album_item->slug, $album_ref ) &&
+							! in_array( $album_item->term_id, $album_ref )
+						) continue;
 						$header .= "<option value='" . esc_attr( $album_item->slug ) . "' " . ( ( $album == $album_item->slug || $album == $album_item->term_id ) ? 'SELECTED' : '' ) . '>' . music_store_strip_tags( $album_item->name, true ) . '</option>';
 					}
 					$header .= '</select></span>';
@@ -3584,6 +3697,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							';
 					$artists = get_terms( 'ms_artist' );
 					foreach ( $artists as $artist_item ) {
+						if (
+							! empty( $artist_ref ) &&
+							! in_array( $artist_item->slug, $artist_ref ) &&
+							! in_array( $artist_item->term_id, $artist_ref )
+						) continue;
 						$header .= "<option value='" . esc_attr( $artist_item->slug ) . "' " . ( ( $artist == $artist_item->slug || $artist == $artist_item->term_id ) ? 'SELECTED' : '' ) . '>' . music_store_strip_tags( $artist_item->name, true ) . '</option>';
 					}
 					$header .= '</select></span>';
