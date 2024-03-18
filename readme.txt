@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
-Tested up to: 6.4
-Stable tag: 1.1.10
+Tested up to: 6.5
+Stable tag: 1.1.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.11 =
+
+* Fixes a minor issue with the shortcode filtering attributes.
+
 = 1.1.10 =
 
 * Modifies the store filtering product options to make them more consistent.
@@ -663,7 +667,3 @@ A: The plugin allows searching by taxonomies.
 
 * Replaces the deprecated Square integration with Square Checkout.
 * Modifies the module that identifies local audio files.
-
-= 1.1.6 =
-
-* Fixes some compatibility warnings in PHP8.3.

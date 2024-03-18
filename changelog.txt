@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.11 =
+
+* Fixes a minor issue with the shortcode filtering attributes.
+
 = 1.1.10 =
 
 * Modifies the store filtering product options to make them more consistent.
