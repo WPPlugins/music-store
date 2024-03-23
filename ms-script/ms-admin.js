@@ -286,7 +286,7 @@
 	}
 
 	// Main application
-	jQuery('.product-data').bind('click', function(evt){
+	jQuery('.product-data').on('click', function(evt){
 		if($(evt.target).hasClass('button_for_upload')){
 			var file_path_field = $(evt.target).parent().find('.file_path');
 			var media = wp.media({
@@ -317,7 +317,7 @@
 			return false;
 		}
 	});
-	$( '#ms_layout' ).change(
+	$( '#ms_layout' ).on('change',
 		function()
 		{
 			var e = $( this ).find( ':selected' ),
@@ -334,7 +334,7 @@
 		} else {
 			$(document).off('click', '.ms-no-woocommerce-integration-wrapper', ms_display_alert);
 			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').unwrap('.ms-no-woocommerce-integration-wrapper');
-			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 1, 'pointer-events': 'auto'} ).find(':input').removeAttr('readonly', true );
+			$('.music-store-settings .postbox:not(.ms-woocommerce-integration)').css( {'opacity': 1, 'pointer-events': 'auto'} ).find(':input').attr('readonly', false);
 		}
 	} );
 	try
@@ -344,5 +344,5 @@
 	}
 	catch(err)
 	{}
-	$( '[name="ms_woocommerce_integration"]' ).change();
+	$( '[name="ms_woocommerce_integration"]' ).trigger('change');
 });

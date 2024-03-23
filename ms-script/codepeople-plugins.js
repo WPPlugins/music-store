@@ -82,7 +82,7 @@ var codepeople_music_store = function(){
 		if( playerNumber+1 < player_counter )
 		{
 			var toPlay = playerNumber+1;
-			if( players[ toPlay ] instanceof jQuery && players[ toPlay ].is( 'a' ) ) players[ toPlay ].click();
+			if( players[ toPlay ] instanceof jQuery && players[ toPlay ].is( 'a' ) ) players[ toPlay ].trigger('click');
 			else players[ toPlay ].play();
 		}
 	};
@@ -227,7 +227,7 @@ var codepeople_music_store = function(){
 								var e = $( '.midiStop' ),
 									playerNumber = e.attr('playerNumber')*1;
 
-								e.click();
+								e.trigger('click');
 								_playNext( playerNumber );
 							}
 						};
@@ -243,7 +243,7 @@ var codepeople_music_store = function(){
 									if( e.hasClass( 'midiPlay' ) )
 									{
 										MIDIjs.play( e.attr( 'data-href' ) );
-										$( '.midiStop' ).click();
+										$( '.midiStop' ).trigger('click');
 										_increasePlays( e );
 										e.attr( 'class', 'midiPlayer midiStop' );
 									}
@@ -264,7 +264,7 @@ var codepeople_music_store = function(){
 	}
 
 	// Increase popularity
-	$( 'audio' ).bind( 'play', function(){
+	$( 'audio' ).on( 'play', function(){
 		_increasePlays( $( this ) );
 	} );
 
@@ -287,7 +287,7 @@ var codepeople_music_store = function(){
 	$(document).on('click', '[data-productid] .star', function(){_increasePopularity(this);});
 
 	// Free downloads
-	$( '.ms-download-link' ).click( function( evt ){
+	$( '.ms-download-link' ).on('click', function( evt ){
 		var e = $( evt.target );
 		if( typeof e.attr( 'data-id' ) != 'undefined' )
 		{
@@ -314,7 +314,7 @@ var codepeople_music_store = function(){
     }
 
 	// Browser's resize of Mobile orientation
-	$( window ).bind( 'orientationchange resize', function(){
+	$( window ).on( 'orientationchange resize', function(){
 		setTimeout(
 			(function( minWidth, getWidth )
 			{
@@ -374,7 +374,7 @@ jQuery(window).on('load',function(){
 					this.play();
 					this.pause();
 				});
-				setTimeout(function(){e.click();}, 500);
+				setTimeout(function(){e.trigger('click');}, 500);
 			});
 		}
 	}

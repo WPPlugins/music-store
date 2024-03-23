@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.12 =
+
+* Removes deprecated JS code.
+
 = 1.1.11 =
 
 * Fixes a minor issue with the shortcode filtering attributes.
