@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.13 =
+
+* Fixes a conflict in the activation process with WP6.5.
+
 = 1.1.12 =
 
 * Removes deprecated JS code.
