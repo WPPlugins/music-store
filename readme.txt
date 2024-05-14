@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.5
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -647,6 +647,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.14 =
+
+* Increase the plugin security by escaping the group by variable in the sales reports. Special thanks to Daiki Sato from GMO Cybersecurity by Ierae, Inc. and Noriko Totsuka from JPCERT/CC.
+
 = 1.1.13 =
 
 * Fixes a conflict in the activation process with WP6.5.
@@ -662,7 +666,3 @@ A: The plugin allows searching by taxonomies.
 = 1.1.10 =
 
 * Modifies the store filtering product options to make them more consistent.
-
-= 1.1.9 =
-
-* Modifies the integration with payment gateways.

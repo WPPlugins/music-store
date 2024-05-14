@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.14 =
+
+* Increase the plugin security by escaping the group by variable in the sales reports. Special thanks to Noriko Totsuka from JPCERT/CC.
+
 = 1.1.13 =
 
 * Fixes a conflict in the activation process with WP6.5.

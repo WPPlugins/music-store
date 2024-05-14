@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.13
+Version: 1.1.14
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.13';
+		public static $version = '1.1.14';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -2478,6 +2478,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$to_year  = isset( $_POST['to_year'] ) ? intval( $_POST['to_year'] ) : gmdate( 'Y' );
 
 					$group_by   = isset( $_POST['group_by'] ) ? sanitize_text_field( wp_unslash( $_POST['group_by'] ) ) : 'no_group';
+					if ( ! in_array( $group_by, [ 'ms_artist', 'ms_genre', 'ms_album'] ) ) $group_by = 'no_group';
+
 					$to_display = isset( $_POST['to_display'] ) ? sanitize_text_field( wp_unslash( $_POST['to_display'] ) ) : 'sales';
 
 					$_select = '';
@@ -2524,10 +2526,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						$_from  .= ", {$wpdb->prefix}term_taxonomy as taxonomy,
 								     {$wpdb->prefix}term_relationships as term_relationships,
 								     {$wpdb->prefix}terms as terms";
-						$_where .= " AND taxonomy.taxonomy = '{$group_by}'
+						$_where .= $wpdb->prepare( " AND taxonomy.taxonomy = %s
 									 AND taxonomy.term_taxonomy_id=term_relationships.term_taxonomy_id
 									 AND term_relationships.object_id=posts.ID
-									 AND taxonomy.term_id=terms.term_id";
+									 AND taxonomy.term_id=terms.term_id", $group_by );
 						$_group  = ' GROUP BY terms.term_id';
 						$_order  = ' ORDER BY terms.slug;';
 
