@@ -74,7 +74,7 @@ jQuery(function(){
 								key: 'ms_store_iframe',
 								src: ms_ge_config.url+encodeURIComponent(props.attributes.shortcode),
 								height: 0,
-								width: 500,
+								width: '100%',
 								scrolling: 'no'
 							}
 						)
@@ -312,7 +312,7 @@ jQuery(function(){
 									key: 'ms_product_iframe',
 									src: ms_ge_config.url+encodeURIComponent(props.attributes.shortcode),
 									height: 0,
-									width: 500,
+									width: '100%',
 									scrolling: 'no'
 								}
 							)
@@ -455,7 +455,7 @@ jQuery(function(){
 								key: 'ms_products_list_iframe',
 								src: ms_ge_config.url+encodeURIComponent(props.attributes.shortcode),
 								height: 0,
-								width: 500,
+								width: '100%',
 								scrolling: 'no'
 							}
 						)
@@ -695,7 +695,7 @@ jQuery(function(){
 								key: 'ms_purchased_list_iframe',
 								src: ms_ge_config.url+encodeURIComponent(props.attributes.shortcode),
 								height: 0,
-								width: 500,
+								width: '100%',
 								scrolling: 'no'
 							}
 						)
@@ -751,7 +751,7 @@ jQuery(function(){
                                 key: 'ms_counter_iframe',
                                 src: ms_ge_config.url+encodeURIComponent(props.attributes.shortcode),
                                 height: 0,
-                                width: 500,
+                                width: '100%',
                                 scrolling: 'no'
                             }
                         )
