@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.16 =
+
+* Includes a new attribute in the form settings to activate/deactivate the audio preload from players.
+* Modifies the validation of the store shortcode attributes to prevent failures when entering invalid attributes' values.
+
 = 1.1.15 =
 
 * Improves the Gutenberg blocks.

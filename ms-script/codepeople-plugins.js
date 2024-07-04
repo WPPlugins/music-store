@@ -352,8 +352,9 @@ function music_store_force_init()
 
 jQuery(codepeople_music_store);
 jQuery(window).on('load',function(){
-	var $ = jQuery,
-		ua = window.navigator.userAgent;
+	var $ 		= jQuery,
+		ua 		= window.navigator.userAgent,
+		preload = ( 'ms_global' in window && 'preload' in ms_global && ms_global[ 'preload' ]*1 ) ? 1 : 0;
 
 	codepeople_music_store();
 
@@ -378,7 +379,7 @@ jQuery(window).on('load',function(){
 			});
 		}
 	}
-	else
+	else if( preload )
 	{
 		$('audio').attr('preload', 'auto');
 	}

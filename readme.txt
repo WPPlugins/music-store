@@ -1,14 +1,14 @@
 === Music Store - WordPress eCommerce ===
 Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
-Tags:music store,music player,audio,music,ecommerce,sell,shop,store,e-commerce,mp3,paypal,player,songs,downloads,woocommerce
+Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
-Tested up to: 6.5
-Stable tag: 1.1.15
+Tested up to: 6.6
+Stable tag: 1.1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. Implements the integration with PayPal, Square Up, iDeal - Mollie. The Music Store alternatively allows selling its products via the WooCommerce cart.
+Music Store, online store for selling audio files (Ex. music, speeches, narratives), that supports PayPal, Stripe, Square, and other payment gateways.
 
 == Description ==
 
@@ -19,56 +19,49 @@ Music Store - WordPress ecommerce features:
 ♪ Allows a custom setup of the online store
 ♪ Includes an audio player that supports formats: OGA, MP3, WAV, WMA
 ♪ Includes multiple layouts for the Music Store
-♪ Allows sharing songs in social networks (ex: Facebook and Twitter)
+♪ Allows sharing songs in social networks (ex: Facebook and X)
 ♪ Supports all most popular web browsers and mobile devices
 ♪ Includes a module to track sales statistics
 
-Music Store - WordPress ecommerce is an online store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal, Square Up, and iDeal - Mollie offer. The Music Store alternatively allows selling its products via the WooCommerce cart.
+Music Store - WordPress ecommerce is an online store for selling audio files (music, speeches, narratives, everything audio), that alternatively allows selling its products via WooCommerce.
 
 Music Store - WordPress ecommerce protects your audio files, preventing them from being downloaded without permission.
 
-Music Store - WordPress ecommerce includes an audio player compatible with all major browsers: Internet Explorer, Firefox, Opera, Safari, Chrome and mobile devices: iPhone, iPad, Android. The audio player is developed following the html5 standard. The Music Store audio player supports the following file formats: MP3, WAV, WMA and OGA.
+The audio player in the Music Store supports all major browsers in desktop and mobiles devices, and the MP3, WAV, WMA and OGA audio formats.
 
 **More about the Main Features:**
 
-*	Allows to create a WordPress online store for selling audio files via PayPal, Square Up, and iDeal - Mollie.
-*	Allows a custom setup of the online store, with ability to paging and sorting the results by popularity or price.
-*   Inserts a product in a post, page or template.
-*   Allows to insert a list of products in a post, page or template. The list can load the top rated products, newest products, or the top selling.
-*	Allows to associate additional information to the products.
-*	Includes an audio player that supports formats: OGA, MP3, WAV, WMA.
-*   Allows to share the products in the social networks (like Facebook and Twitter).
-*   Allows to display or hide the "Buy Now" buttons and the download links for anonymous users.
-*   Allows to insert a login form in the website sidebars.
-*   Allows to insert a counter of sold products in your website.
-*   Allows define licenses.
-*	Supports all most popular web browsers: Internet Explorer, Firefox, Chrome, Safari, Opera, and mobile devices such as iPhone, iPad and Android.
-*	Includes a module to track sales statistics, with animated charts.
+*	Integrates PayPal, Stripe, Square Up, and iDeal - Mollie payment gateways.
+*	Enables embedding shop, product, product lists, or sales counters on preferred website pages with customizable display options.
+*	Audio player supports OGA, MP3, WAV, WMA formats.
+*	Facilitates product sharing on social networks like Facebook and X.
+*	Enables license definition.
+*	Compatible with all modern desktop and mobile browsers.
+*	Features a sales reports module for comprehensive analytics.
 
-The "Music Store" plugin allows the specific integration with the following editors:
+The "Music Store" plugin integrates with:
 
-* Classic WordPress Editor.
-* Gutenberg Editor.
-* Elementor.
-* Page Builder by SiteOrigin.
-* BeaverBuilder Editor.
-* For other editors, the shortcodes should be inserted using other controls of general purpose, like the controls for inserting HTML or shortcodes.
+*	Classic WordPress Editor
+*	Gutenberg Editor
+*	Elementor
+*	Page Builder by SiteOrigin
+*	BeaverBuilder Editor
+
+For other editors, use general-purpose controls like HTML or shortcode inserters for shortcodes.
 
 The base plugin, available for free from the WordPress Plugin Directory has all the features you need to create a WordPress ecommerce on your website.
 
 **Premium Features**
 
-*	Allows selling collections. Audio files can be grouped into collections or albums (advanced version of plugin).
-*   Includes a shopping cart
-*	Offers secure Audio Playback that prevents unauthorized downloading of audio files.
-*	Allows to filter products by types of files: Singles or Collections.
-*	Allows selling product exclusively, and add a license for exclusive purchases.
-*   Allows to create discounts.
-*   Allows to entering discount coupons.
-*   Allows generate coupons dynamically, and send them to the buyers to promote new purchases.
-*	Allows to import multiple audio files at once, and extracts the information of the songs, like: title, artist, genres, albums names, and year, from the ID3 tags.
-*	Allows the integration with WebHooks for using services like: Zapier, IFTTT, Microsoft Flow, all of them are connectors for hundred of other services.
-*	Allows the integration with Salesforce to create new leads with the buyers data.
+*	Sell collections & albums
+*   Includes a shopping cart for selling multiple products at once
+*	Secure Audio Playback
+*	Filter products by file types
+*	Sell products exclusively with licenses
+*	Create & apply discounts, coupons
+*	Import multiple audio files with ID3 tag extraction
+*	Integrate with WebHooks, Salesforce
+*	Generate & send dynamic coupons for promotions
 
 **Demo of Premium Version of Plugin**
 
@@ -76,23 +69,13 @@ The base plugin, available for free from the WordPress Plugin Directory has all 
 
 [http://demos.dwbooster.com/music-store/](http://demos.dwbooster.com/music-store/ "Click to access the Public Page")
 
-**Important**
+Are the download links secure?
 
-The theme used in your website, should include the wp_footer function in the footer.php template or the index.php template.
+Access to song files in the WordPress store is safeguarded:
 
-Are safe the downloads links?
-
-The security in the access to songs files in the WordPress store is determined in different ways.
-
-*	The song files can't be accessed directly. The purchased files are stored in a special directory called ms-downloads, the ms-downloads directory includes a .htaccess file to forbid the access from browser. The files can be accessed only through a server side script that validates the purchases.
-
-*	The Music Store - WordPress ecommerce determines the validity of  download links based in three options, available in the settings page of plugin.
-
-It is possible define a time period, in days, where a download link is considered valid. If a user tries to download a purchased product, the Music Store checks the date of purchasing.
-
-It is possible define a limit of downloads by purchase. If a user tries to download a product, the WordPress store checks how many downloads have been made.
-
-The Music Store - WordPress ecommerce may be configured to request the email address used in the purchase to check the validity of download link.
+*	Files are stored in a protected directory, accessible only through server-side validation.
+*	The Music Store plugin validates download links based on purchase date, download limit, and email verification.
+*	Settings allow defining link validity period, download limits, and email verification for secure access to purchased songs.
 
 If you want more information about this plugin or another one, don't doubt to visit the website:
 
@@ -118,10 +101,10 @@ Buying in the Music Store - WordPress ecommerce.
 
 **To install Music Store - WordPress ecommerce, follow these steps:**
 
-1. Download and unzip the plugin
-2. Upload the entire "music-store" directory to the "/wp-content/plugins /" directory
-3. Activate the plugin through the 'Plugins' menu in "WordPress"
-4. Go to Settings > Music Store and set up your store.
+1. Go to the "Plugins > Add New Plugin" menu option
+2. Enter "Music Store - WordPress eCommerce" in the search box
+3. Install and activate the plugin
+4. Go to "Music Store > Store Settings" menu option to set up your store.
 
 == Interface ==
 
@@ -131,81 +114,62 @@ Music Store - WordPress ecommerce can be set up via the menu: "Settings / Music 
 
 **Settings Interface**
 
-The setup interface  includes the following fields:
+The setup interface offers:
 
-*   Integrate into WooCommerce (Experimental feature): By ticking the checkbox the plugin will sell its products via WooCommerce cart.
+*   Integration with WooCommerce: Sell products via WooCommerce cart.
+*   Music Store URL: Define the store's webpage URL for seamless navigation.
+*   Filter options: Filter products by type, genre, artist, or album.
+*   Pagination: Enable multiple pages for music store products.
+*   Friendly URLs: Use user-friendly URLs for product pages.
+*   Layout selection: Choose from various store layouts.
+*   Items per page: Set the number of products displayed per page.
+*   Player customization: Select audio player style.
+*   Secure playback settings: Control protected playback percentage and explanatory text.
+*   Social sharing: Include social sharing buttons for songs and collections.
 
-The Integrate into WooCommerce option disables discounts, coupons, payment gateways, native shopping cart, add-ons, notification emails and any other features of the Music Store plugin involved in the purchase process and communication with buyers. Since in this case all these functionalities would fall on WooCommerce. The Music Store would be restricted only to generate and display the products.
+**Payment Gateway Settings**
 
-*   Music Store URL: Enter the URL of the webpage where the Music Store is inserted. The URL of the store will be used to return from the product page to the store page.
+*   Enable PayPal Payments to facilitate product sales through PayPal. You can enter PayPal email, currency, and PayPal interface language by default.
+*   Payment Button: Choose the design for payment buttons.
+*   Use Shopping Cart: Activate a shopping cart for consolidated purchases.
+*   Hide Download Link for Blank Prices: Conceal download links for songs with blank prices.
+*   Enhance Download Page Security: Verify the email used for product purchase on the download page.
+*   Bundle Purchased Files: Download all files as a single ZIP file for convenience.
+*   Restrict Access to Registered Users: Display "Buy Now" buttons and download links for registered users only.
+*   Licenses: Enter URLs for licenses related to free, regular, and exclusive purchases.
 
-Tip: If the Music Store URL is defined, the list of songs that belong to an album, artist or genre, are displayed in the same page of music store, with the corresponding options for filtering.
+**Discount Settings (Advanced Version)**
 
-*   Allow to filter by type: Inserts a field into the Music Store webpage that allows to filter products by type (including Singles, Collections or all products)
-*   Allow to filter by genre: Inserts a field into the Music Store webpage that allows to filter products by their genre.
-*   Allow to filter by artist: Inserts a field into the Music Store webpage that allows to filter products by the artist.
-*   Allow to filter by album: Inserts a field into the Music Store webpage that allows to filter products by the album they belong.
-*   Allow multiple pages: Allows paging of music store products.
-*   Use friendly URLs on products: Allows to use friendly URLs for products pages.
-*   Store layout: Allows select one of the multiple layouts available for the store.
-*   Items per page: Defines the number of products per page in the Music Store.
-*   Player style: Select the audio player style from the list.
-*   Percent of audio used for protected playbacks: Percent of audio to play in secure mode (advanced version of plugin).
-*   Explain text for protected playbacks: Text displayed below the music player in secure mode (advanced version of plugin).
-*   Share in social networks: Display a group of buttons for sharing the songs and collections in the social networks(like Facebook and Twitter)
-*   Facebook app id for sharing in Facebook: App id for sharing the website's links in Facebook.
+*   Display Promotions: Showcase discount offers on the music store page.
+*   Discount Percentage: Set the percentage discount on the selling price.
+*   Minimum Sales Requirement: Specify the condition for discount application.
+*   Validity Period: Define the start and end dates for the discount rules.
+*   Promotional Text: Add promotional text to promote the discounts effectively.
 
-**Payment gateway data**
+**Coupon Settings (Advanced Version)**
 
-*   Enable PayPal Payments: Allows the sale of products through PayPal.
-*   PayPal email: Enter the email address associated with the PayPal account.
-*   Currency: Symbol of the currency in which payments are accepted.
-*   PayPal language: Preferred language of the PayPal interface.
-*   Payment button: Select the payment button design.
-*   or use a shopping cart: Allows to activate a shopping cart, in place of sell each product separately (advanced version of plugin).
-*   Hide download link if price in blank: Allows to hide the download links in those songs whose price is left in blank.
-*   Increase the download page security: Requests the email used in product's purchase from the download page.
-*   Pack all purchased audio files as a single ZIP file: Allows to download all files in the same purchase as only one zipped file. This option may be limited by configurations of the web server (advanced version of plugin).
-*   Restrict the access to registered users only: Pair of checkboxes to display the "Buy Now" buttons, and the download links for free products, for the registered users only.
-*   Licenses: Allows enter the URLs to the web pages with the licenses for free products, regular purchases and exclusive purchases.
-
-Note: The links to the licenses for regular or exclusive purchases are sent to the buyers in the same email with the download links. In the case of free downloads, the links to the license are displayed just beside the download links.
-
-
-**Discount Settings (advanced version of plugin)**
-
-*   Display discount promotions in the music store page: Allows to display all discounts promotions at the bottom of music store.
-*   Percent of discount: Enter the percent of discount to the sell price.
-*   Valid for sales over than: Condition for apply the discount.
-*   Valid from: First day to apply the discount rules.
-*   Valid to: Last day to apply the discount rules.
-*   Promotional text: Text for promote the discounts.
-
-**Coupon Settings (advanced version of plugin)**
-
-*   Percent of discount: Enter the percent of discount to the sell price.
-*   Coupon: Enter a valid coupon code.
-*   Valid from: The coupon is valid from start date.
-*   Valid to: The coupon is valid until end date.
+*   Discount Percentage: Set the discount percentage for the selling price.
+*   Coupon Code: Enter a valid coupon code for discounts.
+*   Validity Period: Specify the start and end dates for coupon validity.
 
 From the version v5.0.74, was included an add-on to allow generate coupons dynamically with every purchase, and send them to the buyers to promote new purchases.
 
-**Coupons Generator Add-On (Advanced version of plugin)**
+**Coupons Generator Add-On (Advanced Version)**
 
-* Activate the Coupons Generator: Activates the generator.
-* Percent of discount.
-* Length of the coupon's code: Number of characteres in the coupons' codes.
-* Valid for: The number of days where coupons are valid.
-* Promote coupon message: The promote's text to add to the notification emails, with the coupon's data.
+*   Activate the Coupons Generator: Enable the coupon generator feature.
+*   Discount Percentage: Set the discount percentage for generated coupons.
+*   Coupon Code Length: Define the number of characters in the coupon codes.
+*   Validity Period: Specify the number of days the coupons are valid.
+*   Promotional Message: Add a promotional message to notification emails with coupon details.
 
-**Notification Settings**, both for buyers to complete a payment, and the store manager
+**Notification Settings** for Buyers and Store Managers
 
-*   Notification "from" email: E-mail address that will appear as the sender of notifications.
-*   Send notification to email: Email address where a notification is sent after each sale.
-*   Subject of user confirmation email: Subject of the confirmation email sent to the customer when making the purchase.
-*   Email confirmation to user: Body of message sent to the client when making the purchase. The message should include the tag  %INFORMATION% which will be replaced by the purchase data.
-*   Subject of email notification to admin: Subject of email notification sent to the administrator when a purchase is made.
-*   Email notification to admin: Body of the email message sent to the administrator when a purchase is made. The message text should include the tag  %INFORMATION%, which will be replaced by the purchase data.
+*   Sender Email Address: Email displayed as the sender of notifications.
+*   Notification Email Address: Email where notifications are sent after each sale.
+*   User Confirmation Email Subject: Subject line for customer purchase confirmation email.
+*   User Confirmation Email Body: Message sent to the client upon purchase, with %INFORMATION% tag replaced by purchase data.
+*   Admin Notification Email Subject: Subject line for administrator notification on purchase.
+*   Admin Notification Email Body: Message sent to the administrator on purchase, with %INFORMATION% tag replaced by purchase data.
 
 **Affiliate Royale Integration**, if the Affiliate Royale plugin is installed on the website, and you want integrate it with the Music Store.
 
@@ -227,16 +191,6 @@ The WebHook Connector add-on allows the integration with WebHooks for using serv
 
 The add-on is accessible from the store's settings. Simply, enter the URL to the WebHook, and create the connection between the names of fields in the WebHook, and the information that the website should send.
 
-The possible data to send:
-
-* The buyer email
-* The products' names (it is an array with the names of purchased products).
-* The products' links (it is an array with the links to the products' pages).
-* The payed amount.
-* The download link.
-* The raw data received from the payment gateway
-* Furthermore it is possible to enter custom attributes, that would be selected first between the data received from the payment gateway, or if the attribute does not exists, it would be sent to the webhook as a text.
-
 **Salesforce Connector add-on (Available in the Professional version of the plugin)**
 
 The Salesforce Connector add-on allows to create new leads in Salesforce with the buyers data.
@@ -245,118 +199,88 @@ The add-on is accessible from the store's settings. Simply, create the relations
 
 Note: Salesforce requires at least the users emails to create the leads.
 
-The possible data to send are:
-
-* The buyer email
-* The products' names (it is an array with the names of purchased products).
-* The products' links (it is an array with the links to the products' pages).
-* The payed amount.
-* The download link.
-* The raw data received from the payment gateway
-* Furthermore it is possible to enter custom attributes, that would be selected first between the data received from the payment gateway, or if the attribute does not exists, it would be sent to salesforce as a text.
-
 **Creating content**
 
 Two types of products can be sold through the Music Store - WordPress ecommerce: songs or collections.
 
 **Creating songs**
 
-To enter a song in the store please press the menu option "Music Store Song" to open the relevant section. Initially it displays the list of songs entered previously and a set of data associated with the song (screenshot-2)
-
-To enter a new song press "Add New".
-
-The interface for entering data pertaining to a song is described below (screenshot-3):
-
-*   Enter Title Here: Enter the title of the song.
-*   Description: Description of the song. This field is optional, but offers the opportunity to provide additional information about the song or the authors.
-*   Sales Price: Retail price of the song.
-*   Sales Price(Exclusively): Price for selling songs in exclusive. A song sold in exclusive is removed from the store's page.
-*   Comes as a single: To allow sale of song as a single, mark the checkbox. If the checkbox is left unchecked, the song can only be sold as part of a collection.
-*   Audio file for sale: URL of the audio file to sell. The button associated with the field displays the WordPress media gallery making it easy to select the file.
-*   Audio file for demo: URL file audio demo. The button associated with the field displays the WordPress media gallery making it easy to select the file.
-*   Protect File: Checkbox that enables secure playback of the song to avoid being downloaded while testing. The safe playback is created by cutting the track and not allowing it to download completely. Users who try to steal audio files, only get a snippet of the song.
-
-Note: If a song is not defined as demo but the Protect File field is marked, then this file will also be used for demo purposes.
-
-*   Artist: Select the artist (or artists) from the list or enter a new one if it is not yet on the list.
-*   Album including the song: Select the album or albums where the song is included or enter a new one.
-
-Note: The album field is purely informative and has no impact on collections for sale.
-
-*   Cover: URL of the cover image. The button associated with the field displays the WordPress media gallery making it easy to select the file.
-*   Duration: Enter the duration of the song.
-*   Publication Year: Enter the year of the song.
-*   Additional Information: URL of a webpage with additional information about the song.
-
-To define discounts in product's price for specific dates(advanced version of plugin).
-
-*   New price: The price of product in discount dates.
-*   Valid from: First day of discounting.
-*   Valid to: Last day of discounting.
-*   Promotional text: Text for promote the discounts.
-
-The column on the right includes a form to enter the song's genre.
+<ol>
+<li>Click on "Music Store Song" in the menu to add a new song.</li>
+<li>Fill in the following details for the song:
+<ul>
+<li>Title: Enter the song title.</li>
+<li>Description: Optional information about the song.</li>
+<li>Sales Price: Price of the song.</li>
+<li>Exclusive Price: Price for exclusive sales.</li>
+<li>Single Sale: Check to sell the song individually.</li>
+<li>Audio File for Sale: URL of the audio file.</li>
+<li>Audio File for Demo: URL of the demo audio file.</li>
+<li>Protect File: Secure playback to prevent downloading (Professional plugin version).</li>
+</ul>
+</li>
+<li>Artist: Choose the artist(s) or add a new one.</li>
+<li>Album: Select the album(s) where the song is included or add a new one.</li>
+<li>Cover: URL of the cover image.</li>
+<li>Duration: Song length.</li>
+<li>Publication Year: Year of release.</li>
+<li>Additional Information: URL for more details about the song.</li>
+<li>To set discounts:
+<ul>
+<li>New Price: Discounted price.</li>
+<li>Valid from: Start date of the discount.</li>
+<li>Valid to: End date of the discount.</li>
+<li>Promotional Text: Text to promote the discount.</li>
+</ul>
+</li>
+<li>On the right side, you can specify the song's genre.</li>
+</ol>
 
 **Creating collections**
 
-To enter a song in the store, please press the menu option "Music Store Collection" to open the relevant section. It initially displays the list of collections entered previously, as well as a set of data associated with the track (screenshot-4)
-
-To enter a new song press the "Add New".
-
-Collection setup interface: (screenshot-5):
-
-*   Enter Title Here: Enter the title of the collection.
-*   Description: Description of the collection. This field is optional, but provides the opportunity to enter additional information on the collection or authors.
-*   Sales Price: Retail price of the collection.
-*	Sales Price(Exclusively): Price for selling collections in exclusive. A collection sold in exclusive is removed from the store's page.
-*   Songs of collection: Select songs to be sold as part of the collection. The songs must have been previously defined in the section of songs and be public. If the song is still being edited,  it can not be added to the collection.
-*   Artist: Select the artist (or artists for the collection) from the artists list or enter a new one if it is not yet on the list.
-*   Cover: URL of the cover image. The button associated with the field displays the WordPress media gallery making it easy to select the file.
-*   Publication Year: Enter the year of the collection in case it represents an album.
-*   Additional Information: URL to a webpage with additional information on the collection.
-
-To define discounts in product's price for specific dates(advanced version of plugin).
-
-*   New price: The price of product in discount dates.
-*   Valid from: First day of discounting.
-*   Valid to: Last day of discounting.
-*   Promotional text: Text for promote the discounts.
-
-The column on the right includes a form to enter the collection’s genre.
+<ol>
+<li>Click on "Music Store Collection" in the menu to access the collection section.</li>
+<li>Click "Add New" to create a new collection.</li>
+<li>Collection setup interface:
+<ul>
+<li>Title: Enter the collection title.</li>
+<li>Description: Optional description of the collection.</li>
+<li>Sales Price: Price of the collection.</li>
+<li>Exclusive Price: Price for exclusive sales (removes collection from store).</li>
+<li>Songs in Collection: Choose songs to include in the collection. Songs must be public and defined in the songs section.</li>
+<li>Artist: Select the artist(s) for the collection or add a new one.</li>
+<li>Cover: URL of the cover image.</li>
+<li>Publication Year: Year of release for the collection.</li>
+<li>Additional Information: URL for more details about the collection.</li>
+</ul></li>
+<li>To set discounts:
+<ul>
+<li>New Price: Discounted price.</li>
+<li>Valid from: Start date of the discount.</li>
+<li>Valid to: End date of the discount.</li>
+<li>Promotional Text: Text to promote the discount.</li>
+</ul></li>
+<li>On the right side, you can specify the genre of the collection.</li>
+</ol>
 
 **Publishing the Music Store - WordPress ecommerce**
 
-The Music Store can be posted on a page or post of WordPress. To insert the Music Store - WordPress ecommerce go to the relevant section (page or post) and select where you want the Music Store, or create a new page / post.
+To add the Music Store to a page or post on your WordPress site, follow these steps:
 
-In the editing section of the page/post, press the Music Store insertion button (screenshot-6), the action displays a setup screen (screenshot-7)
+<ol><li>Navigate to the page or post where you want to display the Music Store, or create a new page/post.</li>
+<li>Insert the Music Store block</li></ol>
 
-**Interface for insertion dialog of Music Store - WordPress ecommerce**
+**Interface for inserting the Music Store in WordPress ecommerce:**
 
-*   Filter results by products type: by default, displays only products that belong to a specified type.
-*   Columns: Defines the number of columns for the store products.
-*   Filter results by genres: By default, displays the products filtered by specified genre.
-*   Filter results by artist: Displays the products filtered by artist.
-*   Filter results by album: Displays the products filtered by album.
+*    Filter results by product type: By default, shows products of a specific type.
+*    Columns: Set the number of columns for displaying store products.
+*    Filter results by genre: Filter products by genre.
+*    Filter results by artist: Filter products by artist.
+*    Filter results by album: Filter products by album.
 
-The insertion process generates a shortcode which will be replaced by the store when it is displayed on the website.
+The insertion process will generate a shortcode that will be replaced by the Music Store when it is viewed on the website.
 
-The shortcode in a post or page has the structure [music_store], if prefere to inser the music store directly in template:
-
-		<?php print do_shortcode('[music_store]'); ?>
-
-Note: After inserting the store on a page of your WordPress, it is advisable to copy the URL of the relevant page, and enter in the Music Store's setup section, to allow the users to return to the store from the product page.
-
-**Interface for insertion dialog of product (Song or Collection) in a page or post (the interface is available as a widget for inserting a product in the website's sidebars)**
-
-*   Enter the Song or Collection ID: the ID of a song or collection appear in the product URL.
-
-The insertion process generates a shortcode which will be replaced by the product data when page is displayed on the website.
-
-The shortcode in a post or page has the structure:
-
-	[music_store_product id="3"]
-
-(replace the number 3 by the ID of song or collection), if prefer to insert the product directly in template:
+To add the Music Store to a post or page, use the shortcode `[music_store column="3"]`. If you prefer to insert the Music Store directly into the template, use the following PHP code:
 
 	<?php print do_shortcode('[music_store_product id="3"]'); ?>
 
@@ -391,23 +315,28 @@ If prefer to insert the product directly in template:
 
 	<?php print do_shortcode('[music_store_sales_counter min_length="3" style="alt_digits"]'); ?>
 
-** Purchased Products List **
+**Purchased Products List**
 
 The [music_store_purchased_list] shortcode is replaced by the list of products purchased by the logged user.
 
 **Sale Statistics**
 
-When a sale takes place, a notification email is sent to the Music Store administrator. However, sales can also be reviewed in Sales Reports. To do this, go to the stores' setup page: "Settings / Music Store" and once there, open the section "Sales Reports" (screenshot-9), or go to the "Sales Reports" from the "Music Store" submenu: "Music Store / Sales Report"
+When a sale occurs, the Music Store administrator receives a notification email. Additionally, sales can be managed and reviewed in the Sales Reports section. To access this feature, follow these steps:
 
-The Reports section allows you to filter sales reports over a specific period, by default it shows the current day's sales. It also shows sales' totals for the selected period and the currency of the sales (screenshot-10)
+Navigate to the store's setup page by going to "Music Store / Sales Report" menu option (refer to screenshot-9).
 
-After select a specific time period it is possible to load some charts with graphical information about sales. For example: Sales by country, sales by currencies and sales by products.
+In the Reports section, you can:
 
-You can delete a sales report from the list of sales. This may be useful in case of a refund granted to a buyer, and allows to keep your sales statistics updated with the actual purchases.
+*    Filter sales reports for a specific period (defaults to the current day).
+*    View total sales for the selected period and the currency used for the sales (refer to screenshot-10).
+*    Generate charts with graphical data on sales, such as sales by country, currency, and products.
 
-The sales reports section allows to replace all purchases associated to  an email address by another email address.
+You can also:
 
-Furthermore it is possible to enter an entry manually allowing the websites' owners to maintain updated the sales reports, even if the products were sold by other ways.
+*    Delete a sales report from the list, useful for refunds to buyers and keeping sales statistics accurate.
+*    Replace all purchases associated with an email address with another email address.
+
+Additionally, you have the option to manually enter sales entries, enabling website owners to update sales reports even for products sold through other channels.
 
 **Translations**
 
@@ -647,6 +576,11 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.16 =
+
+* Includes a new attribute in the form settings to activate/deactivate the audio preload from players.
+* Modifies the validation of the store shortcode attributes to prevent failures when entering invalid attributes' values.
+
 = 1.1.15 =
 
 * Improves the Gutenberg blocks.
@@ -663,7 +597,3 @@ A: The plugin allows searching by taxonomies.
 = 1.1.12 =
 
 * Removes deprecated JS code.
-
-= 1.1.11 =
-
-* Fixes a minor issue with the shortcode filtering attributes.

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.15
+Version: 1.1.16
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.15';
+		public static $version = '1.1.16';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -861,6 +861,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_downloads_number'                  => stripcslashes( get_option( 'ms_downloads_number', MS_DOWNLOADS_NUMBER ) ),
 				'ms_safe_download'                     => get_option( 'ms_safe_download', MS_SAFE_DOWNLOAD ),
 				'ms_play_all'                          => get_option( 'ms_play_all', 0 ),
+				'ms_preload'                           => get_option( 'ms_preload', 0 ),
 
 				'ms_social_buttons'                    => get_option( 'ms_social_buttons' ),
 				'ms_facebook_app_id'                   => stripcslashes( get_option( 'ms_facebook_app_id', '' ) ),
@@ -1592,6 +1593,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'ms_downloads_number', ( isset( $_POST['ms_downloads_number'] ) && is_numeric( $_POST['ms_downloads_number'] ) ) ? intval( $_POST['ms_downloads_number'] ) : '' );
 				update_option( 'ms_safe_download', ( ( isset( $_POST['ms_safe_download'] ) ) ? true : false ) );
 				update_option( 'ms_play_all', ( ( isset( $_POST['ms_play_all'] ) ) ? 1 : 0 ) );
+				update_option( 'ms_preload', ( ( isset( $_POST['ms_preload'] ) ) ? 1 : 0 ) );
 				update_option( 'ms_social_buttons', ( ( isset( $_POST['ms_social_buttons'] ) ) ? true : false ) );
 				update_option( 'ms_facebook_app_id', ( ( ! empty( $_POST['ms_facebook_app_id'] ) ) ? sanitize_text_field( wp_unslash( $_POST['ms_facebook_app_id'] ) ) : '' ) );
 
@@ -1810,6 +1812,12 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<th><?php esc_html_e( 'Play all', 'music-store' ); ?></th>
 										<td>
 											<input name="ms_play_all" type="checkbox" <?php echo ( ( 1 == $music_store_settings['ms_play_all'] ) ? 'checked' : '' ); ?> /> <br /><em><?php esc_html_e( 'Play all songs in the webpage, one after the other', 'music-store' ); ?></em>
+										</td>
+									</tr>
+									<tr valign="top">
+										<th><?php esc_html_e( 'Preload audio files', 'music-store' ); ?></th>
+										<td>
+											<input name="ms_preload" type="checkbox" <?php echo ( ( 1 == $music_store_settings[ 'ms_preload' ] ) ? 'checked' : '' ) ;?> /> <br /><em><?php esc_html_e( 'Preloading of audio files by players. Allows audio files to be preloaded for quick playback by pressing the play buttons, but increases resource consumption', 'music-store' ); ?></em>
 										</td>
 									</tr>
 									<tr valign="top">
@@ -2974,6 +2982,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			}
 
 			$play_all = ( isset( $music_store_settings ) && isset( $music_store_settings['ms_play_all'] ) ) ? $music_store_settings['ms_play_all'] : 0;
+			$preload = ( isset( $music_store_settings ) && isset( $music_store_settings['ms_preload'] ) ) ? $music_store_settings['ms_preload'] : 0;
 
 			wp_localize_script(
 				'ms-media-script',
@@ -2981,6 +2990,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				array(
 					'hurl'     => esc_url_raw( MS_H_URL ),
 					'play_all' => $play_all,
+					'preload'  => $preload,
 				)
 			);
 		} // End public_resources
@@ -3559,12 +3569,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			}
 			// End taxonomies
 
-			$_where .= ' AND (';
-
-			if ( 'all' == $load || 'singles' == $load ) {
-				$_where .= "(post_type='ms_song' AND posts_data.as_single=1)";
-			}
-			$_where .= ')';
+			$_where .= ' AND post_type="ms_song" ';
 
 			// Create pagination section
 			if ( $items_page_selector && $items_page ) {
