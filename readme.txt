@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
 Tested up to: 6.6
-Stable tag: 1.1.16
+Stable tag: 1.1.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,6 +576,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.1.17 =
+
+* Redesign the players' skins to replace the low-resolution icons.
+
 = 1.1.16 =
 
 * Includes a new attribute in the form settings to activate/deactivate the audio preload from players.
@@ -593,7 +597,3 @@ A: The plugin allows searching by taxonomies.
 = 1.1.13 =
 
 * Fixes a conflict in the activation process with WP6.5.
-
-= 1.1.12 =
-
-* Removes deprecated JS code.

@@ -29,7 +29,7 @@
 .music-store-song select{font-size:16px;line-height:20px;}
 
 .music-store-items .clearer{clear:both;height:20px;}
-.ms-player *:not(.mejs-time-float) {transform: none;}
+.ms-player *:not(.mejs-time-float):not(.mejs-volume-handle):not(.mejs-volume-slider){transform: none;}
 .ms-payment-gateway-label{font-size:16px;line-height:20px;font-style:italic;}
 
 .price-selection [type="radio"]{margin-right:10px;}
@@ -128,7 +128,7 @@ input.ms-variable-price-box{max-width:100%;min-width:80px;padding:2px 5px;overfl
 .ms-player .mejs-ted .mejs-controls .mejs-time{height:17px; padding: 2px 3px 0;}
 .ms-player .mejs-ted .mejs-controls .mejs-time-rail{margin: 0;height:21px;}
 .ms-player .mejs-ted .mejs-controls .mejs-time-rail .mejs-time-current{width: 100%;}
-.ms-player .mejs-ted .mejs-controls .mejs-volume-button .mejs-volume-total{left:10px}
+/* .ms-player .mejs-ted .mejs-controls .mejs-volume-button .mejs-volume-total{left:10px} */
 .ms-player .mejs-ted .mejs-controls .mejs-volume-button .mejs-volume-current{left:0;}
 .ms-player .mejs-ted .mejs-controls .mejs-playpause-button{border-radius:5px;overflow:hidden;}
 .ms-player.single.mejs-ted{height:65px;position:relative;}

@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.17 =
+
+* Redesign the players' skins to replace the low-resolution icons.
+
 = 1.1.16 =
 
 * Includes a new attribute in the form settings to activate/deactivate the audio preload from players.

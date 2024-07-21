@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.16
+Version: 1.1.17
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.16';
+		public static $version = '1.1.17';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -2962,7 +2962,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		public function public_resources() {
 			global $music_store_settings;
 			wp_enqueue_style( 'wp-mediaelement' );
-			wp_enqueue_style( 'wp-mediaelement-skins', 'https://cdnjs.cloudflare.com/ajax/libs/mediaelement/2.23.5/mejs-skins.min.css', array(), self::$version );
+			// wp_enqueue_style( 'wp-mediaelement-skins', 'https://cdnjs.cloudflare.com/ajax/libs/mediaelement/2.23.5/mejs-skins.min.css' );
+			wp_enqueue_style( 'wp-mediaelement-skins', plugin_dir_url(__FILE__).'ms-styles/vendors/mejs-skins/mejs-skins.min.css', array(), self::$version );
 			wp_enqueue_style( 'ms-style', plugin_dir_url( __FILE__ ) . 'ms-styles/ms-public.css', array( 'wp-mediaelement' ), self::$version );
 			wp_enqueue_style( 'ms-buttons', plugin_dir_url( __FILE__ ) . 'ms-styles/ms-buttons.css', array(), self::$version );
 
