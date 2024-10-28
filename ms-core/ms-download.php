@@ -346,6 +346,10 @@ function ms_generate_downloads() {
 					$download_link = MS_H_URL . '?ms-action=f-download' . ( ( isset( $GLOBALS[ MS_SESSION_NAME ]['ms_user_email'] ) ) ? '&ms_user_email=' . $GLOBALS[ MS_SESSION_NAME ]['ms_user_email'] : '' ) . '&f=' . $download_link . ( ( ! empty( $_REQUEST['purchase_id'] ) ) ? '&purchase_id=' . sanitize_key( $_REQUEST['purchase_id'] ) : '' );
 				}
 				$download_links_str .= '<div> <a class="ms-download-link" href="' . esc_url( $download_link ) . '">' . music_store_strip_tags( $url->title ) . '</a></div>';
+
+				if ( next( $urls ) ) {
+					$download_links_str .= '<div style="border-bottom:1px solid #DADADA;margin-top:10px;margin-bottom:10px;"></div>';
+				}
 			}
 
 			if ( empty( $download_links_str ) ) {

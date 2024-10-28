@@ -16,7 +16,7 @@ if ( isset( $_POST['ms_product_id'] ) && isset( $_POST['ms_product_type'] ) ) { 
 	if ( isset( $obj->ID ) ) {
 		$amount = apply_filters( 'musicstore_final_price', $obj->price );
 		if ( $amount > 0 ) {
-			mt_srand( ms_make_seed() );
+			mt_srand( intval( ms_make_seed() ) );
 			$randval     = mt_rand( 1, 999999 );
 			$purchase_id = md5( $randval . uniqid( '', true ) );
 

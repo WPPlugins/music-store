@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: music-store\n"
-"POT-Creation-Date: 2024-06-28 12:04+0200\n"
-"PO-Revision-Date: 2024-06-28 12:04+0200\n"
+"POT-Creation-Date: 2024-08-18 23:53+0200\n"
+"PO-Revision-Date: 2024-08-18 23:53+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
@@ -147,15 +147,15 @@ msgstr "The product is no longer available in our Music Store"
 msgid "The product is not valid"
 msgstr "The product is not valid"
 
-#: ms-core/ms-download.php:352
+#: ms-core/ms-download.php:356
 msgid "The list of purchased products is empty"
 msgstr "The list of purchased products is empty"
 
-#: ms-core/ms-functions.php:373
+#: ms-core/ms-functions.php:386
 msgid "License for exclusive purchases"
 msgstr "License for exclusive purchases"
 
-#: ms-core/ms-functions.php:378
+#: ms-core/ms-functions.php:391
 msgid "License for regular purchases"
 msgstr "License for regular purchases"
 
@@ -203,7 +203,7 @@ msgstr "popularity"
 msgid "Price"
 msgstr "Price"
 
-#: ms-core/ms-song.php:286 music-store.php:686 music-store.php:3862
+#: ms-core/ms-song.php:286 music-store.php:686 music-store.php:3863
 msgid "Download"
 msgstr "Download"
 
@@ -456,7 +456,7 @@ msgstr "Albums"
 msgid "Genres"
 msgstr "Genres"
 
-#: ms-core/ms-song.php:850 music-store.php:3735
+#: ms-core/ms-song.php:850 music-store.php:3736
 msgid "Popularity"
 msgstr "Popularity"
 
@@ -573,19 +573,19 @@ msgstr ""
 msgid "Title:"
 msgstr "Title"
 
-#: ms-core/ms-widgets.php:79 music-store.php:3027
+#: ms-core/ms-widgets.php:79 music-store.php:3028
 #, fuzzy
 #| msgid "Select a product"
 msgid "Select the type of list:"
 msgstr "Select a product"
 
-#: ms-core/ms-widgets.php:91 music-store.php:3028
+#: ms-core/ms-widgets.php:91 music-store.php:3029
 #, fuzzy
 #| msgid "The product is required"
 msgid "Enter the number of products to show:"
 msgstr "The product is required"
 
-#: ms-core/ms-widgets.php:96 music-store.php:3029
+#: ms-core/ms-widgets.php:96 music-store.php:3030
 #, fuzzy
 #| msgid "Number of columns"
 msgid "Enter the number of columns:"
@@ -597,11 +597,11 @@ msgstr "Number of columns"
 msgid "Enter the product ID:"
 msgstr "The product is required"
 
-#: ms-core/ms-widgets.php:244 music-store.php:3060
+#: ms-core/ms-widgets.php:244 music-store.php:3061
 msgid "Select the numbers design:"
 msgstr ""
 
-#: ms-core/ms-widgets.php:251 music-store.php:3061
+#: ms-core/ms-widgets.php:251 music-store.php:3062
 msgid "Enter minimum length of counter:"
 msgstr ""
 
@@ -2139,177 +2139,177 @@ msgstr "There are not sales registered with those filter options"
 msgid "Replace"
 msgstr "Replace"
 
-#: music-store.php:3026
+#: music-store.php:3027
 #, fuzzy
 #| msgid "Select a product"
 msgid "Insert a Products List"
 msgstr "Select a product"
 
-#: music-store.php:3059
+#: music-store.php:3060
 #, fuzzy
 #| msgid "Filter the sales reports"
 msgid "Insert the sales counter"
 msgstr "Filter the sales reports"
 
-#: music-store.php:3090 music-store.php:4047
+#: music-store.php:3091 music-store.php:4048
 msgid "Insert Music Store"
 msgstr "Insert Music Store"
 
-#: music-store.php:3092
+#: music-store.php:3093
 msgid "Filter results by products type:"
 msgstr "Filter results by products type:"
 
-#: music-store.php:3092
+#: music-store.php:3093
 msgid "All types"
 msgstr "All types"
 
-#: music-store.php:3092
+#: music-store.php:3093
 msgid ""
 "Filter by product types is only available for commercial version of plugin"
 msgstr ""
 "Filter by product types is only available for commercial version of plugin"
 
-#: music-store.php:3092
+#: music-store.php:3093
 msgid "Columns:"
 msgstr "Columns:"
 
-#: music-store.php:3094
+#: music-store.php:3095
 msgid "Filter results by genre:"
 msgstr "Filter results by genre:"
 
-#: music-store.php:3094 music-store.php:3677
+#: music-store.php:3095 music-store.php:3678
 msgid "All genres"
 msgstr "All genres"
 
-#: music-store.php:3100
+#: music-store.php:3101
 msgid "-or- filter results by artist:"
 msgstr "-or- filter results by artist:"
 
-#: music-store.php:3100 music-store.php:3714
+#: music-store.php:3101 music-store.php:3715
 msgid "All artists"
 msgstr "All artists"
 
-#: music-store.php:3105
+#: music-store.php:3106
 msgid "-or- filter results by album:"
 msgstr "-or- filter results by album:"
 
-#: music-store.php:3105 music-store.php:3698
+#: music-store.php:3106 music-store.php:3699
 msgid "All albums"
 msgstr "All albums"
 
-#: music-store.php:3115
+#: music-store.php:3116
 #, fuzzy
 #| msgid "Select a product"
 msgid "Insert a Product"
 msgstr "Select a product"
 
-#: music-store.php:3116
+#: music-store.php:3117
 #, fuzzy
 #| msgid "The product is required"
 msgid "Enter the Song ID:"
 msgstr "The product is required"
 
-#: music-store.php:3149
+#: music-store.php:3150
 msgid "Payment method"
 msgstr "Payment method"
 
-#: music-store.php:3603
+#: music-store.php:3604
 msgid "of"
 msgstr "of"
 
-#: music-store.php:3673
+#: music-store.php:3674
 msgid "Filter by: "
 msgstr "Filter by: "
 
-#: music-store.php:3676
+#: music-store.php:3677
 #, fuzzy
 #| msgid "Filter results by genre:"
 msgid "Filter by genre"
 msgstr "Filter results by genre:"
 
-#: music-store.php:3697
+#: music-store.php:3698
 #, fuzzy
 #| msgid "Filter by: "
 msgid "Filter by album"
 msgstr "Filter by: "
 
-#: music-store.php:3713
+#: music-store.php:3714
 #, fuzzy
 #| msgid "Filter by date"
 msgid "Filter by artist"
 msgstr "Filter by date"
 
-#: music-store.php:3731
+#: music-store.php:3732
 msgid "Order by: "
 msgstr "Order by: "
 
-#: music-store.php:3732
+#: music-store.php:3733
 #, fuzzy
 #| msgid "Order by: "
 msgid "Order by"
 msgstr "Order by: "
 
-#: music-store.php:3733
+#: music-store.php:3734
 msgid "Newest"
 msgstr ""
 
-#: music-store.php:3734
+#: music-store.php:3735
 msgid "Title"
 msgstr "Title"
 
-#: music-store.php:3736
+#: music-store.php:3737
 msgid "Price: Low to High"
 msgstr ""
 
-#: music-store.php:3737
+#: music-store.php:3738
 msgid "Price: High to Low"
 msgstr ""
 
-#: music-store.php:3785
+#: music-store.php:3786
 #, fuzzy
 #| msgid "The list of purchased products is empty"
 msgid "purchased products list"
 msgstr "The list of purchased products is empty"
 
-#: music-store.php:3856
+#: music-store.php:3857
 #, fuzzy
 #| msgid "Purchases"
 msgid "Purchase date"
 msgstr "Purchases"
 
-#: music-store.php:3859
+#: music-store.php:3860
 msgid "Paid"
 msgstr ""
 
-#: music-store.php:3862
+#: music-store.php:3863
 #, fuzzy
 #| msgid "Duration"
 msgid "Expired link"
 msgstr "Duration"
 
-#: music-store.php:3862
+#: music-store.php:3863
 msgid "Click Here"
 msgstr ""
 
-#: music-store.php:3869
+#: music-store.php:3870
 #, fuzzy
 #| msgid "The list of purchased products is empty"
 msgid "The list of purchased products is empty."
 msgstr "The list of purchased products is empty"
 
-#: music-store.php:4049
+#: music-store.php:4050
 #, fuzzy
 #| msgid "Select a product"
 msgid "Insert a product"
 msgstr "Select a product"
 
-#: music-store.php:4052
+#: music-store.php:4053
 #, fuzzy
 #| msgid "Select a product"
 msgid "Insert a products list"
 msgstr "Select a product"
 
-#: music-store.php:4054
+#: music-store.php:4055
 #, fuzzy
 #| msgid "Select a product"
 msgid "Insert a sales counter"

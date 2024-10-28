@@ -61,7 +61,7 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 
 			if ( ! empty( $ms_paypal_email ) ) {
 				if ( $amount > 0 ) {
-					mt_srand( $this->_make_seed() );
+					mt_srand( intval( $this->_make_seed() ) );
 					$randval = mt_rand( 1, 999999 );
 
 					$products_id = '';

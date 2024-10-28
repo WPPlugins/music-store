@@ -121,24 +121,37 @@ function music_store_check_memory( $files = array() ) {
 			$m *= 1024;
 	}
 
-	foreach ( $files as $file ) {
-		$memory_available = $m - memory_get_usage( true );
-		if ( ( $relative_path = music_store_is_local( $file ) ) !== false ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
-			$required += filesize( $relative_path );
-			if ( $required >= $memory_available - 100 ) {
-				return false;
+	$aux = function ( $files, &$required ) use ( $m, &$aux ) {
+		if ( is_array( $files ) ) {
+			foreach( $files as $file ) {
+				if( ! $aux( $file, $required ) ) return false;
 			}
 		} else {
-			$response = wp_remote_head( $file );
-			if ( ! is_wp_error( $response ) && 200 == $response['response']['code'] ) {
-				$required += $response['headers']['content-length'];
+			$memory_available = $m - memory_get_usage( true );
+			if ( ( $relative_path = music_store_is_local( $files ) ) !== false ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
+				$required += filesize( $relative_path );
 				if ( $required >= $memory_available - 100 ) {
 					return false;
 				}
 			} else {
-				return false;
+				$response = wp_remote_head( $files );
+				if ( ! is_wp_error( $response ) && 200 == $response['response']['code'] ) {
+					$required += $response['headers']['content-length'];
+					if ( $required >= $memory_available - 100 ) {
+						return false;
+					}
+				} else {
+					return false;
+				}
 			}
 		}
+
+		return true;
+
+	};
+
+	foreach ( $files as $file ) {
+		if( ! $aux( $file, $required ) ) return false;
 	}
 	return true;
 } // music_store_check_memory
