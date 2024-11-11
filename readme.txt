@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
 Tested up to: 6.7
-Stable tag: 1.1.18
+Stable tag: 1.1.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -575,6 +575,11 @@ A: The plugin allows searching by taxonomies.
 19. Customize Templates Section
 
 == Changelog ==
+
+= 1.1.19 =
+
+* Modifies the store settings.
+* Implements the FFmpeg integration to generate the audio files for demos (Professional plugin version).
 
 = 1.1.18 =
 

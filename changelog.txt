@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.19 =
+
+* Modifies the store settings.
+* Implements the FFmpeg integration to generate the audio files for demos (Professional plugin version).
+
 = 1.1.18 =
 
 * Modifies the download page structure.

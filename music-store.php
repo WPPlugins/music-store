@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.1.18
+Version: 1.1.19
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -110,7 +110,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.1.18';
+		public static $version = '1.1.19';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -1718,7 +1718,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										</td>
 									</tr>
 									<tr valign="top">
-										<th><?php esc_html_e( 'Allow filtering by type', 'music-store' ); ?></th>
+										<th style="color:#989898;"><?php esc_html_e( 'Allow filtering by type', 'music-store' ); ?></th>
 										<td>
 											<input type="checkbox" name="ms_filter_by_type" disabled />
 											<em style="color:#FF0000;"><?php esc_html_e( 'The option is not available because the free version allows to create only songs', 'music-store' ); ?></em>
@@ -1820,29 +1820,58 @@ if ( ! class_exists( 'MusicStore' ) ) {
 											<input name="ms_preload" type="checkbox" <?php echo ( ( 1 == $music_store_settings[ 'ms_preload' ] ) ? 'checked' : '' ) ;?> /> <br /><em><?php esc_html_e( 'Preloading of audio files by players. Allows audio files to be preloaded for quick playback by pressing the play buttons, but increases resource consumption', 'music-store' ); ?></em>
 										</td>
 									</tr>
-									<tr valign="top">
-										<th><?php esc_html_e( 'Percent of audio used for protected playbacks', 'music-store' ); ?></th>
-										<td>
-											<input type="text" name="ms_file_percent" disabled /> % <br />
-											<em><?php esc_html_e( 'To prevent unauthorized copying of audio files, the files will be partially accessible', 'music-store' ); ?>
-											</em>
-											<em style="color:#FF0000;"><?php esc_html_e( 'The commercial version of plugin generates a truncated version of the audio file for selling to be used as demo', 'music-store' ); ?>
-											</em>
+									<tr>
+										<td colspan="2" style="border:2px solid purple;padding-left:10px;">
+											<p>
+												<em style="color:#FF0000;"><?php esc_html_e( 'The commercial version of plugin generates a truncated version of the audio file for selling to be used as demo', 'music-store' ); ?>
+												</em>
+											</p>
+											<table class="form-table" >
+												<tr valign="top" style="color:#989898;">
+													<th style="color:#989898;"><?php _e('Percent of audio used for protected playbacks', MS_TEXT_DOMAIN); ?></th>
+													<td style="color:#989898;">
+														<input type="text" name="ms_file_percent" disabled /> % <br />
+														<em><?php _e('To prevent unauthorized copying of audio files, the files will be partially accessible', MS_TEXT_DOMAIN); ?></em>
+													</td>
+												</tr>
+												<tr valign="top">
+													<th style="color:#989898;"><?php _e('Explain text for protected playbacks', MS_TEXT_DOMAIN); ?></th>
+													<td style="color:#989898;">
+														<input type="text" name="ms_secure_playback_text" size="40" disabled /><br />
+														<em><?php _e('The text will be shown below of the music player when secure playback is checked', MS_TEXT_DOMAIN); ?></em>
+
+													</td>
+												</tr>
+												<tr><td colspan="2">
+													<hr />
+													<p class="ms_more_info" style="display:block;"><?php esc_html_e( 'Audio files for demos are created by directly truncating the content of the original files using PHP by default. FFmpeg is a powerful command-line tool used for manipulating multimedia files.', 'music-store' ); ?></p>
+												</td></tr>
+												<tr valign="top">
+													<th style="color:#989898;" ><?php esc_html_e('Truncate the audio files for demo with ffmpeg', 'music-store'); ?></th>
+													<td style="color:#989898;">
+														<input type="checkbox" name="ms_secure_playback_ffmpeg"  id="ms_secure_playback_ffmpeg" disabled />
+													</td>
+												</tr>
+												<tr valign="top">
+													<th style="color:#989898;"><?php esc_html_e('ffmpeg path', 'music-store'); ?></th>
+													<td style="color:#989898;">
+														<input type="text" name="ms_secure_playback_ffmpeg_path" size="40" disabled /><br />
+														<em><?php esc_html_e('Ex: /usr/bin/', 'music-store'); ?></em>
+													</td>
+												</tr>
+												<tr valign="top">
+													<th style="color:#989898;"><?php esc_html_e('Watermark audio', 'music-store'); ?></th>
+													<td class="product-data" style="color:#989898;">
+														<input type="text" name="ms_secure_playback_watermark" size="40" disabled class="file_path" />
+														<input type="button" value="Select" disabled class="button_for_upload button" />
+														<br />
+														<em><?php esc_html_e('Select an audio file if you want to apply a watermark to the audio files for demos. The watermark will be applied to the protected demos (Experimental feature). The watermark is applied to the audio files for demos when they are created with the FFmpeg application.', 'music-store'); ?></em>
+													</td>
+												</tr>
+											</table>
 										</td>
 									</tr>
 
-									<tr valign="top">
-										<th><?php esc_html_e( 'Explain text for protected playbacks', 'music-store' ); ?></th>
-										<td>
-											<input type="text" name="ms_secure_playback_text" size="40" disabled /><br />
-											<em><?php esc_html_e( 'The text will be shown below of the music player when secure playback is checked.', 'music-store' ); ?>
-											</em>
-											<em style="color:#FF0000;">
-												<?php esc_html_e( 'The secure playback is available only in the commercial version of plugin', 'music-store' ); ?>
-											</em>
-
-										</td>
-									</tr>
 									<tr valign="top">
 										<th><?php esc_html_e( 'Share in social networks', 'music-store' ); ?></th>
 										<td>
@@ -2025,7 +2054,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									</tr>
 
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'or use a shopping cart', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'or use a shopping cart', 'music-store' ); ?></th>
 										<td>
 											<input type='radio' value='shopping_cart' disabled />
 											<?php
@@ -2068,23 +2097,23 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									</tr>
 
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Hide the shopping cart icon from the store and products pages?', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Hide the shopping cart icon from the store and products pages?', 'music-store' ); ?></th>
 										<td><input type="checkbox" disabled /><em style="color:#FF0000;"><?php esc_html_e( 'The shopping cart is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
 
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Pay what you want', 'music-store' ); ?></th>
-										<td><input type="checkbox" disabled /> <?php esc_html_e( 'The prices of products are hidden in the public webpage and in their places are displayed input boxes to let the buyers pay the amount they consider adequate. If the "Pay what you want" option is enabled then the exclusive prices are not taken into account. The amounts entered by the buyers are compared with the base price of the products and if the values are under the base prices then the Music Store displays the text entered in the "price under minimum" message.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Pay what you want', 'music-store' ); ?></th>
+										<td style="color:#989898;"><input type="checkbox" disabled /> <?php esc_html_e( 'The prices of products are hidden in the public webpage and in their places are displayed input boxes to let the buyers pay the amount they consider adequate. If the "Pay what you want" option is enabled then the exclusive prices are not taken into account. The amounts entered by the buyers are compared with the base price of the products and if the values are under the base prices then the Music Store displays the text entered in the "price under minimum" message.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
 
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Label of price box', 'music-store' ); ?></th>
-										<td><input type="text" size="40" disabled /><br /> <?php esc_html_e( 'Text to display above the price box if the "Pay what you want" option is ticked.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Label of price box', 'music-store' ); ?></th>
+										<td style="color:#989898;"><input type="text" size="40" disabled /><br /> <?php esc_html_e( 'Text to display above the price box if the "Pay what you want" option is ticked.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
 
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Price under minimum message', 'music-store' ); ?></th>
-										<td><textarea cols="60" disabled></textarea><br /> <?php esc_html_e( 'Text to display if the "Pay what you want" option is ticked, and the amount entered by the buyer is under the base price defined in the product.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Price under minimum message', 'music-store' ); ?></th>
+										<td style="color:#989898;"><textarea cols="60" disabled></textarea><br /> <?php esc_html_e( 'Text to display if the "Pay what you want" option is ticked, and the amount entered by the buyer is under the base price defined in the product.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
 
 									<tr valign="top">
@@ -2107,8 +2136,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<td><input type="checkbox" name="ms_safe_download" <?php echo ( ( $music_store_settings['ms_safe_download'] ) ? 'CHECKED' : '' ); ?> /> <?php esc_html_e( 'The customers must enter the email address used in the product\'s purchasing to access to the download link. The Music Store verifies the customer\'s data, from the file link too.', 'music-store' ); ?></td>
 									</tr>
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Pack all purchased audio files as a single ZIP file', 'music-store' ); ?></th>
-										<td><input type="checkbox" disabled>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Pack all purchased audio files as a single ZIP file', 'music-store' ); ?></th>
+										<td style="color:#989898;"><input type="checkbox" disabled>
 											<em style="color:#FF0000;"><?php esc_html_e( 'Downloading all purchased products, packaged in a same zipped file, is only available in the commercial version of plugin', 'music-store' ); ?></em>
 											<?php
 											if ( ! class_exists( 'ZipArchive' ) ) {
@@ -2177,7 +2206,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 											<input type="text" name="ms_license_for_free" value="<?php print esc_attr( $music_store_settings['ms_license_for_free'] ); ?>" style="width:100%;" />
 											<?php esc_html_e( 'Enter the URL to the webpage, or file, with the license for regular purchases.', 'music-store' ); ?><br />
 											<input type="text" name="ms_license_for_regular" value="<?php print esc_attr( $music_store_settings['ms_license_for_regular'] ); ?>" style="width:100%;" />
-											<?php esc_html_e( 'Enter the URL to the webpage, or file, with the license for exclusive purchases.', 'music-store' ); ?><br />
+											<span style="color:#989898;"><?php esc_html_e( 'Enter the URL to the webpage, or file, with the license for exclusive purchases.', 'music-store' ); ?></span><br />
 											<input type="text" style="width:100%;" DISABLED /><br>
 											<em style="color:#FF0000;"><?php esc_html_e( 'The exclusive sales are available only in the commercial version of the plugin, similar to the license', 'music-store' ); ?></em>
 											<p style="font-style:italic;">
@@ -2198,13 +2227,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						</div>
 						<?php $currency = $music_store_settings['ms_paypal_currency']; ?>
 						<!--DISCOUNT BOX -->
-						<div class="postbox">
+						<div class="postbox" style="color:#989898 !important;">
 							<h3 class='hndle' style="padding:5px;"><span><?php esc_html_e( 'Discount Settings', 'music-store' ); ?></span></h3>
 							<div class="inside">
 								<?php
 								do_action( 'musicstore_before_discount_settings' );
 								?>
-								<em style="color:#FF0000;"><?php esc_html_e( 'The discounts are only available for commercial version of plugin' ); ?></em>
+								<em style="color:#FF0000 !important;"><?php esc_html_e( 'The discounts are only available for commercial version of plugin' ); ?></em>
 								<div><input type="checkbox" DISABLED /> <?php esc_html_e( 'Display discount promotions in the music store page', 'music-store' ); ?></div>
 								<h4><?php esc_html_e( 'Scheduled Discounts', 'music-store' ); ?></h4>
 								<input type="hidden" name="ms_discount_list" id="ms_discount_list" />
@@ -2222,23 +2251,23 @@ if ( ! class_exists( 'MusicStore' ) ) {
 								</table>
 								<table class="form-table">
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Percent of discount (*)', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Percent of discount (*)', 'music-store' ); ?></th>
 										<td><input type="text" DISABLED /> %</td>
 									</tr>
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Valid for sales over than (*)', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Valid for sales over than (*)', 'music-store' ); ?></th>
 										<td><input type="text" DISABLED /> <?php echo esc_html( $currency ); ?></td>
 									</tr>
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Valid from (dd/mm/yyyy)', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Valid from (dd/mm/yyyy)', 'music-store' ); ?></th>
 										<td><input type="text" DISABLED /></td>
 									</tr>
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Valid to (dd/mm/yyyy)', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Valid to (dd/mm/yyyy)', 'music-store' ); ?></th>
 										<td><input type="text" DISABLED /></td>
 									</tr>
 									<tr valign="top">
-										<th scope="row"><?php esc_html_e( 'Promotional text', 'music-store' ); ?></th>
+										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Promotional text', 'music-store' ); ?></th>
 										<td><textarea DISABLED cols="60"></textarea></td>
 									</tr>
 									<tr>
