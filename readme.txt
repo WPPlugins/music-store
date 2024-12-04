@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
 Tested up to: 6.7
-Stable tag: 1.1.19
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,6 +576,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.2.0 =
+
+* Strengthens the security of the plugin. Special thanks to João Pedro S. Alcântara (Kinorth) and Patchstack for their invaluable contributions.
+
 = 1.1.19 =
 
 * Modifies the store settings.
@@ -600,7 +604,3 @@ A: The plugin allows searching by taxonomies.
 
 * Improves the Gutenberg blocks.
 * Fixes an issue processing the store shortcode attributes.
-
-= 1.1.14 =
-
-* Increase the plugin security by escaping the group by variable in the sales reports. Special thanks to Daiki Sato from GMO Cybersecurity by Ierae, Inc. and Noriko Totsuka from JPCERT/CC.

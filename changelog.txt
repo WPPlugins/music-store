@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.0 =
+
+* Strengthens the security of the plugin. Special thanks to João Pedro S. Alcântara (Kinorth) and Patchstack for their invaluable contributions.
+
 = 1.1.19 =
 
 * Modifies the store settings.

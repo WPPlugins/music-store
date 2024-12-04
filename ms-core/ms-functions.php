@@ -34,17 +34,15 @@ function music_store_complete_url( $url ) {
 } // End music_store_complete_url
 
 function music_store_strip_tags( $vs, $esc_html = false ) {
-	 $allowed_tags = '<a><abbr><audio><b><blockquote><br><cite><code><del><dd><div><dl><dt><em><h1><h2><h3><h4><h5><h6><i><img><li><ol><p><q><source><span><strike><strong><table><tbody><theader><tfooter><tr><td><th><ul><video>';
-
 	if ( is_array( $vs ) ) {
 		foreach ( $vs as $i => $v ) {
 			if ( is_string( $v ) ) {
-				$v        = strip_tags( wp_unslash( $v ), $allowed_tags );
+				$v        = wp_kses_post( wp_unslash( $v ) );
 				$vs[ $i ] = ( $esc_html ) ? esc_html( $v ) : $v;
 			}
 		}
 	} elseif ( is_string( $vs ) ) {
-		$vs = strip_tags( wp_unslash( $vs ), $allowed_tags );
+		$vs = wp_kses_post( wp_unslash( $vs ) );
 		if ( $esc_html ) {
 			$vs = esc_html( $vs );
 		}
