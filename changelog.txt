@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.3 =
+
+* Resolves a compatibility issue with WordPress version previous to 5.5.
+
 = 1.2.2 =
 
 * Resolves a notice by ensuring the language files are properly loaded.
