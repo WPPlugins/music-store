@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.2 =
+
+* Resolves a notice by ensuring the language files are properly loaded.
+
 = 1.2.1 =
 
 * Fixes a conflict with Elementor's cache which is currently in Beta.
