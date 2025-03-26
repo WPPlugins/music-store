@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
-Tested up to: 6.7
-Stable tag: 1.2.3
+Tested up to: 6.8
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,6 +576,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.2.4 =
+
+* Ensures full compatibility with WordPress 6.8.
+
 = 1.2.3 =
 
 * Resolves a compatibility issue with WordPress version previous to 5.5.
@@ -611,8 +615,3 @@ A: The plugin allows searching by taxonomies.
 
 * Includes a new attribute in the form settings to activate/deactivate the audio preload from players.
 * Modifies the validation of the store shortcode attributes to prevent failures when entering invalid attributes' values.
-
-= 1.1.15 =
-
-* Improves the Gutenberg blocks.
-* Fixes an issue processing the store shortcode attributes.

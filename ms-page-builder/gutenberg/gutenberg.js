@@ -67,8 +67,8 @@ jQuery(function(){
 				// Editor
 				children.push(
 					el(
-						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container'},
-						el('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay'}),
+						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container', style:{position:'relative'}},
+						el('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 						el('iframe',
 							{
 								key: 'ms_store_iframe',
@@ -305,8 +305,8 @@ jQuery(function(){
 				{
 					children.push(
 						el2(
-							'div', {className: 'ms-iframe-container', key: 'ms_iframe_container'},
-							el2('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay'}),
+							'div', {className: 'ms-iframe-container', key: 'ms_iframe_container', style:{position:'relative'}},
+							el2('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 							el2('iframe',
 								{
 									key: 'ms_product_iframe',
@@ -448,8 +448,8 @@ jQuery(function(){
 				// Editor
 				children.push(
 					el3(
-						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container'},
-						el3('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay'}),
+						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container', style:{position:'relative'}},
+						el3('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 						el3('iframe',
 							{
 								key: 'ms_products_list_iframe',
@@ -688,8 +688,8 @@ jQuery(function(){
 				// Editor
 				children.push(
 					el6(
-						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container'},
-						el6('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay'}),
+						'div', {className: 'ms-iframe-container', key: 'ms_iframe_container', style:{position:'relative'}},
+						el6('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 						el6('iframe',
 							{
 								key: 'ms_purchased_list_iframe',
@@ -744,8 +744,8 @@ jQuery(function(){
                 // Editor
                 children.push(
                     el4(
-                        'div', {className: 'ms-iframe-container', key: 'ms_iframe_container'},
-                        el4('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay'}),
+                        'div', {className: 'ms-iframe-container', key: 'ms_iframe_container', style:{position:'relative'}},
+                        el4('div', {className: 'ms-iframe-overlay', key: 'ms_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
                         el4('iframe',
                             {
                                 key: 'ms_counter_iframe',

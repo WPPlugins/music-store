@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.4 =
+
+* Ensures full compatibility with WordPress 6.8.
+
 = 1.2.3 =
 
 * Resolves a compatibility issue with WordPress version previous to 5.5.
