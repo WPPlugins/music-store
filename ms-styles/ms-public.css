@@ -94,6 +94,34 @@
 
 .music-store-song .right-column.single .song-payment-buttons{margin-top:10px;margin-bottom:10px;}
 
+.ms-add-to-cart.add-to-cart{
+	background-color: #000000;
+    border: 2px solid #000000;
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-sizing: border-box;
+}
+.ms-add-to-cart.add-to-cart:hover{
+	background-color: #000000;
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.ms-add-to-cart.add-to-cart:active{
+	transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
 .music-store-song .bottom-content{margin-top:30px;}
 
 .music-store-song  .ms-player .mejs-container{ margin:0; display:block !important; }

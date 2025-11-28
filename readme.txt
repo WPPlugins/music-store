@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
-Tested up to: 6.8
-Stable tag: 1.2.4
+Tested up to: 6.9
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,6 +576,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.2.5 =
+
+* When WooCommerce is installed on the website, activates the WooCommerce integration by default.
+
 = 1.2.4 =
 
 * Ensures full compatibility with WordPress 6.8.
@@ -595,23 +599,3 @@ A: The plugin allows searching by taxonomies.
 = 1.2.0 =
 
 * Strengthens the security of the plugin. Special thanks to João Pedro S. Alcântara (Kinorth) and Patchstack for their invaluable contributions.
-
-= 1.1.19 =
-
-* Modifies the store settings.
-* Implements the FFmpeg integration to generate the audio files for demos (Professional plugin version).
-
-= 1.1.18 =
-
-* Modifies the download page structure.
-* Modifies the module that estimates the available memory.
-* Modifies ZIP file structure (Professional plugin version).
-
-= 1.1.17 =
-
-* Redesign the players' skins to replace the low-resolution icons.
-
-= 1.1.16 =
-
-* Includes a new attribute in the form settings to activate/deactivate the audio preload from players.
-* Modifies the validation of the store shortcode attributes to prevent failures when entering invalid attributes' values.

@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.5 =
+
+* When WooCommerce is installed on the website, activates the WooCommerce integration by default.
+
 = 1.2.4 =
 
 * Ensures full compatibility with WordPress 6.8.

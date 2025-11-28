@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.2.4
+Version: 1.2.5
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -120,7 +120,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.2.4';
+		public static $version = '1.2.5';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -934,6 +934,29 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			);
 		} // End _login_form
 
+		private function is_woocommerce_active() {
+			// Method 1: Check if WooCommerce class exists
+			if (class_exists('WooCommerce')) {
+				return true;
+			}
+
+			// Method 2: Check active plugins (for multisite)
+			if (is_multisite()) {
+				$active_plugins = get_site_option('active_sitewide_plugins');
+				if (isset($active_plugins['woocommerce/woocommerce.php'])) {
+					return true;
+				}
+			}
+
+			// Method 3: Check in active plugins array
+			$active_plugins = apply_filters('active_plugins', get_option('active_plugins', array()));
+			if (in_array('woocommerce/woocommerce.php', $active_plugins)) {
+				return true;
+			}
+
+			return false;
+		} // End is_woocommerce_active
+
 		/** MANAGE DATABASES FOR ADITIONAL POST DATA **/
 
 		/*
@@ -954,6 +977,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						switch_to_blog( $blog_id );
 						$this->_create_db_structure( true );
 						update_option( 'ms_social_buttons', true );
+						if ( $this->is_woocommerce_active() ) update_option( 'ms_woocommerce_integration', 1 );
 					}
 					switch_to_blog( $old_blog );
 					return;
@@ -961,6 +985,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			}
 			$this->_create_db_structure( true );
 			update_option( 'ms_social_buttons', true );
+			if ( $this->is_woocommerce_active() ) update_option( 'ms_woocommerce_integration', 1 );
 		}  // End register
 
 		/*
@@ -973,6 +998,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				switch_to_blog( $blog_id );
 				$this->_create_db_structure( true );
 				update_option( 'ms_social_buttons', true );
+				if ( $this->is_woocommerce_active() ) update_option( 'ms_woocommerce_integration', 1 );
 				switch_to_blog( $current_blog );
 			}
 		}
@@ -1693,7 +1719,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<th style="border:2px solid purple;border-right:0;padding:10px;"><?php esc_html_e('Integrate into WooCommerce', MS_TEXT_DOMAIN); ?></th>
 										<td style="border:2px solid purple;border-left:0;padding:10px;">
 											<input type="checkbox" name="ms_woocommerce_integration" <?php
-												if ( class_exists( 'WooCommerce' ) && $music_store_settings['ms_woocommerce_integration'] ) {
+												if ( $music_store_settings['ms_woocommerce_integration'] ) {
 													echo 'CHECKED';
 												}
 											?> /> <b>(<?php esc_html_e( 'Experimental feature',  'music-store' ); ?>)</b>
