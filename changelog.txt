@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.6 =
+
+* Utilizes AI to complete the French language files.
+
 = 1.2.5 =
 
 * When WooCommerce is installed on the website, activates the WooCommerce integration by default.
