@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.7 =
+
+* Utilizes AI to complete the Spanish language files.
+
 = 1.2.6 =
 
 * Utilizes AI to complete the French language files.
