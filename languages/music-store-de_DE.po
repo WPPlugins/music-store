@@ -1,144 +1,139 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: music-store\n"
-"POT-Creation-Date: 2024-11-11 15:46+0100\n"
-"PO-Revision-Date: 2024-11-11 15:47+0100\n"
+"POT-Creation-Date: 2026-01-06 00:17+0100\n"
+"PO-Revision-Date: 2026-01-06 00:18+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.4\n"
-"X-Poedit-KeywordsList: __;gettext;gettext_noop;_e;esc_attr__;esc_attr_e;"
-"esc_html__;esc_html_e\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-KeywordsList: "
+"__;gettext;gettext_noop;_e;esc_attr__;esc_attr_e;esc_html__;esc_html_e\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: ..\n"
 
 #: ../ms-addons/affiliateroyale.addon.php:71
 msgid "Affiliate Royale Integration"
-msgstr ""
+msgstr "Affiliate Royale Integration"
 
 #: ../ms-addons/affiliateroyale.addon.php:73
 msgid ""
 "If the Affiliate Royale plugin is installed on the website, and you want "
 "integrate it with the Music Store, tick the checkbox:"
 msgstr ""
+"Wenn das Affiliate Royale Plugin auf der Website installiert ist und Sie es "
+"mit dem Music Store integrieren möchten, aktivieren Sie das Kontrollkästchen:"
 
 #: ../ms-addons/affiliatesmanager.addon.php:57
 msgid "Affiliates Managers Integration"
-msgstr ""
+msgstr "Affiliates Manager Integration"
 
 #: ../ms-addons/affiliatesmanager.addon.php:59
 msgid ""
 "If the Affiliates Manager plugin is installed on the website, tick the "
 "checkbox to integrate it with the Music Store:"
 msgstr ""
+"Wenn das Affiliates Manager Plugin auf der Website installiert ist, "
+"aktivieren Sie das Kontrollkästchen, um es mit dem Music Store zu "
+"integrieren:"
 
 #: ../ms-addons/base.addon.php:105
 msgid "Activate add on"
-msgstr ""
+msgstr "Add-On aktivieren"
 
 #: ../ms-addons/base.addon.php:108 ../ms-addons/base.addon.php:110
 msgid "Install add on"
-msgstr ""
+msgstr "Add-On installieren"
 
 #: ../ms-addons/mollie.addon.php:66 ../ms-addons/square.addon.php:91
 #: ../ms-core/ms-wizard.php:43
 msgid "Payment Gateway"
-msgstr ""
+msgstr "Zahlungsgateway"
 
 #: ../ms-addons/mollie.addon.php:70
 msgid "Enable Mollie?"
-msgstr ""
+msgstr "Mollie aktivieren?"
 
 #: ../ms-addons/mollie.addon.php:76 ../ms-addons/square.addon.php:101
 msgid "Label"
-msgstr ""
+msgstr "Bezeichnung"
 
 #: ../ms-addons/mollie.addon.php:80
 msgid "API Key"
-msgstr ""
+msgstr "API-Schlüssel"
 
 #: ../ms-addons/mollie.addon.php:117
 msgid "Email address where to receive the download link"
-msgstr ""
+msgstr "E-Mail-Adresse, an die der Download-Link gesendet werden soll"
 
 #: ../ms-addons/mollie.addon.php:118
 msgid "Required email"
-msgstr ""
+msgstr "Erforderliche E-Mail"
 
 #: ../ms-addons/mollie.addon.php:122
 msgid "Go to Pay"
-msgstr ""
+msgstr "Zur Zahlung"
 
 #: ../ms-addons/mollie.addon.php:292 ../ms-addons/square.addon.php:288
-#, fuzzy
-#| msgid "All products"
 msgid "Non-existent product"
-msgstr "Alle Produkte"
+msgstr "Nicht existierendes Produkt"
 
 #: ../ms-addons/mollie.addon.php:304 ../ms-addons/square.addon.php:300
-#, fuzzy
-#| msgid "The product is not valid"
 msgid "The product is not a song or collection"
-msgstr "Das Produkt ist nicht gültig"
+msgstr "Das Produkt ist kein Song oder keine Sammlung"
 
 #: ../ms-addons/paypal.addon.php:38
-#, fuzzy
-#| msgid "PayPal data"
 msgid "PayPal"
-msgstr "PayPal -Daten"
+msgstr "PayPal"
 
 #: ../ms-addons/square.addon.php:95
 msgid "Enable Square?"
-msgstr ""
+msgstr "Square aktivieren?"
 
 #: ../ms-addons/square.addon.php:105
-#, fuzzy
-#| msgid "Collection Id"
 msgid "Location ID"
-msgstr "Collection Id"
+msgstr "Standort-ID"
 
 #: ../ms-addons/square.addon.php:111
 msgid "Access Token"
-msgstr ""
+msgstr "Zugriffstoken"
 
 #: ../ms-addons/square.addon.php:117
 msgid "Square Mode"
-msgstr ""
+msgstr "Square-Modus"
 
 #: ../ms-addons/square.addon.php:122
 msgid "Production - real payments processed"
-msgstr ""
+msgstr "Produktion – echte Zahlungen werden verarbeitet"
 
 #: ../ms-addons/square.addon.php:126
 msgid "SandBox - Square testing sandbox area"
-msgstr ""
+msgstr "SandBox – Square-Test-Sandbox-Bereich"
 
 #: ../ms-addons/square.addon.php:479 ../ms-addons/square.addon.php:484
 msgid "Failed to process credit card. Error message"
-msgstr ""
+msgstr "Kreditkartenverarbeitung fehlgeschlagen. Fehlermeldung"
 
 #: ../ms-addons/square.addon.php:480 ../ms-addons/square.addon.php:485
 msgid ""
 "Please <a href=\"javascript:window.history.back();\">go back and try again</"
 "a>"
 msgstr ""
+"Bitte <a href=\"javascript:window.history.back();\">gehen Sie zurück und "
+"versuchen Sie es erneut</a>"
 
 #: ../ms-core/ms-download.php:199
-#, fuzzy
-#| msgid "Music Store Collections"
 msgid "Music Store broken link notification"
-msgstr "Music Store Collections"
+msgstr "Music Store defekter Link-Benachrichtigung"
 
 #: ../ms-core/ms-download.php:214
-#, fuzzy
-#| msgid "The store is processing the purchase. You will be redirected in"
 msgid "The store should be processing the purchase. You will be redirected in"
 msgstr ""
-"Der Laden ist die Verarbeitung der Kauf. Sie werden in umgeleitet werden"
+"Der Store sollte den Kauf verarbeiten. Sie werden in Kürze weitergeleitet"
 
 #: ../ms-core/ms-download.php:325
 msgid "The product is no longer available in our Music Store"
@@ -152,21 +147,21 @@ msgstr "Das Produkt ist nicht gültig"
 msgid "The list of purchased products is empty"
 msgstr "Die Liste der gekauften Produkte ist leer"
 
-#: ../ms-core/ms-functions.php:386
+#: ../ms-core/ms-functions.php:384
 msgid "License for exclusive purchases"
-msgstr ""
+msgstr "Lizenz für exklusive Käufe"
 
-#: ../ms-core/ms-functions.php:391
+#: ../ms-core/ms-functions.php:389
 msgid "License for regular purchases"
-msgstr ""
+msgstr "Lizenz für reguläre Käufe"
 
 #: ../ms-core/ms-song.php:186
 msgid "Album(s)"
-msgstr "Album (n)"
+msgstr "Album(s)"
 
 #: ../ms-core/ms-song.php:187
 msgid "Genre(s)"
-msgstr "Genre ( s )"
+msgstr "Genre(s)"
 
 #: ../ms-core/ms-song.php:188
 msgid "Duration"
@@ -178,7 +173,7 @@ msgstr "Jahr"
 
 #: ../ms-core/ms-song.php:190
 msgid "ISRC"
-msgstr ""
+msgstr "ISRC"
 
 #: ../ms-core/ms-song.php:191
 msgid "Description"
@@ -186,117 +181,117 @@ msgstr "Beschreibung"
 
 #: ../ms-core/ms-song.php:192
 msgid "More Info"
-msgstr "Mehr Info"
+msgstr "Weitere Informationen"
 
 #: ../ms-core/ms-song.php:193
 msgid "Go to the store page"
-msgstr "Gehen Sie auf die Store-Seite"
+msgstr "Zur Store-Seite gehen"
 
 #: ../ms-core/ms-song.php:194
 msgid "Get back"
-msgstr "Zurück «"
+msgstr "Zurück"
 
 #: ../ms-core/ms-song.php:195
 msgid "popularity"
-msgstr "Popularität"
+msgstr "Beliebtheit"
 
 #: ../ms-core/ms-song.php:196
 msgid "Price"
 msgstr "Preis"
 
-#: ../ms-core/ms-song.php:286 ../music-store.php:686 ../music-store.php:3892
-#, fuzzy
-#| msgid "Download link"
+#: ../ms-core/ms-song.php:286 ../music-store.php:698 ../music-store.php:3930
 msgid "Download"
-msgstr "Download-Link"
+msgstr "Herunterladen"
 
 #: ../ms-core/ms-song.php:286
 msgid "License"
-msgstr ""
+msgstr "Lizenz"
 
 #: ../ms-core/ms-song.php:380
-#, fuzzy
-#| msgid "Insert a Product"
 msgid "Related Products"
-msgstr "Legen Sie ein Produkt"
+msgstr "Verwandte Produkte"
 
 #: ../ms-core/ms-song.php:414
-#, fuzzy
-#| msgid "Music Store Settings"
 msgid "Song permalink"
-msgstr "Music Store -Einstellungen"
+msgstr "Song-Permalink"
 
 #: ../ms-core/ms-song.php:416
 msgid ""
 "Enter a custom base to use. A base must be set or WordPress will use default "
 "instead."
 msgstr ""
+"Geben Sie eine benutzerdefinierte Basis ein. Eine Basis muss festgelegt "
+"werden, sonst verwendet WordPress die Standardbasis."
 
 #: ../ms-core/ms-song.php:478
 msgid "Sales price:"
-msgstr "Verkaufspreis"
+msgstr "Verkaufspreis:"
 
 #: ../ms-core/ms-song.php:492
-#, fuzzy
-#| msgid "Sales price:"
 msgid "Sales price (Exclusively):"
-msgstr "Verkaufspreis"
+msgstr "Verkaufspreis (Exklusiv):"
 
 #: ../ms-core/ms-song.php:502
 msgid ""
 "The exclusive sales are available only in the commercial version of the "
 "plugin"
 msgstr ""
+"Die exklusiven Verkäufe sind nur in der kommerziellen Version des Plugins "
+"verfügbar"
 
 #: ../ms-core/ms-song.php:508
 msgid "Sell as a single:"
-msgstr "Verkaufen als eine einzige"
+msgstr "Als Single verkaufen:"
 
 #: ../ms-core/ms-song.php:516
 msgid "Audio file for sale:"
-msgstr "Audio -Datei zum Verkauf :"
+msgstr "Audio-Datei zum Verkauf:"
 
 #: ../ms-core/ms-song.php:519 ../ms-core/ms-song.php:527
-#: ../ms-core/ms-song.php:588 ../music-store.php:1910
+#: ../ms-core/ms-song.php:588 ../music-store.php:1948
 msgid "File path/URL"
-msgstr "Dateipfad / URL"
+msgstr "Dateipfad/URL"
 
 #: ../ms-core/ms-song.php:519 ../ms-core/ms-song.php:527
-#: ../ms-core/ms-song.php:588 ../music-store.php:1911
+#: ../ms-core/ms-song.php:588 ../music-store.php:1949
 msgid "Upload a file"
 msgstr "Datei hochladen"
 
 #: ../ms-core/ms-song.php:524
 msgid "Audio file for demo:"
-msgstr "Audio -Datei für Demo :"
+msgstr "Audio-Datei für Demo:"
 
 #: ../ms-core/ms-song.php:529
 msgid "Protect the file"
-msgstr "Schützen Sie die Datei"
+msgstr "Datei schützen"
 
 #: ../ms-core/ms-song.php:529
 msgid ""
 "The protection of audio files is only available for commercial version of "
 "plugin"
 msgstr ""
+"Der Schutz von Audio-Dateien ist nur in der kommerziellen Version des "
+"Plugins verfügbar"
 
 #: ../ms-core/ms-song.php:530
 msgid ""
 "For MIDI files, the protection option is not available, the audio file would "
 "be played completely."
 msgstr ""
+"Für MIDI-Dateien ist die Schutzoption nicht verfügbar, die Audio-Datei wird "
+"vollständig abgespielt."
 
 #: ../ms-core/ms-song.php:535
 msgid "Artist:"
-msgstr "Interpret:"
+msgstr "Künstler:"
 
 #: ../ms-core/ms-song.php:544
 msgid "Select an Artist"
-msgstr "Wählen Sie ein Künstler"
+msgstr "Einen Künstler auswählen"
 
 #: ../ms-core/ms-song.php:552
 msgid "Enter a new artist"
-msgstr "Geben Sie einen neuen Künstler"
+msgstr "Neuen Künstler eingeben"
 
 #: ../ms-core/ms-song.php:553
 msgid "Add artist"
@@ -304,19 +299,19 @@ msgstr "Künstler hinzufügen"
 
 #: ../ms-core/ms-song.php:554
 msgid "Select an Artist from the list or enter new one"
-msgstr "Wählen Sie einen Künstler aus der Liste oder geben Sie neue"
+msgstr "Wählen Sie einen Künstler aus der Liste oder geben Sie einen neuen ein"
 
 #: ../ms-core/ms-song.php:560
 msgid "Album including the song:"
-msgstr "Album mit den Songs"
+msgstr "Album mit dem Song:"
 
 #: ../ms-core/ms-song.php:568
 msgid "Select an Album"
-msgstr "Wählen Sie ein Album"
+msgstr "Ein Album auswählen"
 
 #: ../ms-core/ms-song.php:577
 msgid "Enter a new album"
-msgstr "Geben Sie ein neues Album"
+msgstr "Neues Album eingeben"
 
 #: ../ms-core/ms-song.php:578
 msgid "Add album"
@@ -324,15 +319,15 @@ msgstr "Album hinzufügen"
 
 #: ../ms-core/ms-song.php:579
 msgid "Select an Album from the list or enter new one"
-msgstr "Wählen Sie ein Album aus der Liste oder geben Sie neue"
+msgstr "Wählen Sie ein Album aus der Liste oder geben Sie ein neues ein"
 
 #: ../ms-core/ms-song.php:585
 msgid "Cover:"
-msgstr "Decken"
+msgstr "Cover:"
 
 #: ../ms-core/ms-song.php:593
 msgid "Duration:"
-msgstr "Dauer"
+msgstr "Dauer:"
 
 #: ../ms-core/ms-song.php:596
 msgid "For example 00:00"
@@ -340,7 +335,7 @@ msgstr "Zum Beispiel 00:00"
 
 #: ../ms-core/ms-song.php:601
 msgid "Publication Year:"
-msgstr "Erscheinungsjahr"
+msgstr "Erscheinungsjahr:"
 
 #: ../ms-core/ms-song.php:604
 msgid "For example 1999"
@@ -348,15 +343,15 @@ msgstr "Zum Beispiel 1999"
 
 #: ../ms-core/ms-song.php:609
 msgid "ISRC:"
-msgstr ""
+msgstr "ISRC:"
 
 #: ../ms-core/ms-song.php:612
 msgid "Format: CC-XXX-YY-NNNNN"
-msgstr ""
+msgstr "Format: CC-XXX-YY-NNNNN"
 
 #: ../ms-core/ms-song.php:617
 msgid "Additional information:"
-msgstr "Weitere Informationen:"
+msgstr "Zusätzliche Informationen:"
 
 #: ../ms-core/ms-song.php:620
 msgid "Page URL"
@@ -364,34 +359,35 @@ msgstr "Seiten-URL"
 
 #: ../ms-core/ms-song.php:620
 msgid "Different webpage with additional information"
-msgstr "Different Website mit zusätzlichen Informationen"
+msgstr "Andere Webseite mit zusätzlichen Informationen"
 
-#: ../ms-core/ms-song.php:640 ../music-store.php:2236
+#: ../ms-core/ms-song.php:640 ../music-store.php:2274
 msgid "The discounts are only available for commercial version of plugin"
 msgstr ""
+"Die Rabatte sind nur in der kommerziellen Version des Plugins verfügbar"
 
-#: ../ms-core/ms-song.php:641 ../music-store.php:2238
+#: ../ms-core/ms-song.php:641 ../music-store.php:2276
 msgid "Scheduled Discounts"
-msgstr "Geplante Aktionen"
+msgstr "Geplante Rabatte"
 
 #: ../ms-core/ms-song.php:644
 msgid "New price in "
-msgstr "Neuer Preis im"
+msgstr "Neuer Preis in "
 
-#: ../ms-core/ms-song.php:645 ../music-store.php:2245
+#: ../ms-core/ms-song.php:645 ../music-store.php:2283
 msgid "Valid from dd/mm/yyyy"
-msgstr "Gültig ab TT / MM / JJJJ"
+msgstr "Gültig ab TT/MM/JJJJ"
 
-#: ../ms-core/ms-song.php:646 ../music-store.php:2246
+#: ../ms-core/ms-song.php:646 ../music-store.php:2284
 msgid "Valid to dd/mm/yyyy"
-msgstr "Gültig bis dd / mm / yyyy"
+msgstr "Gültig bis TT/MM/JJJJ"
 
 #: ../ms-core/ms-song.php:647 ../ms-core/ms-song.php:666
-#: ../music-store.php:2247 ../music-store.php:2270
+#: ../music-store.php:2285 ../music-store.php:2308
 msgid "Promotional text"
 msgstr "Werbetext"
 
-#: ../ms-core/ms-song.php:648 ../music-store.php:2248
+#: ../ms-core/ms-song.php:648 ../music-store.php:2286
 msgid "Status"
 msgstr "Status"
 
@@ -399,111 +395,101 @@ msgstr "Status"
 msgid "New price (*)"
 msgstr "Neuer Preis (*)"
 
-#: ../ms-core/ms-song.php:658 ../music-store.php:2262
+#: ../ms-core/ms-song.php:658 ../music-store.php:2300
 msgid "Valid from (dd/mm/yyyy)"
-msgstr "Gültig vom (TT / MM / JJJJ)"
+msgstr "Gültig vom (TT/MM/JJJJ)"
 
-#: ../ms-core/ms-song.php:662 ../music-store.php:2266
+#: ../ms-core/ms-song.php:662 ../music-store.php:2304
 msgid "Valid to (dd/mm/yyyy)"
-msgstr "Gültig bis (TT / MM / JJJJ)"
+msgstr "Gültig bis (TT/MM/JJJJ)"
 
-#: ../ms-core/ms-song.php:669 ../music-store.php:2274
+#: ../ms-core/ms-song.php:669 ../music-store.php:2312
 msgid "Add/Update Discount"
-msgstr "Hinzufügen / Aktualisieren Discount"
+msgstr "Rabatt hinzufügen/aktualisieren"
 
 #: ../ms-core/ms-song.php:708
-#, fuzzy
-#| msgid "Audio file for demo:"
 msgid "Invalid file type for selling."
-msgstr "Audio -Datei für Demo :"
+msgstr "Ungültiger Dateityp zum Verkauf."
 
 #: ../ms-core/ms-song.php:713
-#, fuzzy
-#| msgid "Audio file for demo:"
 msgid "Invalid file type for demo."
-msgstr "Audio -Datei für Demo :"
+msgstr "Ungültiger Dateityp für Demo."
 
-#: ../ms-core/ms-song.php:718 ../music-store.php:1528
+#: ../ms-core/ms-song.php:718 ../music-store.php:1566
 msgid "Invalid file type for cover."
-msgstr ""
+msgstr "Ungültiger Dateityp für Cover."
 
 #: ../ms-core/ms-song.php:845
 msgid "Song Id"
-msgstr "Song Id"
+msgstr "Song-ID"
 
 #: ../ms-core/ms-song.php:846
 msgid "Song Name"
-msgstr "Song Name"
+msgstr "Song-Name"
 
 #: ../ms-core/ms-song.php:847 ../ms-page-builder/elementor/elementor.pb.php:73
 #: ../ms-page-builder/elementor/elementor.pb.php:343
-#: ../ms-page-builder/ms-page-builders.php:89 ../music-store.php:1161
-#: ../music-store.php:1163 ../music-store.php:1171 ../music-store.php:1352
-#: ../music-store.php:1966
+#: ../ms-page-builder/ms-page-builders.php:89 ../music-store.php:1199
+#: ../music-store.php:1201 ../music-store.php:1209 ../music-store.php:1390
+#: ../music-store.php:2004
 msgid "Artists"
 msgstr "Künstler"
 
 #: ../ms-core/ms-song.php:848 ../ms-page-builder/elementor/elementor.pb.php:83
 #: ../ms-page-builder/elementor/elementor.pb.php:352
-#: ../ms-page-builder/ms-page-builders.php:90 ../music-store.php:1189
-#: ../music-store.php:1191 ../music-store.php:1199 ../music-store.php:1353
-#: ../music-store.php:1958
+#: ../ms-page-builder/ms-page-builders.php:90 ../music-store.php:1227
+#: ../music-store.php:1229 ../music-store.php:1237 ../music-store.php:1391
+#: ../music-store.php:1996
 msgid "Albums"
-msgstr "Albums"
+msgstr "Alben"
 
 #: ../ms-core/ms-song.php:849 ../ms-page-builder/elementor/elementor.pb.php:63
 #: ../ms-page-builder/elementor/elementor.pb.php:334
-#: ../ms-page-builder/ms-page-builders.php:88 ../music-store.php:1133
-#: ../music-store.php:1135 ../music-store.php:1143 ../music-store.php:1351
-#: ../music-store.php:1962
+#: ../ms-page-builder/ms-page-builders.php:88 ../music-store.php:1171
+#: ../music-store.php:1173 ../music-store.php:1181 ../music-store.php:1389
+#: ../music-store.php:2000
 msgid "Genres"
 msgstr "Genres"
 
-#: ../ms-core/ms-song.php:850 ../music-store.php:3765
+#: ../ms-core/ms-song.php:850 ../music-store.php:3803
 msgid "Popularity"
-msgstr "Popularität"
+msgstr "Beliebtheit"
 
 #: ../ms-core/ms-song.php:851
 msgid "Plays"
-msgstr "Plays"
+msgstr "Abspielungen"
 
 #: ../ms-core/ms-song.php:852
 msgid "Purchases"
 msgstr "Käufe"
 
-#: ../ms-core/ms-song.php:853 ../music-store.php:2544 ../music-store.php:2656
+#: ../ms-core/ms-song.php:853 ../music-store.php:2582 ../music-store.php:2694
 msgid "Date"
 msgstr "Datum"
 
 #: ../ms-core/ms-store-importer.php:57
-#, fuzzy
-#| msgid "Store Settings"
 msgid "Imported settings."
-msgstr "Store Settings"
+msgstr "Einstellungen importiert."
 
 #: ../ms-core/ms-store-importer.php:62
 msgid "The file's content is not a valid serialized PHP object."
-msgstr ""
+msgstr "Der Dateiinhalt ist kein gültiges serialisiertes PHP-Objekt."
 
 #: ../ms-core/ms-store-importer.php:67
 msgid "It is not possible to read the file's content."
-msgstr ""
+msgstr "Es ist nicht möglich, den Dateiinhalt zu lesen."
 
 #: ../ms-core/ms-templates.php:12
-#, fuzzy
-#| msgid "Products List"
 msgid "Customizing the Products Templates"
-msgstr "Produktliste"
+msgstr "Anpassen der Produktvorlagen"
 
 #: ../ms-core/ms-templates.php:21
 msgid "Default Templates Reloaded"
-msgstr ""
+msgstr "Standardvorlagen neu geladen"
 
 #: ../ms-core/ms-templates.php:36
-#, fuzzy
-#| msgid "Settings Updated"
 msgid "Templates Updated"
-msgstr "Einstellungen aktualisiert"
+msgstr "Vorlagen aktualisiert"
 
 #: ../ms-core/ms-templates.php:45
 msgid ""
@@ -512,6 +498,11 @@ msgid ""
 "products or store pages, first try disabling the custom templates or reload "
 "the default ones."
 msgstr ""
+"Dieser Bereich ist nur für Website-Administratoren zugänglich. Bitte seien "
+"Sie vorsichtig beim Bearbeiten der Vorlagen. Wenn das Bearbeiten der "
+"Vorlagen die Produkt- oder Store-Seiten zerstört, versuchen Sie zuerst, die "
+"benutzerdefinierten Vorlagen zu deaktivieren oder die Standardvorlagen neu "
+"zu laden."
 
 #: ../ms-core/ms-templates.php:50
 msgid ""
@@ -519,196 +510,173 @@ msgid ""
 "the pages of products and store. For example, if has been associated to the "
 "song the custom field: my_field, it is possible to include a block similar "
 "to the following one, as part of the template structure:<br><br>\n"
-"\t&lt;tpl ifset=\"my_field\"&gt;<br>&lt;div&gt;&lt;label&gt;The label text:"
-"&lt;/label&gt;{my_field}&lt;/div&gt;<br>&lt;/tpl ifset=\"my_field\"&gt;"
+"\t&lt;tpl ifset=\"my_field\"&gt;<br>&lt;div&gt;&lt;label&gt;The label "
+"text:&lt;/label&gt;{my_field}&lt;/div&gt;<br>&lt;/tpl ifset=\"my_field\"&gt;"
 msgstr ""
+"Wenn den Songs benutzerdefinierte Felder zugeordnet wurden, können sie auf "
+"den Produkt- und Store-Seiten angezeigt werden. Zum Beispiel, wenn dem Song "
+"das benutzerdefinierte Feld 'my_field' zugeordnet wurde, ist es möglich, "
+"einen Block ähnlich dem folgenden als Teil der Vorlagenstruktur "
+"einzuschließen:<br><br>\n"
+"\t&lt;tpl ifset=\"my_field\"&gt;<br>&lt;div&gt;&lt;label&gt;Der "
+"Beschriftungstext:&lt;/label&gt;{my_field}&lt;/div&gt;<br>&lt;/tpl "
+"ifset=\"my_field\"&gt;"
 
 #: ../ms-core/ms-templates.php:111
-#, fuzzy
-#| msgid "Music Store Settings"
 msgid "Using custom templates"
-msgstr "Music Store -Einstellungen"
+msgstr "Benutzerdefinierte Vorlagen verwenden"
 
 #: ../ms-core/ms-templates.php:113
 msgid "Help?"
-msgstr ""
+msgstr "Hilfe?"
 
 #: ../ms-core/ms-templates.php:116
-#, fuzzy
-#| msgid "Songs for Sale"
 msgid "Song Templates"
-msgstr "Songs for Sale"
+msgstr "Song-Vorlagen"
 
 #: ../ms-core/ms-templates.php:118
 msgid "Template used on the songs pages"
-msgstr ""
+msgstr "Vorlage, die auf den Song-Seiten verwendet wird"
 
 #: ../ms-core/ms-templates.php:126
 msgid "Template used by the songs on the shop pages"
-msgstr ""
+msgstr "Vorlage, die von den Songs auf den Shop-Seiten verwendet wird"
 
 #: ../ms-core/ms-templates.php:134
 msgid ""
 "Template used by the songs on the archive pages (like gender, artist, album "
 "pages)"
 msgstr ""
+"Vorlage, die von den Songs auf den Archivseiten verwendet wird (wie Genre-, "
+"Künstler-, Album-Seiten)"
 
 #: ../ms-core/ms-templates.php:141
-#, fuzzy
-#| msgid "Update Genre"
 msgid "Update"
-msgstr "Update Genre"
+msgstr "Aktualisieren"
 
 #: ../ms-core/ms-templates.php:142
-#, fuzzy
-#| msgid "Products List"
 msgid "Reload Default Templates"
-msgstr "Produktliste"
+msgstr "Standardvorlagen neu laden"
 
 #: ../ms-core/ms-templates.php:152
 msgid "Do you really want to reload the default templates?"
-msgstr ""
+msgstr "Möchten Sie wirklich die Standardvorlagen neu laden?"
 
 #: ../ms-core/ms-widgets.php:76 ../ms-core/ms-widgets.php:153
 #: ../ms-core/ms-widgets.php:241 ../ms-core/ms-widgets.php:316
 msgid "Title:"
 msgstr "Titel:"
 
-#: ../ms-core/ms-widgets.php:79 ../music-store.php:3057
-#, fuzzy
-#| msgid "Select the type of list:"
+#: ../ms-core/ms-widgets.php:79 ../music-store.php:3095
 msgid "Select the type of list:"
-msgstr "Wählen Sie die Liste"
+msgstr "Wählen Sie den Listentyp:"
 
-#: ../ms-core/ms-widgets.php:91 ../music-store.php:3058
-#, fuzzy
-#| msgid "Enter the number of products to show:"
+#: ../ms-core/ms-widgets.php:91 ../music-store.php:3096
 msgid "Enter the number of products to show:"
-msgstr "Geben Sie die Anzahl der Produkte , um zu zeigen :"
+msgstr "Geben Sie die Anzahl der anzuzeigenden Produkte ein:"
 
-#: ../ms-core/ms-widgets.php:96 ../music-store.php:3059
-#, fuzzy
-#| msgid "Enter the number of products to show:"
+#: ../ms-core/ms-widgets.php:96 ../music-store.php:3097
 msgid "Enter the number of columns:"
-msgstr "Geben Sie die Anzahl der Produkte , um zu zeigen :"
+msgstr "Geben Sie die Anzahl der Spalten ein:"
 
 #: ../ms-core/ms-widgets.php:156
-#, fuzzy
-#| msgid "Enter the product ID:"
 msgid "Enter the product ID:"
-msgstr "Geben Sie die Produkt-ID :"
+msgstr "Geben Sie die Produkt-ID ein:"
 
-#: ../ms-core/ms-widgets.php:244 ../music-store.php:3090
-#, fuzzy
-#| msgid "Select the numbers design:"
+#: ../ms-core/ms-widgets.php:244 ../music-store.php:3128
 msgid "Select the numbers design:"
-msgstr "Wählen Sie die Zahlen Motiv:"
+msgstr "Wählen Sie das Zahlen-Design:"
 
-#: ../ms-core/ms-widgets.php:251 ../music-store.php:3091
+#: ../ms-core/ms-widgets.php:251 ../music-store.php:3129
 msgid "Enter minimum length of counter:"
-msgstr "Geben Sie Mindestlänge von Gegen :"
+msgstr "Geben Sie die Mindestlänge des Zählers ein:"
 
 #: ../ms-core/ms-widgets.php:284
 msgid "Logout"
-msgstr ""
+msgstr "Abmelden"
 
 #: ../ms-core/ms-widgets.php:318
-#, fuzzy
-#| msgid "Go to the store page"
 msgid "Enter the URL to the store page:"
-msgstr "Gehen Sie auf die Store-Seite"
+msgstr "Geben Sie die URL zur Store-Seite ein:"
 
 #: ../ms-core/ms-wizard.php:29
-#, fuzzy
-#| msgid "Music Store Collections"
 msgid "Music Store Wizard Completed"
-msgstr "Music Store Collections"
+msgstr "Music Store-Assistent abgeschlossen"
 
 #: ../ms-core/ms-wizard.php:40
-#, fuzzy
-#| msgid "Music Store Songs"
 msgid "Music Store Wizard"
-msgstr "Music Store Songs"
+msgstr "Music Store-Assistent"
 
 #: ../ms-core/ms-wizard.php:43
 msgid "Step 1 of 2"
-msgstr ""
+msgstr "Schritt 1 von 2"
 
 #: ../ms-core/ms-wizard.php:48
-#, fuzzy
-#| msgid "Type the email address used to purchase our products"
 msgid "Enter the email address associated to your PayPal account"
-msgstr "Geben Sie die E-Mail- Adresse an, um unsere Produkte zu kaufen"
+msgstr "Geben Sie die mit Ihrem PayPal-Konto verknüpfte E-Mail-Adresse ein"
 
 #: ../ms-core/ms-wizard.php:51
 msgid "Email address"
-msgstr ""
+msgstr "E-Mail-Adresse"
 
 #: ../ms-core/ms-wizard.php:52
 msgid "Leave in blank if you want distribute your songs for free."
 msgstr ""
+"Lassen Sie das Feld leer, wenn Sie Ihre Songs kostenlos verteilen möchten."
 
 #: ../ms-core/ms-wizard.php:57
 msgid "Next step"
-msgstr ""
+msgstr "Nächster Schritt"
 
 #: ../ms-core/ms-wizard.php:60
 msgid "Step 2 of 2"
-msgstr ""
+msgstr "Schritt 2 von 2"
 
 #: ../ms-core/ms-wizard.php:60
-#, fuzzy
-#| msgid "Store page config"
 msgid "Store Page"
-msgstr "Seite Shop config"
+msgstr "Store-Seite"
 
 #: ../ms-core/ms-wizard.php:64
-#, fuzzy
-#| msgid "Enter the product ID:"
 msgid "Enter the shop page's title"
-msgstr "Geben Sie die Produkt-ID :"
+msgstr "Geben Sie den Titel der Shop-Seite ein"
 
 #: ../ms-core/ms-wizard.php:67
 msgid "Leave in blank if you want to configure the shop's page after."
 msgstr ""
+"Lassen Sie das Feld leer, wenn Sie die Shop-Seite später konfigurieren "
+"möchten."
 
 #: ../ms-core/ms-wizard.php:71
-#, fuzzy
-#| msgid "Items per page"
 msgid "Products per page"
-msgstr "Artikel pro Seite"
+msgstr "Produkte pro Seite"
 
 #: ../ms-core/ms-wizard.php:75 ../ms-page-builder/elementor/elementor.pb.php:52
 #: ../ms-page-builder/elementor/elementor.pb.php:314
 #: ../ms-page-builder/ms-page-builders.php:87
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:38
 #: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:27
-#, fuzzy
-#| msgid "Enter the number of columns:"
 msgid "Number of columns"
-msgstr "Geben Sie die Anzahl der Spalten :"
+msgstr "Anzahl der Spalten"
 
 #: ../ms-core/ms-wizard.php:80
 msgid "Previous step"
-msgstr ""
+msgstr "Vorheriger Schritt"
 
 #: ../ms-core/ms-wizard.php:81
 msgid "Save wizard and create my first song"
-msgstr ""
+msgstr "Assistent speichern und meinen ersten Song erstellen"
 
 #: ../ms-core/ms-wizard.php:82
 msgid "Save wizad and go to the store's settings"
-msgstr ""
+msgstr "Assistent speichern und zu den Store-Einstellungen gehen"
 
-#: ../ms-core/ms-woocommerce/ms-woocommerce.php:28 ../music-store.php:1456
+#: ../ms-core/ms-woocommerce/ms-woocommerce.php:28 ../music-store.php:1494
 msgid "View Cart"
-msgstr ""
+msgstr "Warenkorb ansehen"
 
 #: ../ms-core/ms-woocommerce/ms-woocommerce.php:35
-#, fuzzy
-#| msgid "Add artist"
 msgid "Add To Cart"
-msgstr "Künstler hinzufügen"
+msgstr "In den Warenkorb"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:8
 #: ../ms-page-builder/beaverbuilder/ms/ms.pb.php:9
@@ -717,62 +685,50 @@ msgstr "Künstler hinzufügen"
 #: ../ms-page-builder/elementor/elementor.pb.php:34
 #: ../ms-page-builder/ms-page-builders.php:136
 #: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:13
-#, fuzzy
-#| msgid "Music Store Songs"
 msgid "Music Store"
-msgstr "Music Store Songs"
+msgstr "Music Store"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:11
-#, fuzzy
-#| msgid "Store Settings"
 msgid "Store's Attributes"
-msgstr "Store Settings"
+msgstr "Store-Attribute"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:15
-#, fuzzy
-#| msgid "Enter the number of columns:"
 msgid "Number of Columns"
-msgstr "Geben Sie die Anzahl der Spalten :"
+msgstr "Anzahl der Spalten"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:16
 msgid "Number of columns to distribute the products in the store's pages"
-msgstr ""
+msgstr "Anzahl der Spalten zur Verteilung der Produkte auf den Store-Seiten"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:20
-#, fuzzy
-#| msgid "Additional information:"
 msgid "Additional attributes"
-msgstr "Weitere Informationen:"
+msgstr "Zusätzliche Attribute"
 
 #: ../ms-page-builder/beaverbuilder/ms.inc.php:21
 msgid "Click here to know the complete list of attributes"
-msgstr ""
+msgstr "Klicken Sie hier, um die vollständige Liste der Attribute zu erfahren"
 
 #: ../ms-page-builder/beaverbuilder/ms/ms.pb.php:10
-#, fuzzy
-#| msgid "Insert the sales counter"
 msgid "Insert the store shortcode"
-msgstr "Legen Sie die Verkaufstheke"
+msgstr "Store-Shortcode einfügen"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:41
 #: ../ms-page-builder/ms-page-builders.php:94
 #: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:23
-#, fuzzy
-#| msgid "Enter the product ID:"
 msgid "Enter the id of products to exclude"
-msgstr "Geben Sie die Produkt-ID :"
+msgstr "Geben Sie die IDs der auszuschließenden Produkte ein"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:45
 #: ../ms-page-builder/ms-page-builders.php:108
 msgid "Enter the id of products to exclude from the store, separated by comma."
 msgstr ""
+"Geben Sie die IDs der vom Store auszuschließenden Produkte ein, getrennt "
+"durch Komma."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:56
 #: ../ms-page-builder/ms-page-builders.php:101
-#, fuzzy
-#| msgid "Enter the number of columns:"
 msgid "Enter the number of columns, one column by default."
-msgstr "Geben Sie die Anzahl der Spalten :"
+msgstr "Geben Sie die Anzahl der Spalten ein, standardmäßig eine Spalte."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:66
 #: ../ms-page-builder/elementor/elementor.pb.php:336
@@ -783,6 +739,8 @@ msgid ""
 "Enter the genres' ids or slugs separated by comma to restrict the store's "
 "products to these genres. All genres by default."
 msgstr ""
+"Geben Sie die Genre-IDs oder -Slugs, getrennt durch Komma, ein, um die Store-"
+"Produkte auf diese Genres zu beschränken. Standardmäßig alle Genres."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:76
 #: ../ms-page-builder/elementor/elementor.pb.php:345
@@ -793,6 +751,9 @@ msgid ""
 "Enter the artists' ids or slugs separated by comma to restrict the store's "
 "products to these artists. All artists by default."
 msgstr ""
+"Geben Sie die Künstler-IDs oder -Slugs, getrennt durch Komma, ein, um die "
+"Store-Produkte auf diese Künstler zu beschränken. Standardmäßig alle "
+"Künstler."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:86
 #: ../ms-page-builder/elementor/elementor.pb.php:354
@@ -803,166 +764,140 @@ msgid ""
 "Enter the albums' ids or slugs separated by comma to restrict the store's "
 "products to these albums. All albums by default."
 msgstr ""
+"Geben Sie die Album-IDs oder -Slugs, getrennt durch Komma, ein, um die Store-"
+"Produkte auf diese Alben zu beschränken. Standardmäßig alle Alben."
 
-#: ../ms-page-builder/elementor/elementor.pb.php:185 ../music-store.php:2544
-#: ../music-store.php:2633
+#: ../ms-page-builder/elementor/elementor.pb.php:185 ../music-store.php:2582
+#: ../music-store.php:2671
 msgid "Product"
 msgstr "Produkt"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:192
 #: ../ms-page-builder/ms-page-builders.php:83
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:23
-#, fuzzy
-#| msgid "Enter the product ID:"
 msgid "Enter the product's id"
-msgstr "Geben Sie die Produkt-ID :"
+msgstr "Geben Sie die Produkt-ID ein"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:194
 #: ../ms-page-builder/ms-page-builders.php:98
 msgid "Enter the id of a published product."
-msgstr ""
+msgstr "Geben Sie die ID eines veröffentlichten Produkts ein."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:201
 #: ../ms-page-builder/ms-page-builders.php:86
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:27
-#, fuzzy
-#| msgid "Select the type of list:"
 msgid "Select the product's layout"
-msgstr "Wählen Sie die Liste"
+msgstr "Wählen Sie das Produkt-Layout"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:204
 #: ../ms-page-builder/ms-page-builders.php:74
-#, fuzzy
-#| msgid "Go to the store page"
 msgid "Like in the store's page"
-msgstr "Gehen Sie auf die Store-Seite"
+msgstr "Wie auf der Store-Seite"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:205
 #: ../ms-page-builder/ms-page-builders.php:75
 msgid "Like in the product's page"
-msgstr ""
+msgstr "Wie auf der Produkt-Seite"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:208
 #: ../ms-page-builder/ms-page-builders.php:100
 msgid "Appearance applied to the product."
-msgstr ""
+msgstr "Auf das Produkt angewendetes Erscheinungsbild."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:243
 #: ../ms-page-builder/ms-page-builders.php:85
-#, fuzzy
-#| msgid "The product is not valid"
 msgid "The product's id is required."
-msgstr "Das Produkt ist nicht gültig"
+msgstr "Die Produkt-ID ist erforderlich."
 
-#: ../ms-page-builder/elementor/elementor.pb.php:292 ../music-store.php:2787
+#: ../ms-page-builder/elementor/elementor.pb.php:292 ../music-store.php:2825
 msgid "Products List"
 msgstr "Produktliste"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:299
 #: ../ms-page-builder/ms-page-builders.php:93
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:23
-#, fuzzy
-#| msgid "All products"
 msgid "List the products"
-msgstr "Alle Produkte"
+msgstr "Produkte auflisten"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:302
 #: ../ms-page-builder/ms-page-builders.php:69
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:25
-#, fuzzy
-#| msgid "Sales by product"
 msgid "New products"
-msgstr "Umsatz nach Produkt"
+msgstr "Neue Produkte"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:303
 #: ../ms-page-builder/ms-page-builders.php:70
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:26
-#, fuzzy
-#| msgid "Download Here"
 msgid "Top rated products"
-msgstr "Hier herunterladen"
+msgstr "Top-bewertete Produkte"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:304
 #: ../ms-page-builder/ms-page-builders.php:71
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:27
-#, fuzzy
-#| msgid "All products"
 msgid "Most sold products"
-msgstr "Alle Produkte"
+msgstr "Meistverkaufte Produkte"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:307
 #: ../ms-page-builder/ms-page-builders.php:107
 msgid "Products to include in the list."
-msgstr ""
+msgstr "Produkte, die in die Liste aufgenommen werden sollen."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:317
-#, fuzzy
-#| msgid "Enter the number of columns:"
 msgid "Enter the number of columns, three columns by default."
-msgstr "Geben Sie die Anzahl der Spalten :"
+msgstr "Geben Sie die Anzahl der Spalten ein, standardmäßig drei Spalten."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:324
 #: ../ms-page-builder/ms-page-builders.php:84
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:33
-#, fuzzy
-#| msgid "Enter the number of products to show:"
 msgid "Enter the number of products"
-msgstr "Geben Sie die Anzahl der Produkte , um zu zeigen :"
+msgstr "Geben Sie die Anzahl der Produkte ein"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:327
 #: ../ms-page-builder/ms-page-builders.php:99
 msgid "Number of products to load. Three products by default."
-msgstr ""
+msgstr "Anzahl der zu ladenden Produkte. Standardmäßig drei Produkte."
 
 #: ../ms-page-builder/elementor/elementor.pb.php:457
-#, fuzzy
-#| msgid "Purchases"
 msgid "Purchased List"
-msgstr "Käufe"
+msgstr "Gekaufte Liste"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:523
-#, fuzzy
-#| msgid "Sales by country"
 msgid "Sales Counter"
-msgstr "Umsatz nach Land"
+msgstr "Verkaufszähler"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:530
 #: ../ms-page-builder/ms-page-builders.php:91
-#, fuzzy
-#| msgid "Player style"
 msgid "Numbers styles"
-msgstr "Player -Stil"
+msgstr "Zahlen-Stile"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:534
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:25
 msgid "Style One"
-msgstr ""
+msgstr "Stil Eins"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:538
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:26
 msgid "Style Two"
-msgstr ""
+msgstr "Stil Zwei"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:543
 #: ../ms-page-builder/ms-page-builders.php:105
-#, fuzzy
-#| msgid "Select the numbers design:"
 msgid "Select the number styles"
-msgstr "Wählen Sie die Zahlen Motiv:"
+msgstr "Wählen Sie den Zahlenstil"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:550
 #: ../ms-page-builder/ms-page-builders.php:92
 msgid "Digits"
-msgstr ""
+msgstr "Ziffern"
 
 #: ../ms-page-builder/elementor/elementor.pb.php:553
 #: ../ms-page-builder/ms-page-builders.php:106
 msgid "Number of digits in the counter, default 3."
-msgstr ""
+msgstr "Anzahl der Ziffern im Zähler, standardmäßig 3."
 
 #: ../ms-page-builder/ms-page-builders.php:64
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: ../ms-page-builder/ms-page-builders.php:65
 msgid "Collections"
@@ -973,394 +908,352 @@ msgid "Singles"
 msgstr "Singles"
 
 #: ../ms-page-builder/ms-page-builders.php:82
-#, fuzzy
-#| msgid "Product"
 msgid "Product type"
-msgstr "Produkt"
+msgstr "Produkttyp"
 
 #: ../ms-page-builder/ms-page-builders.php:97
 msgid "Select the products type include in the store."
-msgstr ""
+msgstr "Wählen Sie den Produkttyp aus, der im Store enthalten sein soll."
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:13
-#, fuzzy
-#| msgid "Music Store Sales Report"
 msgid "Music Store Sales Counter"
-msgstr "Music Store Sales Report"
+msgstr "Music Store-Verkaufszähler"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:15
-#, fuzzy
-#| msgid "Insert the sales counter"
 msgid "Inserts the Sales Counter Shortcode"
-msgstr "Legen Sie die Verkaufstheke"
+msgstr "Fügt den Verkaufszähler-Shortcode ein"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:23
-#, fuzzy
-#| msgid "Player style"
 msgid "Numbers Styles"
-msgstr "Player -Stil"
+msgstr "Zahlen-Stile"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-counter/siteorigin-ms-counter.php:32
 msgid "Number of digits in the counter, default 3"
-msgstr ""
+msgstr "Anzahl der Ziffern im Zähler, standardmäßig 3"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:13
-#, fuzzy
-#| msgid "Music Store Songs"
 msgid "Music Store Products List"
-msgstr "Music Store Songs"
+msgstr "Music Store-Produktliste"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product-list/siteorigin-ms-product-list.php:15
-#, fuzzy
-#| msgid "Insert Music Store"
 msgid "Inserts the Products List shortcode"
-msgstr "Insert Music Store"
+msgstr "Fügt den Produktlisten-Shortcode ein"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:13
-#, fuzzy
-#| msgid "Music Store Songs"
 msgid "Music Store Product"
-msgstr "Music Store Songs"
+msgstr "Music Store-Produkt"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:15
-#, fuzzy
-#| msgid "Insert Music Store"
 msgid "Inserts the Product shortcode"
-msgstr "Insert Music Store"
+msgstr "Fügt den Produkt-Shortcode ein"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:30
 msgid "Short"
-msgstr ""
+msgstr "Kurz"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-product/siteorigin-ms-product.php:31
 msgid "Completed"
-msgstr ""
+msgstr "Vollständig"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-purchased-list/siteorigin-ms-purchased-list.php:13
-#, fuzzy
-#| msgid "Music Store Songs"
 msgid "Music Store Purchased List"
-msgstr "Music Store Songs"
+msgstr "Music Store-Gekaufte Liste"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms-purchased-list/siteorigin-ms-purchased-list.php:15
-#, fuzzy
-#| msgid "Insert Music Store"
 msgid "Inserts the purchased list shortcode"
-msgstr "Insert Music Store"
+msgstr "Fügt den Shortcode für gekaufte Listen ein"
 
 #: ../ms-page-builder/siteorigin/siteorigin-ms/siteorigin-ms.php:15
-#, fuzzy
-#| msgid "Insert Music Store"
 msgid "Inserts the Music Store shortcode"
-msgstr "Insert Music Store"
+msgstr "Fügt den Music Store-Shortcode ein"
 
-#: ../music-store.php:234
+#: ../music-store.php:246
 msgid "Product distributed for free"
-msgstr ""
+msgstr "Kostenlos verteiltes Produkt"
 
-#: ../music-store.php:378
-#, fuzzy
-#| msgid "Music Store Settings"
+#: ../music-store.php:390
 msgid "Music Store permalinks"
-msgstr "Music Store -Einstellungen"
+msgstr "Music Store-Permalinks"
 
-#: ../music-store.php:424
+#: ../music-store.php:436
 msgid "There are no products that satisfy the block's settings"
-msgstr ""
+msgstr "Es gibt keine Produkte, die den Block-Einstellungen entsprechen"
 
-#: ../music-store.php:507
-#, fuzzy
-#| msgid "Download link"
+#: ../music-store.php:519
 msgid "Download Page"
-msgstr "Download-Link"
+msgstr "Download-Seite"
 
-#: ../music-store.php:594
+#: ../music-store.php:606
 msgid "Download Links:"
-msgstr "Download -Links:"
+msgstr "Download-Links:"
 
-#: ../music-store.php:633
+#: ../music-store.php:645
 msgid "Type the email address used to purchase our products"
-msgstr "Geben Sie die E-Mail- Adresse an, um unsere Produkte zu kaufen"
-
-#: ../music-store.php:764
-msgid "Song's data"
-msgstr "Daten Songs"
-
-#: ../music-store.php:768 ../music-store.php:1325
-#, fuzzy
-#| msgid "Purchases"
-msgid "Manual Purchase"
-msgstr "Käufe"
-
-#: ../music-store.php:773
-msgid "Programming Discounts"
-msgstr "Programmieren Rabatte"
-
-#: ../music-store.php:795
-msgid "Help"
 msgstr ""
+"Geben Sie die E-Mail-Adresse ein, mit der Sie unsere Produkte gekauft haben"
 
-#: ../music-store.php:797
+#: ../music-store.php:776
+msgid "Song's data"
+msgstr "Song-Daten"
+
+#: ../music-store.php:780 ../music-store.php:1363
+msgid "Manual Purchase"
+msgstr "Manueller Kauf"
+
+#: ../music-store.php:785
+msgid "Programming Discounts"
+msgstr "Rabattprogrammierung"
+
+#: ../music-store.php:807
+msgid "Help"
+msgstr "Hilfe"
+
+#: ../music-store.php:809
 msgid "Request custom changes"
-msgstr "Request benutzerdefinierten Änderungen"
+msgstr "Benutzerdefinierte Änderungen anfordern"
 
-#: ../music-store.php:799
+#: ../music-store.php:811
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../music-store.php:1081
+#: ../music-store.php:1119
 msgid "Songs"
 msgstr "Songs"
 
-#: ../music-store.php:1082
+#: ../music-store.php:1120
 msgid "Song"
 msgstr "Song"
 
-#: ../music-store.php:1083
+#: ../music-store.php:1121
 msgid "Add New"
-msgstr "Neu"
+msgstr "Neu hinzufügen"
 
-#: ../music-store.php:1084
+#: ../music-store.php:1122
 msgid "Add New Song"
-msgstr "Add New Song"
+msgstr "Neuen Song hinzufügen"
 
-#: ../music-store.php:1085
+#: ../music-store.php:1123
 msgid "Edit Song"
-msgstr "Edit Song"
+msgstr "Song bearbeiten"
 
-#: ../music-store.php:1086
+#: ../music-store.php:1124
 msgid "New Song"
-msgstr "New Song"
+msgstr "Neuer Song"
 
-#: ../music-store.php:1087
+#: ../music-store.php:1125
 msgid "View Song"
-msgstr "View Song"
+msgstr "Song ansehen"
 
-#: ../music-store.php:1088
+#: ../music-store.php:1126
 msgid "Search Songs"
-msgstr "Suche nach Songs"
+msgstr "Songs suchen"
 
-#: ../music-store.php:1089
+#: ../music-store.php:1127
 msgid "No songs found"
 msgstr "Keine Songs gefunden"
 
-#: ../music-store.php:1090
+#: ../music-store.php:1128
 msgid "No songs found in Trash"
-msgstr "Keine Lieder im Papierkorb gefunden"
+msgstr "Keine Songs im Papierkorb gefunden"
 
-#: ../music-store.php:1091
+#: ../music-store.php:1129
 msgid "Songs for Sale"
-msgstr "Songs for Sale"
+msgstr "Songs zum Verkauf"
 
-#: ../music-store.php:1136
+#: ../music-store.php:1174
 msgid "Genre"
 msgstr "Genre"
 
-#: ../music-store.php:1137
+#: ../music-store.php:1175
 msgid "Search Genres"
-msgstr "Suche nach Genres"
+msgstr "Genres suchen"
 
-#: ../music-store.php:1138
+#: ../music-store.php:1176
 msgid "All Genres"
 msgstr "Alle Genres"
 
-#: ../music-store.php:1139
+#: ../music-store.php:1177
 msgid "Edit Genre"
-msgstr "Edit Genre"
+msgstr "Genre bearbeiten"
 
-#: ../music-store.php:1140
+#: ../music-store.php:1178
 msgid "Update Genre"
-msgstr "Update Genre"
+msgstr "Genre aktualisieren"
 
-#: ../music-store.php:1141
+#: ../music-store.php:1179
 msgid "Add New Genre"
-msgstr "Add New Genre"
+msgstr "Neues Genre hinzufügen"
 
-#: ../music-store.php:1142
+#: ../music-store.php:1180
 msgid "New Genre Name"
-msgstr "New Genre Name"
+msgstr "Neuer Genre-Name"
 
-#: ../music-store.php:1164
+#: ../music-store.php:1202
 msgid "Artist"
 msgstr "Künstler"
 
-#: ../music-store.php:1165
+#: ../music-store.php:1203
 msgid "Search Artists"
-msgstr "Suche Künstler"
+msgstr "Künstler suchen"
 
-#: ../music-store.php:1166
+#: ../music-store.php:1204
 msgid "All Artists"
 msgstr "Alle Künstler"
 
-#: ../music-store.php:1167
+#: ../music-store.php:1205
 msgid "Edit Artist"
-msgstr "Edit Artist"
+msgstr "Künstler bearbeiten"
 
-#: ../music-store.php:1168
+#: ../music-store.php:1206
 msgid "Update Artist"
-msgstr "Update Artist"
+msgstr "Künstler aktualisieren"
 
-#: ../music-store.php:1169
+#: ../music-store.php:1207
 msgid "Add New Artist"
-msgstr "New Artist hinzufügen"
+msgstr "Neuen Künstler hinzufügen"
 
-#: ../music-store.php:1170
+#: ../music-store.php:1208
 msgid "New Artist Name"
-msgstr "Neue Künstlername"
+msgstr "Neuer Künstlername"
 
-#: ../music-store.php:1192
+#: ../music-store.php:1230
 msgid "Album"
 msgstr "Album"
 
-#: ../music-store.php:1193
+#: ../music-store.php:1231
 msgid "Search Albums"
-msgstr "Suche Alben"
+msgstr "Alben suchen"
 
-#: ../music-store.php:1194
+#: ../music-store.php:1232
 msgid "All Albums"
 msgstr "Alle Alben"
 
-#: ../music-store.php:1195
+#: ../music-store.php:1233
 msgid "Edit Album"
 msgstr "Album bearbeiten"
 
-#: ../music-store.php:1196
+#: ../music-store.php:1234
 msgid "Update Album"
 msgstr "Album aktualisieren"
 
-#: ../music-store.php:1197
+#: ../music-store.php:1235
 msgid "Add New Album"
-msgstr "Add New Album"
+msgstr "Neues Album hinzufügen"
 
-#: ../music-store.php:1198
+#: ../music-store.php:1236
 msgid "New Album Name"
-msgstr "Neues Album -Name"
+msgstr "Neuer Album-Name"
 
-#: ../music-store.php:1258
-#, fuzzy
-#| msgid "Music Store Settings"
+#: ../music-store.php:1296
 msgid "Genre permalink"
-msgstr "Music Store -Einstellungen"
+msgstr "Genre-Permalink"
 
-#: ../music-store.php:1264
-#, fuzzy
-#| msgid "Music Store Settings"
+#: ../music-store.php:1302
 msgid "Artist permalink"
-msgstr "Music Store -Einstellungen"
+msgstr "Künstler-Permalink"
 
-#: ../music-store.php:1270
+#: ../music-store.php:1308
 msgid "Album permalink"
-msgstr ""
+msgstr "Album-Permalink"
 
-#: ../music-store.php:1325
+#: ../music-store.php:1363
 msgid ""
 "To emulate a purchase it is possible to include a manual entry in the sales "
 "reports. Configure the product, and press the manual purchase button"
 msgstr ""
+"Um einen Kauf zu simulieren, können Sie einen manuellen Eintrag in die "
+"Verkaufsberichte aufnehmen. Konfigurieren Sie das Produkt und drücken Sie "
+"die Taste für manuellen Kauf"
 
-#: ../music-store.php:1351
+#: ../music-store.php:1389
 msgid "Set Genres"
-msgstr "Set Genres"
+msgstr "Genres festlegen"
 
-#: ../music-store.php:1352
+#: ../music-store.php:1390
 msgid "Set Artists"
-msgstr "Set Artists"
+msgstr "Künstler festlegen"
 
-#: ../music-store.php:1353
+#: ../music-store.php:1391
 msgid "Set Albums"
-msgstr "Set Albums"
+msgstr "Alben festlegen"
 
-#: ../music-store.php:1358 ../music-store.php:1384
+#: ../music-store.php:1396 ../music-store.php:1422
 msgid "Music Store Settings"
-msgstr "Music Store -Einstellungen"
+msgstr "Music Store-Einstellungen"
 
-#: ../music-store.php:1358
+#: ../music-store.php:1396
 msgid "Store Settings"
-msgstr "Store Settings"
+msgstr "Store-Einstellungen"
 
-#: ../music-store.php:1361
-#, fuzzy
-#| msgid "Music Store Settings"
+#: ../music-store.php:1399
 msgid "Music Store Templates"
-msgstr "Music Store -Einstellungen"
+msgstr "Music Store-Vorlagen"
 
-#: ../music-store.php:1361
-#, fuzzy
-#| msgid "Products List"
+#: ../music-store.php:1399
 msgid "Products Templates"
-msgstr "Produktliste"
+msgstr "Produktvorlagen"
 
-#: ../music-store.php:1364
+#: ../music-store.php:1402
 msgid "Music Store Sales Report"
-msgstr "Music Store Sales Report"
+msgstr "Music Store-Verkaufsbericht"
 
-#: ../music-store.php:1364 ../music-store.php:1387
+#: ../music-store.php:1402 ../music-store.php:1425
 msgid "Sales Report"
 msgstr "Verkaufsbericht"
 
-#: ../music-store.php:1367 ../music-store.php:1388
-#, fuzzy
-#| msgid "Songs for Sale"
+#: ../music-store.php:1405 ../music-store.php:1426
 msgid "Songs Importer"
-msgstr "Songs for Sale"
+msgstr "Song-Importeur"
 
-#: ../music-store.php:1370
+#: ../music-store.php:1408
 msgid "Online Help"
-msgstr ""
+msgstr "Online-Hilfe"
 
-#: ../music-store.php:1385
+#: ../music-store.php:1423
 msgid "Music Store Songs"
-msgstr "Music Store Songs"
+msgstr "Music Store-Songs"
 
-#: ../music-store.php:1386
+#: ../music-store.php:1424
 msgid "Music Store Collections"
-msgstr "Music Store Collections"
+msgstr "Music Store-Sammlungen"
 
-#: ../music-store.php:1446 ../music-store.php:1452
+#: ../music-store.php:1484 ../music-store.php:1490
 msgid "Buy Now"
-msgstr ""
-
-#: ../music-store.php:1448 ../music-store.php:1450
-#, fuzzy
-#| msgid "Purchase Now"
-msgid "Pay Now"
 msgstr "Jetzt kaufen"
 
-#: ../music-store.php:1454
-#, fuzzy
-#| msgid "Add artist"
-msgid "Add to Cart"
-msgstr "Künstler hinzufügen"
+#: ../music-store.php:1486 ../music-store.php:1488
+msgid "Pay Now"
+msgstr "Jetzt bezahlen"
 
-#: ../music-store.php:1619 ../music-store.php:1628
+#: ../music-store.php:1492
+msgid "Add to Cart"
+msgstr "In den Warenkorb"
+
+#: ../music-store.php:1657 ../music-store.php:1666
 msgid "Settings Updated"
 msgstr "Einstellungen aktualisiert"
 
-#: ../music-store.php:1659
-#, fuzzy
-#| msgid "Store Settings"
+#: ../music-store.php:1697
 msgid "Export Store Settings"
-msgstr "Store Settings"
+msgstr "Store-Einstellungen exportieren"
 
-#: ../music-store.php:1664
-#, fuzzy
-#| msgid "Store Settings"
+#: ../music-store.php:1702
 msgid "Import Store Settings"
-msgstr "Store Settings"
+msgstr "Store-Einstellungen importieren"
 
-#: ../music-store.php:1671
+#: ../music-store.php:1709
 msgid "Store page config"
-msgstr "Seite Shop config"
+msgstr "Store-Seitenkonfiguration"
 
-#: ../music-store.php:1681
+#: ../music-store.php:1719
 msgid "Integrate into WooCommerce"
-msgstr ""
+msgstr "In WooCommerce integrieren"
 
-#: ../music-store.php:1687
+#: ../music-store.php:1725
 msgid "Experimental feature"
-msgstr ""
+msgstr "Experimentelle Funktion"
 
-#: ../music-store.php:1690
+#: ../music-store.php:1728
 msgid ""
 "Checking the WooCommerce integration checkbox would disable discounts, "
 "coupons, payment gateways, shopping cart, add-ons, notification emails and "
@@ -1369,363 +1262,362 @@ msgid ""
 "functionalities would fall on WooCommerce. The Music Store would be "
 "restricted only to generate and display the products."
 msgstr ""
+"Durch Aktivieren des WooCommerce-Integrationskontrollkästchens werden "
+"Rabatte, Gutscheine, Zahlungsgateways, Warenkorb, Add-Ons, Benachrichtigungs-"
+"E-Mails und alle anderen Funktionen des Music Store-Plugins, die am "
+"Kaufprozess und der Kommunikation mit dem Käufer beteiligt sind, "
+"deaktiviert. In diesem Fall würden all diese Funktionen von WooCommerce "
+"übernommen werden. Der Music Store wäre nur auf die Generierung und Anzeige "
+"der Produkte beschränkt."
 
-#: ../music-store.php:1698
+#: ../music-store.php:1736
 msgid "URL of store page"
-msgstr "URL der Shop-Seite"
+msgstr "URL der Store-Seite"
 
-#: ../music-store.php:1702
+#: ../music-store.php:1740
 msgid "Set the URL of page where the music store was inserted"
-msgstr "Stellen Sie die URL der Seite , wo das Musikgeschäft eingelegt wurde"
+msgstr ""
+"Legen Sie die URL der Seite fest, auf der der Music Store eingefügt wurde"
 
-#: ../music-store.php:1706
+#: ../music-store.php:1744
 msgid "Prevent the products pages be cached"
-msgstr ""
+msgstr "Verhindern, dass die Produktseiten gecached werden"
 
-#: ../music-store.php:1713
+#: ../music-store.php:1751
 msgid "Allow searching by taxonomies"
-msgstr ""
+msgstr "Suche nach Taxonomien erlauben"
 
-#: ../music-store.php:1721
-#, fuzzy
-#| msgid "Allow to filter by type"
+#: ../music-store.php:1759
 msgid "Allow filtering by type"
-msgstr "Lassen Sie nach Typ filtern"
+msgstr "Filtern nach Typ erlauben"
 
-#: ../music-store.php:1724
+#: ../music-store.php:1762
 msgid ""
 "The option is not available because the free version allows to create only "
 "songs"
 msgstr ""
+"Die Option ist nicht verfügbar, da die kostenlose Version nur die Erstellung "
+"von Songs ermöglicht"
 
-#: ../music-store.php:1728
-#, fuzzy
-#| msgid "Allow to filter by genre"
+#: ../music-store.php:1766
 msgid "Allow filtering by genre"
-msgstr "Lassen Sie nach Genres filtern"
+msgstr "Filtern nach Genre erlauben"
 
-#: ../music-store.php:1734
-#, fuzzy
-#| msgid "Allow to filter by artist"
+#: ../music-store.php:1772
 msgid "Allow filtering by artist"
-msgstr "Lassen Sie die von Künstler filtern"
+msgstr "Filtern nach Künstler erlauben"
 
-#: ../music-store.php:1740
-#, fuzzy
-#| msgid "Allow to filter by album"
+#: ../music-store.php:1778
 msgid "Allow filtering by album"
-msgstr "Lassen Sie nach Album filtern"
+msgstr "Filtern nach Album erlauben"
 
-#: ../music-store.php:1746
+#: ../music-store.php:1784
 msgid "Allow multiple pages"
-msgstr "Erlauben Sie mehrere Seiten"
-
-#: ../music-store.php:1752
-msgid "Items per page"
-msgstr "Artikel pro Seite"
-
-#: ../music-store.php:1756
-msgid "Use friendly URLs on products"
-msgstr ""
-
-#: ../music-store.php:1762
-msgid "Store layout"
-msgstr "Speicher-Layout"
-
-#: ../music-store.php:1765
-msgid "Default layout"
-msgstr "Standard- Layout"
-
-#: ../music-store.php:1782
-msgid "Show the products popularity"
-msgstr ""
+msgstr "Mehrere Seiten erlauben"
 
 #: ../music-store.php:1790
-msgid "Player style"
-msgstr "Player -Stil"
+msgid "Items per page"
+msgstr "Elemente pro Seite"
 
-#: ../music-store.php:1808
+#: ../music-store.php:1794
+msgid "Use friendly URLs on products"
+msgstr "Benutzerfreundliche URLs für Produkte verwenden"
+
+#: ../music-store.php:1800
+msgid "Store layout"
+msgstr "Store-Layout"
+
+#: ../music-store.php:1803
+msgid "Default layout"
+msgstr "Standard-Layout"
+
+#: ../music-store.php:1820
+msgid "Show the products popularity"
+msgstr "Produktbeliebtheit anzeigen"
+
+#: ../music-store.php:1828
+msgid "Player style"
+msgstr "Player-Stil"
+
+#: ../music-store.php:1846
 msgid ""
 "For MIDI audio files only the play/pause button will be displayed on players."
 msgstr ""
+"Für MIDI-Audio-Dateien wird auf den Playern nur die Play/Pause-Taste "
+"angezeigt."
 
-#: ../music-store.php:1812
-#, fuzzy
-#| msgid "Plays"
+#: ../music-store.php:1850
 msgid "Play all"
-msgstr "Plays"
+msgstr "Alle abspielen"
 
-#: ../music-store.php:1814
+#: ../music-store.php:1852
 msgid "Play all songs in the webpage, one after the other"
-msgstr ""
+msgstr "Alle Songs auf der Webseite nacheinander abspielen"
 
-#: ../music-store.php:1818
-#, fuzzy
-#| msgid "Upload a file"
+#: ../music-store.php:1856
 msgid "Preload audio files"
-msgstr "Datei hochladen"
+msgstr "Audio-Dateien vorladen"
 
-#: ../music-store.php:1820
+#: ../music-store.php:1858
 msgid ""
 "Preloading of audio files by players. Allows audio files to be preloaded for "
 "quick playback by pressing the play buttons, but increases resource "
 "consumption"
 msgstr ""
+"Vorladen von Audio-Dateien durch Player. Ermöglicht das Vorladen von Audio-"
+"Dateien für schnelle Wiedergabe durch Drücken der Play-Buttons, erhöht aber "
+"den Ressourcenverbrauch"
 
-#: ../music-store.php:1826
+#: ../music-store.php:1864
 msgid ""
 "The commercial version of plugin generates a truncated version of the audio "
 "file for selling to be used as demo"
 msgstr ""
+"Die kommerzielle Version des Plugins generiert eine gekürzte Version der "
+"Audio-Datei zum Verkauf, die als Demo verwendet werden kann"
 
-#: ../music-store.php:1831
+#: ../music-store.php:1869
 msgid "Percent of audio used for protected playbacks"
-msgstr "Für geschützte Playbacks Prozent von Audio verwendet"
+msgstr "Prozentsatz des Audios, das für geschützte Wiedergaben verwendet wird"
 
-#: ../music-store.php:1834
-#, fuzzy
-#| msgid ""
-#| "To prevent unauthorized copying of audio files, the files will be "
-#| "partially accessible."
+#: ../music-store.php:1872
 msgid ""
 "To prevent unauthorized copying of audio files, the files will be partially "
 "accessible"
 msgstr ""
-"Um das unerlaubte Kopieren von Audio-Dateien zu verhindern , werden die "
-"Dateien teilweise zugänglich sein."
+"Um unerlaubtes Kopieren von Audio-Dateien zu verhindern, sind die Dateien "
+"nur teilweise zugänglich"
 
-#: ../music-store.php:1838
+#: ../music-store.php:1876
 msgid "Explain text for protected playbacks"
-msgstr "Text Erklären für geschützte Playbacks"
+msgstr "Erklärungstext für geschützte Wiedergaben"
 
-#: ../music-store.php:1841
-#, fuzzy
-#| msgid ""
-#| "The text will be shown below of the music player when secure playback is "
-#| "checked"
+#: ../music-store.php:1879
 msgid ""
 "The text will be shown below of the music player when secure playback is "
 "checked"
 msgstr ""
-"Der Text wird unterhalb des Musik-Players angezeigt, wenn sichere Wiedergabe "
-"überprüft werden"
+"Der Text wird unterhalb des Musikplayers angezeigt, wenn die sichere "
+"Wiedergabe aktiviert ist"
 
-#: ../music-store.php:1847
+#: ../music-store.php:1885
 msgid ""
 "Audio files for demos are created by directly truncating the content of the "
 "original files using PHP by default. FFmpeg is a powerful command-line tool "
 "used for manipulating multimedia files."
 msgstr ""
+"Audio-Dateien für Demos werden standardmäßig durch direktes Kürzen des "
+"Inhalts der Originaldateien mit PHP erstellt. FFmpeg ist ein "
+"leistungsstarkes Kommandozeilen-Tool zur Bearbeitung von Multimedia-Dateien."
 
-#: ../music-store.php:1850
+#: ../music-store.php:1888
 msgid "Truncate the audio files for demo with ffmpeg"
-msgstr ""
+msgstr "Audio-Dateien für Demo mit ffmpeg kürzen"
 
-#: ../music-store.php:1856
+#: ../music-store.php:1894
 msgid "ffmpeg path"
-msgstr ""
+msgstr "ffmpeg-Pfad"
 
-#: ../music-store.php:1859
+#: ../music-store.php:1897
 msgid "Ex: /usr/bin/"
-msgstr ""
+msgstr "Z.B.: /usr/bin/"
 
-#: ../music-store.php:1863
+#: ../music-store.php:1901
 msgid "Watermark audio"
-msgstr ""
+msgstr "Audio-Wasserzeichen"
 
-#: ../music-store.php:1868
+#: ../music-store.php:1906
 msgid ""
 "Select an audio file if you want to apply a watermark to the audio files for "
 "demos. The watermark will be applied to the protected demos (Experimental "
 "feature). The watermark is applied to the audio files for demos when they "
 "are created with the FFmpeg application."
 msgstr ""
+"Wählen Sie eine Audio-Datei aus, wenn Sie den Audio-Dateien für Demos ein "
+"Wasserzeichen hinzufügen möchten. Das Wasserzeichen wird auf die geschützten "
+"Demos angewendet (Experimentelle Funktion). Das Wasserzeichen wird auf die "
+"Audio-Dateien für Demos angewendet, wenn sie mit der FFmpeg-Anwendung "
+"erstellt werden."
 
-#: ../music-store.php:1876
+#: ../music-store.php:1914
 msgid "Share in social networks"
-msgstr "Teilen in sozialen Netzwerken"
+msgstr "In sozialen Netzwerken teilen"
 
-#: ../music-store.php:1879
+#: ../music-store.php:1917
 msgid ""
 "The option enables the buttons for share the pages of songs and collections "
 "in social networks"
 msgstr ""
-"Mit dieser Option können Sie die Tasten für die Aktie werden die Seiten von "
-"Songs und Sammlungen in sozialen Netzwerken"
+"Diese Option aktiviert die Buttons zum Teilen der Seiten von Songs und "
+"Sammlungen in sozialen Netzwerken"
 
-#: ../music-store.php:1884
+#: ../music-store.php:1922
 msgid "Facebook app id for sharing in Facebook"
-msgstr ""
+msgstr "Facebook-App-ID für das Teilen in Facebook"
 
-#: ../music-store.php:1887
+#: ../music-store.php:1925
 msgid ""
 "Click the link to generate the Facebook App and get its ID: <a "
 "target=\"_blank\" href=\"https://developers.facebook.com/apps\">https://"
 "developers.facebook.com/apps</a>"
 msgstr ""
+"Klicken Sie auf den Link, um die Facebook-App zu erstellen und ihre ID zu "
+"erhalten: <a target=\"_blank\" href=\"https://developers.facebook.com/"
+"apps\">https://developers.facebook.com/apps</a>"
 
-#: ../music-store.php:1899
-#, fuzzy
-#| msgid "Store page config"
+#: ../music-store.php:1937
 msgid "Product config"
-msgstr "Seite Shop config"
+msgstr "Produktkonfiguration"
 
-#: ../music-store.php:1906
+#: ../music-store.php:1944
 msgid "Default cover image"
-msgstr ""
+msgstr "Standard-Cover-Bild"
 
-#: ../music-store.php:1913
+#: ../music-store.php:1951
 msgid "Cover to display when products do not have an associated image"
-msgstr ""
+msgstr "Cover, das angezeigt wird, wenn Produkte kein zugeordnetes Bild haben"
 
-#: ../music-store.php:1917
+#: ../music-store.php:1955
 msgid "Size of cover image"
-msgstr ""
+msgstr "Größe des Cover-Bildes"
 
-#: ../music-store.php:1921
+#: ../music-store.php:1959
 msgid "Medium size"
-msgstr ""
+msgstr "Mittlere Größe"
 
-#: ../music-store.php:1924
+#: ../music-store.php:1962
 msgid "Full size"
-msgstr ""
+msgstr "Volle Größe"
 
-#: ../music-store.php:1925
+#: ../music-store.php:1963
 msgid ""
 "The size of cover image selected only affects to the images associated to "
 "the products from now, the images selected previously won't be modified"
 msgstr ""
+"Die gewählte Cover-Bildgröße betrifft nur ab jetzt zugeordnete Bilder, zuvor "
+"ausgewählte Bilder werden nicht geändert"
 
-#: ../music-store.php:1930
-#, fuzzy
-#| msgid "Product"
+#: ../music-store.php:1968
 msgid "Product page"
-msgstr "Produkt"
+msgstr "Produktseite"
 
-#: ../music-store.php:1934
-#, fuzzy
-#| msgid "Download Here"
+#: ../music-store.php:1972
 msgid "Include list of related products"
-msgstr "Hier herunterladen"
+msgstr "Liste verwandter Produkte einbeziehen"
 
-#: ../music-store.php:1942
+#: ../music-store.php:1980
 msgid "Number of related products"
-msgstr ""
+msgstr "Anzahl verwandter Produkte"
 
-#: ../music-store.php:1948
-#, fuzzy
-#| msgid "Display"
+#: ../music-store.php:1986
 msgid "Display list in"
-msgstr "Display"
+msgstr "Liste anzeigen in"
 
-#: ../music-store.php:1949
-#, fuzzy
-#| msgid "Columns:"
+#: ../music-store.php:1987
 msgid "columns"
 msgstr "Spalten"
 
-#: ../music-store.php:1953
-#, fuzzy
-#| msgid "Products List"
+#: ../music-store.php:1991
 msgid "Products related by"
-msgstr "Produktliste"
+msgstr "Produkte verwandt nach"
 
-#: ../music-store.php:1980
+#: ../music-store.php:2018
 msgid "How configure your PayPal account"
-msgstr ""
+msgstr "So konfigurieren Sie Ihr PayPal-Konto"
 
-#: ../music-store.php:1980
+#: ../music-store.php:2018
 msgid "close [x]"
-msgstr ""
+msgstr "schließen [x]"
 
-#: ../music-store.php:1984
+#: ../music-store.php:2022
 msgid "PayPal Documentation"
-msgstr ""
+msgstr "PayPal-Dokumentation"
 
-#: ../music-store.php:1988
-#, fuzzy
-#| msgid "Paypal Payment Configuration"
+#: ../music-store.php:2026
 msgid "Payment Gateway Configuration"
-msgstr "Paypal Zahlung Konfiguration"
+msgstr "Zahlungsgateway-Konfiguration"
 
-#: ../music-store.php:1997
+#: ../music-store.php:2035
 msgid ""
 "Your website is hosted locally, so, the PayPal IPN cannot reach your "
 "website. For testing the purchases the website should be hosted publicly."
 msgstr ""
+"Ihre Website wird lokal gehostet, daher kann das PayPal-IPN Ihre Website "
+"nicht erreichen. Zum Testen der Käufe sollte die Website öffentlich gehostet "
+"werden."
 
-#: ../music-store.php:2002
+#: ../music-store.php:2040
 msgid "Enable Paypal Payments?"
-msgstr "Enable Paypal Zahlungen ?"
+msgstr "PayPal-Zahlungen aktivieren?"
 
-#: ../music-store.php:2009
+#: ../music-store.php:2047
 msgid "Use Paypal Sandbox"
-msgstr ""
+msgstr "PayPal-Sandbox verwenden"
 
-#: ../music-store.php:2016
+#: ../music-store.php:2054
 msgid "Paypal email"
-msgstr "Paypal E-Mail"
+msgstr "PayPal-E-Mail"
 
-#: ../music-store.php:2018
-#, fuzzy
-#| msgid "Additional information:"
+#: ../music-store.php:2056
 msgid "more information"
-msgstr "Weitere Informationen:"
+msgstr "weitere Informationen"
 
-#: ../music-store.php:2018
+#: ../music-store.php:2056
 msgid "enabling the IPN in PayPal tutorial"
-msgstr ""
+msgstr "Aktivieren des IPN im PayPal-Tutorial"
 
-#: ../music-store.php:2028 ../music-store.php:2544 ../music-store.php:2682
+#: ../music-store.php:2066 ../music-store.php:2582 ../music-store.php:2720
 msgid "Currency"
 msgstr "Währung"
 
-#: ../music-store.php:2035
+#: ../music-store.php:2073
 msgid "Currency Symbol"
 msgstr "Währungssymbol"
 
-#: ../music-store.php:2040
+#: ../music-store.php:2078
 msgid "Paypal language"
-msgstr "Paypal Sprache"
+msgstr "PayPal-Sprache"
 
-#: ../music-store.php:2051
-#, fuzzy
-#| msgid "PayPal data"
+#: ../music-store.php:2089
 msgid "Payment button"
-msgstr "PayPal -Daten"
+msgstr "Zahlungsbutton"
 
-#: ../music-store.php:2057
+#: ../music-store.php:2095
 msgid "or use a shopping cart"
-msgstr "oder verwenden Sie einen Einkaufswagen"
+msgstr "oder einen Warenkorb verwenden"
 
-#: ../music-store.php:2075 ../music-store.php:2101
+#: ../music-store.php:2113 ../music-store.php:2139
 msgid "The shopping cart is available only in the commercial version of plugin"
 msgstr ""
+"Der Warenkorb ist nur in der kommerziellen Version des Plugins verfügbar"
 
-#: ../music-store.php:2080
+#: ../music-store.php:2118
 msgid "Hide download link if price in blank"
-msgstr ""
+msgstr "Download-Link ausblenden, wenn Preis leer ist"
 
-#: ../music-store.php:2083
+#: ../music-store.php:2121
 msgid ""
 "The plugin assumes the songs whose price is left in blank are distributed "
 "for free, and includes a download link in them, click the checkbox to change "
 "this behavior."
 msgstr ""
+"Das Plugin geht davon aus, dass Songs mit leerem Preis kostenlos verteilt "
+"werden und fügt einen Download-Link hinzu. Aktivieren Sie das "
+"Kontrollkästchen, um dieses Verhalten zu ändern."
 
-#: ../music-store.php:2093
+#: ../music-store.php:2131
 msgid "Apply taxes (in percentage)"
-msgstr ""
+msgstr "Steuern anwenden (in Prozent)"
 
-#: ../music-store.php:2100
+#: ../music-store.php:2138
 msgid "Hide the shopping cart icon from the store and products pages?"
-msgstr ""
+msgstr "Das Warenkorb-Symbol von der Store- und Produktseite ausblenden?"
 
-#: ../music-store.php:2105
+#: ../music-store.php:2143
 msgid "Pay what you want"
-msgstr ""
+msgstr "Zahlen Sie, was Sie wollen"
 
-#: ../music-store.php:2106
+#: ../music-store.php:2144
 msgid ""
 "The prices of products are hidden in the public webpage and in their places "
 "are displayed input boxes to let the buyers pay the amount they consider "
@@ -1735,93 +1627,107 @@ msgid ""
 "base prices then the Music Store displays the text entered in the \"price "
 "under minimum\" message."
 msgstr ""
+"Die Produktpreise werden auf der öffentlichen Webseite ausgeblendet und "
+"durch Eingabefelder ersetzt, damit Käufer den Betrag zahlen können, den sie "
+"für angemessen halten. Wenn die Option \"Zahlen Sie, was Sie wollen\" "
+"aktiviert ist, werden exklusive Preise nicht berücksichtigt. Die von den "
+"Käufern eingegebenen Beträge werden mit dem Grundpreis der Produkte "
+"verglichen, und wenn die Werte unter den Grundpreisen liegen, zeigt der "
+"Music Store den in der \"Preis unter Minimum\"-Nachricht eingegebenen Text "
+"an."
 
-#: ../music-store.php:2106 ../music-store.php:2111 ../music-store.php:2116
+#: ../music-store.php:2144 ../music-store.php:2149 ../music-store.php:2154
 msgid ""
 "The option \"Pay what you want\" is available only in the commercial version "
 "of plugin"
 msgstr ""
+"Die Option \"Zahlen Sie, was Sie wollen\" ist nur in der kommerziellen "
+"Version des Plugins verfügbar"
 
-#: ../music-store.php:2110
+#: ../music-store.php:2148
 msgid "Label of price box"
-msgstr ""
+msgstr "Beschriftung des Preis-Feldes"
 
-#: ../music-store.php:2111
+#: ../music-store.php:2149
 msgid ""
 "Text to display above the price box if the \"Pay what you want\" option is "
 "ticked."
 msgstr ""
+"Text, der über dem Preis-Feld angezeigt wird, wenn die Option \"Zahlen Sie, "
+"was Sie wollen\" aktiviert ist."
 
-#: ../music-store.php:2115
+#: ../music-store.php:2153
 msgid "Price under minimum message"
-msgstr ""
+msgstr "Nachricht für Preis unter Minimum"
 
-#: ../music-store.php:2116
+#: ../music-store.php:2154
 msgid ""
 "Text to display if the \"Pay what you want\" option is ticked, and the "
 "amount entered by the buyer is under the base price defined in the product."
 msgstr ""
+"Text, der angezeigt wird, wenn die Option \"Zahlen Sie, was Sie wollen\" "
+"aktiviert ist und der vom Käufer eingegebene Betrag unter dem im Produkt "
+"definierten Grundpreis liegt."
 
-#: ../music-store.php:2120
-#, fuzzy
-#| msgid "Download link"
+#: ../music-store.php:2158
 msgid "Disable download links"
-msgstr "Download-Link"
+msgstr "Download-Links deaktivieren"
 
-#: ../music-store.php:2121
+#: ../music-store.php:2159
 msgid "It hides the download links from the downloads page."
-msgstr ""
+msgstr "Es verbirgt die Download-Links auf der Download-Seite."
 
-#: ../music-store.php:2125
+#: ../music-store.php:2163
 msgid "Download link valid for"
-msgstr "Link gültig herunterladen"
+msgstr "Download-Link gültig für"
 
-#: ../music-store.php:2126
+#: ../music-store.php:2164
 msgid "day(s)"
-msgstr "Tag (e)"
+msgstr "Tag(e)"
 
-#: ../music-store.php:2130
+#: ../music-store.php:2168
 msgid "Number of downloads allowed by purchase"
-msgstr "Durch Kauf Anzahl der Downloads erlaubt"
+msgstr "Anzahl der Downloads pro Kauf erlaubt"
 
-#: ../music-store.php:2135
+#: ../music-store.php:2173
 msgid "Increase the download page security"
-msgstr "Erhöhen Sie die Download-Seite Sicherheit"
+msgstr "Sicherheit der Download-Seite erhöhen"
 
-#: ../music-store.php:2136
+#: ../music-store.php:2174
 msgid ""
 "The customers must enter the email address used in the product's purchasing "
 "to access to the download link. The Music Store verifies the customer's "
 "data, from the file link too."
 msgstr ""
-"Die Kunden müssen die E-Mail -Adresse in der Beschaffung des Produkts "
-"verwendet werden, um auf den Download-Link zugreifen zu können. Die Music "
-"Store überprüft die Daten des Kunden , aus der Dateiverknüpfung zu ."
+"Die Kunden müssen die im Produktkauf verwendete E-Mail-Adresse eingeben, um "
+"auf den Download-Link zugreifen zu können. Der Music Store überprüft die "
+"Kundendaten auch über den Dateilink."
 
-#: ../music-store.php:2139
+#: ../music-store.php:2177
 msgid "Pack all purchased audio files as a single ZIP file"
-msgstr "Alle gekauften Audio-Dateien als ZIP -Datei packen"
+msgstr "Alle gekauften Audio-Dateien als eine ZIP-Datei packen"
 
-#: ../music-store.php:2141
+#: ../music-store.php:2179
 msgid ""
 "Downloading all purchased products, packaged in a same zipped file, is only "
 "available in the commercial version of plugin"
 msgstr ""
+"Das Herunterladen aller gekauften Produkte, verpackt in derselben ZIP-Datei, "
+"ist nur in der kommerziellen Version des Plugins verfügbar"
 
-#: ../music-store.php:2144
+#: ../music-store.php:2182
 msgid ""
 "Your server can't create Zipped files dynamically. Please, contact to your "
 "hosting provider for enable ZipArchive in the PHP script"
 msgstr ""
-"Ihr Server kann mit Reißverschluss Dateien dynamisch erstellt werden. "
-"Bitte , wenden Sie sich an Ihren Hosting-Anbieter für ermöglichen ZipArchive "
-"im PHP-Skript"
+"Ihr Server kann keine ZIP-Dateien dynamisch erstellen. Bitte wenden Sie sich "
+"an Ihren Hosting-Provider, um ZipArchive im PHP-Skript zu aktivieren"
 
-#: ../music-store.php:2169
+#: ../music-store.php:2207
 msgid "Debugging Payment Process"
-msgstr ""
+msgstr "Zahlungsprozess debuggen"
 
-#: ../music-store.php:2170
+#: ../music-store.php:2208
 msgid ""
 "(If the checkbox is ticked the plugin will create two new entries in the "
 "error  logs file on your server, with the texts <b>Music Store payment "
@@ -1829,678 +1735,510 @@ msgid ""
 "parameters</b>.  If after a purchase, none of these entries appear in the "
 "error logs file, the payment notification has not reached the plugin's code)"
 msgstr ""
+"(Wenn das Kontrollkästchen aktiviert ist, erstellt das Plugin zwei neue "
+"Einträge in der Error-Log-Datei auf Ihrem Server mit den Texten <b>Music "
+"Store payment gateway GET parameters</b> und <b>Music Store payment gateway "
+"POST parameters</b>. Wenn nach einem Kauf keiner dieser Einträge in der "
+"Error-Log-Datei erscheint, hat die Zahlungsbenachrichtigung den Code des "
+"Plugins nicht erreicht)"
 
-#: ../music-store.php:2181
+#: ../music-store.php:2219
 msgid "Restrict the access to registered users only"
-msgstr ""
+msgstr "Zugriff nur auf registrierte Benutzer beschränken"
 
-#: ../music-store.php:2185
+#: ../music-store.php:2223
 msgid "Display the free download links only for registered users"
-msgstr ""
+msgstr "Kostenlose Download-Links nur für registrierte Benutzer anzeigen"
 
-#: ../music-store.php:2187
+#: ../music-store.php:2225
 msgid ""
 "Include the \"Buy Now\" or \"Shopping Cart\" buttons only for registered "
 "users"
 msgstr ""
+"\"Jetzt kaufen\" oder \"Warenkorb\"-Buttons nur für registrierte Benutzer "
+"einbeziehen"
 
-#: ../music-store.php:2192
+#: ../music-store.php:2230
 msgid ""
 "You can insert the <b>\"Music Store Login Form\"</b> on the sidebar through "
 "the menu option: <i>Appearance > Widgets</i>"
 msgstr ""
+"Sie können das <b>\"Music Store Login Form\"</b> über die Menüoption "
+"<i>Design > Widgets</i> in die Seitenleiste einfügen"
 
-#: ../music-store.php:2202
+#: ../music-store.php:2240
 msgid "Licenses"
-msgstr ""
+msgstr "Lizenzen"
 
-#: ../music-store.php:2205
+#: ../music-store.php:2243
 msgid ""
 "Enter the URL to the webpage, or file, with the license for products "
 "downloaded for free."
 msgstr ""
+"Geben Sie die URL zur Webseite oder Datei mit der Lizenz für kostenlos "
+"heruntergeladene Produkte ein."
 
-#: ../music-store.php:2207
+#: ../music-store.php:2245
 msgid ""
 "Enter the URL to the webpage, or file, with the license for regular "
 "purchases."
 msgstr ""
+"Geben Sie die URL zur Webseite oder Datei mit der Lizenz für reguläre Käufe "
+"ein."
 
-#: ../music-store.php:2209
+#: ../music-store.php:2247
 msgid ""
 "Enter the URL to the webpage, or file, with the license for exclusive "
 "purchases."
 msgstr ""
+"Geben Sie die URL zur Webseite oder Datei mit der Lizenz für exklusive Käufe "
+"ein."
 
-#: ../music-store.php:2211
+#: ../music-store.php:2249
 msgid ""
 "The exclusive sales are available only in the commercial version of the "
 "plugin, similar to the license"
 msgstr ""
+"Die exklusiven Verkäufe sind nur in der kommerziellen Version des Plugins "
+"verfügbar, ähnlich wie die Lizenz"
 
-#: ../music-store.php:2214
-#, fuzzy
-#| msgid "Notes"
+#: ../music-store.php:2252
 msgid "Note:"
-msgstr "Anmerkungen"
+msgstr "Hinweis:"
 
-#: ../music-store.php:2217
+#: ../music-store.php:2255
 msgid ""
 "The links to the corresponding licenses are sent to the buyers in the "
 "notification emails, and in the case of license for free downloads, are "
 "inserted beside the download links."
 msgstr ""
+"Die Links zu den entsprechenden Lizenzen werden den Käufern in den "
+"Benachrichtigungs-E-Mails gesendet und im Fall der Lizenz für kostenlose "
+"Downloads neben den Download-Links eingefügt."
 
-#: ../music-store.php:2231
+#: ../music-store.php:2269
 msgid "Discount Settings"
-msgstr "Discount -Einstellungen"
+msgstr "Rabatteinstellungen"
 
-#: ../music-store.php:2237
+#: ../music-store.php:2275
 msgid "Display discount promotions in the music store page"
-msgstr "Display Rabattaktionen im Musikgeschäft Seite"
+msgstr "Rabattaktionen auf der Music Store-Seite anzeigen"
 
-#: ../music-store.php:2242
+#: ../music-store.php:2280
 msgid "Percent of discount"
-msgstr "Prozent der Angebote"
+msgstr "Rabatt in Prozent"
 
-#: ../music-store.php:2243
+#: ../music-store.php:2281
 msgid "In Sales over than ... "
-msgstr "Im Vertrieb über als ..."
+msgstr "Bei Verkäufen über ... "
 
-#: ../music-store.php:2254
+#: ../music-store.php:2292
 msgid "Percent of discount (*)"
-msgstr "Prozent der Angebote (*)"
+msgstr "Rabatt in Prozent (*)"
 
-#: ../music-store.php:2258
+#: ../music-store.php:2296
 msgid "Valid for sales over than (*)"
-msgstr "Gültig für Verkäufe über als (*)"
+msgstr "Gültig für Verkäufe über (*)"
 
-#: ../music-store.php:2285
+#: ../music-store.php:2323
 msgid "Notification Settings"
 msgstr "Benachrichtigungseinstellungen"
 
-#: ../music-store.php:2292
+#: ../music-store.php:2330
 msgid "Notification \"from\" email"
-msgstr "Meldung \" aus \" E-Mail"
+msgstr "Benachrichtigung \"von\" E-Mail"
 
-#: ../music-store.php:2294
+#: ../music-store.php:2332
 msgid "EX"
-msgstr ""
+msgstr "Z.B."
 
-#: ../music-store.php:2299
+#: ../music-store.php:2337
 msgid "Send notification to email"
 msgstr "Benachrichtigung per E-Mail senden an"
 
-#: ../music-store.php:2304
+#: ../music-store.php:2342
 msgid "Email subject confirmation to user"
-msgstr "E-Mail Betreff Bestätigung user"
+msgstr "E-Mail-Betreff Bestätigung an Benutzer"
 
-#: ../music-store.php:2309
+#: ../music-store.php:2347
 msgid "Email confirmation to user"
-msgstr "E-Mail- Bestätigung an Benutzer"
+msgstr "E-Mail-Bestätigung an Benutzer"
 
-#: ../music-store.php:2314
+#: ../music-store.php:2352
 msgid "Email subject notification to admin"
-msgstr "E-Mail Betreff Mitteilung an admin"
+msgstr "E-Mail-Betreff Benachrichtigung an Admin"
 
-#: ../music-store.php:2319
+#: ../music-store.php:2357
 msgid "Email notification to admin"
-msgstr "E-Mail- Benachrichtigung an admin"
+msgstr "E-Mail-Benachrichtigung an Admin"
 
-#: ../music-store.php:2331
+#: ../music-store.php:2369
 msgid "Troubleshoot Area"
-msgstr ""
+msgstr "Problembehebungsbereich"
 
-#: ../music-store.php:2338
+#: ../music-store.php:2376
 msgid "The downloaded file is broken"
-msgstr ""
+msgstr "Die heruntergeladene Datei ist beschädigt"
 
-#: ../music-store.php:2345
+#: ../music-store.php:2383
 msgid "The download link is invalid or displays a timer"
-msgstr ""
+msgstr "Der Download-Link ist ungültig oder zeigt einen Timer an"
 
-#: ../music-store.php:2348
+#: ../music-store.php:2386
 msgid "send me an email with the broken link to"
-msgstr ""
+msgstr "Senden Sie mir eine E-Mail mit dem defekten Link an"
 
-#: ../music-store.php:2361
+#: ../music-store.php:2399
 msgid "Update Settings"
-msgstr "Update -Einstellungen"
-
-#: ../music-store.php:2410
-#, fuzzy
-#| msgid "Filter the sales reports"
-msgid "New entry added to the sales report"
-msgstr "Die Berichte über die Verkäufe Filter"
-
-#: ../music-store.php:2412
-msgid "The new entry couldn't be inserted in the sales reports"
-msgstr ""
-
-#: ../music-store.php:2415
-msgid "The amount and currency are required"
-msgstr ""
-
-#: ../music-store.php:2418
-msgid "The date is wrong"
-msgstr ""
-
-#: ../music-store.php:2421
-#, fuzzy
-#| msgid "The product is not valid"
-msgid "The product is required"
-msgstr "Das Produkt ist nicht gültig"
-
-#: ../music-store.php:2424
-msgid "The buyer is required"
-msgstr ""
+msgstr "Einstellungen aktualisieren"
 
 #: ../music-store.php:2448
-#, fuzzy
-#| msgid "Items per page"
+msgid "New entry added to the sales report"
+msgstr "Neuer Eintrag zum Verkaufsbericht hinzugefügt"
+
+#: ../music-store.php:2450
+msgid "The new entry couldn't be inserted in the sales reports"
+msgstr "Der neue Eintrag konnte nicht in die Verkaufsberichte eingefügt werden"
+
+#: ../music-store.php:2453
+msgid "The amount and currency are required"
+msgstr "Betrag und Währung sind erforderlich"
+
+#: ../music-store.php:2456
+msgid "The date is wrong"
+msgstr "Das Datum ist falsch"
+
+#: ../music-store.php:2459
+msgid "The product is required"
+msgstr "Das Produkt ist erforderlich"
+
+#: ../music-store.php:2462
+msgid "The buyer is required"
+msgstr "Der Käufer ist erforderlich"
+
+#: ../music-store.php:2486
 msgid "Products from "
-msgstr "Artikel pro Seite"
+msgstr "Produkte von "
 
-#: ../music-store.php:2455
+#: ../music-store.php:2493
 msgid "Email sent"
-msgstr ""
+msgstr "E-Mail gesendet"
 
-#: ../music-store.php:2472 ../music-store.php:2688
-#, fuzzy
-#| msgid "PayPal data"
+#: ../music-store.php:2510 ../music-store.php:2726
 msgid "Payment data"
-msgstr "PayPal -Daten"
+msgstr "Zahlungsdaten"
 
-#: ../music-store.php:2544 ../music-store.php:2624
+#: ../music-store.php:2582 ../music-store.php:2662
 msgid "Buyer"
 msgstr "Käufer"
 
-#: ../music-store.php:2544 ../music-store.php:2678
+#: ../music-store.php:2582 ../music-store.php:2716
 msgid "Amount"
 msgstr "Betrag"
 
-#: ../music-store.php:2544
+#: ../music-store.php:2582
 msgid "Download link"
 msgstr "Download-Link"
 
-#: ../music-store.php:2592
+#: ../music-store.php:2630
 msgid "January"
 msgstr "Januar"
 
-#: ../music-store.php:2593
+#: ../music-store.php:2631
 msgid "February"
 msgstr "Februar"
 
-#: ../music-store.php:2594
+#: ../music-store.php:2632
 msgid "March"
 msgstr "März"
 
-#: ../music-store.php:2595
+#: ../music-store.php:2633
 msgid "April"
 msgstr "April"
 
-#: ../music-store.php:2596
+#: ../music-store.php:2634
 msgid "May"
 msgstr "Mai"
 
-#: ../music-store.php:2597
+#: ../music-store.php:2635
 msgid "June"
-msgstr "June"
+msgstr "Juni"
 
-#: ../music-store.php:2598
+#: ../music-store.php:2636
 msgid "July"
 msgstr "Juli"
 
-#: ../music-store.php:2599
+#: ../music-store.php:2637
 msgid "August"
 msgstr "August"
 
-#: ../music-store.php:2600
+#: ../music-store.php:2638
 msgid "September"
 msgstr "September"
 
-#: ../music-store.php:2601
+#: ../music-store.php:2639
 msgid "October"
-msgstr "October"
+msgstr "Oktober"
 
-#: ../music-store.php:2602
+#: ../music-store.php:2640
 msgid "November"
 msgstr "November"
 
-#: ../music-store.php:2603
+#: ../music-store.php:2641
 msgid "December"
-msgstr "December"
+msgstr "Dezember"
 
-#: ../music-store.php:2610
-#, fuzzy
-#| msgid "January"
+#: ../music-store.php:2648
 msgid "Manual Entry"
-msgstr "Januar"
+msgstr "Manueller Eintrag"
 
-#: ../music-store.php:2628
+#: ../music-store.php:2666
 msgid "Send the download link to the buyer"
-msgstr ""
+msgstr "Den Download-Link an den Käufer senden"
 
-#: ../music-store.php:2637
-#, fuzzy
-#| msgid "Insert a product"
+#: ../music-store.php:2675
 msgid "Select a product"
-msgstr "Legen Sie ein Produkt"
+msgstr "Ein Produkt auswählen"
 
-#: ../music-store.php:2683
-#, fuzzy
-#| msgid "For example 1999"
+#: ../music-store.php:2721
 msgid "for example: USD"
-msgstr "Zum Beispiel 1999"
+msgstr "zum Beispiel: USD"
 
-#: ../music-store.php:2695
+#: ../music-store.php:2733
 msgid "Add Entry"
-msgstr ""
+msgstr "Eintrag hinzufügen"
 
-#: ../music-store.php:2702
+#: ../music-store.php:2740
 msgid "Filter the sales reports"
-msgstr "Die Berichte über die Verkäufe Filter"
+msgstr "Die Verkaufsberichte filtern"
 
-#: ../music-store.php:2705
+#: ../music-store.php:2743
 msgid "Filter by date"
 msgstr "Nach Datum filtern"
 
-#: ../music-store.php:2706
+#: ../music-store.php:2744
 msgid "Buyer: "
-msgstr "Käufer"
+msgstr "Käufer: "
 
-#: ../music-store.php:2707
+#: ../music-store.php:2745
 msgid "From: "
-msgstr "Von:"
+msgstr "Von: "
 
-#: ../music-store.php:2724
+#: ../music-store.php:2762
 msgid "To: "
-msgstr "An:"
+msgstr "Bis: "
 
-#: ../music-store.php:2740
+#: ../music-store.php:2778
 msgid "Search"
 msgstr "Suchen"
 
-#: ../music-store.php:2744
+#: ../music-store.php:2782
 msgid "Grouping the sales"
-msgstr "Gruppieren der Umsatz"
+msgstr "Die Verkäufe gruppieren"
 
-#: ../music-store.php:2745
+#: ../music-store.php:2783
 msgid "By: "
-msgstr "Von:"
+msgstr "Nach: "
 
-#: ../music-store.php:2755
+#: ../music-store.php:2793
 msgid "Display"
-msgstr "Display"
+msgstr "Anzeige"
 
-#: ../music-store.php:2756
+#: ../music-store.php:2794
 msgid "Sales"
-msgstr "Vertrieb"
+msgstr "Verkäufe"
 
-#: ../music-store.php:2757
+#: ../music-store.php:2795
 msgid "Amount of sales"
 msgstr "Anzahl der Verkäufe"
 
-#: ../music-store.php:2758
+#: ../music-store.php:2796
 msgid "Daily average"
 msgstr "Tagesdurchschnitt"
 
-#: ../music-store.php:2765
+#: ../music-store.php:2803
 msgid "Store sales report"
-msgstr "Store Sales Report"
+msgstr "Store-Verkaufsbericht"
 
-#: ../music-store.php:2774
+#: ../music-store.php:2812
 msgid "Sales by country"
-msgstr "Umsatz nach Land"
+msgstr "Verkäufe nach Land"
 
-#: ../music-store.php:2775
+#: ../music-store.php:2813
 msgid "Sales by currency"
-msgstr "Umsatz nach Währungs"
+msgstr "Verkäufe nach Währung"
 
-#: ../music-store.php:2776
+#: ../music-store.php:2814
 msgid "Sales by product"
-msgstr "Umsatz nach Produkt"
+msgstr "Verkäufe nach Produkt"
 
-#: ../music-store.php:2777
-#, fuzzy
-#| msgid "Download Here"
+#: ../music-store.php:2815
 msgid "Downloads free products"
-msgstr "Hier herunterladen"
+msgstr "Kostenlose Produkte herunterladen"
 
-#: ../music-store.php:2791
-#, fuzzy
-#| msgid "All products"
+#: ../music-store.php:2829
 msgid "List all products"
-msgstr "Alle Produkte"
+msgstr "Alle Produkte auflisten"
 
-#: ../music-store.php:2794
-#, fuzzy
-#| msgid "The list of purchased products is empty"
+#: ../music-store.php:2832
 msgid "List only the purchased products"
-msgstr "Die Liste der gekauften Produkte ist leer"
+msgstr "Nur die gekauften Produkte auflisten"
 
-#: ../music-store.php:2797
+#: ../music-store.php:2835
 msgid "List only the products downloaded for free"
-msgstr ""
+msgstr "Nur die kostenlos heruntergeladenen Produkte auflisten"
 
-#: ../music-store.php:2917
+#: ../music-store.php:2955
 msgid "There are not sales registered with those filter options"
-msgstr "Es sind nicht Umsatz mit diesen Filteroptionen registriert"
+msgstr "Es gibt keine mit diesen Filteroptionen registrierten Verkäufe"
 
-#: ../music-store.php:2960
+#: ../music-store.php:2998
 msgid "Replace"
-msgstr ""
+msgstr "Ersetzen"
 
-#: ../music-store.php:3056
-#, fuzzy
-#| msgid "Insert a Products List"
+#: ../music-store.php:3094
 msgid "Insert a Products List"
-msgstr "Legen Sie eine Produktliste"
+msgstr "Eine Produktliste einfügen"
 
-#: ../music-store.php:3089
-#, fuzzy
-#| msgid "Insert a sales counter"
+#: ../music-store.php:3127
 msgid "Insert the sales counter"
-msgstr "Legen Sie eine Verkaufstheke"
+msgstr "Den Verkaufszähler einfügen"
 
-#: ../music-store.php:3120 ../music-store.php:4077
+#: ../music-store.php:3158 ../music-store.php:4115
 msgid "Insert Music Store"
-msgstr "Insert Music Store"
+msgstr "Music Store einfügen"
 
-#: ../music-store.php:3122
+#: ../music-store.php:3160
 msgid "Filter results by products type:"
-msgstr "Filter nach Produkten geben :"
+msgstr "Ergebnisse nach Produkttyp filtern:"
 
-#: ../music-store.php:3122
+#: ../music-store.php:3160
 msgid "All types"
 msgstr "Alle Typen"
 
-#: ../music-store.php:3122
+#: ../music-store.php:3160
 msgid ""
 "Filter by product types is only available for commercial version of plugin"
 msgstr ""
+"Das Filtern nach Produkttypen ist nur in der kommerziellen Version des "
+"Plugins verfügbar"
 
-#: ../music-store.php:3122
+#: ../music-store.php:3160
 msgid "Columns:"
-msgstr "Spalten"
+msgstr "Spalten:"
 
-#: ../music-store.php:3124
+#: ../music-store.php:3162
 msgid "Filter results by genre:"
-msgstr "Ergebnisse filtern nach Interesse:"
+msgstr "Ergebnisse nach Genre filtern:"
 
-#: ../music-store.php:3124 ../music-store.php:3707
+#: ../music-store.php:3162 ../music-store.php:3745
 msgid "All genres"
 msgstr "Alle Genres"
 
-#: ../music-store.php:3130
+#: ../music-store.php:3168
 msgid "-or- filter results by artist:"
-msgstr "-oder Filterergebnisse des Künstlers :"
+msgstr "-oder Ergebnisse nach Künstler filtern:"
 
-#: ../music-store.php:3130 ../music-store.php:3744
+#: ../music-store.php:3168 ../music-store.php:3782
 msgid "All artists"
 msgstr "Alle Künstler"
 
-#: ../music-store.php:3135
+#: ../music-store.php:3173
 msgid "-or- filter results by album:"
-msgstr "-oder Auswahl album:"
+msgstr "-oder Ergebnisse nach Album filtern:"
 
-#: ../music-store.php:3135 ../music-store.php:3728
+#: ../music-store.php:3173 ../music-store.php:3766
 msgid "All albums"
 msgstr "Alle Alben"
 
-#: ../music-store.php:3145
-#, fuzzy
-#| msgid "Insert a Products List"
+#: ../music-store.php:3183
 msgid "Insert a Product"
-msgstr "Legen Sie eine Produktliste"
+msgstr "Ein Produkt einfügen"
 
-#: ../music-store.php:3146
-#, fuzzy
-#| msgid "Enter the Song or Collection ID:"
+#: ../music-store.php:3184
 msgid "Enter the Song ID:"
-msgstr "Rufen Sie den Song oder Sammlung ID:"
+msgstr "Geben Sie die Song-ID ein:"
 
-#: ../music-store.php:3179
+#: ../music-store.php:3217
 msgid "Payment method"
-msgstr ""
+msgstr "Zahlungsmethode"
 
-#: ../music-store.php:3633
+#: ../music-store.php:3671
 msgid "of"
-msgstr ""
+msgstr "von"
 
-#: ../music-store.php:3703
+#: ../music-store.php:3741
 msgid "Filter by: "
-msgstr "Filtern nach:"
+msgstr "Filtern nach: "
 
-#: ../music-store.php:3706
-#, fuzzy
-#| msgid "Filter results by genre:"
+#: ../music-store.php:3744
 msgid "Filter by genre"
-msgstr "Ergebnisse filtern nach Interesse:"
+msgstr "Nach Genre filtern"
 
-#: ../music-store.php:3727
-#, fuzzy
-#| msgid "Filter by: "
+#: ../music-store.php:3765
 msgid "Filter by album"
-msgstr "Filtern nach:"
+msgstr "Nach Album filtern"
 
-#: ../music-store.php:3743
-#, fuzzy
-#| msgid "Filter by date"
+#: ../music-store.php:3781
 msgid "Filter by artist"
-msgstr "Nach Datum filtern"
+msgstr "Nach Künstler filtern"
 
-#: ../music-store.php:3761
+#: ../music-store.php:3799
 msgid "Order by: "
-msgstr "Sortieren nach :"
+msgstr "Sortieren nach: "
 
-#: ../music-store.php:3762
-#, fuzzy
-#| msgid "Order by: "
+#: ../music-store.php:3800
 msgid "Order by"
-msgstr "Sortieren nach :"
+msgstr "Sortieren nach"
 
-#: ../music-store.php:3763
+#: ../music-store.php:3801
 msgid "Newest"
-msgstr ""
+msgstr "Neueste"
 
-#: ../music-store.php:3764
+#: ../music-store.php:3802
 msgid "Title"
-msgstr "Title"
+msgstr "Titel"
 
-#: ../music-store.php:3766
+#: ../music-store.php:3804
 msgid "Price: Low to High"
-msgstr ""
+msgstr "Preis: Niedrig zu Hoch"
 
-#: ../music-store.php:3767
+#: ../music-store.php:3805
 msgid "Price: High to Low"
-msgstr ""
+msgstr "Preis: Hoch zu Niedrig"
 
-#: ../music-store.php:3815
-#, fuzzy
-#| msgid "The list of purchased products is empty"
+#: ../music-store.php:3853
 msgid "purchased products list"
-msgstr "Die Liste der gekauften Produkte ist leer"
+msgstr "Liste gekaufter Produkte"
 
-#: ../music-store.php:3886
-#, fuzzy
-#| msgid "Purchases"
+#: ../music-store.php:3924
 msgid "Purchase date"
-msgstr "Käufe"
+msgstr "Kaufdatum"
 
-#: ../music-store.php:3889
+#: ../music-store.php:3927
 msgid "Paid"
-msgstr ""
+msgstr "Bezahlt"
 
-#: ../music-store.php:3892
-#, fuzzy
-#| msgid "Duration"
+#: ../music-store.php:3930
 msgid "Expired link"
-msgstr "Dauer"
+msgstr "Abgelaufener Link"
 
-#: ../music-store.php:3892
+#: ../music-store.php:3930
 msgid "Click Here"
-msgstr ""
+msgstr "Hier klicken"
 
-#: ../music-store.php:3899
-#, fuzzy
-#| msgid "The list of purchased products is empty"
+#: ../music-store.php:3937
 msgid "The list of purchased products is empty."
-msgstr "Die Liste der gekauften Produkte ist leer"
+msgstr "Die Liste der gekauften Produkte ist leer."
 
-#: ../music-store.php:4079
-#, fuzzy
-#| msgid "Insert a products list"
+#: ../music-store.php:4117
 msgid "Insert a product"
-msgstr "Legen Sie eine Produktliste"
+msgstr "Ein Produkt einfügen"
 
-#: ../music-store.php:4082
-#, fuzzy
-#| msgid "Insert a products list"
+#: ../music-store.php:4120
 msgid "Insert a products list"
-msgstr "Legen Sie eine Produktliste"
+msgstr "Eine Produktliste einfügen"
 
-#: ../music-store.php:4084
+#: ../music-store.php:4122
 msgid "Insert a sales counter"
-msgstr "Legen Sie eine Verkaufstheke"
-
-#, fuzzy
-#~| msgid "Duration"
-#~ msgid "Expiration"
-#~ msgstr "Dauer"
-
-#~ msgid "This is where you can add new song to your music store."
-#~ msgstr "Das ist , wo Sie neue Songs , um Ihre Musik Speicher hinzufügen."
-
-#, fuzzy
-#~| msgid "Purchases"
-#~ msgid "Purchased"
-#~ msgstr "Käufe"
-
-#, fuzzy
-#~| msgid "Publication Year:"
-#~ msgid "Application Secret"
-#~ msgstr "Erscheinungsjahr"
-
-#, fuzzy
-#~| msgid "Product"
-#~ msgid "Product Type"
-#~ msgstr "Produkt"
-
-#, fuzzy
-#~| msgid "Collection Title"
-#~ msgid "Collection Templates"
-#~ msgstr "Collection Titel"
-
-#~ msgid "PayPal data"
-#~ msgstr "PayPal -Daten"
-
-#~ msgid "Collection's data"
-#~ msgstr "Daten Collection"
-
-#~ msgid "Collection"
-#~ msgstr "Collection"
-
-#~ msgid "Add New Collection"
-#~ msgstr "Add New Collection"
-
-#~ msgid "Edit Collection"
-#~ msgstr "Edit Collection"
-
-#~ msgid "New Collection"
-#~ msgstr "Neue Kollektion"
-
-#~ msgid "View Collection"
-#~ msgstr "View Collection"
-
-#~ msgid "Search Collections"
-#~ msgstr "Suchen Sammlungen"
-
-#~ msgid "No collections found"
-#~ msgstr "Keine Kollektionen gefunden"
-
-#~ msgid "No collections found in Trash"
-#~ msgstr "Keine Sammlungen in Papierkorb gefunden"
-
-#~ msgid "Collections for Sale"
-#~ msgstr "Sammlungen zum Verkauf"
-
-#~ msgid "Paypal button for instant purchases"
-#~ msgstr "Paypal -Taste für Sofortkäufe"
-
-#~ msgid "Coupons Settings"
-#~ msgstr "Gutscheine Einstellungen"
-
-#~ msgid "Coupons List"
-#~ msgstr "Gutscheine List"
-
-#~ msgid "Coupon"
-#~ msgstr "Coupon"
-
-#~ msgid "Coupon (*)"
-#~ msgstr "Coupon (*)"
-
-#~ msgid "Add/Update Coupon"
-#~ msgstr "Hinzufügen / Aktualisieren Coupon"
-
-#~ msgid "Only collections"
-#~ msgstr "Nur Sammlungen"
-
-#~ msgid "Only singles"
-#~ msgstr "Nur Singles"
-
-#~ msgid "items"
-#~ msgstr "Artikel"
-
-#~ msgid "Our Promotions"
-#~ msgstr "Unsere Angebote"
-
-#~ msgid "Tracks"
-#~ msgstr "Tracks"
-
-#~ msgid "Coupon code:"
-#~ msgstr "Gutscheincodes"
-
-#~ msgid "Songs of collection:"
-#~ msgstr "Songs of Sammlung:"
-
-#~ msgid "Select a Song"
-#~ msgstr "Wählen Sie einen Song"
-
-#~ msgid ""
-#~ "Select a Song from the list. It is possible to select songs with status "
-#~ "\"publish\"."
-#~ msgstr ""
-#~ "Wählen Sie einen Song aus der Liste. Sie können Songs mit dem Status zu "
-#~ "wählen \"veröffentlicht\"."
-
-#~ msgid ""
-#~ "Select an Artist from the list or enter new one. If you leave empty the "
-#~ "artists fields, then the artists is determined from songs in collection"
-#~ msgstr ""
-#~ "Wählen Sie einen Künstler aus der Liste oder geben Sie neue ein. Wenn Sie "
-#~ "die Künstler, die leeren Felder ein und die Künstler von Songs in der "
-#~ "Sammlung bestimmt verlassen"
-
-#~ msgid "Songs List"
-#~ msgstr "Songs List"
-
-#~ msgid "Visits"
-#~ msgstr "Besuche"
-
-#~ msgid "CLICK HERE"
-#~ msgstr "Klicken Sie hier"
-
-#~ msgid "The Cookies must be accepted to use the Add To Cart"
-#~ msgstr ""
-#~ "Die Cookies müssen akzeptiert werden , um das in den Warenkorb zu "
-#~ "verwenden"
-
-#~ msgid "Delete"
-#~ msgstr "Löschen"
-
-#~ msgid "Total"
-#~ msgstr "Total"
-
-#~ msgid "Continue Shopping"
-#~ msgstr "Einkauf fortsetzen"
+msgstr "Einen Verkaufszähler einfügen"
