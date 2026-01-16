@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.2.9 =
+
+* Improves the IPN verification module.
+
 = 1.2.8 =
 
 * Utilizes AI to complete the German language files.

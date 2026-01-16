@@ -140,6 +140,64 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 				if ( ! isset( $ipn_parameters['purchase_id'] ) ) {
 					exit;
 				}
+
+				// Verify IPN with PayPal
+				$req = 'cmd=_notify-validate';
+				foreach ($_POST as $key => $value) {
+					// Only handle magic quotes if needed (legacy PHP)
+					if (function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()) {
+						$value = stripslashes($value);
+					}
+					// URL encode for POST request (this doesn't change the actual value)
+					$req .= "&" . urlencode($key) . "=" . urlencode($value);
+				}
+
+				$paypal_url = ($music_store_settings['ms_paypal_sandbox'])
+				? 'https://www.sandbox.paypal.com/cgi-bin/webscr'
+				: 'https://www.paypal.com/cgi-bin/webscr';
+
+				$response = wp_remote_post($paypal_url, array(
+					'method'      => 'POST',
+					'timeout'     => 60,
+					'httpversion' => '1.1',
+					'blocking'    => true,
+					'headers'     => array(
+						'Connection' => 'Close',
+						'User-Agent' => 'WordPress/' . get_bloginfo('version') . '; ' . get_bloginfo('url')
+					),
+					'body'        => $req,
+					'sslverify'   => true
+				));
+
+				// Check for errors
+				if (is_wp_error($response)) {
+					$error = 'IPN Error: ' . $response->get_error_message();
+					error_log($error);
+					print esc_html($error);
+					exit;
+				}
+
+				// Get the response body
+				$response_body = wp_remote_retrieve_body($response);
+				$response_code = wp_remote_retrieve_response_code($response);
+
+				// Verify HTTP response code
+				if ($response_code != 200) {
+					$error = 'IPN Error: HTTP response code ' . $response_code;
+					error_log($error);
+					print esc_html($error);
+					exit;
+				}
+
+				// Check if PayPal verified the IPN data
+				if (strcmp($response_body, "VERIFIED") != 0) {
+					$error = "IPN: Invalid response from PayPal - $response_body";
+					error_log($error);
+					print esc_html($error);
+					exit;
+				}
+				// End Verify IPN
+
 				$purchase_id = $ipn_parameters['purchase_id'];
 
 				// If the buyer_id is empty the result would be 0
