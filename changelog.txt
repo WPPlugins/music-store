@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.3.0 =
+
+* Utilizes AI to complete the Dutch language files.
+
 = 1.2.9 =
 
 * Improves the IPN verification module.
