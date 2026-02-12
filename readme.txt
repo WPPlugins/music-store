@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
 Tested up to: 6.9
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -575,6 +575,10 @@ A: The plugin allows searching by taxonomies.
 19. Customize Templates Section
 
 == Changelog ==
+
+= 1.3.1 =
+
+* Modifies the WooCommerce integration module to ensure the compatibility with latest WooCommerce updates.
 
 = 1.3.0 =
 

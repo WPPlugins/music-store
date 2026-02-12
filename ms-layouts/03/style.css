@@ -18,7 +18,7 @@
 /*** HEADER SECTION ***/
 .music-store-header
 {
-	z-index: 99999;
+	z-index: 9999;
 	min-height:48px;
 }
 .music-store-header .header-handle{

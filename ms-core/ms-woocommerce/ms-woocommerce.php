@@ -69,21 +69,42 @@ function ms_woocommerce_checkout_create_order_line_item_object( $item, $cart_ite
 		class_exists( 'MSSong_WC' ) &&
 		$values['data'] instanceof MSSong_WC
 	) {
-		$item = new WC_Order_Item_Product_MS();
+
+		$new_item = new WC_Order_Item_Product_MS();
+
+		// Copy standard props
+		$new_item->set_props( $item->get_data() );
+
+		// Proper WooCommerce way to assign product
+		$product = $values['data'];
+
+		$new_item->set_product( $product );
+		$new_item->set_product_id( $product->get_id() );
+		$new_item->set_variation_id( ! empty( $values['variation_id'] ) ? $values['variation_id'] : 0 );
+
+		return $new_item;
 	}
+
 	return $item;
 } // End ms_woocommerce_checkout_create_order_line_item_object
 
 function ms_woocommerce_get_order_item_classname( $classname, $item_type, $id ) {
-	global $wpdb;
-
-	if ( 'WC_Order_Item_Product' == $classname ) {
-		$post_type = $wpdb->get_var( $wpdb->prepare( 'SELECT posts.post_type FROM ' . $wpdb->prefix . 'wc_order_product_lookup product_loockup INNER JOIN ' . $wpdb->posts . ' posts ON (product_loockup.product_id=posts.ID) WHERE order_item_id=%d', $id ) );
-
-		if ( ! empty( $post_type ) && 'ms_song' == $post_type ) {
-			return 'WC_Order_Item_Product_MS';
-		}
+	if ( 'WC_Order_Item_Product' !== $classname ) {
+		return $classname;
 	}
+
+	$product_id = wc_get_order_item_meta( $id, '_product_id', true );
+
+	if ( ! $product_id ) {
+		return $classname;
+	}
+
+	$post = get_post( $product_id );
+
+	if ( $post && $post->post_type === 'ms_song' ) {
+		return 'WC_Order_Item_Product_MS';
+	}
+
 	return $classname;
 
 } // End ms_woocommerce_get_order_item_classname
@@ -214,6 +235,17 @@ add_filter(
 		return true;
 	},
 	99
+);
+
+add_action(
+	'woocommerce_checkout_create_order_line_item',
+	function( $item, $cart_item_key, $values ) {
+		if ( isset( $values['data'] ) && $values['data'] instanceof MSSong_WC ) {
+			$item->set_product_id( $values['data']->get_id() );
+		}
+	},
+	20,
+	3
 );
 
 // EDIT GLOBAL SETTINGS
