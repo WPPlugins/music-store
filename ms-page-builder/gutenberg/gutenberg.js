@@ -186,6 +186,64 @@ jQuery(function(){
                                             ms_ge_config.help.genres
                                         ),
 
+                                        // genders
+                                        el(
+                                            'label',
+                                            {
+                                                htmlFor: 'ms_genders',
+                                                style:{fontWeight:'bold'},
+                                                key: 'ms_genders_label'
+                                            },
+                                            ms_ge_config.labels.genders
+                                        ),
+                                        el(
+                                            'input',
+                                            {
+                                                key: 'ms_genders',
+                                                type: 'text',
+                                                style: {width:'100%'},
+                                                value : get_attr_value('gender', props.attributes.shortcode),
+                                                onChange : function(evt){generate_shortcode('music_store', 'gender', evt.target.value, props);}
+                                            }
+                                        ),
+                                        el(
+                                            'div',
+                                            {
+                                                style: {fontStyle: 'italic'},
+                                                key: 'ms_genders_help'
+                                            },
+                                            ms_ge_config.help.genders
+                                        ),
+
+                                        // tempos
+                                        el(
+                                            'label',
+                                            {
+                                                htmlFor: 'ms_tempos',
+                                                style:{fontWeight:'bold'},
+                                                key: 'ms_tempos_label'
+                                            },
+                                            ms_ge_config.labels.tempos
+                                        ),
+                                        el(
+                                            'input',
+                                            {
+                                                key: 'ms_tempos',
+                                                type: 'text',
+                                                style: {width:'100%'},
+                                                value : get_attr_value('tempo', props.attributes.shortcode),
+                                                onChange : function(evt){generate_shortcode('music_store', 'tempo', evt.target.value, props);}
+                                            }
+                                        ),
+                                        el(
+                                            'div',
+                                            {
+                                                style: {fontStyle: 'italic'},
+                                                key: 'ms_tempos_help'
+                                            },
+                                            ms_ge_config.help.tempos
+                                        ),
+
                                         // Artists
                                         el(
                                             'label',
@@ -594,6 +652,64 @@ jQuery(function(){
                                                 key: 'ms_genres_help'
                                             },
                                             ms_ge_config.help.genres
+                                        ),
+
+                                        // genders
+                                        el3(
+                                            'label',
+                                            {
+                                                htmlFor: 'ms_genders',
+                                                style:{fontWeight:'bold'},
+                                                key: 'ms_genders_label'
+                                            },
+                                            ms_ge_config.labels.genders
+                                        ),
+                                        el3(
+                                            'input',
+                                            {
+                                                key: 'ms_genders',
+                                                type: 'text',
+                                                style: {width:'100%'},
+                                                value : get_attr_value('gender', props.attributes.shortcode),
+                                                onChange : function(evt){generate_shortcode('music_store_product_list', 'gender', evt.target.value, props);}
+                                            }
+                                        ),
+                                        el3(
+                                            'div',
+                                            {
+                                                style: {fontStyle: 'italic'},
+                                                key: 'ms_genders_help'
+                                            },
+                                            ms_ge_config.help.genders
+                                        ),
+
+                                        // tempos
+                                        el3(
+                                            'label',
+                                            {
+                                                htmlFor: 'ms_tempos',
+                                                style:{fontWeight:'bold'},
+                                                key: 'ms_tempos_label'
+                                            },
+                                            ms_ge_config.labels.tempos
+                                        ),
+                                        el3(
+                                            'input',
+                                            {
+                                                key: 'ms_tempos',
+                                                type: 'text',
+                                                style: {width:'100%'},
+                                                value : get_attr_value('tempo', props.attributes.shortcode),
+                                                onChange : function(evt){generate_shortcode('music_store_product_list', 'tempo', evt.target.value, props);}
+                                            }
+                                        ),
+                                        el3(
+                                            'div',
+                                            {
+                                                style: {fontStyle: 'italic'},
+                                                key: 'ms_tempos_help'
+                                            },
+                                            ms_ge_config.help.tempos
                                         ),
 
                                         // Artists

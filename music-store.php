@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.3.2
+Version: 1.3.3
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -61,6 +61,8 @@ define( 'MS_ITEMS_PAGE', 10 );
 define( 'MS_ITEMS_PAGE_SELECTOR', true );
 define( 'MS_FILTER_BY_TYPE', false );
 define( 'MS_FILTER_BY_GENRE', true );
+define( 'MS_FILTER_BY_GENDER', true );
+define( 'MS_FILTER_BY_TEMPO', true );
 define( 'MS_FILTER_BY_ARTIST', false );
 define( 'MS_FILTER_BY_ALBUM', false );
 define( 'MS_ORDER_BY_POPULARITY', true );
@@ -120,7 +122,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.3.2';
+		public static $version = '1.3.3';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -830,6 +832,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_main_page'                         => stripcslashes( get_option( 'ms_main_page', MS_MAIN_PAGE ) ),
 				'ms_prevent_cache'                     => get_option( 'ms_prevent_cache', 1 ),
 				'ms_filter_by_genre'                   => get_option( 'ms_filter_by_genre', MS_FILTER_BY_GENRE ),
+				'ms_filter_by_gender' 				   => get_option( 'ms_filter_by_gender', MS_FILTER_BY_GENDER ),
+				'ms_filter_by_tempo' 				   => get_option( 'ms_filter_by_tempo', MS_FILTER_BY_TEMPO ),
 				'ms_filter_by_artist'                  => get_option( 'ms_filter_by_artist', MS_FILTER_BY_ARTIST ),
 				'ms_filter_by_album'                   => get_option( 'ms_filter_by_album', MS_FILTER_BY_ALBUM ),
 				'ms_search_taxonomy'                   => get_option( 'ms_search_taxonomy' ),
@@ -847,7 +851,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_pp_cover_size'                     => get_option( 'ms_pp_cover_size', 'medium' ),
 				'ms_pp_related_products_number'        => get_option( 'ms_pp_related_products_number', 3 ),
 				'ms_pp_related_products_columns'       => get_option( 'ms_pp_related_products_columns', 3 ),
-				'ms_pp_related_products_by'            => get_option( 'ms_pp_related_products_by', array( 'album', 'genre', 'artist' ) ),
+				'ms_pp_related_products_by' 		   => get_option( 'ms_pp_related_products_by', array('album', 'genre', 'gender', 'tempo', 'artist')),
 
 				'ms_paypal_email'                      => stripcslashes( get_option( 'ms_paypal_email', MS_PAYPAL_EMAIL ) ),
 				'ms_paypal_button'                     => get_option( 'ms_paypal_button', MS_PAYPAL_BUTTON ),
@@ -1188,6 +1192,68 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				)
 			);
 
+			if ( !taxonomy_exists('ms_tempo') ) {
+                // Create Gender taxonomy
+                register_taxonomy(
+                    'ms_tempo',
+                    array(
+                        'ms_song',
+                        'ms_collection'
+                    ),
+                    array(
+                        'hierarchical'	=> true,
+                        'label' 	   	=> __('Tempos', MS_TEXT_DOMAIN),
+                        'labels' 		=> array(
+                            'name' 				=> __( 'Tempos', MS_TEXT_DOMAIN),
+                            'singular_name' 	=> __( 'Tempo', MS_TEXT_DOMAIN),
+                            'search_items' 		=> __( 'Search Tempos', MS_TEXT_DOMAIN),
+                            'all_items' 		=> __( 'All Tempos', MS_TEXT_DOMAIN),
+                            'edit_item' 		=> __( 'Edit Tempo', MS_TEXT_DOMAIN),
+                            'update_item' 		=> __( 'Update Tempo', MS_TEXT_DOMAIN),
+                            'add_new_item' 		=> __( 'Add New Tempo', MS_TEXT_DOMAIN),
+                            'new_item_name' 	=> __( 'New Tempo Name', MS_TEXT_DOMAIN),
+                            'menu_name'			=> __( 'Tempos', MS_TEXT_DOMAIN)
+                        ),
+                        'public'  => true,
+                        'show_ui' => true,
+                        'show_admin_column' => true,
+                        'query_var' => true,
+                        'rewrite'   => ( ( $music_store_settings[ 'ms_friendly_url' ]*1 ) ? ['slug' => self::get_taxonomy_permalink('ms_tempo')] : false )
+                    )
+                );
+			}
+
+			if ( !taxonomy_exists('ms_gender') ) {
+                // Create Gender taxonomy
+                register_taxonomy(
+                    'ms_gender',
+                    array(
+                        'ms_song',
+                        'ms_collection'
+                    ),
+                    array(
+                        'hierarchical'	=> true,
+                        'label' 	   	=> __('Genders', MS_TEXT_DOMAIN),
+                        'labels' 		=> array(
+                            'name' 				=> __( 'Genders', MS_TEXT_DOMAIN),
+                            'singular_name' 	=> __( 'Gender', MS_TEXT_DOMAIN),
+                            'search_items' 		=> __( 'Search Genders', MS_TEXT_DOMAIN),
+                            'all_items' 		=> __( 'All Genders', MS_TEXT_DOMAIN),
+                            'edit_item' 		=> __( 'Edit Gender', MS_TEXT_DOMAIN),
+                            'update_item' 		=> __( 'Update Gender', MS_TEXT_DOMAIN),
+                            'add_new_item' 		=> __( 'Add New Gender', MS_TEXT_DOMAIN),
+                            'new_item_name' 	=> __( 'New Gender Name', MS_TEXT_DOMAIN),
+                            'menu_name'			=> __( 'Genders', MS_TEXT_DOMAIN)
+                        ),
+                        'public'  => true,
+                        'show_ui' => true,
+                        'show_admin_column' => true,
+                        'query_var' => true,
+                        'rewrite'   => ( ( $music_store_settings[ 'ms_friendly_url' ]*1 ) ? ['slug' => self::get_taxonomy_permalink('ms_gender')] : false )
+                    )
+                );
+			}
+
 			// Register artist taxonomy
 			register_taxonomy(
 				'ms_artist',
@@ -1272,6 +1338,20 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'ms_genre_permalink', $permalink );
 			}
 
+            if(isset($_POST['ms_gender_permalink']))
+            {
+                $permalink = music_store_sanitize_permalink(wp_unslash($_POST['ms_gender_permalink']));
+                if(empty($permalink)) $permalink = 'ms_gender';
+                update_option('ms_gender_permalink', $permalink);
+            }
+
+            if(isset($_POST['ms_tempo_permalink']))
+            {
+                $permalink = music_store_sanitize_permalink(wp_unslash($_POST['ms_tempo_permalink']));
+                if(empty($permalink)) $permalink = 'ms_tempo';
+                update_option('ms_tempo_permalink', $permalink);
+            }
+
 			if ( isset( $_POST['ms_artist_permalink'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$permalink = music_store_sanitize_permalink(wp_unslash($_POST['ms_artist_permalink'])); // @codingStandardsIgnoreLine
 				if ( empty( $permalink ) ) {
@@ -1298,6 +1378,18 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							<input name="ms_genre_permalink" id="ms_genre_permalink" type="text" value="<?php echo esc_attr( self::get_taxonomy_permalink( 'ms_genre' ) ); ?>" class="regular-text code">
 						</td>
 					</tr>
+                    <tr>
+                        <th><label><?php esc_html_e( 'Gender permalink', MS_TEXT_DOMAIN ); ?></label></th>
+                        <td>
+                            <input name="ms_gender_permalink" id="ms_gender_permalink" type="text" value="<?php echo esc_attr(self::get_taxonomy_permalink('ms_gender')); ?>" class="regular-text code">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th><label><?php esc_html_e( 'Tempo permalink', MS_TEXT_DOMAIN ); ?></label></th>
+                        <td>
+                            <input name="ms_tempo_permalink" id="ms_tempo_permalink" type="text" value="<?php echo esc_attr(self::get_taxonomy_permalink('ms_tempo')); ?>" class="regular-text code">
+                        </td>
+                    </tr>
 					<tr>
 						<th><label><?php esc_html_e( 'Artist permalink', 'music-store' ); ?></label></th>
 						<td>
@@ -1369,7 +1461,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		public function tax_menu_correction( $parent_file ) {
 			global $current_screen;
 			$taxonomy = $current_screen->taxonomy;
-			if ( 'ms_genre' == $taxonomy || 'ms_artist' == $taxonomy || 'ms_album' == $taxonomy ) {
+			if ($taxonomy == 'ms_genre' || $taxonomy == 'ms_gender' || $taxonomy == 'ms_tempo' || $taxonomy == 'ms_artist' || $taxonomy == 'ms_album') {
 				$parent_file = $this->music_store_slug;
 			}
 			return $parent_file;
@@ -1389,6 +1481,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				add_submenu_page( $this->music_store_slug, __( 'Genres', 'music-store' ), __( 'Set Genres', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_genre' );
 				add_submenu_page( $this->music_store_slug, __( 'Artists', 'music-store' ), __( 'Set Artists', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_artist' );
 				add_submenu_page( $this->music_store_slug, __( 'Albums', 'music-store' ), __( 'Set Albums', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_album' );
+				add_submenu_page($this->music_store_slug, __( 'Genders', MS_TEXT_DOMAIN), __( 'Set Genders', MS_TEXT_DOMAIN), 'edit_pages', 'edit-tags.php?taxonomy=ms_gender');
+				add_submenu_page($this->music_store_slug, __( 'Tempos', MS_TEXT_DOMAIN), __( 'Set Tempos', MS_TEXT_DOMAIN), 'edit_pages', 'edit-tags.php?taxonomy=ms_tempo');
 
 				add_action( 'parent_file', array( &$this, 'tax_menu_correction' ) );
 
@@ -1548,6 +1642,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'ms_woocommerce_integration', ( isset( $_POST['ms_woocommerce_integration'] ) ? 1 : 0 ) );
 				update_option( 'ms_prevent_cache', ( isset( $_POST['ms_prevent_cache'] ) ? 1 : 0 ) );
 				update_option( 'ms_filter_by_genre', ( ( isset( $_POST['ms_filter_by_genre'] ) ) ? true : false ) );
+				update_option( 'ms_filter_by_gender', ((isset($_POST['ms_filter_by_gender'])) ? true : false ) );
+				update_option( 'ms_filter_by_tempo', ((isset($_POST['ms_filter_by_tempo'])) ? true : false ) );
 				update_option( 'ms_filter_by_artist', ( ( isset( $_POST['ms_filter_by_artist'] ) ) ? true : false ) );
 				update_option( 'ms_filter_by_album', ( ( isset( $_POST['ms_filter_by_album'] ) ) ? true : false ) );
 				update_option( 'ms_search_taxonomy', ( ( isset( $_POST['ms_search_taxonomy'] ) ) ? true : false ) );
@@ -1752,7 +1848,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<td><input type="checkbox" name="ms_search_taxonomy" value="1" <?php if ( $music_store_settings['ms_search_taxonomy'] ) {
 																											echo 'checked';
 																									   } ?> />
-											<br />Including albums, artists, and genres
+											<br />Including albums, artists, genres, genders, and tempos
 										</td>
 									</tr>
 									<tr valign="top">
@@ -1767,6 +1863,14 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<td><input type="checkbox" name="ms_filter_by_genre" value="1" <?php if ( $music_store_settings['ms_filter_by_genre'] ) {
 																											echo 'checked';
 																									   } ?> /></td>
+									</tr>
+									<tr valign="top">
+										<th><?php _e('Allow filtering by gender', MS_TEXT_DOMAIN); ?></th>
+										<td><input type="checkbox" name="ms_filter_by_gender" size="40" value="1" <?php if ($music_store_settings[ 'ms_filter_by_gender' ]) echo 'checked'; ?> /></td>
+									</tr>
+									<tr valign="top">
+										<th><?php _e('Allow filtering by tempo', MS_TEXT_DOMAIN); ?></th>
+										<td><input type="checkbox" name="ms_filter_by_tempo" size="40" value="1" <?php if ($music_store_settings[ 'ms_filter_by_tempo' ]) echo 'checked'; ?> /></td>
 									</tr>
 									<tr valign="top">
 										<th><?php esc_html_e( 'Allow filtering by artist', 'music-store' ); ?></th>
@@ -2002,6 +2106,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 																															echo 'checked';
 																													 } ?> />
 											<?php esc_html_e( 'Artists', 'music-store' ); ?><br>
+											<input type="checkbox" name="ms_pp_related_products_by[]" value="gender" <?php if (in_array('gender', $music_store_settings[ 'ms_pp_related_products_by' ])) echo 'checked'; ?> />
+											<?php _e('Genders', MS_TEXT_DOMAIN); ?><br>
+											<input type="checkbox" name="ms_pp_related_products_by[]" value="tempo" <?php if (in_array('tempo', $music_store_settings[ 'ms_pp_related_products_by' ])) echo 'checked'; ?> />
+											<?php _e('Tempos', MS_TEXT_DOMAIN); ?><br>
+
 										</td>
 									</tr>
 								</table>
@@ -2540,7 +2649,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'no_group'  => 'Group by',
 						'ms_artist' => 'Artist',
 						'ms_genre'  => 'Genre',
-						'ms_album'  => 'Album',
+						'ms_album' 	=> 'Album',
+						'ms_gender' => 'Gender',
+						'ms_tempo' => 'Tempo'
 					);
 
 					$from_day   = isset( $_POST['from_day'] ) ? intval( $_POST['from_day'] ) : gmdate( 'j' );
@@ -2553,7 +2664,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$to_year  = isset( $_POST['to_year'] ) ? intval( $_POST['to_year'] ) : gmdate( 'Y' );
 
 					$group_by   = isset( $_POST['group_by'] ) ? sanitize_text_field( wp_unslash( $_POST['group_by'] ) ) : 'no_group';
-					if ( ! in_array( $group_by, [ 'ms_artist', 'ms_genre', 'ms_album'] ) ) $group_by = 'no_group';
+					if ( ! in_array( $group_by, [ 'ms_artist', 'ms_genre', 'ms_gender', 'ms_tempo', 'ms_album'] ) ) $group_by = 'no_group';
 
 					$to_display = isset( $_POST['to_display'] ) ? sanitize_text_field( wp_unslash( $_POST['to_display'] ) ) : 'sales';
 
@@ -3150,6 +3261,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					$tags = '';
 					// Load genres
 					$genre_list = get_terms( 'ms_genre', array( 'hide_empty' => 0 ) );
+					// Load genders
+					$gender_list = get_terms('ms_gender', array( 'hide_empty' => 0 ));
+					// Load tempos
+					$tempo_list = get_terms('ms_tempo', array( 'hide_empty' => 0 ));
 					// Load artists
 					$artist_list = get_terms( 'ms_artist', array( 'hide_empty' => 0 ) );
 					// Album
@@ -3170,6 +3285,18 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					foreach ( $artist_list as $artist ) {
 						$tags .= '<option value="' . esc_attr( $artist->term_id ) . '">' . esc_html( $artist->name ) . '</option>';
 					}
+					$tags .= '</select></div><div>'.__('-or- filter results by gender:', MS_TEXT_DOMAIN).'<br /><select id="gender" name="gender" style="width:100%"><option value="all">'.__('All genders', MS_TEXT_DOMAIN).'</option>';
+
+					foreach($gender_list as $gender){
+							$tags .= '<option value="'.esc_attr($gender->term_id).'">'.music_store_strip_tags($gender->name,true).'</option>';
+					}
+
+					$tags .= '</select></div><div>'.__('-or- filter results by tempo:', MS_TEXT_DOMAIN).'<br /><select id="tempo" name="tempo" style="width:100%"><option value="all">'.__('All tempos', MS_TEXT_DOMAIN).'</option>';
+
+					foreach($tempo_list as $tempo){
+							$tags .= '<option value="'.esc_attr($tempo->term_id).'">'.music_store_strip_tags($tempo->name,true).'</option>';
+					}
+
 					$tags .= '</select></div><div>' . esc_html__( '-or- filter results by album:', 'music-store' ) . '<br /><select id="album" name="album" style="width:100%"><option value="all">' . esc_html__( 'All albums', 'music-store' ) . '</option>';
 
 					foreach ( $album_list as $album ) {
@@ -3273,6 +3400,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'no_popularity'	=> 0,
 						'no_artist'		=> 0,
 						'no_album'		=> 0,
+						'no_gender'		=> 0,
+						'no_tempo'		=> 0,
 						'no_genre'		=> 0
 					),
 					$atts
@@ -3296,7 +3425,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							'no_popularity'	=> $no_popularity,
 							'no_artist'		=> $no_artist,
 							'no_album'		=> $no_album,
-							'no_genre'		=> $no_genre
+							'no_genre'		=> $no_genre,
+							'no_gender'		=> $no_gender,
+							'no_tempo'		=> $no_tempo
 						] );
 					}
 				}
@@ -3389,6 +3520,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					array(
 						'load'    => 'all',
 						'genre'   => 'all',
+						'gender' 	=> 'all',
+						'tempo' 	=> 'all',
 						'artist'  => 'all',
 						'album'   => 'all',
 						'columns' => 1,
@@ -3399,7 +3532,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'no_popularity'	=> 0,
 						'no_artist'		=> 0,
 						'no_album'		=> 0,
-						'no_genre'		=> 0
+						'no_genre'		=> 0,
+						'no_gender'		=> 0,
+						'no_tempo'		=> 0
 					),
 					$atts
 				)
@@ -3407,16 +3542,26 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			$load 	= trim( $load );
 			$genre 	= trim( $genre );
+			$gender = trim( $gender );
+			$tempo 	= trim( $tempo );
 			$artist = trim( $artist );
 			$album 	= trim( $album );
 
 			if( empty( $load ) )   $load 	= 'all';
 			if( empty( $genre ) )  $genre 	= 'all';
+			if( empty( $gender ) ) $gender 	= 'all';
+			if( empty( $tempo ) )  $tempo 	= 'all';
 			if( empty( $artist ) ) $artist	= 'all';
 			if( empty( $album ) )  $album 	= 'all';
 
 			$genre_ref = [];
 			if ( isset( $atts['genre'] ) )  $genre_ref = $aux( $atts['genre'] );
+
+			$gender_ref = [];
+			if ( isset( $atts['gender'] ) )  $gender_ref = $aux( $atts['gender'] );
+
+			$tempo_ref = [];
+			if ( isset( $atts['tempo'] ) )  $tempo_ref = $aux( $atts['tempo'] );
 
 			$artist_ref = [];
 			if ( isset( $atts['artist'] ) )  $artist_ref = $aux( $atts['artist'] );
@@ -3427,11 +3572,15 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			// Extract query_string variables correcting music store attributes
 			if (
 				isset( $_REQUEST['filter_by_genre'] ) ||
+                isset( $_REQUEST['filter_by_gender']  ) ||
+                isset( $_REQUEST['filter_by_tempo']  ) ||
 				isset( $_REQUEST['filter_by_artist'] ) ||
 				isset( $_REQUEST['filter_by_album'] )
 			) {
 				unset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_post_type'] );
 				unset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_genre'] );
+                unset( $GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_gender'] );
+                unset( $GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_tempo'] );
 				unset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_artist'] );
 				unset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_album'] );
 			}
@@ -3442,6 +3591,14 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			if ( isset( $_REQUEST['filter_by_genre'] ) ) {
 				$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_genre'] = sanitize_text_field( wp_unslash( $_REQUEST['filter_by_genre'] ) );
+			}
+
+			if(isset($_REQUEST['filter_by_gender'])){
+				$GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_gender'] = sanitize_text_field($_REQUEST['filter_by_gender']);
+			}
+
+			if(isset($_REQUEST['filter_by_tempo'])){
+				$GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_tempo'] = sanitize_text_field($_REQUEST['filter_by_tempo']);
 			}
 
 			if ( isset( $_REQUEST['filter_by_album'] ) ) {
@@ -3460,6 +3617,14 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				$genre = $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_genre'];
 			}
 
+			if(isset($GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_gender'])){
+				$gender = $GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_gender'];
+			}
+
+			if(isset($GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_tempo'])){
+				$tempo = $GLOBALS[MS_SESSION_NAME][ $page_id ]['ms_tempo'];
+			}
+
 			if ( isset( $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_album'] ) ) {
 				$album = $GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_album'];
 			}
@@ -3476,6 +3641,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 			// Extract info from music_store options
 			$allow_filter_by_genre  = ( isset( $atts['filter_by_genre'] ) ) ? $atts['filter_by_genre'] * 1 : $music_store_settings['ms_filter_by_genre'];
+
+			$allow_filter_by_gender  = ( isset( $atts[ 'filter_by_gender' ] ) && is_numeric( $atts[ 'filter_by_gender' ] ) ) ? intval($atts[ 'filter_by_gender' ]) : $music_store_settings[ 'ms_filter_by_gender' ];
+
+			$allow_filter_by_tempo  = ( isset( $atts[ 'filter_by_tempo' ] ) && is_numeric( $atts[ 'filter_by_tempo' ] ) ) ? intval($atts[ 'filter_by_tempo' ]) : $music_store_settings[ 'ms_filter_by_tempo' ];
+
 			$allow_filter_by_artist = ( isset( $atts['filter_by_artist'] ) ) ? $atts['filter_by_artist'] * 1 : $music_store_settings['ms_filter_by_artist'];
 			$allow_filter_by_album  = ( isset( $atts['filter_by_album'] ) ) ? $atts['filter_by_album'] * 1 : $music_store_settings['ms_filter_by_album'];
 
@@ -3547,6 +3717,86 @@ if ( ! class_exists( 'MusicStore' ) ) {
 								$_where .= $connector."terms.term_id=$genre_e";
 							} else {
 								$_where .= $connector.$wpdb->prepare("terms.slug=%s", $genre_e);
+							}
+							$connector = " OR ";
+						}
+					}
+
+					$_where .= ")";
+				}
+			}
+
+			if ( $gender !== 'all' || ! empty( $gender_ref ) ) {
+
+				$_from .= ", ".$wpdb->prefix."term_taxonomy as taxonomy3, ".$wpdb->prefix."term_relationships as term_relationships3, ".$wpdb->prefix."terms as terms3";
+
+				$_where .= " AND taxonomy3.term_taxonomy_id=term_relationships3.term_taxonomy_id AND term_relationships3.object_id=posts.ID AND taxonomy3.term_id=terms3.term_id ";
+
+				// Search for gender assigned directly to the posts
+				$_where .= "AND taxonomy3.taxonomy='ms_gender' ";
+
+				if ( $gender !== 'all' ) {
+
+					$_where .= "AND ";
+
+					if ( is_numeric( $gender ) ) {
+						$_where .= "terms3.term_id=$gender";
+					} else {
+						$_where .= $wpdb->prepare("terms3.slug=%s", $gender);
+					}
+				}
+
+				if ( ! empty( $gender_ref ) ) {
+
+					$_where .= "AND (";
+					$connector = "";
+					foreach ( $gender_ref as $gender_e ) {
+						$gender_e = trim($gender_e);
+						if ( ! empty( $gender_e ) ) {
+							if ( is_numeric( $gender_e ) ) {
+								$_where .= $connector."terms3.term_id=$gender_e";
+							} else {
+								$_where .= $connector.$wpdb->prepare("terms3.slug=%s", $gender_e);
+							}
+							$connector = " OR ";
+						}
+					}
+
+					$_where .= ")";
+				}
+			}
+
+			if ( $tempo !== 'all' || ! empty( $tempo_ref ) ) {
+
+				$_from .= ", ".$wpdb->prefix."term_taxonomy as taxonomy4, ".$wpdb->prefix."term_relationships as term_relationships4, ".$wpdb->prefix."terms as terms4";
+
+				$_where .= " AND taxonomy4.term_taxonomy_id=term_relationships4.term_taxonomy_id AND term_relationships4.object_id=posts.ID AND taxonomy4.term_id=terms4.term_id ";
+
+				// Search for tempo assigned directly to the posts
+				$_where .= "AND taxonomy4.taxonomy='ms_tempo' ";
+
+				if ( $tempo !== 'all' ) {
+
+					$_where .= "AND ";
+
+					if ( is_numeric( $tempo ) ) {
+						$_where .= "terms4.term_id=$tempo";
+					} else {
+						$_where .= $wpdb->prepare("terms4.slug=%s", $tempo);
+					}
+				}
+
+				if ( ! empty( $tempo_ref ) ) {
+
+					$_where .= "AND (";
+					$connector = "";
+					foreach ( $tempo_ref as $tempo_e ) {
+						$tempo_e = trim($tempo_e);
+						if ( ! empty( $tempo_e ) ) {
+							if ( is_numeric( $tempo_e ) ) {
+								$_where .= $connector."terms4.term_id=$tempo_e";
+							} else {
+								$_where .= $connector.$wpdb->prepare("terms4.slug=%s", $tempo_e);
 							}
 							$connector = " OR ";
 						}
@@ -3643,7 +3893,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			if ( $items_page_selector && $items_page ) {
 				// Checking for page parameter or get page from session variables
 				// Clear the page number if filtering option change
-				if ( isset( $_REQUEST['filter_by_type'] ) || isset( $_REQUEST['filter_by_genre'] ) || isset( $_REQUEST['filter_by_artist'] ) ) {
+				if( isset($_REQUEST['filter_by_type']) || isset($_REQUEST['filter_by_genre']) || isset($_REQUEST['filter_by_gender']) || isset($_REQUEST['filter_by_tempo']) || isset($_REQUEST['filter_by_artist']) || isset($_REQUEST['filter_by_album']) ) {
 					$GLOBALS[ MS_SESSION_NAME ][ $page_id ]['ms_page_number'] = 0;
 				}
 				if ( isset( $_GET['page_number'] ) && is_numeric( $_GET['page_number'] ) ) {
@@ -3704,7 +3954,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					'no_popularity' 	=> $no_popularity,
 					'no_artist'		=> $no_artist,
 					'no_album'		=> $no_album,
-					'no_genre'		=> $no_genre
+					'no_genre'		=> $no_genre,
+					'no_gender'		=> $no_gender,
+					'no_tempo'		=> $no_tempo
 				] ) . '</div>';
 				$item_counter++;
 				if ( 0 == $item_counter % $columns ) {
@@ -3719,7 +3971,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						";
 
 			foreach ( $_GET as $var => $value ) {
-				if ( ! in_array( $var, array( 'filter_by_type', 'filter_by_genre', 'filter_by_artist', 'filter_by_album', 'page_number', 'ordering_by' ) ) ) {
+                if( !in_array( $var , ['filter_by_type', 'filter_by_genre', 'filter_by_gender', 'filter_by_tempo', 'filter_by_artist', 'filter_by_album', 'page_number', 'ordering_by'] ) ) {
 					$header .= "<input type='hidden' name='" . esc_attr( $var ) . "' value='" . esc_attr( sanitize_text_field( wp_unslash( $value ) ) ) . "' />";
 				}
 			}
@@ -3727,6 +3979,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			// Create filter section
 			if (
 				$allow_filter_by_genre ||
+				$allow_filter_by_gender ||
+				$allow_filter_by_tempo ||
 				$allow_filter_by_artist ||
 				$allow_filter_by_album ||
 				! isset( $atts['show_order_by'] ) ||
@@ -3735,6 +3989,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				$header .= "<div class='music-store-filters'>";
 				if (
 					$allow_filter_by_genre ||
+					$allow_filter_by_gender ||
+					$allow_filter_by_tempo ||
 					$allow_filter_by_artist ||
 					$allow_filter_by_album
 				) {
@@ -3792,6 +4048,39 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					}
 					$header .= '</select></span>';
 				}
+
+				if($allow_filter_by_gender){
+					$header .= "<span><select aria-label='".esc_attr(__('Filter by gender', MS_TEXT_DOMAIN))."' id='filter_by_gender' name='filter_by_gender' onchange='this.form.submit();'>
+							<option value='all'>".__('All genders', MS_TEXT_DOMAIN)."</option>
+							";
+					$genders = get_terms("ms_gender");
+					foreach($genders as $gender_item){
+						if (
+							! empty( $gender_ref ) &&
+							! in_array( $gender_item->slug, $gender_ref ) &&
+							! in_array( $gender_item->term_id, $gender_ref )
+						) continue;
+						$header .= "<option value='".esc_attr($gender_item->slug)."' ".(($gender == $gender_item->slug || $gender == $gender_item->term_id ) ? "SELECTED" : "").">".music_store_strip_tags($gender_item->name,true)."</option>";
+					}
+					$header .= "</select></span>";
+				}
+
+				if($allow_filter_by_tempo){
+					$header .= "<span><select aria-label='".esc_attr(__('Filter by tempo', MS_TEXT_DOMAIN))."' id='filter_by_tempo' name='filter_by_tempo' onchange='this.form.submit();'>
+							<option value='all'>".__('All tempos', MS_TEXT_DOMAIN)."</option>
+							";
+					$tempos = get_terms("ms_tempo");
+					foreach($tempos as $tempo_item){
+						if (
+							! empty( $tempo_ref ) &&
+							! in_array( $tempo_item->slug, $tempo_ref ) &&
+							! in_array( $tempo_item->term_id, $tempo_ref )
+						) continue;
+						$header .= "<option value='".esc_attr($tempo_item->slug)."' ".(($tempo == $tempo_item->slug || $tempo == $tempo_item->term_id ) ? "SELECTED" : "").">".music_store_strip_tags($tempo_item->name,true)."</option>";
+					}
+					$header .= "</select></span>";
+				}
+
 				$header .= '</div>';
 				// Create order filter
 				if ( ! isset( $atts['show_order_by'] ) || $atts['show_order_by'] * 1 ) {
@@ -3954,6 +4243,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					array(
 						'type'          => 'new_products', // new_products, top_rated, top_selling
 						'genre'         => '', // ids or slugs separated by comma
+						'gender' 		=> '', // ids or slugs separated by comma
+						'tempo' 		=> '', // ids or slugs separated by comma
 						'artist'        => '', // ids or slugs separated by comma
 						'album'         => '', // ids or slugs separated by comma
 						'columns'       => 1,
@@ -3966,7 +4257,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'no_popularity'	=> 0,
 						'no_artist'		=> 0,
 						'no_album'		=> 0,
-						'no_genre'		=> 0
+						'no_genre'		=> 0,
+						'no_gender'		=> 0,
+						'no_tempo'		=> 0
 					),
 					$atts
 				)
@@ -3975,6 +4268,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$products_list = '';
 			$type          = strtolower( trim( $type ) );
 			$genre         = $this->_sanitizeAttr( $genre );
+			$gender 	   = $this->_sanitizeAttr($gender);
+			$tempo 		   = $this->_sanitizeAttr($tempo);
 			$artist        = $this->_sanitizeAttr( $artist );
 			$album         = $this->_sanitizeAttr( $album );
 			$columns       = trim( $columns );
@@ -3995,6 +4290,26 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					'taxonomy' => 'ms_genre',
 					'field'    => ( is_numeric( $genre[0] ) ) ? 'term_id' : 'slug',
 					'terms'    => $genre,
+				);
+			}
+
+			if(!empty($gender))
+			{
+				$tax_query['relation'] = $tax_connector;
+				$tax_query[] = array(
+					'taxonomy' => 'ms_gender',
+					'field'    => (is_numeric($gender[0])) ? 'term_id' : 'slug',
+					'terms'    => $gender
+				);
+			}
+
+			if(!empty($tempo))
+			{
+				$tax_query['relation'] = $tax_connector;
+				$tax_query[] = array(
+					'taxonomy' => 'ms_tempo',
+					'field'    => (is_numeric($tempo[0])) ? 'term_id' : 'slug',
+					'terms'    => $tempo
 				);
 			}
 
@@ -4060,7 +4375,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'no_popularity'	=> $no_popularity,
 						'no_artist'		=> $no_artist,
 						'no_album'		=> $no_album,
-						'no_genre'		=> $no_genre
+						'no_genre'		=> $no_genre,
+						'no_gender'		=> $no_gender,
+						'no_tempo'		=> $no_tempo
 					] ) . '</div>';
 					$item_counter++;
 					if ( 0 == $item_counter % $columns ) {
@@ -4141,7 +4458,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 		public function custom_search_where( $where ) {
 			global $wpdb;
 			if ( is_search() && get_search_query() ) {
-				$where .= " OR ((t.name LIKE '%" . get_search_query() . "%' OR t.slug LIKE '%" . get_search_query() . "%') AND tt.taxonomy IN ('ms_artist', 'ms_album', 'ms_genre') AND {$wpdb->posts}.post_status = 'publish')";
+				$where .= " OR ((t.name LIKE '%" . get_search_query() . "%' OR t.slug LIKE '%" . get_search_query() . "%') AND tt.taxonomy IN ('ms_artist', 'ms_album', 'ms_genre', 'ms_gender', 'ms_tempo') AND {$wpdb->posts}.post_status = 'publish')";
 			}
 			return $where;
 		}

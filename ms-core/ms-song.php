@@ -17,6 +17,8 @@ if ( ! class_exists( 'MSSong' ) ) {
 		private $artist    = array();
 		private $album     = array();
 		private $genre     = array();
+		private $gender    = array();
+		private $tempo     = array();
 
 		/**
 		 * MSSong constructor
@@ -50,12 +52,23 @@ if ( ! class_exists( 'MSSong' ) ) {
 			// Read associated genres
 			$this->genre = (array) wp_get_object_terms( $id, 'ms_genre' );
 
+			// Read associated genres
+			$this->gender = (array) wp_get_object_terms( $id, 'ms_gender' );
+			// Read associated genres
+			$this->tempo = (array) wp_get_object_terms( $id, 'ms_tempo' );
+
 		} // End __construct
 
 		public function __get( $name ) {
 			switch ( $name ) {
 				case 'genre':
 					return music_store_strip_tags( $this->genre );
+				break;
+				case 'gender':
+					return music_store_strip_tags( $this->gender );
+				break;
+				case 'tempo':
+					return music_store_strip_tags( $this->tempo );
 				break;
 				case 'artist':
 					return music_store_strip_tags( $this->artist );
@@ -179,12 +192,16 @@ if ( ! class_exists( 'MSSong' ) ) {
 				'has_albums'        => null,
 				'has_artists'       => null,
 				'has_genres'        => null,
+				'has_gender'             => null,
+				'has_tempo'              => null,
 				'demo'              => null,
 				'salesbutton'       => '',
 
 				// Labels
 				'albums_label'      => __( 'Album(s)', 'music-store' ),
 				'genres_label'      => __( 'Genre(s)', 'music-store' ),
+				'genders_label'          => __( 'Gender(s)', 'music-store' ),
+				'tempos_label'           => __( 'Tempo(s)', 'music-store' ),
 				'duration_label'    => __( 'Duration', 'music-store' ),
 				'year_label'        => __( 'Year', 'music-store' ),
 				'isrc_label'        => __( 'ISRC', 'music-store' ),
@@ -327,6 +344,38 @@ if ( ! class_exists( 'MSSong' ) ) {
 					$tpl_engine->set_loop( 'genres', $genres );
 				}
 
+				if ( count( $this->gender ) && $auxiliary( 'no_gender' ) ) {
+					$taxonomies['gender']    = array();
+					$song_arr['has_genders'] = true;
+					$genders                 = array();
+					foreach ( $this->gender as $gender ) {
+						$taxonomies['gender'][] = $gender->slug;
+						$link                  = get_term_link( $gender );
+						if ( ! empty( $ms_main_page ) ) {
+							$link = $ms_main_page . $url_symbol . 'filter_by_gender=' . $gender->slug;
+						}
+
+						$genders[] = array( 'data' => '<a href="' . esc_url( music_store_complete_url( $link ) ) . '">' . $gender->name . '</a>' );
+					}
+					$tpl_engine->set_loop( 'genders', $genders );
+				}
+
+				if ( count( $this->tempo ) && $auxiliary( 'no_tempo' ) ) {
+					$taxonomies['tempo']    = array();
+					$song_arr['has_tempos'] = true;
+					$tempos                 = array();
+					foreach ( $this->tempo as $tempo ) {
+						$taxonomies['tempo'][] = $tempo->slug;
+						$link                  = get_term_link( $tempo );
+						if ( ! empty( $ms_main_page ) ) {
+							$link = $ms_main_page . $url_symbol . 'filter_by_tempo=' . $tempo->slug;
+						}
+
+						$tempos[] = array( 'data' => '<a href="' . esc_url( music_store_complete_url( $link ) ) . '">' . $tempo->name . '</a>' );
+					}
+					$tpl_engine->set_loop( 'tempos', $tempos );
+				}
+
 				if ( count( $this->album ) && $auxiliary( 'no_album' ) ) {
 					$taxonomies['album']    = array();
 					$song_arr['has_albums'] = true;
@@ -357,6 +406,20 @@ if ( ! class_exists( 'MSSong' ) ) {
 						! empty( $taxonomies['genre'] )
 					) {
 						$args['genre'] = implode( ',', $taxonomies['genre'] );
+					}
+
+					if (
+						in_array( 'gender', $music_store_settings['ms_pp_related_products_by'] ) &&
+						! empty( $taxonomies['gender'] )
+					) {
+						$args['gender'] = implode( ',', $taxonomies['gender'] );
+					}
+
+					if (
+						in_array( 'tempo', $music_store_settings['ms_pp_related_products_by'] ) &&
+						! empty( $taxonomies['tempo'] )
+					) {
+						$args['tempo'] = implode( ',', $taxonomies['tempo'] );
 					}
 
 					if (
@@ -847,6 +910,8 @@ if ( ! class_exists( 'MSSong' ) ) {
 				'artist'     => __( 'Artists', 'music-store' ),
 				'album'      => __( 'Albums', 'music-store' ),
 				'genre'      => __( 'Genres', 'music-store' ),
+				'gender'     => __( 'Gender', 'music-store' ),
+				'tempo'      => __( 'Tempo', 'music-store' ),
 				'popularity' => __( 'Popularity', 'music-store' ),
 				'plays'      => __( 'Plays', 'music-store' ),
 				'purchases'  => __( 'Purchases', 'music-store' ),
@@ -878,6 +943,12 @@ if ( ! class_exists( 'MSSong' ) ) {
 					break;
 				case 'genre':
 					echo esc_html( music_store_extract_attr_as_str( $obj->genre, 'name', ', ' ) );
+					break;
+				case 'gender':
+					echo esc_html( music_store_extract_attr_as_str( $obj->gender, 'name', ', ' ) );
+					break;
+				case 'tempo':
+					echo esc_html( music_store_extract_attr_as_str( $obj->tempo, 'name', ', ' ) );
 					break;
 				case 'plays':
 					echo esc_html( $obj->plays );

@@ -4,7 +4,7 @@ Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
 Tested up to: 6.9
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,6 +576,10 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
+= 1.3.3 =
+
+* Includes the new attributes gender and tempo to songs and collections.
+
 = 1.3.2 =
 
 * Utilizes AI to complete the Russian language files.
@@ -623,7 +627,3 @@ A: The plugin allows searching by taxonomies.
 = 1.2.1 =
 
 * Fixes a conflict with Elementor's cache which is currently in Beta.
-
-= 1.2.0 =
-
-* Strengthens the security of the plugin. Special thanks to João Pedro S. Alcântara (Kinorth) and Patchstack for their invaluable contributions.

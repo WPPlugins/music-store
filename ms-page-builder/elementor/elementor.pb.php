@@ -68,6 +68,26 @@ class Elementor_Music_Store_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'genders',
+			array(
+				'label' =>  __('genders', MS_TEXT_DOMAIN),
+				'type' => Controls_Manager::TEXT,
+				'classes'	  => 'ms-widefat',
+				'description' => '<i>'.__( "Enter the genders' ids or slugs separated by comma to restrict the store's products to these genders. All genders by default.", MS_TEXT_DOMAIN ).'</i>'
+			)
+		);
+
+		$this->add_control(
+			'tempos',
+			array(
+				'label' =>  __('tempos', MS_TEXT_DOMAIN),
+				'type' => Controls_Manager::TEXT,
+				'classes'	  => 'ms-widefat',
+				'description' => '<i>'.__( "Enter the tempos' ids or slugs separated by comma to restrict the store's products to these tempos. All tempos by default.", MS_TEXT_DOMAIN ).'</i>'
+			)
+		);
+
+		$this->add_control(
 			'artists',
 			array(
 				'label'       => __( 'Artists', 'music-store' ),
@@ -113,6 +133,12 @@ class Elementor_Music_Store_Widget extends Widget_Base {
 		if ( ! empty( $genres ) ) {
 			$attr .= ' genre="' . esc_attr( $genres ) . '"';
 		}
+
+		$genders = sanitize_text_field($settings['genders']);
+		if(!empty($genders)) $attr .= ' gender="'.esc_attr($genders).'"';
+
+		$tempos = sanitize_text_field($settings['tempos']);
+		if(!empty($tempos)) $attr .= ' tempo="'.esc_attr($tempos).'"';
 
 		$artists = sanitize_text_field( $settings['artists'] );
 		if ( ! empty( $artists ) ) {
@@ -338,6 +364,24 @@ class Elementor_Music_Store_Products_List_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'genders',
+			array(
+				'label' =>  __('genders', MS_TEXT_DOMAIN),
+				'type' => Controls_Manager::TEXT,
+				'description' => '<i>'.__( "Enter the genders' ids or slugs separated by comma to restrict the store's products to these genders. All genders by default.", MS_TEXT_DOMAIN ).'</i>'
+			)
+		);
+
+		$this->add_control(
+			'tempos',
+			array(
+				'label' =>  __('tempos', MS_TEXT_DOMAIN),
+				'type' => Controls_Manager::TEXT,
+				'description' => '<i>'.__( "Enter the tempos' ids or slugs separated by comma to restrict the store's products to these tempos. All tempos by default.", MS_TEXT_DOMAIN ).'</i>'
+			)
+		);
+
+		$this->add_control(
 			'artists',
 			array(
 				'label'       => __( 'Artists', 'music-store' ),
@@ -385,6 +429,12 @@ class Elementor_Music_Store_Products_List_Widget extends Widget_Base {
 		if ( ! empty( $genres ) ) {
 			$attr .= ' genre="' . esc_attr( $genres ) . '"';
 		}
+
+		$genders = sanitize_text_field($settings['genders']);
+		if(!empty($genders)) $attr .= ' gender="'.esc_attr($genders).'"';
+
+		$tempos = sanitize_text_field($settings['tempos']);
+		if(!empty($tempos)) $attr .= ' tempo="'.esc_attr($tempos).'"';
 
 		$artists = sanitize_text_field( $settings['artists'] );
 		if ( ! empty( $artists ) ) {

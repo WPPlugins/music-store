@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.3.3 =
+
+* Includes the new attributes gender and tempo to songs and collections.
+
 = 1.3.2 =
 
 * Utilizes AI to complete the Russian language files.

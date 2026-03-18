@@ -9,7 +9,8 @@
 	box-sizing: border-box !important;
 	font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
 }
-
+.music-store{margin: 0 auto;
+  max-width: var(--content-width);}
 .ms-shopping-cart-list a{display:inline-block !important;}
 .music-store a:before,
 .ms-shopping-cart a:before,
@@ -78,15 +79,21 @@
 
 .music-store-song .song-artist ul,
 .music-store-song .song-album ul,
-.music-store-song .song-genre ul{padding:0; margin:0;clear:both;line-height:20px;}
+.music-store-song .song-genre ul,
+.music-store-song .song-gender ul,
+.music-store-song .song-tempo ul{padding:0; margin:0;clear:both;line-height:20px;}
 
 .music-store-song .song-artist li,
 .music-store-song .song-album li,
-.music-store-song .song-genre li{padding:0; margin:0 5px 0 0; display:inline-block;font-size:16px;line-height:20px;}
+.music-store-song .song-genre li,
+.music-store-song .song-gender li,
+.music-store-song .song-tempo li{padding:0; margin:0 5px 0 0; display:inline-block;font-size:16px;line-height:20px;}
 
 .music-store-song .song-artist li .arrow,
 .music-store-song .song-album li .arrow,
-.music-store-song .song-genre li .arrow{color: #E47911; font-size: 20px; font-weight: bold; margin-right: 0.2em;}
+.music-store-song .song-genre li .arrow,
+.music-store-song .song-gender li .arrow,
+.music-store-song .song-tempo li .arrow{color: #E47911; font-size: 20px; font-weight: bold; margin-right: 0.2em;}
 
 .music-store-song a{text-decoration:none !important;}
 
