@@ -1,7 +1,6 @@
 <?php
 /*
-Documentation: https://github.com/square/connect-api-examples/tree/master/connect-examples/v2/php_payment
-				https://docs.connect.squareup.com/payments/online-payments
+Documentation: https://docs.connect.squareup.com/payments/online-payments
 */
 if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 	class MUSIC_STORE_SQUARE_ADDON {
@@ -146,6 +145,51 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 			update_option( 'ms_square_settings', $settings );
 		} // End save_settings
 
+		/************************ PRIVATE API HELPER  *****************************/
+
+		private function _square_api_call( $endpoint, $body, $access_token, $is_sandbox = false, $method = 'POST' ) {
+			$base_url = $is_sandbox
+				? 'https://connect.squareupsandbox.com'
+				: 'https://connect.squareup.com';
+
+			$response = wp_remote_request(
+				$base_url . $endpoint,
+				array(
+					'method'  => $method,
+					'headers' => array(
+						'Authorization'  => 'Bearer ' . $access_token,
+						'Content-Type'   => 'application/json',
+					),
+					'body'    => ( 'GET' !== $method && ! empty( $body ) ) ? json_encode( $body ) : null,
+					'timeout' => 30,
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				return array(
+					'success' => false,
+					'error'   => $response->get_error_message(),
+				);
+			}
+
+			$response_body = wp_remote_retrieve_body( $response );
+			$response_data = json_decode( $response_body, true );
+			$status_code   = wp_remote_retrieve_response_code( $response );
+
+			if ( $status_code >= 400 ) {
+				return array(
+					'success' => false,
+					'error'   => 'HTTP ' . $status_code,
+					'details' => isset( $response_data['errors'] ) ? $response_data['errors'] : array(),
+				);
+			}
+
+			return array(
+				'success' => true,
+				'data'    => $response_data,
+			);
+		} // End _square_api_call
+
 		/************************ PUBLIC METHODS  *****************************/
 
 		public function send_to_square( $amount, $purchase_settings ) {
@@ -184,64 +228,70 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 
 				error_reporting( E_ERROR | E_PARSE );
 
-				if ( ! class_exists( '\Square\SquareClient' ) ) {
-					require_once __DIR__ . '/square-addon/vendor/autoload.php';
-				}
+				$redirect_url = apply_filters( 'musicstore_notify_url', $baseurl . '|pid=' . $products_id . '|purchase_id=' . $purchase_id . '|rtn_act=purchased_product_music_store' . $coupon_code . $buyer . '&ms_square_ipncheck=1' );
 
-				$data = array(
-					'amount'    => $amount,
-					'name'      => sanitize_text_field( $item_name ),
-					'notifyurl' => apply_filters( 'musicstore_notify_url', $baseurl . '|pid=' . $products_id . '|purchase_id=' . $purchase_id . '|rtn_act=purchased_product_music_store' . $coupon_code . $buyer . '&ms_square_ipncheck=1' ),
-				);
-
-				$client = new \Square\SquareClient(
-					array(
-						'accessToken' => $settings['square_accesstoken'],
-						'environment' => $settings['mode'] ? \Square\Environment::PRODUCTION : \Square\Environment::SANDBOX,
+				$body = array(
+					'idempotency_key' => uniqid( '', true ),
+					'order' => array(
+						'location_id' => $settings['square_key'],
+						'line_items' => array(
+							array(
+								'name' => sanitize_text_field( $item_name ),
+								'quantity' => '1',
+								'base_price_money' => array(
+									'amount' => $amount,
+									'currency' => $currency
+								)
+							)
+						)
+					),
+					'checkout_options' => array(
+						'redirect_url' => $redirect_url
 					)
 				);
 
-				try {
-					$checkout_api = $client->getCheckoutApi();
+				$api_result = $this->_square_api_call(
+					'/v2/online-checkout/payment-links',
+					$body,
+					$settings['square_accesstoken'],
+					! $settings['mode']
+				);
 
-					$money = new \Square\Models\Money();
-					$money->setCurrency( $currency );
-					$money->setAmount( $data['amount'] );
-
-					$item = new \Square\Models\OrderLineItem( 1 );
-					$item->setName( $data['name'] );
-					$item->setBasePriceMoney( $money );
-
-					$order = new \Square\Models\Order( $settings['square_key'] );
-					$order->setLineItems( array( $item ) );
-
-					$create_order_request = new \Square\Models\CreateOrderRequest();
-					$create_order_request->setOrder( $order );
-
-					$checkout_request = new \Square\Models\CreateCheckoutRequest( uniqid(), $create_order_request );
-					$checkout_request->setRedirectUrl( $data['notifyurl'] );
-					$response = $checkout_api->createCheckout( $settings['square_key'], $checkout_request );
-				} catch ( \Square\Exceptions\ApiException $e ) {
-					$this->_log( 'Caught exception!<br/><strong>Response body:</strong><br/><pre>' . print_r( $e->getMessage(), true ) . '</pre>', true );
-					$this->_exit();
-				}
-
-				if ( $response->isError() ) {
-					$error_message = 'Api response has Errors<ul>';
-					$errors        = $response->getErrors();
-					foreach ( $errors as $error ) {
-						$error_message .= '<li>❌ ' . $error->getDetail() . '</li>';
+				if ( ! $api_result['success'] ) {
+					$error_message = 'Square API Error:<br/><ul>';
+					if ( ! empty( $api_result['error'] ) ) {
+						$error_message .= '<li>❌ ' . esc_html( $api_result['error'] ) . '</li>';
+					}
+					if ( ! empty( $api_result['details'] ) ) {
+						foreach ( $api_result['details'] as $detail ) {
+							$error_message .= '<li>❌ ' . ( isset( $detail['detail'] ) ? esc_html( $detail['detail'] ) : esc_html( json_encode( $detail ) ) ) . '</li>';
+						}
 					}
 					$error_message .= '</ul>';
 					$this->_log( $error_message, true );
 					$this->_exit();
 				}
 
+				$payment_link = $api_result['data']['payment_link'] ?? array();
+				$checkout_url = isset( $payment_link['url'] ) ? $payment_link['url'] : '';
+
+				if ( empty( $checkout_url ) ) {
+					$this->_log( 'Square: No checkout URL returned', true );
+					$this->_exit();
+				}
+
+				// Save the order_id returned by Square so check_payment can
+				// retrieve it without relying on Square's redirect params.
+				$linked_order_id = isset( $payment_link['order_id'] ) ? $payment_link['order_id'] : '';
+				if ( ! empty( $linked_order_id ) && ! empty( $purchase_id ) ) {
+					set_transient( 'ms_square_order_' . $purchase_id, $linked_order_id, DAY_IN_SECONDS );
+				}
+
 				// This redirects to the Square hosted checkout page
 				if ( ! headers_sent() ) {
-					header( 'Location: ' . $response->getResult()->getCheckout()->getCheckoutPageUrl() );
+					header( 'Location: ' . $checkout_url );
 				} else {
-					print '<script>document.location.href="' . esc_js( $response->getResult()->getCheckout()->getCheckoutPageUrl() ) . '";</script>';
+					print '<script>document.location.href="' . esc_js( $checkout_url ) . '";</script>';
 				}
 
 				$this->_exit();
@@ -253,25 +303,44 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 
 			if (
 				$this->is_enabled( false ) &&
-				isset( $_REQUEST['ms_square_ipncheck'] ) &&
-				isset( $_REQUEST['checkoutId'] ) &&
-				isset( $_REQUEST['transactionId'] )
+				isset( $_REQUEST['ms_square_ipncheck'] )
 			) {
-				$checkoutId    = sanitize_text_field( wp_unslash( $_GET['checkoutId'] ) );
-				$transactionId = sanitize_text_field( wp_unslash( $_GET['transactionId'] ) );
+				// Parse purchase_id early so we can look up the saved order_id
+				// even when Square doesn't append params to the redirect URL (e.g. sandbox).
+				$_early_params = isset( $_GET['ms-action'] ) ? explode( '|', sanitize_text_field( wp_unslash( $_GET['ms-action'] ) ) ) : array();
+				$_early_ipn    = array();
+				foreach ( $_early_params as $_ep ) {
+					$_ep_parts = explode( '=', $_ep );
+					if ( 2 === count( $_ep_parts ) ) {
+						$_early_ipn[ $_ep_parts[0] ] = $_ep_parts[1];
+					}
+				}
+				$_early_purchase_id = isset( $_early_ipn['purchase_id'] ) ? $_early_ipn['purchase_id'] : '';
+
+				// orderId from Square's redirect is the true Order ID.
+				// transactionId is the Payment ID — a different object entirely.
+				$checkoutId = isset( $_GET['checkoutId'] ) ? sanitize_text_field( wp_unslash( $_GET['checkoutId'] ) ) : '';
+				$orderId    = isset( $_GET['orderId'] )    ? sanitize_text_field( wp_unslash( $_GET['orderId'] ) )    : '';
+
+				// If Square didn't append an orderId (common in sandbox), fall back
+				// to the one we saved in the transient at checkout creation time.
+				if ( empty( $orderId ) && ! empty( $_early_purchase_id ) ) {
+					$orderId = get_transient( 'ms_square_order_' . $_early_purchase_id );
+				}
+
+				// Require at least an orderId to proceed.
+				if ( empty( $orderId ) ) {
+					return;
+				}
+
+				// $transactionId kept as alias for the order-retrieve call below.
+				$transactionId = $orderId;
 
 				$settings = $this->_settings();
 				if ( ! empty( $settings['square_key'] ) && ! empty( $settings['square_accesstoken'] ) ) {
 					try {
 						try {
-							$_parameters = isset( $_GET['ms-action'] ) ? explode( '|', sanitize_text_field( wp_unslash( $_GET['ms-action'] ) ) ) : array();
-							foreach ( $_parameters as $_parameter ) {
-								$_parameter_parts = explode( '=', $_parameter );
-								if ( 2 == count( $_parameter_parts ) ) {
-									$ipn_parameters[ $_parameter_parts[0] ] = sanitize_text_field( $_parameter_parts[1] );
-								}
-							}
-
+							$ipn_parameters = $_early_ipn;
 							$purchase_id = isset( $ipn_parameters['purchase_id'] ) ? $ipn_parameters['purchase_id'] : 0;
 							$product_id  = isset( $ipn_parameters['pid'] ) ? $ipn_parameters['pid'] : 0;
 							// If the buyer_id is empty the result would be 0
@@ -360,125 +429,141 @@ if ( ! class_exists( 'MUSIC_STORE_SQUARE_ADDON' ) ) {
 								$amount = music_store_apply_taxes( $amount );
 							}
 
-							if ( ! class_exists( '\Square\SquareClient' ) ) {
-								require_once dirname( __FILE__ ) . '/square-addon/vendor/autoload.php';
-							}
+							$is_sandbox = ! $settings['mode'];
 
-							$access_token = $settings['square_accesstoken'];
-
-							$client = new \Square\SquareClient(
-								array(
-									'accessToken' => $access_token,
-									'environment' => ( $settings['mode'] ? \Square\Environment::PRODUCTION : \Square\Environment::SANDBOX ),
-								)
+							$body = array(
+								'order_ids' => array( $transactionId ),
+								'location_id' => $settings['square_key']
 							);
 
-							$ordersApi = $client->getOrdersApi();
+							$api_result = $this->_square_api_call(
+								'/v2/orders/batch-retrieve',
+								$body,
+								$settings['square_accesstoken'],
+								$is_sandbox
+							);
 
-							$body_orderIds = array( $transactionId );
-							$body          = new Square\Models\BatchRetrieveOrdersRequest( $body_orderIds );
-							$body->setLocationId( $settings['square_key'] );
+							if ( ! $api_result['success'] ) {
+								echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $api_result['error'] ) . '</strong></p>';
+								echo '<p>' . wp_kses_post( __( 'Please <a href="javascript:window.history.back();">go back and try again</a>', 'music-store' ) ) . '</p>';
+								$this->_exit();
+							}
 
-							try {
-								$apiResponse = $ordersApi->batchRetrieveOrders( $body );
-								if ( $apiResponse->isSuccess() ) {
-									$batchRetrieveOrdersResponse = $apiResponse->getResult();
-									$orders                      = $batchRetrieveOrdersResponse->getOrders();
-									if ( count( $orders ) ) {
-										$order = $orders[0];
-										if ( $order->getState() == 'COMPLETED' && count( $lineItems = $order->getLineItems() ) ) {
-											$item_name   = $lineItems[0]->getName();
-											$user        = ! empty( $ipn_parameters['buyer_id'] ) && is_numeric( $ipn_parameters['buyer_id'] ) ? get_userdata( intval( $ipn_parameters['buyer_id'] ) ) : false;
-											$payer_email = ( $user ) ? $user->user_email : '';
-											$money       = $order->getTotalMoney();
-											if ( $amount <= $money->getAmount() ) {
-												$payment_gateway_data = json_encode( $order );
+							$orders = isset( $api_result['data']['orders'] ) ? $api_result['data']['orders'] : array();
 
-												// Register the purchase
-												foreach ( $products as $product ) {
-													$note = strip_tags( ( ( ! empty( $product->discount_applied ) ) ? $product->discount_applied : '' ) . $discount_note );
+							if ( count( $orders ) ) {
+								$order       = $orders[0];
+								$order_state = isset( $order['state'] ) ? $order['state'] : '';
+								$line_items  = isset( $order['line_items'] ) ? $order['line_items'] : array();
+								$total_money = isset( $order['total_money'] ) ? $order['total_money'] : array();
 
-													if (
-														function_exists( 'music_store_register_purchase' ) &&
-														music_store_register_purchase(
-															$product->product_id,
-															$purchase_id,
-															$payer_email,
-															round( $product->final_price * ( 100 - $percent ) / 100, 2 ),
-															$payment_gateway_data,
-															$note
-														)
-													) {
-														if ( $product->exclusive_price_applied ) {
-															$wpdb->query(
-																$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1, purchased_exclusively=1 WHERE id=%d', $product->product_id )
-															);
-															$wpdb->query(
-																$wpdb->prepare( 'UPDATE ' . $wpdb->posts . " SET post_status='pexclusively' WHERE ID=%d", $product->product_id )
-															);
-														} else {
-															$wpdb->query(
-																$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', $product->product_id )
-															);
-														}
-													}
-												}
-												if ( function_exists( 'music_store_removeCart' ) ) {
-													music_store_removeCart( $purchase_id );
-												}
-												if ( function_exists( 'music_store_send_emails' ) ) {
-													music_store_send_emails(
-														array(
-															'item_name'     => $item_name,
-															'currency'      => $music_store_settings['ms_paypal_currency'],
-															'purchase_id'   => $purchase_id,
-															'amount'        => number_format( $amount / 100, 2 ),
-															'payer_email'   => $payer_email,
-														),
-														$this->licenses
-													);
-												}
+								// In sandbox, orders can remain OPEN even though the payment is COMPLETED.
+								// Calling /pay returns 'The order is already paid' (HTTP 400) in that case.
+								// So we verify via the Payments API: if any attached payment is COMPLETED,
+								// that is sufficient proof — no need to call /pay at all.
+								if ( $is_sandbox && 'OPEN' === $order_state ) {
+									$payments_result = $this->_square_api_call(
+										'/v2/payments?order_id=' . rawurlencode( $transactionId ),
+										array(),
+										$settings['square_accesstoken'],
+										$is_sandbox,
+										'GET'
+									);
 
-												$_POST['ms_purchase_id']    = $purchase_id;
-												$_POST['ms_payment_amount'] = number_format( $amount / 100, 2 );
-
-												do_action( 'musicstore_payment_received', $_POST, $products );
-
-												// Redirects the user to the download page
-												$returnurl  = $GLOBALS['music_store']->_ms_create_pages( 'ms-download-page', 'Download Page' );
-												$returnurl .= ( ( strpos( $returnurl, '?' ) === false ) ? '?' : '&' ) . 'ms-action=download';
-												$returnurl .= '&purchase_id=' . $purchase_id;
-
-												if ( ! empty( $returnurl ) ) {
-
-													if ( ! headers_sent() ) {
-														header( 'Location: ' . $returnurl );
-													} else {
-														print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $returnurl ) ) . '";</script>';
-													}
-													$this->_exit();
-												}
+									if ( $payments_result['success'] && ! empty( $payments_result['data']['payments'] ) ) {
+										foreach ( $payments_result['data']['payments'] as $sq_payment ) {
+											if ( isset( $sq_payment['status'] ) && 'COMPLETED' === $sq_payment['status'] ) {
+												$order_state = 'COMPLETED';
+												break;
 											}
 										}
 									}
-								} else {
-									$error_message = 'Api response has Errors<ul>';
-									$errors        = $apiResponse->getErrors();
-									foreach ( $errors as $error ) {
-										$error_message .= '<li>❌ ' . wp_kses_post( $error->getDetail() ) . '</li>';
-									}
-									$error_message .= '</ul>';
-									$this->_log( $error_message, true );
-									$this->_exit();
 								}
-							} catch ( Exception $e ) {
-								$this->_log( '<pre>' . print_r( wp_kses_post( $e->getMessage() ), true ) . '</pre>', true );
-								$this->_exit();
-							}
-						} catch ( \SquareConnect\ApiException $e ) {
-								echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $e->getResponseBody()->errors[0]->detail ) . '</strong></p>';
+
+								if ( 'COMPLETED' === $order_state && count( $line_items ) ) {
+									$item_name   = isset( $line_items[0]['name'] ) ? $line_items[0]['name'] : '';
+									$user        = ! empty( $ipn_parameters['buyer_id'] ) && is_numeric( $ipn_parameters['buyer_id'] ) ? get_userdata( intval( $ipn_parameters['buyer_id'] ) ) : false;
+									$payer_email = ( $user ) ? $user->user_email : '';
+									$paid_amount = isset( $total_money['amount'] ) ? intval( $total_money['amount'] ) : 0;
+
+									if ( $amount <= $paid_amount ) {
+										$payment_gateway_data = json_encode( $order );
+
+										foreach ( $products as $product ) {
+											$note = strip_tags( ( ( ! empty( $product->discount_applied ) ) ? $product->discount_applied : '' ) . $discount_note );
+
+											if (
+												function_exists( 'music_store_register_purchase' ) &&
+												music_store_register_purchase(
+													$product->product_id,
+													$purchase_id,
+													$payer_email,
+													round( $product->final_price * ( 100 - $percent ) / 100, 2 ),
+													$payment_gateway_data,
+													$note
+												)
+											) {
+												if ( $product->exclusive_price_applied ) {
+													$wpdb->query(
+														$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1, purchased_exclusively=1 WHERE id=%d', $product->product_id )
+													);
+													$wpdb->query(
+														$wpdb->prepare( 'UPDATE ' . $wpdb->posts . " SET post_status='pexclusively' WHERE ID=%d", $product->product_id )
+													);
+												} else {
+													$wpdb->query(
+														$wpdb->prepare( 'UPDATE ' . $wpdb->prefix . MSDB_POST_DATA . ' SET purchases=purchases+1 WHERE id=%d', $product->product_id )
+													);
+												}
+											}
+										}
+										if ( function_exists( 'music_store_removeCart' ) ) {
+											music_store_removeCart( $purchase_id );
+										}
+										// Clean up the saved order transient.
+										delete_transient( 'ms_square_order_' . $purchase_id );
+										if ( function_exists( 'music_store_send_emails' ) ) {
+											music_store_send_emails(
+												array(
+													'item_name'     => $item_name,
+													'currency'      => $music_store_settings['ms_paypal_currency'],
+													'purchase_id'   => $purchase_id,
+													'amount'        => number_format( $amount / 100, 2 ),
+													'payer_email'   => $payer_email,
+												),
+												$this->licenses
+											);
+										}
+
+										$_POST['ms_purchase_id']    = $purchase_id;
+										$_POST['ms_payment_amount'] = number_format( $amount / 100, 2 );
+
+										do_action( 'musicstore_payment_received', $_POST, $products );
+
+										$returnurl  = $GLOBALS['music_store']->_ms_create_pages( 'ms-download-page', 'Download Page' );
+										$returnurl .= ( ( strpos( $returnurl, '?' ) === false ) ? '?' : '&' ) . 'ms-action=download';
+										$returnurl .= '&purchase_id=' . $purchase_id;
+
+										if ( ! empty( $returnurl ) ) {
+
+											if ( ! headers_sent() ) {
+												header( 'Location: ' . $returnurl );
+											} else {
+												print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $returnurl ) ) . '";</script>';
+											}
+											$this->_exit();
+										}
+									}
+								}
+						} else {
+								echo '<p>Square: ' . esc_html__( 'Failed to retrieve order details', 'music-store' ) . '</p>';
 								echo '<p>' . wp_kses_post( __( 'Please <a href="javascript:window.history.back();">go back and try again</a>', 'music-store' ) ) . '</p>';
 								$this->_exit();
+							}
+						} catch ( Exception $e ) {
+							echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $e->getMessage() ) . '</strong></p>';
+							echo '<p>' . wp_kses_post( __( 'Please <a href="javascript:window.history.back();">go back and try again</a>', 'music-store' ) ) . '</p>';
+							$this->_exit();
 						}
 					} catch ( Exception $e ) {
 						echo '<p>Square: ' . esc_html__( 'Failed to process credit card. Error message', 'music-store' ) . ': <strong>' . wp_kses_post( $e->getMessage() ) . '</strong></p>';

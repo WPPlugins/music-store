@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.3.4 =
+
+* Reimplements the Square add-on to eliminate the need to include the full Square SDK, improving performance and reducing overhead.
+
 = 1.3.3 =
 
 * Includes the new attributes gender and tempo to songs and collections.
