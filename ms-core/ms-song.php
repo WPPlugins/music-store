@@ -139,14 +139,14 @@ if ( ! class_exists( 'MSSong' ) ) {
 			return $url;
 		} // End get_file_url
 
-		public function get_audio_tag( $mode, &$player_style ) {
+		public function get_audio_tag( $mode, &$player_style, $set_visualizer = false ) {
 			global $music_store_settings;
 			$demo = $this->demo;
 
 			if ( ! empty( $demo ) ) {
 				$player_style = $music_store_settings['ms_player_style'];
 				$demo         = apply_filters( 'musicstore_demo_url', $demo, $this->file, $this->id );
-				return apply_filters( 'musicstore_song_audio_tag', '<audio ' . ( 'single' == $mode ? 'style="width:100%;"' : '' ) . ' class="' . esc_attr( $player_style ) . '" preload="none" data-product="' . $this->ID . '"><source src="' . $demo . '" type="audio/' . music_store_get_type( $demo ) . '" /></audio>', $this->id );
+				return ($set_visualizer && 'single' == $mode ? '<div class="ms-player-visualizer"></div>' : '') . apply_filters( 'musicstore_song_audio_tag', '<audio ' . ( 'single' == $mode ? 'style="width:100%;"' : '' ) . ' class="' . esc_attr( $player_style ) . '" preload="none" data-product="' . $this->ID . '"><source src="' . $demo . '" type="audio/' . music_store_get_type( $demo ) . '" /></audio>', $this->id );
 			}
 
 			return '';
@@ -306,7 +306,7 @@ if ( ! class_exists( 'MSSong' ) ) {
 				}
 			}
 
-			$song_arr['demo'] = $this->get_audio_tag( $mode, $player_style );
+			$song_arr['demo'] = $this->get_audio_tag( $mode, $player_style, $music_store_settings['ms_player_visualizer'] );
 			if ( ! empty( $song_arr['demo'] ) ) {
 				$song_arr['player_style'] = $player_style;
 			}

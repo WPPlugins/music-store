@@ -1,4 +1,4 @@
-﻿.ms-property-container{float:left;}
+.ms-property-container{float:left;}
 .ms-comment{color:#CCC;font-style:italic;}
 .ms_more_info{ border: 1px solid #E6DB55; background-color: #FFFFE0; padding: 10px; margin: 10px 0; display:none; }
 .ms-section-title,
@@ -14,19 +14,17 @@
 .ms-sales-report-actions input{width: 170px;text-align: center;margin-bottom: 5px !important;padding-left: 0 !important;padding-right: 0 !important;}
 .cp-blink-me {animation: cp_blinker 2s linear infinite;text-transform: uppercase;}
 @keyframes cp_blinker{50% {opacity: 0;}}
-[name="ms-store-settings-file"]{color: #0071a1;}
+[name="ms-store-settings-file"][type="file"]{color: var(--wp-admin-theme-color,#0071a1);padding:revert !important; padding-left: 3px !important; padding-right:3px !important;}
 [name="ms-store-settings-file"]::file-selector-button{
-	color: #0071a1;
-    border-color: #0071a1;
-    background: #f3f5f6;
-    vertical-align: top;
-	display: inline-block;
+	color: var(--wp-admin-theme-color,#0071a1);
+    border-color: var(--wp-admin-theme-color,#0071a1);
+    background: 0 0;
+    /* vertical-align: top;
+	display: inline-block; */
     text-decoration: none;
     font-size: 13px;
     line-height: 2.15384615;
     min-height: 30px;
-    margin: 0;
-    padding: 0 10px;
     cursor: pointer;
     border-width: 1px;
     border-style: solid;
@@ -35,4 +33,1120 @@
     white-space: nowrap;
     box-sizing: border-box;
 	margin-right:10px;
+}
+
+/* ==========================================================================
+ * Music Store settings page: floating save button + confirmation frame
+ * ========================================================================== */
+
+/* The "Update Settings" button floats over the page, so the settings can be
+   saved from any scroll position without reaching the end of the form.
+   The button carries the WordPress "button-primary" class and keeps that
+   look: no rule here touches its own appearance. What is styled is the frame
+   that holds it, anchored to the right of the screen. */
+.music-store-settings .submit{
+	position: fixed;
+	right: 0;
+	top: 50%;
+	z-index: 99998;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin: 0;
+	padding: 10px 32px 10px 12px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-top-left-radius: 50px;
+	border-bottom-left-radius: 50px;
+	box-shadow: 0 6px 20px rgba(0,0,0,.16);
+}
+.music-store-settings .submit .button-primary{border-radius:50px;}
+
+/* Keep the last postbox of the form clear of the floating button. */
+.music-store-settings{
+	padding-bottom: 96px;
+}
+
+/* Dim over the page, behind the "Settings Updated" frame. */
+.ms-settings-updated-backdrop{
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0,0,0,.45);
+	z-index: 999998;
+}
+
+/* The "Settings Updated" frame, centred over the page after saving. */
+.updated.ms-settings-updated-notice{
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	margin: 0 !important;
+	padding: 28px 44px 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	box-shadow: 0 12px 40px rgba(0,0,0,.30);
+	color: #1d2327;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: center;
+	z-index: 999999;
+	cursor: pointer;
+	animation: ms_settings_notice_in .18s ease-out;
+}
+
+.updated.ms-settings-updated-notice::before{
+	content: "";
+	display: block;
+	width: 52px;
+	height: 52px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background: #00a32a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
+}
+
+.updated.ms-settings-updated-notice strong{
+	display: block;
+	font-size: 20px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.updated.ms-settings-updated-notice::after{
+	content: "Click anywhere to dismiss";
+	display: block;
+	margin-top: 10px;
+	font-size: 12px;
+	font-weight: 400;
+	color: #646970;
+}
+
+@keyframes ms_settings_notice_in{
+	from{ opacity: 0; }
+	to{ opacity: 1; }
+}
+
+/* Sales Report forms */
+#purchase_form .button-primary,
+#purchase_form .button-secondary,
+#purchase_form .button {
+	border-radius: 6px;
+}
+
+#purchase_form > .postbox:has(:is(#new_entry_buyer, #buyer)) {
+	container-type: inline-size;
+	margin-bottom: 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+#purchase_form > .postbox:has(:is(#new_entry_buyer, #buyer)) > .hndle {
+	margin: 0;
+	padding: 14px clamp(12px, 2.5cqi, 24px) !important; /* Override the inline heading padding. */
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 7px 7px 0 0;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: default;
+}
+
+#purchase_form > .postbox:has(:is(#new_entry_buyer, #buyer)) > .inside {
+	margin: 0;
+	padding: clamp(12px, 2.5cqi, 24px);
+}
+
+#purchase_form > .postbox:has(:where(#new_entry_buyer, #buyer)) :is(input[type="text"], select, textarea) {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0;
+}
+
+#purchase_form > .postbox:has(:where(#new_entry_buyer, #buyer)) :is(input[type="text"], select, .button, .button-primary) {
+	min-height: 40px;
+}
+
+#purchase_form > .postbox:has(:is(#new_entry_buyer, #buyer)) label {
+	color: #1d2327;
+}
+
+#purchase_form > .postbox:has(#new_entry_buyer) {
+	& table {
+		width: 100%;
+		border-spacing: 0;
+	}
+
+	& tbody {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px 24px;
+	}
+
+	& tr {
+		display: grid;
+		align-content: start;
+		gap: 6px;
+	}
+
+	& td {
+		display: block;
+		min-width: 0;
+		padding: 0;
+	}
+
+	& label {
+		font-weight: 600;
+	}
+
+	& td:has(> [name="new_entry_send_mail"]) {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		align-items: center;
+		gap: 8px 7px;
+	}
+
+	& #new_entry_buyer {
+		grid-column: 1 / -1;
+	}
+
+	& :is(#new_entry_buyer, #new_entry_product, textarea) {
+		width: 100%;
+	}
+
+	& textarea {
+		display: block;
+		resize: vertical;
+	}
+
+	& [name="new_entry_year"],
+	& [name="new_entry_currency"] {
+		width: 8ch;
+	}
+
+	& td:has(> [name="new_entry_day"]) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	& [name="new_entry_amount"] {
+		width: 12ch;
+		margin-inline-end: 8px;
+	}
+
+	& [name="new_entry_currency"] {
+		margin-inline-start: 4px;
+	}
+
+	& td:has(> [name="new_entry_amount"]) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 5px;
+	}
+
+	/* Start the purchase options on a new line with the existing markup. */
+	& td:has(> [name="new_entry_amount"])::before {
+		content: "";
+		flex-basis: 100%;
+		order: -1;
+		margin-top: 8px;
+	}
+
+	& :is([name="new_entry_amount"], [name="new_entry_currency"], label:has(+ [name="new_entry_currency"])) {
+		order: -2;
+	}
+
+	& :is([name="new_entry_send_mail"], [name="new_entry_purchase_type"]) {
+		margin: 0;
+	}
+
+	& [name="new_entry_purchase_type"][value="exclusive"] {
+		margin-inline-start: 8px;
+	}
+
+	& .button-primary {
+		margin-top: 18px;
+	}
+}
+
+#purchase_form > .postbox:has(#buyer) {
+	& > .inside {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		gap: 16px 24px;
+	}
+
+	& > .inside > div:has(#buyer) {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns:
+			minmax(8rem, 1.2fr) .25rem
+			minmax(3.5rem, .35fr) minmax(7rem, .85fr) minmax(4rem, .4fr) .25rem
+			minmax(3.5rem, .35fr) minmax(7rem, .85fr) minmax(4rem, .4fr)
+			max-content max-content;
+		grid-template-areas:
+			"title title title title title title title title title title title"
+			"buyer-label . from-label from-label from-label . to-label to-label to-label . ."
+			"buyer . from-day from-month from-year . to-day to-month to-year search export";
+		align-items: end;
+		gap: 6px 8px;
+		padding-bottom: 16px;
+		border-bottom: 1px solid #e2e4e7;
+	}
+
+	& h4 {
+		margin: 0 0 8px;
+		color: #1d2327;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	& > .inside > div:has(#buyer) > h4 { grid-area: title; }
+	& label:has(+ #buyer) { grid-area: buyer-label; }
+	& label:has(+ [name="from_day"]) { grid-area: from-label; }
+	& label:has(+ [name="to_day"]) { grid-area: to-label; }
+	& #buyer { grid-area: buyer; }
+	& [name="from_day"] { grid-area: from-day; }
+	& [name="from_month"] { grid-area: from-month; }
+	& [name="from_year"] { grid-area: from-year; }
+	& [name="to_day"] { grid-area: to-day; }
+	& [name="to_month"] { grid-area: to-month; }
+	& [name="to_year"] { grid-area: to-year; }
+	& .inside > div:has(#buyer) > .button-primary { grid-area: search; }
+	& .inside > div:has(#buyer) > .button { grid-area: export; }
+
+	& .inside > div:has(#buyer) > :is(.button-primary, .button) {
+		margin: 0;
+	}
+
+	& .inside > div:has(#buyer) > :is(input[type="text"], select) {
+		width: 100%;
+		min-width: 0;
+	}
+
+	& .inside > div:has(#buyer) > label {
+		font-weight: 600;
+	}
+
+	& .inside > div:has(:is([name="group_by"], [name="to_display"])) {
+		margin: 0 !important; /* Override the inline margin used by the floated layout. */
+	}
+
+	& > .inside > div:last-child:empty {
+		display: none;
+	}
+
+	& label:has([name="to_display"]) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		margin-inline-end: 12px;
+		white-space: nowrap;
+	}
+
+	& label:has([name="to_display"]) input {
+		margin: 0;
+		margin-inline-end: 5px;
+	}
+}
+
+@container (max-width: 57rem) {
+	#purchase_form > .postbox:has(#buyer) > .inside > div:has(#buyer) {
+		grid-template-columns:
+			max-content minmax(max-content, 1fr)
+			minmax(0, .4fr) minmax(0, .85fr) minmax(0, .45fr)
+			minmax(0, .4fr) minmax(0, .85fr) minmax(0, .45fr);
+		grid-template-areas:
+			"title title title title title title title title"
+			"buyer-label buyer-label from-label from-label from-label to-label to-label to-label"
+			"buyer buyer from-day from-month from-year to-day to-month to-year"
+			"search export . . . . . .";
+	}
+
+	#purchase_form > .postbox:has(#buyer) > .inside > div:has(#buyer) > :is(.button-primary, .button) {
+		justify-self: start;
+		margin-top: 6px;
+	}
+}
+
+@container (max-width: 37rem) {
+	#purchase_form > .postbox:has(#new_entry_buyer) tbody,
+	#purchase_form > .postbox:has(#buyer) > .inside {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#purchase_form > .postbox:has(#new_entry_buyer) label:has(+ [name="new_entry_purchase_type"]) {
+		flex-basis: 100%;
+		margin-bottom: 4px;
+	}
+
+	#purchase_form > .postbox:has(#buyer) > .inside > div:has(#buyer) {
+		grid-template-columns: minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .9fr) minmax(0, .9fr);
+		grid-template-areas:
+			"title title title title title title"
+			"buyer-label buyer-label buyer-label buyer-label buyer-label buyer-label"
+			"buyer buyer buyer buyer buyer buyer"
+			"from-label from-label from-label from-label from-label from-label"
+			"from-day from-day from-month from-month from-year from-year"
+			"to-label to-label to-label to-label to-label to-label"
+			"to-day to-day to-month to-month to-year to-year"
+			"search search search export export export";
+	}
+
+	#purchase_form > .postbox:has(#buyer) > .inside > div:has(#buyer) > :is(.button-primary, .button) {
+		justify-self: stretch;
+	}
+}
+
+/* ==========================================================================
+ * Sales report page: results section
+ *
+ * The three cards of the page share the same shell (rounded border, grey
+ * heading bar, fluid padding). This block styles the third one: the chart
+ * toggles, the chart grid, the products list and the sales table, the totals
+ * and the e-mail replacement form.
+ *
+ * The markup comes from the plugin, so everything is scoped to the reports
+ * page through #purchase_form and the containers of this card. The table is
+ * rendered as stacked cards on narrow screens, using the data-label
+ * attributes added by ms-admin.js.
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------- shell --- */
+
+#purchase_form > .postbox:has(#charts_content) {
+	container-type: inline-size;
+	margin-bottom: 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+#purchase_form > .postbox:has(#charts_content) > .hndle {
+	margin: 0;
+	padding: 14px clamp(12px, 2.5cqi, 24px) !important; /* Override the inline heading padding. */
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 7px 7px 0 0;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: default;
+}
+
+#purchase_form > .postbox:has(#charts_content) > .inside {
+	margin: 0;
+	padding: clamp(12px, 2.5cqi, 24px);
+}
+
+/* ------------------------------------------------------------- messages --- */
+
+#purchase_form :is(.music-store-mssg, .music-store-error-mssg) {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 13px;
+	text-align: left;
+}
+
+#purchase_form .music-store-error-mssg {
+	border-color: #d63638;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+#purchase_form :is(.music-store-mssg, .music-store-error-mssg) ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+/* Payment data panel, shown after pressing "Payment Info". */
+#purchase_form .ms-paypal-data {
+	margin: 0 0 16px;
+	padding: 14px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.7;
+}
+
+#purchase_form .ms-paypal-data h3 {
+	margin: 0 0 8px;
+	color: #1d2327;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+/* -------------------------------------------------------- chart toggles --- */
+
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) > label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 36px;
+	margin: 0 !important; /* Override the inline margin of the floated layout. */
+	padding: 6px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) > label:hover {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) > label:has(input:checked) {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	background: #f0f6fc;
+	color: var(--wp-admin-theme-color-darker-10, #135e96);
+	font-weight: 600;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) input {
+	margin: 0;
+}
+
+/* ----------------------------------------------------------- chart grid --- */
+
+#charts_content {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+#charts_content > div:empty {
+	display: none;
+}
+
+/* No chart is rendered yet: the grid must not leave an empty gap. */
+#charts_content:not(:has(> div:not(:empty))) {
+	display: none;
+}
+
+#charts_content > div {
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+#charts_content .ms-chart-title {
+	margin: 0 0 12px;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#charts_content .ms-chart-message {
+	margin: 0;
+	padding: 12px 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+#charts_content .ms-chart-legend {
+	display: flex;
+	flex-wrap: wrap;
+	float: none;
+	gap: 6px 16px;
+	margin-bottom: 12px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+#charts_content .ms-chart-legend br {
+	display: none;
+}
+
+#charts_content .ms-chart-legend > div {
+	display: flex;
+	align-items: center;
+	float: none !important;
+	gap: 6px;
+	padding: 0 !important;
+	color: #50575e;
+	font-size: 12px;
+}
+
+#charts_content .ms-chart-legend input {
+	margin: 0;
+}
+
+/* A legend entry without label is meaningless: hide the whole entry. */
+#charts_content .ms-chart-legend > div:has(> input):has(+ .ms-legend-color + .ms-legend-text:empty),
+#charts_content .ms-legend-color:has(+ .ms-legend-text:empty),
+#charts_content .ms-legend-text:empty {
+	display: none;
+}
+
+/* No labelled entry left: the legend would be an empty box. */
+#charts_content .ms-chart-legend:not(:has(.ms-legend-text:not(:empty))) {
+	display: none;
+}
+
+#charts_content .ms-legend-color {
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 3px;
+}
+
+#charts_content > div > div:has(> canvas) {
+	float: none !important;
+}
+
+#charts_content canvas {
+	display: block;
+	max-width: 100%;
+	height: auto !important; /* Chart.js sets an inline height that would stretch the canvas. */
+	margin: 0 auto;
+}
+
+/* -------------------------------------------------------- products list --- */
+
+#purchase_form .postbox:has(#charts_content) .ms-section-title {
+	margin: 24px 0 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e2e4e7;
+	color: #1d2327;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/* Fallback layout while the radios are still bare inputs. */
+#purchase_form .postbox:has(#charts_content) > .inside > div:has(> input[name="list_purchases"]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin-bottom: 16px;
+}
+
+/* Segmented control built by ms-admin.js. */
+#purchase_form .ms-segments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+#purchase_form .ms-segment {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 36px;
+	padding: 6px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+#purchase_form .ms-segment:hover {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+}
+
+#purchase_form .ms-segment:has(input:checked) {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	background: #f0f6fc;
+	color: var(--wp-admin-theme-color-darker-10, #135e96);
+	font-weight: 600;
+}
+
+#purchase_form .ms-segment input {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------- sales table --- */
+
+.ms-table-scroll {
+	overflow-x: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+#purchase_form table.form-table {
+	width: 100%;
+	min-width: 920px;
+	margin: 0 !important; /* Override the inline margin of the table. */
+	border: 0 !important; /* Override the inline bottom border of the table. */
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+#purchase_form table.form-table thead th {
+	padding: 11px 12px;
+	border-bottom: 1px solid #dcdcde;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-align: left;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+#purchase_form table.form-table thead th.ms-cell-number {
+	text-align: right;
+}
+
+#purchase_form table.form-table tbody td {
+	padding: 12px;
+	border-bottom: 1px solid #f0f0f1;
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.5;
+	vertical-align: middle;
+}
+
+#purchase_form table.form-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+#purchase_form table.form-table tbody tr:hover td {
+	background: #f6f7f7;
+}
+
+/* Date */
+#purchase_form table.form-table td.ms-cell-date {
+	color: #50575e;
+	white-space: nowrap;
+}
+
+#purchase_form table.form-table .ms-date {
+	display: block;
+	color: #1d2327;
+	font-weight: 600;
+}
+
+#purchase_form table.form-table .ms-time {
+	display: block;
+	color: #646970;
+	font-size: 11px;
+}
+
+/* Product */
+#purchase_form table.form-table td.ms-cell-product {
+	min-width: 90px;
+}
+
+#purchase_form table.form-table td.ms-cell-product a {
+	color: var(--wp-admin-theme-color, #2271b1);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+#purchase_form table.form-table td.ms-cell-product a:hover {
+	text-decoration: underline;
+}
+
+/* Buyer */
+#purchase_form table.form-table td.ms-cell-buyer {
+	min-width: 110px;
+	color: #50575e;
+	word-break: break-word;
+}
+
+#purchase_form table.form-table td.ms-cell-buyer a {
+	font-size: 12px;
+}
+
+/* Amount and every other numeric column */
+#purchase_form table.form-table :is(td.ms-cell-amount, td.ms-cell-number) {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* Currency */
+#purchase_form table.form-table .ms-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .05em;
+}
+
+/* Download link */
+#purchase_form table.form-table td.ms-cell-download-link a {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	color: var(--wp-admin-theme-color, #2271b1);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: border-color .15s ease, background-color .15s ease;
+}
+
+#purchase_form table.form-table td.ms-cell-download-link a:hover {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	background: #f0f6fc;
+}
+
+/* Notes */
+#purchase_form table.form-table td.ms-cell-notes {
+	max-width: 240px;
+	color: #646970;
+	font-size: 12px;
+}
+
+/* Empty result */
+#purchase_form table.form-table tbody td[colspan] {
+	padding: 36px 16px;
+	color: #646970;
+	font-size: 13px;
+	text-align: center;
+}
+
+#purchase_form table.form-table tbody tr.ms-empty-row:hover td {
+	background: none;
+}
+
+/* ---------------------------------------------------------- row actions --- */
+
+#purchase_form .ms-sales-report-actions {
+	width: 22%;
+	min-width: 190px;
+	padding: 10px 12px;
+	white-space: normal;
+}
+
+#purchase_form .ms-sales-report-actions input.button-primary {
+	width: auto;
+	min-height: 30px;
+	margin: 0 0 6px;
+	padding: 0 12px !important;
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--wp-admin-theme-color, #2271b1);
+	line-height: 1.4;
+	text-shadow: none;
+	transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+#purchase_form .ms-sales-report-actions input.button-primary:hover {
+	border-color: var(--wp-admin-theme-color-darker-10, #135e96);
+	background: #f0f6fc;
+	color: var(--wp-admin-theme-color-darker-10, #135e96);
+}
+
+#purchase_form .ms-sales-report-actions input.ms-action-delete {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+#purchase_form .ms-sales-report-actions input.ms-action-delete:hover {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* Button group built by ms-admin.js. The group is a fraction of the column,
+   so the buttons always fit inside the table instead of pushing it out. */
+#purchase_form .ms-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	min-width: 0;
+}
+
+#purchase_form .ms-actions input.button-primary {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 4px 8px !important;
+	white-space: normal;
+}
+
+/* ------------------------------------------------- totals and e-mail form --- */
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 24px;
+	align-items: end;
+	width: 100%;
+	margin-top: 20px;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) > tbody,
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) > tbody > tr {
+	display: contents;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) > tbody > tr > td {
+	display: block;
+	min-width: 0;
+	padding: 0;
+	text-align: left;
+}
+
+/* Totals */
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table {
+	min-width: 220px;
+	border: 1px solid #dcdcde !important; /* Override the inline border of the table. */
+	border-collapse: separate;
+	border-radius: 8px;
+	border-spacing: 0;
+	background: #fff;
+	overflow: hidden;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table td {
+	padding: 9px 16px;
+	border-bottom: 1px solid #f0f0f1 !important; /* Override the inline borders of the cells. */
+	color: #1d2327;
+	font-size: 13px;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table tr:first-child td {
+	border-bottom: 1px solid #dcdcde !important;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table tr:nth-child(2) td {
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table tr:nth-child(n+3) td:last-child {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: right;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table tr:last-child td {
+	border-bottom: 0 !important;
+}
+
+/* E-mail replacement */
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table {
+	width: 100%;
+	border: 1px solid #dcdcde;
+	border-collapse: separate;
+	border-radius: 8px;
+	border-spacing: 0;
+	background: #fff;
+	overflow: hidden;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table td {
+	padding: 14px 16px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	vertical-align: bottom;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table input[type="email"] {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	min-height: 38px;
+	margin: 6px 0 0;
+	font-weight: 400;
+}
+
+#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table input.button-primary {
+	min-height: 38px;
+	margin: 0;
+	border-radius: 6px;
+}
+
+/* ----------------------------------------------------------- responsive --- */
+
+/* Below this width the eight columns of the table no longer fit without
+   squeezing the row actions, so the table becomes a list of cards. */
+@container (max-width: 62rem) {
+	/* The table becomes a list of cards, one per purchase. */
+	.ms-table-scroll {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	#purchase_form table.form-table,
+	#purchase_form table.form-table tbody,
+	#purchase_form table.form-table tbody tr,
+	#purchase_form table.form-table tbody td {
+		display: block;
+		width: auto;
+		min-width: 0;
+	}
+
+	#purchase_form table.form-table thead {
+		display: none;
+	}
+
+	#purchase_form table.form-table tbody tr {
+		margin-bottom: 12px;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		background: #fff;
+		overflow: hidden;
+	}
+
+	#purchase_form table.form-table tbody tr:last-child {
+		margin-bottom: 0;
+	}
+
+	#purchase_form table.form-table tbody td {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 9px 14px;
+		text-align: right;
+	}
+
+	#purchase_form table.form-table tbody td::before {
+		content: attr(data-label);
+		flex: 0 0 auto;
+		color: #646970;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: .06em;
+		text-align: left;
+		text-transform: uppercase;
+	}
+
+	#purchase_form table.form-table tbody td.ms-cell-notes {
+		max-width: none;
+	}
+
+	#purchase_form table.form-table tbody td.ms-cell-download-link a {
+		justify-content: center;
+	}
+
+	#purchase_form table.form-table tbody tr:hover td {
+		background: none;
+	}
+
+	/* Empty result keeps its centred message, without the column label. */
+	#purchase_form table.form-table tbody td[colspan] {
+		display: block;
+		padding: 28px 16px;
+		text-align: center;
+	}
+
+	#purchase_form table.form-table tbody td[colspan]::before {
+		content: none;
+	}
+
+	/* Actions fill the card width. */
+	#purchase_form .ms-sales-report-actions {
+		width: auto;
+		padding: 12px 14px;
+		background: #f6f7f7;
+	}
+
+	#purchase_form .ms-sales-report-actions::before {
+		content: none;
+	}
+
+	#purchase_form .ms-actions {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		min-width: 0;
+		width: 100%;
+	}
+
+	#purchase_form .ms-actions input.button-primary {
+		min-height: 36px;
+		font-size: 12px;
+	}
+}
+
+@container (max-width: 37rem) {
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:first-child table {
+		width: 100%;
+	}
+
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table,
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table tbody,
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table tr {
+		display: block;
+	}
+
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table td {
+		display: block;
+		padding: 12px 16px;
+	}
+
+	#purchase_form .postbox:has(#charts_content) > .inside > table:not(.form-table) td:last-child table input.button-primary {
+		width: 100%;
+	}
+
+	#purchase_form .ms-actions {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#purchase_form .postbox:has(#charts_content) > .inside > div:has(> label > input[type="checkbox"]) > label,
+	#purchase_form .ms-segment {
+		flex: 1 1 100%;
+	}
 }

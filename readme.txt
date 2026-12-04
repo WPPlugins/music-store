@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: http://musicstore.dwbooster.com
 Tags:music store,music player,audio,music,shop
 Requires at least: 3.5.0
-Tested up to: 6.9
-Stable tag: 1.3.4
+Tested up to: 7.2
+Stable tag: 1.5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -576,54 +576,29 @@ A: The plugin allows searching by taxonomies.
 
 == Changelog ==
 
-= 1.3.4 =
+= 1.5.6 =
 
-* Reimplements the Square add-on to eliminate the need to include the full Square SDK, improving performance and reducing overhead.
+* Enhances the sales report.
 
-= 1.3.3 =
+= 1.5.5 =
 
-* Includes the new attributes gender and tempo to songs and collections.
+* Replaces HTML generation by DOM construction.
+* Enhances the appearance of the sales reports.
 
-= 1.3.2 =
+= 1.5.4 =
 
-* Utilizes AI to complete the Russian language files.
+* Adds an email diagnostics section to the Store settings to test whether WordPress can successfully send emails.
 
-= 1.3.1 =
+= 1.5.3 =
+= 1.5.2 =
 
-* Modifies the WooCommerce integration module to ensure the compatibility with latest WooCommerce updates.
+* Resolved a conflict between the new layouts and the Wave Visualizer.
+* Prevented optimization plugins from interfering with audio playback.
 
-= 1.3.0 =
+= 1.5.1 =
 
-* Utilizes AI to complete the Dutch language files.
+* Support HTML tags and custom formatting in notification emails.
 
-= 1.2.9 =
+= 1.5.0 =
 
-* Improves the IPN verification module.
-
-= 1.2.8 =
-
-* Utilizes AI to complete the German language files.
-
-= 1.2.7 =
-
-* Utilizes AI to complete the Spanish language files.
-
-= 1.2.6 =
-
-* Utilizes AI to complete the French language files.
-
-= 1.2.5 =
-
-* When WooCommerce is installed on the website, activates the WooCommerce integration by default.
-
-= 1.2.4 =
-
-* Ensures full compatibility with WordPress 6.8.
-
-= 1.2.3 =
-
-* Resolves a compatibility issue with WordPress version previous to 5.5.
-
-= 1.2.2 =
-
-* Resolves a notice by ensuring the language files are properly loaded.
+* Completely redesign the store and product layouts, including the default layout and three additional variations, to give the store a modern, attractive, and professional appearance.

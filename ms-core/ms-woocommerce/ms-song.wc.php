@@ -77,6 +77,12 @@ if ( ! class_exists( 'MSSong_WC' ) ) {
 			$this->data['downloadable'] = true;
 			$this->data['price']        = wc_format_decimal( $this->_song->get_price() );
 			$this->data['status']       = $this->_song->post_status;
+			$this->data['image_id'] 	= get_post_thumbnail_id( $product_id );
+
+			if ( ! empty( $this->_song->cover ) ) {
+				$attachment_id = attachment_url_to_postid( $this->_song->cover );
+				if ( $attachment_id ) $this->data['image_id'] = $attachment_id;
+			}
 
 			$downloads = array();
 			$file      = $this->_song->file;
@@ -146,6 +152,10 @@ if ( ! class_exists( 'MSSong_WC' ) ) {
 
 			if ( ! empty( $this->_song->cover ) ) {
 				return '<img src="' . esc_attr( $this->_song->cover ) . '" ' . $style . ' />';
+			}
+
+			if ( ! empty( $this->data['image_id'] ) ) {
+				return wp_get_attachment_image( $this->data['image_id'], $size, false, $attr );
 			}
 
 			if ( ! empty( $music_store_settings['ms_pp_default_cover'] ) ) {

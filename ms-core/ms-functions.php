@@ -287,22 +287,38 @@ function music_store_get_img_id( $url ) {
   $groupBy, array( 'alias', ... ) the alias used in the $fieldsArr parameter
   $orderBy, array( 'alias' => 'direction', ... ) the alias used in the $fieldsArr parameter, direction = ASC or DESC
 */
-function music_store_getFromPayPalData( $fieldsArr, $selectAdd = '', $from = '', $where = '', $groupBy = array(), $orderBy = array(), $returnAs = 'json' ) {
+function music_store_getFromPayPalData( $fieldsArr, $selectAdd = '', $from = '', $where = '', $whereArgs = array(), $groupBy = array(), $orderBy = array(), $returnAs = 'json' ) {
 	global $wpdb;
 
 	$_select  = 'SELECT ';
 	$_from    = 'FROM ' . $wpdb->prefix . MSDB_PURCHASE . ( ( ! empty( $from ) ) ? ',' . $from : '' );
-	$_where   = 'WHERE ' . ( ( ! empty( $where ) ) ? $where : 1 );
+	$_where   = '';
+	if ( ! empty( $where ) ) {
+		$_where   = $wpdb->prepare( 'WHERE ' . $where, $whereArgs );
+	}
+
 	$_groupBy = ( ! empty( $groupBy ) ) ? 'GROUP BY ' : '';
 	$_orderBy = ( ! empty( $orderBy ) ) ? 'ORDER BY ' : '';
 
 	$separator = '';
 	foreach ( $fieldsArr as $key => $value ) {
+		$value 	   = sanitize_key($value);
 		$length    = strlen( $key ) + 1;
-		$_select  .= $separator . '
-						SUBSTRING(paypal_data,
-						LOCATE("' . $key . '", paypal_data)+' . $length . ',
-						LOCATE("\r\n", paypal_data, LOCATE("' . $key . '", paypal_data))-(LOCATE("' . $key . '", paypal_data)+' . $length . ')) AS ' . $value;
+		$_select  .= $separator .
+		$wpdb->prepare(
+			'
+			SUBSTRING(paypal_data,
+			LOCATE(%s, paypal_data)+%d,
+			LOCATE("\r\n", paypal_data, LOCATE(%s, paypal_data))-(LOCATE(%s, paypal_data)+%d)) AS ' . $value,
+			[
+				$key,
+				$length,
+				$key,
+				$key,
+				$length
+			]
+		);
+
 		$separator = ',';
 	}
 
@@ -312,12 +328,15 @@ function music_store_getFromPayPalData( $fieldsArr, $selectAdd = '', $from = '',
 
 	$separator = '';
 	foreach ( $groupBy as $value ) {
+		$value 	   = sanitize_key($value);
 		$_groupBy .= $separator . $value;
 		$separator = ',';
 	}
 
 	$separator = '';
 	foreach ( $orderBy as $key => $value ) {
+		$key 	   = sanitize_key($key);
+		$value 	   = sanitize_key($value);
 		$_orderBy .= $separator . $key . ' ' . $value;
 		$separator = ',';
 	}
@@ -336,10 +355,12 @@ function music_store_getFromPayPalData( $fieldsArr, $selectAdd = '', $from = '',
 			break;
 		}
 	}
+
+	return ( 'json' == $returnAs ) ? json_encode( array() ) : array();
 } // End music_store_getFromPayPalData
 
 // Registers the purchase on database
-function music_store_register_purchase( $product_id, $purchase_id, $email, $amount, $paypal_data, $purchase_note = '', $date = '' ) {
+function music_store_register_purchase( $product_id, $purchase_id, $email, $amount, $paypal_data, $purchase_note = '', $date = '', $txn_id = null ) {
 	global $wpdb;
 
 	if ( empty( $GLOBALS['buyer_id'] ) ) {
@@ -360,8 +381,9 @@ function music_store_register_purchase( $product_id, $purchase_id, $email, $amou
 			'amount'      => $amount,
 			'paypal_data' => apply_filters( 'musicstore_payment_data', $paypal_data ),
 			'note'        => $purchase_note,
+			'txn_id'      => $txn_id !== null ? sanitize_text_field( $txn_id ) : null,
 		),
-		array( '%d', '%s', '%d', '%s', '%s', '%f', '%s', '%s' )
+		array( '%d', '%s', '%d', '%s', '%s', '%f', '%s', '%s', '%s' )
 	);
 } // End music_store_register_purchase
 
@@ -394,6 +416,7 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 	global $music_store_settings;
 
 	$ms_notification_from_email = trim( $music_store_settings['ms_notification_from_email'] );
+	$ms_notification_email_format = trim( $music_store_settings['ms_notification_email_format'] );
 
 	/* Moidifies the "from" email if it is empty, invalid, or the default email address */
 	if (
@@ -430,16 +453,19 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 		$tax                      = "Tax: {$purchase_settings['tax']} {$purchase_settings['currency']}\n";
 	}
 
+	$link = $dlurl . "ms-action=download&purchase_id={$purchase_settings['purchase_id']}";
+	$link = ( 'html' == $ms_notification_email_format ) ? "<a href=\"{$link}\">{$link}</a>" : $link;
+
 	$information_payer = "Product: {$purchase_settings['item_name']}\n" .
 						( ( ! empty( $purchase_settings['amount'] ) ) ? "Amount: {$purchase_settings['amount']} {$purchase_settings['currency']}\n" : '' ) .
 						$tax .
-						'Download Link: ' . $dlurl . "ms-action=download&purchase_id={$purchase_settings['purchase_id']}\n";
+						'Download Link: ' . $link . "\n";
 
 	$information_seller = "Product: {$purchase_settings['item_name']}\n" .
 						( ( ! empty( $purchase_settings['amount'] ) ) ? "Amount: {$purchase_settings['amount']} {$purchase_settings['currency']}\n" : '' ) .
 						$tax .
 						"Buyer Email: {$purchase_settings['payer_email']}\n" .
-						'Download Link: ' . $dlurl . "ms-action=download&purchase_id={$purchase_settings['purchase_id']}\n";
+						'Download Link: ' . $link . "\n";
 
 	$current_datetime = ( isset( $purchase_settings['date'] ) ) ? $purchase_settings['date'] : gmdate( 'Y-m-d h:ia' );
 
@@ -489,6 +515,13 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 		$ms_notification_to_seller_message
 	);
 
+	$content_type = 'Content-Type: text/plain; charset=utf-8';
+	if ( 'html' == $ms_notification_email_format ) {
+		$content_type = 'Content-Type: text/html; charset=utf-8';
+		$ms_notification_to_payer_message  = nl2br( $ms_notification_to_payer_message );
+		$ms_notification_to_seller_message = nl2br( $ms_notification_to_seller_message );
+	}
+
 	$ms_notification_to_payer_message = apply_filters( 'musicstore_notification_to_buyer_email', $ms_notification_to_payer_message );
 	// Send email to payer
 	try {
@@ -497,7 +530,7 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 			$ms_notification_to_payer_subject,
 			$ms_notification_to_payer_message,
 			"From: \"$ms_notification_from_email\" <$ms_notification_from_email>\r\n" .
-			"Content-Type: text/plain; charset=utf-8\n" .
+			$content_type . "\n" .
 			'X-Mailer: PHP/' . phpversion()
 		);
 	} catch ( Exception $mail_err ) {
@@ -511,7 +544,7 @@ function music_store_send_emails( $purchase_settings, $licenses = array() ) {
 			$ms_notification_to_seller_subject,
 			$ms_notification_to_seller_message,
 			"From: \"$ms_notification_from_email\" <$ms_notification_from_email>\r\n" .
-			"Content-Type: text/plain; charset=utf-8\n" .
+			$content_type . "\n" .
 			'X-Mailer: PHP/' . phpversion()
 		);
 	} catch ( Exception $mail_err ) {

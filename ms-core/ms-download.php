@@ -368,8 +368,6 @@ function ms_browser_output( $file, $name ) {
 		header( 'Content-Type: ' . ms_mime_content_type( basename( $file ) ) );
 		header( 'Content-Disposition: attachment; filename="' . ms_sanitize_file_name( $name ) . '"' );
 
-		$file = wp_kses_decode_entities( $file );
-
 		if ( ! $music_store_settings['ms_troubleshoot_no_ob'] ) {
 			@ob_end_clean();
 		}
@@ -397,15 +395,43 @@ function ms_browser_output( $file, $name ) {
 
 function ms_download_file() {
 	global $wpdb, $ms_errors;
+
+	if ( empty( $_REQUEST['purchase_id'] ) ) {
+		music_store_setError( 'The purchase id is required' );
+		return;
+	}
+
+	if ( empty( $_REQUEST['f'] ) ) {
+		music_store_setError( 'The file reference is required' );
+		return;
+	}
+
 	if ( isset( $_REQUEST['f'] ) ) {
 		$_f = sanitize_text_field( wp_unslash( $_REQUEST['f'] ) );
+		$_f = wp_kses_decode_entities( $_f );   // decode HTML entities FIRST
+		$_f = rawurldecode( $_f );               // decode %xx too
 	}
+
+	// Reject any traversal attempt
+	if ( isset( $_f ) && ( strpos( $_f, '..' ) !== false || strpos( $_f, '/' ) !== false || strpos( $_f, '\\' ) !== false ) ) {
+		music_store_setError( 'Invalid file reference' );
+		return;
+	}
+
 	if ( isset( $_f ) && ms_check_download_permissions() ) {
-		$_f = utf8_decode( $_f );
-		$file          = MS_DOWNLOAD . '/' . basename( $_f );
+		$_f 	= utf8_decode( $_f );
+		$file 	= MS_DOWNLOAD . '/' . basename( $_f );
+
+		$real_base = realpath( MS_DOWNLOAD );
+		$real_file = realpath( $file );
+		if ( $real_base === false || $real_file === false || strpos( $real_file, $real_base . DIRECTORY_SEPARATOR ) !== 0 ) {
+			music_store_setError( 'Invalid file reference' );
+			return;
+		}
+		$file = $real_file;
 
 		// Processing file name
-		$file_name = basename( $_f );
+		$file_name = basename( $file );
 		$ext1      = pathinfo( $file_name, PATHINFO_EXTENSION );
 		$pos       = strrpos( $file_name, '_' );
 		if ( false !== $pos ) {

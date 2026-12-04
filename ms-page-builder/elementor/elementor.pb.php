@@ -110,6 +110,10 @@ class Elementor_Music_Store_Widget extends Widget_Base {
 		$this->end_controls_section();
 	} // End register_controls
 
+	public function has_widget_inner_wrapper(): bool {
+		return false;
+	}
+
 	private function _get_shortcode() {
 		 $attr    = '';
 		$settings = $this->get_settings_for_display();
@@ -155,13 +159,7 @@ class Elementor_Music_Store_Widget extends Widget_Base {
 
 	protected function render() {
 		$shortcode = $this->_get_shortcode();
-		if (
-			isset( $_REQUEST['action'] ) &&
-			(
-				'elementor' == $_REQUEST['action'] ||
-				'elementor_ajax' == $_REQUEST['action']
-			)
-		) {
+		if( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$url  = MS_H_URL;
 			$url .= ( ( strpos( $url, '?' ) === false ) ? '?' : '&' ) . 'ms-preview=' . urlencode( $shortcode );
 			?>
@@ -238,6 +236,10 @@ class Elementor_Music_Store_Product_Widget extends Widget_Base {
 		$this->end_controls_section();
 	} // End register_controls
 
+	public function has_widget_inner_wrapper(): bool {
+		return false;
+	}
+
 	private function _get_shortcode( &$product_id = '' ) {
 		$attr     = '';
 		$settings = $this->get_settings_for_display();
@@ -258,13 +260,7 @@ class Elementor_Music_Store_Product_Widget extends Widget_Base {
 
 	protected function render() {
 		$shortcode = $this->_get_shortcode( $product_id );
-		if (
-			isset( $_REQUEST['action'] ) &&
-			(
-				'elementor' == $_REQUEST['action'] ||
-				'elementor_ajax' == $_REQUEST['action']
-			)
-		) {
+		if( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			if ( empty( $product_id ) ) {
 				esc_html_e( "The product's id is required.", 'music-store' );
 			} else {
@@ -402,6 +398,10 @@ class Elementor_Music_Store_Products_List_Widget extends Widget_Base {
 		$this->end_controls_section();
 	} // End register_controls
 
+	public function has_widget_inner_wrapper(): bool {
+		return false;
+	}
+
 	private function _get_shortcode( &$product_id = '' ) {
 		$attr     = '';
 		$settings = $this->get_settings_for_display();
@@ -451,13 +451,7 @@ class Elementor_Music_Store_Products_List_Widget extends Widget_Base {
 
 	protected function render() {
 		$shortcode = $this->_get_shortcode( $product_id );
-		if (
-			isset( $_REQUEST['action'] ) &&
-			(
-				'elementor' == $_REQUEST['action'] ||
-				'elementor_ajax' == $_REQUEST['action']
-			)
-		) {
+		if( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$url  = MS_H_URL;
 			$url .= ( ( strpos( $url, '?' ) === false ) ? '?' : '&' ) . 'ms-preview=' . urlencode( $shortcode );
 			?>
@@ -511,19 +505,17 @@ class Elementor_Music_Store_Purchased_List extends Widget_Base {
 		$this->end_controls_section();
 	} // End register_controls
 
+	public function has_widget_inner_wrapper(): bool {
+		return false;
+	}
+
 	private function _get_shortcode( &$product_id = '' ) {
 		return '[music_store_purchased_list]';
 	} // End _get_shortcode
 
 	protected function render() {
 		$shortcode = $this->_get_shortcode( $product_id );
-		if (
-			isset( $_REQUEST['action'] ) &&
-			(
-				'elementor' == $_REQUEST['action'] ||
-				'elementor_ajax' == $_REQUEST['action']
-			)
-		) {
+		if( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$url  = MS_H_URL;
 			$url .= ( ( strpos( $url, '?' ) === false ) ? '?' : '&' ) . 'ms-preview=' . urlencode( $shortcode );
 			?>
@@ -607,6 +599,10 @@ class Elementor_Music_Store_Counter_Widget extends Widget_Base {
 		$this->end_controls_section();
 	} // End register_controls
 
+	public function has_widget_inner_wrapper(): bool {
+		return false;
+	}
+
 	private function _get_shortcode( &$product_id = '' ) {
 		$attr     = '';
 		$settings = $this->get_settings_for_display();
@@ -629,13 +625,7 @@ class Elementor_Music_Store_Counter_Widget extends Widget_Base {
 
 	protected function render() {
 		$shortcode = $this->_get_shortcode( $product_id );
-		if (
-			isset( $_REQUEST['action'] ) &&
-			(
-				'elementor' == $_REQUEST['action'] ||
-				'elementor_ajax' == $_REQUEST['action']
-			)
-		) {
+		if( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$url  = MS_H_URL;
 			$url .= ( ( strpos( $url, '?' ) === false ) ? '?' : '&' ) . 'ms-preview=' . urlencode( $shortcode );
 			?>

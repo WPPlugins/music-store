@@ -1,5 +1,88 @@
 == Changelog ==
 
+= 1.5.6 =
+
+* Enhances the sales report.
+
+= 1.5.5 =
+
+* Replaces HTML generation by DOM construction.
+* Enhances the appearance of the sales reports.
+
+= 1.5.4 =
+
+* Adds an email diagnostics section to the Store settings to test whether WordPress can successfully send emails.
+
+= 1.5.3 =
+= 1.5.2 =
+
+* Resolved a conflict between the new layouts and the Wave Visualizer.
+* Prevented optimization plugins from interfering with audio playback.
+
+= 1.5.1 =
+
+* Support HTML tags and custom formatting in notification emails.
+
+= 1.5.0 =
+
+* Completely redesign the store and product layouts, including the default layout and three additional variations, to give the store a modern, attractive, and professional appearance.
+
+= 1.4.8 =
+
+* Improves plugin security by restricting file downloads to the designated downloads directory. Special thanks to Quentin VILLAIN - 3WSEC , and the Wordfence team for their contributions.
+
+= 1.4.7 =
+
+* Enhances the PayPal payment verification process with additional validation rules.
+
+= 1.4.6 =
+
+* Fixes a minor issue with filtering sales by date.
+
+= 1.4.5 =
+
+* Increase the plugin security (special thanks to Erwan Le Rousseau and WPScan team).
+
+= 1.4.4 =
+
+* Allows you to change the order of artists, albums, and songs in the product settings.
+
+= 1.4.3 =
+
+* Improves the WooCommerce integration.
+
+= 1.4.2 =
+
+* Fixes a CSS conflict affecting the size of the audio players on the store pages.
+
+= 1.4.1 =
+
+* Fixes an issue in the wave animation effect.
+
+= 1.4.0 =
+
+* Improves the Elementor integration module.
+
+= 1.3.9 =
+
+* Enhances its compatibility with WP 7.0.
+
+= 1.3.8 =
+
+* Includes a dynamic wave animation effect displayed over the music player for song products.
+
+= 1.3.7 =
+
+* Improves the display of the player and title row in store product listings.
+
+= 1.3.6 =
+
+* Prioritize the cover attribute over the featured image within the WooCommerce integration, whenever possible.
+
+= 1.3.5 =
+
+* Updates the routine to show the MS product images in the WooCommerce cart.
+
 = 1.3.4 =
 
 * Reimplements the Square add-on to eliminate the need to include the full Square SDK, improving performance and reducing overhead.

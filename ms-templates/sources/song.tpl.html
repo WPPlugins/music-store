@@ -8,16 +8,18 @@
 	</div>
 	</tpl ifset="song.cover">
 	<div class="song-data">
-		<!-- SONG DEMO -->
-		<tpl ifset="song.demo">
-		<div class="ms-player multiple <tpl ifset="song.player_style">{song.player_style}</tpl ifset="song.player_style">">{song.demo}</div>
-		</tpl ifset="song.demo">
-		<!-- SONG TITLE -->
-		<tpl ifset="song.title">
-		<div class="song-title">
-			<a href="{song.link}">{song.title}</a>
+		<div class="ms-title-player-row">
+			<!-- SONG DEMO -->
+			<tpl ifset="song.demo">
+			<div class="ms-player multiple <tpl ifset="song.player_style">{song.player_style}</tpl ifset="song.player_style">">{song.demo}</div>
+			</tpl ifset="song.demo">
+			<!-- SONG TITLE -->
+			<tpl ifset="song.title">
+			<div class="song-title">
+				<a href="{song.link}">{song.title}</a>
+			</div>
+			</tpl ifset="song.title">
 		</div>
-		</tpl ifset="song.title">
 		<!-- SONG ARTISTS -->
 		<tpl ifset="song.has_artists">
 		<div class="song-artist">

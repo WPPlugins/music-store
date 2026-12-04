@@ -2,7 +2,7 @@
 /*
 Plugin Name: Music Store - WordPress eCommerce
 Plugin URI: http://musicstore.dwbooster.com
-Version: 1.3.4
+Version: 1.5.6
 Author: CodePeople
 Author URI: http://musicstore.dwbooster.com
 Description: Music Store is an online WordPress store for selling audio files: music, speeches, narratives, everything audio. With Music Store your sales will be safe, with all the security PayPal offers.
@@ -17,6 +17,7 @@ require_once 'feedback/cp-feedback.php';
 new CP_FEEDBACK( 'music-store', __FILE__, 'https://musicstore.dwbooster.com/contact-us' );
 
 require_once MS_FILE_PATH . '/banner.php';
+require_once MS_FILE_PATH.'/ms-core/ms-email-diagnostic.php';
 $codepeople_promote_banner_plugins['codepeople-music-store'] = array(
 	'plugin_name' => 'Music Store',
 	'plugin_url'  => 'https://wordpress.org/support/plugin/music-store/reviews/#new-post',
@@ -122,7 +123,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 
 	class MusicStore {
 
-		public static $version = '1.3.4';
+		public static $version = '1.5.6';
 
 		private $music_store_slug = 'music-store-menu';
 		private $layouts          = array();
@@ -371,7 +372,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				add_filter( 'musicstore_demo_url', array( $this, 'demo_url' ), 10, 3 );
 
 				// Display Preview
-				$this->_preview();
+				if ( did_action( 'wp_loaded' ) > 0 ) {
+					$this->_preview();
+				} else {
+					add_action('wp_loaded', [$this, '_preview']);
+				}
 			}
 
 			// Init action
@@ -644,7 +649,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									<form action="'.esc_url($dlurl).'" method="POST" >
 										<div style="text-align:center;">
 											<div>
-												'.__( 'Type the email address used to purchase our products', MS_TEXT_DOMAIN ).'
+												'.__( 'Type the email address used to purchase our products', 'music-store' ).'
 											</div>
 											<div>
 												<input type="text" name="ms_user_email" /> <input type="submit" value="Get Products" />
@@ -743,20 +748,38 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			$this->settings_importer = new MusicStoreImporter( $music_store_settings, $this );
 
 			if ( isset( $_REQUEST['ms-action'] ) && 'paypal-data' == $_REQUEST['ms-action'] ) {
+				if ( ! current_user_can( 'manage_options' ) ) {
+					wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'music-store' ) ), 403 );
+				}
+				$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
+
+				if ( ! wp_verify_nonce( $nonce, 'music_store_paypal_data' ) ) {
+					wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'music-store' ) ), 403 );
+				}
+
 				if ( isset( $_REQUEST['data'] ) && isset( $_REQUEST['from'] ) && isset( $_REQUEST['to'] ) ) {
-					$where = 'DATEDIFF(date, "' . sanitize_text_field( wp_unslash( $_REQUEST['from'] ) ) . '")>=0 AND DATEDIFF(date, "' . sanitize_text_field( wp_unslash( $_REQUEST['to'] ) ) . '")<=0';
+					$from = sanitize_text_field( wp_unslash( $_REQUEST['from'] ) );
+					$to   = sanitize_text_field( wp_unslash( $_REQUEST['to'] ) );
+
+					// Defense-in-depth: only accept YYYY-MM-DD dates.
+					if ( ! preg_match( '/^\d{4}-\d{1,2}-\d{1,2}$/', $from ) || ! preg_match( '/^\d{4}-\d{1,2}-\d{1,2}$/', $to ) ) {
+						wp_send_json_error( array( 'message' => __( 'Invalid date format.', 'music-store' ) ), 400 );
+					}
+
+					$where     = 'DATEDIFF(date, %s)>=0 AND DATEDIFF(date, %s)<=0';
+					$whereArgs = array( $from, $to );
 					switch ( $_REQUEST['data'] ) {
 						case 'residence_country':
 							$where .= ' AND amount<>0';
-							print wp_kses_post( music_store_getFromPayPalData( array( 'residence_country' => 'residence_country' ), 'COUNT(*) AS count', '', $where, array( 'residence_country' ), array( 'count' => 'DESC' ) ) );
+							print wp_kses_post( music_store_getFromPayPalData( array( 'residence_country' => 'residence_country' ), 'COUNT(*) AS count', '', $where, $whereArgs, array( 'residence_country' ), array( 'count' => 'DESC' ) ) );
 							break;
 						case 'mc_currency':
 							$where .= ' AND amount<>0';
-							print wp_kses_post( music_store_getFromPayPalData( array( 'mc_currency' => 'mc_currency' ), 'SUM(amount) AS sum', '', $where, array( 'mc_currency' ), array( 'sum' => 'DESC' ) ) );
+							print wp_kses_post( music_store_getFromPayPalData( array( 'mc_currency' => 'mc_currency' ), 'SUM(amount) AS sum', '', $where, $whereArgs, array( 'mc_currency' ), array( 'sum' => 'DESC' ) ) );
 							break;
 						case 'product_name':
 							$where .= ' AND amount<>0';
-							$json   = music_store_getFromPayPalData( array( 'mc_currency' => 'mc_currency' ), 'SUM(amount) AS sum, post_title', $wpdb->posts . ' AS posts', $where . ' AND product_id = posts.ID', array( 'product_id', 'mc_currency' ) );
+							$json   = music_store_getFromPayPalData( array( 'mc_currency' => 'mc_currency' ), 'SUM(amount) AS sum, post_title', $wpdb->posts . ' AS posts', $where . ' AND product_id = posts.ID', $whereArgs, array( 'product_id', 'mc_currency' ) );
 							$obj    = json_decode( $json );
 							foreach ( $obj as $key => $value ) {
 								$obj[ $key ]->post_title .= ' [' . $value->mc_currency . ']';
@@ -764,10 +787,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							print json_encode( $obj );
 							break;
 						case 'download_by_product':
-							$results = $wpdb->get_results( $wpdb->prepare( 'SELECT DISTINCT CONCAT(post.post_title,\' [\',COUNT(*),\']\') as post_title, COUNT(*) AS count FROM ' . $wpdb->prefix . 'posts AS post, ' . $wpdb->prefix . MSDB_PURCHASE . ' AS purchase WHERE DATEDIFF(purchase.date, %s)>=0 AND DATEDIFF(purchase.date, %s)<=0 AND purchase.amount=0 AND post.ID=purchase.product_id GROUP BY purchase.product_id ORDER BY post.post_title ASC', array( sanitize_text_field( wp_unslash( $_REQUEST['from'] ) ), sanitize_text_field( wp_unslash( $_REQUEST['to'] ) ) ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-							if ( ! empty( $results ) ) {
-								print json_encode( $results );
-							}
+							$results = $wpdb->get_results( $wpdb->prepare( 'SELECT DISTINCT CONCAT(post.post_title,\' [\',COUNT(*),\']\') as post_title, COUNT(*) AS count FROM ' . $wpdb->prefix . 'posts AS post, ' . $wpdb->prefix . MSDB_PURCHASE . ' AS purchase WHERE DATEDIFF(purchase.date, %s)>=0 AND DATEDIFF(purchase.date, %s)<=0 AND purchase.amount=0 AND post.ID=purchase.product_id GROUP BY purchase.product_id ORDER BY post.post_title ASC', array( $from, $to ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+							print json_encode( !empty( $results ) ? $results : array() );
 							break;
 					}
 				}
@@ -844,6 +865,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_layout'                            => get_option( 'ms_layout' ),
 				'ms_popularity'                        => get_option( 'ms_popularity', 1 ),
 				'ms_player_style'                      => get_option( 'ms_player_style', MS_PLAYER_STYLE ),
+				'ms_player_visualizer' 				   => get_option( 'ms_player_visualizer', 1 ),
 
 				'ms_pp_accept_zip'                     => get_option( 'ms_pp_accept_zip', 0 ),
 				'ms_pp_related_products'               => get_option( 'ms_pp_related_products' ),
@@ -866,6 +888,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				'ms_debug_payment'                     => get_option( 'ms_debug_payment' ),
 
 				'ms_notification_from_email'           => stripcslashes( get_option( 'ms_notification_from_email', MS_NOTIFICATION_FROM_EMAIL ) ),
+				'ms_notification_email_format' 		   => get_option( 'ms_notification_email_format', 'text' ),
 				'ms_notification_to_email'             => stripcslashes( get_option( 'ms_notification_to_email', MS_NOTIFICATION_TO_EMAIL ) ),
 				'ms_notification_to_payer_subject'     => stripcslashes( get_option( 'ms_notification_to_payer_subject', MS_NOTIFICATION_TO_PAYER_SUBJECT ) ),
 				'ms_notification_to_payer_message'     => stripcslashes( get_option( 'ms_notification_to_payer_message', MS_NOTIFICATION_TO_PAYER_MESSAGE ) ),
@@ -1055,6 +1078,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
                     id mediumint(9) NOT NULL AUTO_INCREMENT,
                     product_id mediumint(9) NOT NULL,
                     purchase_id varchar(50) NOT NULL,
+                    txn_id varchar(50) DEFAULT NULL,
                     buyer_id bigint(20),
                     date DATETIME NOT NULL,
                     checking_date DATETIME,
@@ -1063,12 +1087,19 @@ if ( ! class_exists( 'MusicStore' ) ) {
                     downloads INT NOT NULL DEFAULT 0,
                     paypal_data TEXT,
 					note TEXT,
-                    UNIQUE KEY id (id)
+                    UNIQUE KEY id (id),
+					UNIQUE KEY txn_product (txn_id, product_id)
                  ) $charset_collate;";
 
 				$db_queries[] = MS_REVIEW::db_structure();
 
 				dbDelta( $db_queries ); // Running the queries
+
+				$txn_unique = $wpdb->get_var( "SHOW INDEX FROM {$wpdb->prefix}" . MSDB_PURCHASE . " WHERE key_name = 'txn_product'" );
+				if ( empty( $txn_unique ) ) {
+					$wpdb->query( "ALTER TABLE {$wpdb->prefix}" . MSDB_PURCHASE . " ADD UNIQUE KEY txn_product (txn_id, product_id)" );
+				}
+
 				$index = $wpdb->get_var( 'SHOW INDEX FROM ' . $wpdb->prefix . MSDB_PURCHASE . " WHERE key_name = 'product_purchase'" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				if ( ! empty( $index ) ) {
 					$wpdb->query( 'ALTER TABLE ' . $wpdb->prefix . MSDB_PURCHASE . ' DROP INDEX product_purchase' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
@@ -1202,17 +1233,17 @@ if ( ! class_exists( 'MusicStore' ) ) {
                     ),
                     array(
                         'hierarchical'	=> true,
-                        'label' 	   	=> __('Tempos', MS_TEXT_DOMAIN),
+                        'label' 	   	=> __('Tempos', 'music-store'),
                         'labels' 		=> array(
-                            'name' 				=> __( 'Tempos', MS_TEXT_DOMAIN),
-                            'singular_name' 	=> __( 'Tempo', MS_TEXT_DOMAIN),
-                            'search_items' 		=> __( 'Search Tempos', MS_TEXT_DOMAIN),
-                            'all_items' 		=> __( 'All Tempos', MS_TEXT_DOMAIN),
-                            'edit_item' 		=> __( 'Edit Tempo', MS_TEXT_DOMAIN),
-                            'update_item' 		=> __( 'Update Tempo', MS_TEXT_DOMAIN),
-                            'add_new_item' 		=> __( 'Add New Tempo', MS_TEXT_DOMAIN),
-                            'new_item_name' 	=> __( 'New Tempo Name', MS_TEXT_DOMAIN),
-                            'menu_name'			=> __( 'Tempos', MS_TEXT_DOMAIN)
+                            'name' 				=> __( 'Tempos', 'music-store'),
+                            'singular_name' 	=> __( 'Tempo', 'music-store'),
+                            'search_items' 		=> __( 'Search Tempos', 'music-store'),
+                            'all_items' 		=> __( 'All Tempos', 'music-store'),
+                            'edit_item' 		=> __( 'Edit Tempo', 'music-store'),
+                            'update_item' 		=> __( 'Update Tempo', 'music-store'),
+                            'add_new_item' 		=> __( 'Add New Tempo', 'music-store'),
+                            'new_item_name' 	=> __( 'New Tempo Name', 'music-store'),
+                            'menu_name'			=> __( 'Tempos', 'music-store')
                         ),
                         'public'  => true,
                         'show_ui' => true,
@@ -1233,17 +1264,17 @@ if ( ! class_exists( 'MusicStore' ) ) {
                     ),
                     array(
                         'hierarchical'	=> true,
-                        'label' 	   	=> __('Genders', MS_TEXT_DOMAIN),
+                        'label' 	   	=> __('Genders', 'music-store'),
                         'labels' 		=> array(
-                            'name' 				=> __( 'Genders', MS_TEXT_DOMAIN),
-                            'singular_name' 	=> __( 'Gender', MS_TEXT_DOMAIN),
-                            'search_items' 		=> __( 'Search Genders', MS_TEXT_DOMAIN),
-                            'all_items' 		=> __( 'All Genders', MS_TEXT_DOMAIN),
-                            'edit_item' 		=> __( 'Edit Gender', MS_TEXT_DOMAIN),
-                            'update_item' 		=> __( 'Update Gender', MS_TEXT_DOMAIN),
-                            'add_new_item' 		=> __( 'Add New Gender', MS_TEXT_DOMAIN),
-                            'new_item_name' 	=> __( 'New Gender Name', MS_TEXT_DOMAIN),
-                            'menu_name'			=> __( 'Genders', MS_TEXT_DOMAIN)
+                            'name' 				=> __( 'Genders', 'music-store'),
+                            'singular_name' 	=> __( 'Gender', 'music-store'),
+                            'search_items' 		=> __( 'Search Genders', 'music-store'),
+                            'all_items' 		=> __( 'All Genders', 'music-store'),
+                            'edit_item' 		=> __( 'Edit Gender', 'music-store'),
+                            'update_item' 		=> __( 'Update Gender', 'music-store'),
+                            'add_new_item' 		=> __( 'Add New Gender', 'music-store'),
+                            'new_item_name' 	=> __( 'New Gender Name', 'music-store'),
+                            'menu_name'			=> __( 'Genders', 'music-store')
                         ),
                         'public'  => true,
                         'show_ui' => true,
@@ -1379,13 +1410,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						</td>
 					</tr>
                     <tr>
-                        <th><label><?php esc_html_e( 'Gender permalink', MS_TEXT_DOMAIN ); ?></label></th>
+                        <th><label><?php esc_html_e( 'Gender permalink', 'music-store' ); ?></label></th>
                         <td>
                             <input name="ms_gender_permalink" id="ms_gender_permalink" type="text" value="<?php echo esc_attr(self::get_taxonomy_permalink('ms_gender')); ?>" class="regular-text code">
                         </td>
                     </tr>
                     <tr>
-                        <th><label><?php esc_html_e( 'Tempo permalink', MS_TEXT_DOMAIN ); ?></label></th>
+                        <th><label><?php esc_html_e( 'Tempo permalink', 'music-store' ); ?></label></th>
                         <td>
                             <input name="ms_tempo_permalink" id="ms_tempo_permalink" type="text" value="<?php echo esc_attr(self::get_taxonomy_permalink('ms_tempo')); ?>" class="regular-text code">
                         </td>
@@ -1481,8 +1512,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				add_submenu_page( $this->music_store_slug, __( 'Genres', 'music-store' ), __( 'Set Genres', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_genre' );
 				add_submenu_page( $this->music_store_slug, __( 'Artists', 'music-store' ), __( 'Set Artists', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_artist' );
 				add_submenu_page( $this->music_store_slug, __( 'Albums', 'music-store' ), __( 'Set Albums', 'music-store' ), 'edit_pages', 'edit-tags.php?taxonomy=ms_album' );
-				add_submenu_page($this->music_store_slug, __( 'Genders', MS_TEXT_DOMAIN), __( 'Set Genders', MS_TEXT_DOMAIN), 'edit_pages', 'edit-tags.php?taxonomy=ms_gender');
-				add_submenu_page($this->music_store_slug, __( 'Tempos', MS_TEXT_DOMAIN), __( 'Set Tempos', MS_TEXT_DOMAIN), 'edit_pages', 'edit-tags.php?taxonomy=ms_tempo');
+				add_submenu_page($this->music_store_slug, __( 'Genders', 'music-store'), __( 'Set Genders', 'music-store'), 'edit_pages', 'edit-tags.php?taxonomy=ms_gender');
+				add_submenu_page($this->music_store_slug, __( 'Tempos', 'music-store'), __( 'Set Tempos', 'music-store'), 'edit_pages', 'edit-tags.php?taxonomy=ms_tempo');
 
 				add_action( 'parent_file', array( &$this, 'tax_menu_correction' ) );
 
@@ -1699,6 +1730,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					( isset( $_POST['ms_player_style'] ) && in_array( $_POST['ms_player_style'], array( 'mejs-classic', 'mejs-ted', 'mejs-wmp' ) )
 					) ? sanitize_text_field( wp_unslash( $_POST['ms_player_style'] ) ) : 'mejs-classic'
 				);
+				update_option( 'ms_player_visualizer', isset($_POST['ms_player_visualizer']) ? 1 : 0 );
 				update_option( 'ms_paypal_email', isset( $_POST['ms_paypal_email'] ) ? sanitize_email( wp_unslash( $_POST['ms_paypal_email'] ) ) : '' );
 				update_option(
 					'ms_paypal_button',
@@ -1717,11 +1749,12 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				update_option( 'ms_paypal_sandbox', ( ( isset( $_POST['ms_paypal_sandbox'] ) ) ? true : false ) );
 				update_option( 'ms_tax', ( ( ! empty( $_POST['ms_tax'] ) && ( $ms_tax = sanitize_text_field( wp_unslash( $_POST['ms_tax'] ) ) ) != '' ) ? @floatval( $ms_tax ) : false ) ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 				update_option( 'ms_notification_from_email', isset( $_POST['ms_notification_from_email'] ) ? sanitize_email( wp_unslash( $_POST['ms_notification_from_email'] ) ) : '' );
+				update_option( 'ms_notification_email_format', in_array( $_POST['ms_notification_email_format'], array('html', 'text') ) ? $_POST['ms_notification_email_format'] : 'text' );
 				update_option( 'ms_notification_to_email', isset( $_POST['ms_notification_to_email'] ) ? sanitize_email( wp_unslash( $_POST['ms_notification_to_email'] ) ) : '' );
 				update_option( 'ms_notification_to_payer_subject', isset( $_POST['ms_notification_to_payer_subject'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_payer_subject'] ) ) : '' );
-				update_option( 'ms_notification_to_payer_message', isset( $_POST['ms_notification_to_payer_message'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_payer_message'] ) ) : '' );
+				update_option( 'ms_notification_to_payer_message', isset( $_POST['ms_notification_to_payer_message'] ) ? wp_kses_post( wp_unslash( $_POST['ms_notification_to_payer_message'] ) ) : '' );
 				update_option( 'ms_notification_to_seller_subject', isset( $_POST['ms_notification_to_seller_subject'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_seller_subject'] ) ) : '' );
-				update_option( 'ms_notification_to_seller_message', isset( $_POST['ms_notification_to_seller_message'] ) ? wp_kses_data( wp_unslash( $_POST['ms_notification_to_seller_message'] ) ) : '' );
+				update_option( 'ms_notification_to_seller_message', isset( $_POST['ms_notification_to_seller_message'] ) ? wp_kses_post( wp_unslash( $_POST['ms_notification_to_seller_message'] ) ) : '' );
 				update_option( 'ms_disable_download_links', ( ( isset( $_POST['ms_disable_download_links'] ) ) ? true : false ) );
 				update_option( 'ms_old_download_link', ( isset( $_POST['ms_old_download_link'] ) && is_numeric( $_POST['ms_old_download_link'] ) ) ? intval( $_POST['ms_old_download_link'] ) : 0 );
 				update_option( 'ms_downloads_number', ( isset( $_POST['ms_downloads_number'] ) && is_numeric( $_POST['ms_downloads_number'] ) ) ? intval( $_POST['ms_downloads_number'] ) : '' );
@@ -1759,7 +1792,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				unset( $GLOBALS[ MS_SESSION_NAME ]['music_store_flush_rewrite_rules'] );
 
 				?>
-				<div class="updated" style="margin:5px 0;"><strong><?php esc_html_e( 'Settings Updated', 'music-store' ); ?></strong></div>
+				<div class="updated ms-settings-updated-notice"><strong><?php _e("Settings Updated", 'music-store'); ?></strong></div>
 				<?php
 			}
 
@@ -1794,7 +1827,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						</form>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 						<form method="post" action="<?php echo admin_url('admin.php?page=music-store-menu-settings&tab=settings'); ?>" style="display:inline-block; vertical-align:middle;" enctype="multipart/form-data">
 							<?php wp_nonce_field( 'music-store-import-settings', 'ms_import_settings' ); ?>
-							<input type="file" name="ms-store-settings-file">
+							<input type="file" name="ms-store-settings-file" class="button-secondary">
 							<button type="submit" class="button-secondary"><?php esc_html_e( 'Import Store Settings', 'music-store' ); ?></button>
 						</form>
 					</div>
@@ -1812,7 +1845,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									if ( class_exists( 'WooCommerce' ) ):
 									?>
 									<tr valign="top">
-										<th style="border:2px solid purple;border-right:0;padding:10px;"><?php esc_html_e('Integrate into WooCommerce', MS_TEXT_DOMAIN); ?></th>
+										<th style="border:2px solid purple;border-right:0;padding:10px;"><?php esc_html_e('Integrate into WooCommerce', 'music-store'); ?></th>
 										<td style="border:2px solid purple;border-left:0;padding:10px;">
 											<input type="checkbox" name="ms_woocommerce_integration" <?php
 												if ( $music_store_settings['ms_woocommerce_integration'] ) {
@@ -1865,11 +1898,11 @@ if ( ! class_exists( 'MusicStore' ) ) {
 																									   } ?> /></td>
 									</tr>
 									<tr valign="top">
-										<th><?php _e('Allow filtering by gender', MS_TEXT_DOMAIN); ?></th>
+										<th><?php _e('Allow filtering by gender', 'music-store'); ?></th>
 										<td><input type="checkbox" name="ms_filter_by_gender" size="40" value="1" <?php if ($music_store_settings[ 'ms_filter_by_gender' ]) echo 'checked'; ?> /></td>
 									</tr>
 									<tr valign="top">
-										<th><?php _e('Allow filtering by tempo', MS_TEXT_DOMAIN); ?></th>
+										<th><?php _e('Allow filtering by tempo', 'music-store'); ?></th>
 										<td><input type="checkbox" name="ms_filter_by_tempo" size="40" value="1" <?php if ($music_store_settings[ 'ms_filter_by_tempo' ]) echo 'checked'; ?> /></td>
 									</tr>
 									<tr valign="top">
@@ -1951,6 +1984,12 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										</td>
 									</tr>
 									<tr valign="top">
+										<th><?php _e('Display a wave animation effect', 'music-store'); ?></th>
+										<td>
+											<input name="ms_player_visualizer" type="checkbox" <?php echo (( $music_store_settings[ 'ms_player_visualizer' ] == 1 ) ? 'checked' : '') ;?> />
+										</td>
+									</tr>
+									<tr valign="top">
 										<th><?php esc_html_e( 'Play all', 'music-store' ); ?></th>
 										<td>
 											<input name="ms_play_all" type="checkbox" <?php echo ( ( 1 == $music_store_settings['ms_play_all'] ) ? 'checked' : '' ); ?> /> <br /><em><?php esc_html_e( 'Play all songs in the webpage, one after the other', 'music-store' ); ?></em>
@@ -1970,17 +2009,17 @@ if ( ! class_exists( 'MusicStore' ) ) {
 											</p>
 											<table class="form-table" >
 												<tr valign="top" style="color:#989898;">
-													<th style="color:#989898;"><?php _e('Percent of audio used for protected playbacks', MS_TEXT_DOMAIN); ?></th>
+													<th style="color:#989898;"><?php _e('Percent of audio used for protected playbacks', 'music-store'); ?></th>
 													<td style="color:#989898;">
 														<input type="text" name="ms_file_percent" disabled /> % <br />
-														<em><?php _e('To prevent unauthorized copying of audio files, the files will be partially accessible', MS_TEXT_DOMAIN); ?></em>
+														<em><?php _e('To prevent unauthorized copying of audio files, the files will be partially accessible', 'music-store'); ?></em>
 													</td>
 												</tr>
 												<tr valign="top">
-													<th style="color:#989898;"><?php _e('Explain text for protected playbacks', MS_TEXT_DOMAIN); ?></th>
+													<th style="color:#989898;"><?php _e('Explain text for protected playbacks', 'music-store'); ?></th>
 													<td style="color:#989898;">
 														<input type="text" name="ms_secure_playback_text" size="40" disabled /><br />
-														<em><?php _e('The text will be shown below of the music player when secure playback is checked', MS_TEXT_DOMAIN); ?></em>
+														<em><?php _e('The text will be shown below of the music player when secure playback is checked', 'music-store'); ?></em>
 
 													</td>
 												</tr>
@@ -2107,9 +2146,9 @@ if ( ! class_exists( 'MusicStore' ) ) {
 																													 } ?> />
 											<?php esc_html_e( 'Artists', 'music-store' ); ?><br>
 											<input type="checkbox" name="ms_pp_related_products_by[]" value="gender" <?php if (in_array('gender', $music_store_settings[ 'ms_pp_related_products_by' ])) echo 'checked'; ?> />
-											<?php _e('Genders', MS_TEXT_DOMAIN); ?><br>
+											<?php _e('Genders', 'music-store'); ?><br>
 											<input type="checkbox" name="ms_pp_related_products_by[]" value="tempo" <?php if (in_array('tempo', $music_store_settings[ 'ms_pp_related_products_by' ])) echo 'checked'; ?> />
-											<?php _e('Tempos', MS_TEXT_DOMAIN); ?><br>
+											<?php _e('Tempos', 'music-store'); ?><br>
 
 										</td>
 									</tr>
@@ -2128,7 +2167,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 							<video controls preload="none" width="100%">
 								<source src="https://www.dropbox.com/s/07qc58ma88fr9rx/ipn.mp4?raw=1" type="video/mp4">
 							</video>
-							<p><a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#id089EG030E5Z" target="_blank"><?php esc_html_e( 'PayPal Documentation', MS_TEXT_DOMAIN ); ?></a></p>
+							<p><a href="https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/#id089EG030E5Z" target="_blank"><?php esc_html_e( 'PayPal Documentation', 'music-store' ); ?></a></p>
 						</div>
 						<p class="ms_more_info" style="display:block;">The Music Store uses PayPal only as payment gateway, but depending of your PayPal account, it is possible to charge the purchase directly from the Credit Cards of customers. It is possible to use Stripe as payment gateway installing the <a href="https://wordpress.org/plugins/music-store-stripe-add-on/" target="_blank">"Music Store Stripe add-on" plugin</a></p>
 						<div class="postbox">
@@ -2223,7 +2262,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										</td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row"><?php esc_html_e( 'Hide download link if price in blank', 'music-store' ); ?></th>
 										<td><input type="checkbox" name="ms_hide_download_link_for_price_in_blank" <?php if ( ! empty( $music_store_settings['ms_hide_download_link_for_price_in_blank'] ) ) {
 																														print 'CHECKED';
@@ -2243,7 +2282,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 																					  } ?>" /></td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Hide the shopping cart icon from the store and products pages?', 'music-store' ); ?></th>
 										<td><input type="checkbox" disabled /><em style="color:#FF0000;"><?php esc_html_e( 'The shopping cart is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
@@ -2263,26 +2302,26 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<td style="color:#989898;"><textarea cols="60" disabled></textarea><br /> <?php esc_html_e( 'Text to display if the "Pay what you want" option is ticked, and the amount entered by the buyer is under the base price defined in the product.', 'music-store' ); ?><br /><em style="color:#FF0000;"><?php esc_html_e( 'The option "Pay what you want" is available only in the commercial version of plugin', 'music-store' ); ?></em></td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row"><?php esc_html_e( 'Disable download links', 'music-store' ); ?></th>
 										<td><input type="checkbox" name="ms_disable_download_links" <?php echo ( ( $music_store_settings['ms_disable_download_links'] ) ? 'CHECKED' : '' ); ?> /> <?php esc_html_e( 'It hides the download links from the downloads page.', 'music-store' ); ?></td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row"><?php esc_html_e( 'Download link valid for', 'music-store' ); ?></th>
 										<td><input type="text" name="ms_old_download_link" value="<?php echo isset( $music_store_settings['ms_old_download_link'] ) && is_numeric( $music_store_settings['ms_old_download_link'] ) ? floatval( $music_store_settings['ms_old_download_link'] ) : ''; ?>" /> <?php esc_html_e( 'day(s)', 'music-store' ); ?></td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row"><?php esc_html_e( 'Number of downloads allowed by purchase', 'music-store' ); ?></th>
 										<td><input type="text" name="ms_downloads_number" value="<?php echo isset( $music_store_settings['ms_downloads_number'] ) && is_numeric( $music_store_settings['ms_downloads_number'] ) ? intval( $music_store_settings['ms_downloads_number'] ) : ''; ?>" /></td>
 									</tr>
 
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row"><?php esc_html_e( 'Increase the download page security', 'music-store' ); ?></th>
 										<td><input type="checkbox" name="ms_safe_download" <?php echo ( ( $music_store_settings['ms_safe_download'] ) ? 'CHECKED' : '' ); ?> /> <?php esc_html_e( 'The customers must enter the email address used in the product\'s purchasing to access to the download link. The Music Store verifies the customer\'s data, from the file link too.', 'music-store' ); ?></td>
 									</tr>
-									<tr valign="top">
+									<tr valign="top" class="ms-woocommerce-integration">
 										<th scope="row" style="color:#989898;"><?php esc_html_e( 'Pack all purchased audio files as a single ZIP file', 'music-store' ); ?></th>
 										<td style="color:#989898;"><input type="checkbox" disabled>
 											<em style="color:#FF0000;"><?php esc_html_e( 'Downloading all purchased products, packaged in a same zipped file, is only available in the commercial version of plugin', 'music-store' ); ?></em>
@@ -2323,7 +2362,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 											<hr />
 										</td>
 									</tr>
-									<tr>
+									<tr class="ms-woocommerce-integration">
 										<th scope="row">
 											<?php esc_html_e( 'Restrict the access to registered users only', 'music-store' ); ?>
 										</th>
@@ -2381,7 +2420,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 								do_action( 'musicstore_before_discount_settings' );
 								?>
 								<em style="color:#FF0000 !important;"><?php esc_html_e( 'The discounts are only available for commercial version of plugin' ); ?></em>
-								<div><input type="checkbox" DISABLED /> <?php esc_html_e( 'Display discount promotions in the music store page', 'music-store' ); ?></div>
+								<table class="form-table"><tr><td style="display: flex;align-items: center;"><input type="checkbox" DISABLED /> <?php esc_html_e( 'Display discount promotions in the music store page', 'music-store' ); ?></td></tr></table>
 								<h4><?php esc_html_e( 'Scheduled Discounts', 'music-store' ); ?></h4>
 								<input type="hidden" name="ms_discount_list" id="ms_discount_list" />
 								<table class="form-table ms_discount_table" style="border:1px dotted #dfdfdf;">
@@ -2443,6 +2482,18 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									</tr>
 
 									<tr valign="top">
+										<th scope="row"><?php esc_html_e('Email format', 'music-store'); ?></th>
+										<td>
+											<select name="ms_notification_email_format">
+												<option value="html" <?php if($music_store_settings[ 'ms_notification_email_format' ] == 'html') echo 'selected'; ?>><?php esc_html_e('HTML', 'music-store'); ?></option>
+												<option value="text" <?php if($music_store_settings[ 'ms_notification_email_format' ] == 'text') echo 'selected'; ?>><?php esc_html_e('Text', 'music-store'); ?></option>
+											</select>
+										</td>
+									</tr>
+
+									<tr><td colspan="2"><hr /></td></tr>
+
+									<tr valign="top">
 										<th scope="row"><?php esc_html_e( 'Send notification to email', 'music-store' ); ?></th>
 										<td><input type="text" name="ms_notification_to_email" size="40" value="<?php echo esc_attr( $music_store_settings['ms_notification_to_email'] ); ?>" /></td>
 									</tr>
@@ -2456,6 +2507,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 										<th scope="row"><?php esc_html_e( 'Email confirmation to user', 'music-store' ); ?></th>
 										<td><textarea name="ms_notification_to_payer_message" cols="60" rows="5"><?php echo esc_textarea( $music_store_settings['ms_notification_to_payer_message'] ); ?></textarea></td>
 									</tr>
+
+									<tr><td colspan="2"><hr /></td></tr>
 
 									<tr valign="top">
 										<th scope="row"><?php esc_html_e( 'Email subject notification to admin', 'music-store' ); ?></th>
@@ -2505,7 +2558,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						do_action( 'musicstore_settings_page' );
 						wp_nonce_field( plugin_basename( __FILE__ ), 'ms_settings' );
 						?>
-						<div class="submit"><input type="submit" class="button-primary" value="<?php esc_html_e( 'Update Settings', 'music-store' ); ?>" />
+						<input type="submit" class="button-primary" value="<?php _e('Update Settings', 'music-store'); ?>" onclick="ms_submit_settings(this);" />
+						<div class="submit"><input type="button" class="button-primary" value="<?php _e('Update Settings', 'music-store'); ?>" onclick="ms_submit_settings(this);" /></div>
 					</form>
 
 					<?php
@@ -2654,14 +2708,26 @@ if ( ! class_exists( 'MusicStore' ) ) {
 						'ms_tempo' => 'Tempo'
 					);
 
-					$from_day   = isset( $_POST['from_day'] ) ? intval( $_POST['from_day'] ) : gmdate( 'j' );
-					$from_month = isset( $_POST['from_month'] ) ? intval( $_POST['from_month'] ) : gmdate( 'm' );
-					$from_year  = isset( $_POST['from_year'] ) ? intval( $_POST['from_year'] ) : gmdate( 'Y' );
+					$default_to_date = new DateTimeImmutable( 'today', wp_timezone() );
+					$default_from_date = $default_to_date->modify( '-1 month' );
+
+					// Components
+					$to_year  = (int) $default_to_date->format('Y');
+					$to_month = (int) $default_to_date->format('n');
+					$to_day   = (int) $default_to_date->format('j');
+
+					$from_year  = (int) $default_from_date->format('Y');
+					$from_month = (int) $default_from_date->format('n');
+					$from_day   = (int) $default_from_date->format('j');
+
+					$from_day = ( isset($_POST['from_day']) && is_numeric( $_POST['from_day'] ) ) ? intval($_POST['from_day']) : $from_day;
+					$from_month = ( isset($_POST['from_month']) && is_numeric( $_POST['from_month'] ) ) ? intval($_POST['from_month']) : $from_month;
+					$from_year = ( isset($_POST['from_year']) && is_numeric( $_POST['from_year'] ) ) ? intval($_POST['from_year']) : $from_year;
 					$buyer      = ! empty( $_POST['buyer'] ) ? sanitize_email( wp_unslash( $_POST['buyer'] ) ) : '';
 
-					$to_day   = isset( $_POST['to_day'] ) ? intval( $_POST['to_day'] ) : gmdate( 'j' );
-					$to_month = isset( $_POST['to_month'] ) ? intval( $_POST['to_month'] ) : gmdate( 'm' );
-					$to_year  = isset( $_POST['to_year'] ) ? intval( $_POST['to_year'] ) : gmdate( 'Y' );
+					$to_day = ( isset($_POST['to_day']) && is_numeric( $_POST['to_day'] ) ) ? intval($_POST['to_day']) : $to_day;
+					$to_month = ( isset($_POST['to_month']) && is_numeric( $_POST['to_month'] ) ) ? intval($_POST['to_month']) : $to_month;
+					$to_year = ( isset($_POST['to_year']) && is_numeric( $_POST['to_year'] ) ) ? intval($_POST['to_year']) : $to_year;
 
 					$group_by   = isset( $_POST['group_by'] ) ? sanitize_text_field( wp_unslash( $_POST['group_by'] ) ) : 'no_group';
 					if ( ! in_array( $group_by, [ 'ms_artist', 'ms_genre', 'ms_gender', 'ms_tempo', 'ms_album'] ) ) $group_by = 'no_group';
@@ -2920,10 +2986,10 @@ if ( ! class_exists( 'MusicStore' ) ) {
 								if ( count( $purchase_list ) ) {
 									print '
 										<div>
-											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_country\', \'' . esc_js( __( 'Sales by country', 'music-store' ) ) . '\', \'residence_country\', \'Pie\', \'residence_country\', \'count\');" /> ' . esc_html__( 'Sales by country', 'music-store' ) . '</label>
-											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_currency\', \'' . esc_js( __( 'Sales by currency', 'music-store' ) ) . '\', \'mc_currency\', \'Bar\', \'mc_currency\', \'sum\');" /> ' . esc_html__( 'Sales by currency', 'music-store' ) . '</label>
-											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_product\', \'' . esc_js( __( 'Sales by product', 'music-store' ) ) . '\', \'product_name\', \'Bar\', \'post_title\', \'sum\');" /> ' . esc_html__( 'Sales by product', 'music-store' ) . '</label>
-											<label><input type="checkbox" onclick="ms_load_report(this, \'download_by_product\', \'' . esc_js( __( 'Downloads free products', 'music-store' ) ) . '\', \'download_by_product\', \'Pie\', \'post_title\', \'count\');" /> ' . esc_html__( 'Downloads free products', 'music-store' ) . '</label>
+											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_country\', \''.esc_js(__( 'Sales by country', 'music-store' )).'\', \'residence_country\', \'Pie\', \'residence_country\', \'count\', \''.esc_js(__( 'No sales registered for the selected period.', 'music-store' )).'\');" /> '.__( 'Sales by country', 'music-store' ).'</label>
+											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_currency\', \''.esc_js(__( 'Sales by currency', 'music-store' )).'\', \'mc_currency\', \'Bar\', \'mc_currency\', \'sum\', \''.esc_js(__( 'No sales registered for the selected period.', 'music-store' )).'\');" /> '.__( 'Sales by currency', 'music-store' ).'</label>
+											<label style="margin-right: 20px;" ><input type="checkbox" onclick="ms_load_report(this, \'sales_by_product\', \''.esc_js(__( 'Sales by product', 'music-store' )).'\', \'product_name\', \'Bar\', \'post_title\', \'sum\', \''.esc_js(__( 'No sales registered for the selected period.', 'music-store' )).'\');" /> '.__( 'Sales by product', 'music-store' ).'</label>
+											<label><input type="checkbox" onclick="ms_load_report(this, \'download_by_product\', \''.esc_js(__( 'Downloads free products', 'music-store' )).'\', \'download_by_product\', \'Pie\', \'post_title\', \'count\', \''.esc_js(__( 'No free downloads registered for the selected period.', 'music-store' )).'\');" /> '.__( 'Downloads free products', 'music-store' ).'</label>
 										</div>';
 								}
 								?>
@@ -2934,7 +3000,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 									<div id="download_by_product"></div>
 								</div>
 								<div class="ms-section-title"><?php esc_html_e( 'Products List', 'music-store' ); ?></div>
-								<div>
+								<div id="ms_filtering_products_list" style="margin-bottom: 10px;">
 									<input type="radio" name="list_purchases" value="all" <?php if ( ! isset( $_REQUEST['list_purchases'] ) || 'all' == $_REQUEST['list_purchases'] ) {
 																								print 'CHECKED';
 																						  } ?> onchange="ms_filtering_products_list(this);"><?php esc_html_e( 'List all products', 'music-store' ); ?>&nbsp;&nbsp;&nbsp;
@@ -3151,12 +3217,21 @@ if ( ! class_exists( 'MusicStore' ) ) {
 			wp_enqueue_script( 'ms-media-script', plugin_dir_url( __FILE__ ) . 'ms-script/codepeople-plugins.js', array( 'wp-mediaelement' ), self::$version );
 
 			// Load resources of layout
-			if ( ! empty( $this->layout ) ) {
-				if ( ! empty( $this->layout['style_file'] ) ) {
-					wp_enqueue_style( 'ms-css-layout', plugin_dir_url( __FILE__ ) . $this->layout['style_file'], array( 'ms-style' ), self::$version );
+			if( !empty( $this->layout) )
+			{
+				if( !empty( $this->layout[ 'style_file' ] ) )
+				{
+					$ms_layout_style_ver = self::$version;
+					$ms_layout_style_path = MS_FILE_PATH.'/'.$this->layout[ 'style_file' ];
+					if( file_exists( $ms_layout_style_path ) ) $ms_layout_style_ver = filemtime( $ms_layout_style_path );
+					wp_enqueue_style('ms-css-layout', plugin_dir_url(__FILE__).$this->layout[ 'style_file' ] , array( 'ms-style' ), $ms_layout_style_ver);
 				}
-				if ( ! empty( $this->layout['script_file'] ) ) {
-					wp_enqueue_script( 'ms-js-layout', plugin_dir_url( __FILE__ ) . $this->layout['script_file'], array( 'ms-media-script' ), self::$version );
+				if( !empty( $this->layout[ 'script_file' ] ) )
+				{
+					$ms_layout_script_ver = self::$version;
+					$ms_layout_script_path = MS_FILE_PATH.'/'.$this->layout[ 'script_file' ];
+					if( file_exists( $ms_layout_script_path ) ) $ms_layout_script_ver = filemtime( $ms_layout_script_path );
+					wp_enqueue_script('ms-js-layout', plugin_dir_url(__FILE__).$this->layout[ 'script_file' ] , array( 'ms-media-script' ), $ms_layout_script_ver);
 				}
 			}
 
@@ -3188,7 +3263,7 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				wp_enqueue_script( 'ms-admin-script', plugin_dir_url( __FILE__ ) . 'ms-script/ms-admin.js', array( 'jquery' ), self::$version, true );
 				wp_enqueue_style( 'ms-admin-style', plugin_dir_url( __FILE__ ) . 'ms-styles/ms-admin.css', array(), self::$version );
 				wp_enqueue_style( 'ms-buttons', plugin_dir_url( __FILE__ ) . 'ms-styles/ms-buttons.css', array(), self::$version );
-				wp_localize_script( 'ms-admin-script', 'ms_global', array( 'aurl' => admin_url() ) );
+				wp_localize_script('ms-admin-script', 'ms_global', array( 'aurl' => admin_url(), 'nonce' => wp_create_nonce( 'ms_delete_coupon'.session_id() ), 'nonce_pd' => wp_create_nonce( 'music_store_paypal_data' ), 'report_loading' => __( 'Loading...', 'music-store' ), 'report_error' => __( 'The report could not be loaded.', 'music-store' )));
 				wp_localize_script( 'ms-admin-script', 'music_store', array( 'cover' => $music_store_settings['ms_pp_cover_size'] ) );
 			}
 			if ( 'post-new.php' == $hook || 'post.php' == $hook || 'index.php' == $hook ) {
@@ -3285,13 +3360,13 @@ if ( ! class_exists( 'MusicStore' ) ) {
 					foreach ( $artist_list as $artist ) {
 						$tags .= '<option value="' . esc_attr( $artist->term_id ) . '">' . esc_html( $artist->name ) . '</option>';
 					}
-					$tags .= '</select></div><div>'.__('-or- filter results by gender:', MS_TEXT_DOMAIN).'<br /><select id="gender" name="gender" style="width:100%"><option value="all">'.__('All genders', MS_TEXT_DOMAIN).'</option>';
+					$tags .= '</select></div><div>'.__('-or- filter results by gender:', 'music-store').'<br /><select id="gender" name="gender" style="width:100%"><option value="all">'.__('All genders', 'music-store').'</option>';
 
 					foreach($gender_list as $gender){
 							$tags .= '<option value="'.esc_attr($gender->term_id).'">'.music_store_strip_tags($gender->name,true).'</option>';
 					}
 
-					$tags .= '</select></div><div>'.__('-or- filter results by tempo:', MS_TEXT_DOMAIN).'<br /><select id="tempo" name="tempo" style="width:100%"><option value="all">'.__('All tempos', MS_TEXT_DOMAIN).'</option>';
+					$tags .= '</select></div><div>'.__('-or- filter results by tempo:', 'music-store').'<br /><select id="tempo" name="tempo" style="width:100%"><option value="all">'.__('All tempos', 'music-store').'</option>';
 
 					foreach($tempo_list as $tempo){
 							$tags .= '<option value="'.esc_attr($tempo->term_id).'">'.music_store_strip_tags($tempo->name,true).'</option>';
@@ -4050,8 +4125,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				}
 
 				if($allow_filter_by_gender){
-					$header .= "<span><select aria-label='".esc_attr(__('Filter by gender', MS_TEXT_DOMAIN))."' id='filter_by_gender' name='filter_by_gender' onchange='this.form.submit();'>
-							<option value='all'>".__('All genders', MS_TEXT_DOMAIN)."</option>
+					$header .= "<span><select aria-label='".esc_attr(__('Filter by gender', 'music-store'))."' id='filter_by_gender' name='filter_by_gender' onchange='this.form.submit();'>
+							<option value='all'>".__('All genders', 'music-store')."</option>
 							";
 					$genders = get_terms("ms_gender");
 					foreach($genders as $gender_item){
@@ -4066,8 +4141,8 @@ if ( ! class_exists( 'MusicStore' ) ) {
 				}
 
 				if($allow_filter_by_tempo){
-					$header .= "<span><select aria-label='".esc_attr(__('Filter by tempo', MS_TEXT_DOMAIN))."' id='filter_by_tempo' name='filter_by_tempo' onchange='this.form.submit();'>
-							<option value='all'>".__('All tempos', MS_TEXT_DOMAIN)."</option>
+					$header .= "<span><select aria-label='".esc_attr(__('Filter by tempo', 'music-store'))."' id='filter_by_tempo' name='filter_by_tempo' onchange='this.form.submit();'>
+							<option value='all'>".__('All tempos', 'music-store')."</option>
 							";
 					$tempos = get_terms("ms_tempo");
 					foreach($tempos as $tempo_item){

@@ -1,4 +1,4 @@
-﻿.music-store,
+.music-store,
 .music-store *,
 .ms-shopping-cart,
 .ms-shopping-cart *,
@@ -63,6 +63,12 @@
 /** COLUMNS ON MULTIPLE PAGES **/
 .music-store-song .left-column{float:left;width:150px;}
 .music-store-song .right-column{	float:left; padding-left:10px; width:-moz-calc(100% - 160px); width:-webkit-calc(100% - 160px);	width:calc(100% - 160px);}
+
+.ms-title-player-row{display:flex;align-items:center;gap:5px;}
+.ms-title-player-row .ms-player{margin:0 !important;}
+.ms-title-player-row .song-title{display:flex;align-items center;gap:5px;}
+.ms-title-player-row .song-title a{flex-grow:1;}
+.song-payment-buttons form{display: flex;gap:5px;align-items: center;}
 
 /** COLUMNS ON SINGLE PAGES **/
 .ms_song  .entry-title{display:none;}
@@ -146,6 +152,8 @@ input.ms-variable-price-box{max-width:100%;min-width:80px;padding:2px 5px;overfl
 .ms-player .mejs-time-hovered{display:none !important;}
 .ms-player .mejs-controls .mejs-time-rail .mejs-time-float{border:0;}
 .ms-player .mejs-controls{padding:0 !important;}
+
+.ms-player.multiple{flex-shrink:0;}
 
 /* Classic Player */
 .ms-player.mejs-classic.multiple{ width:26px !important; height: 26px !important;}
@@ -311,3 +319,1269 @@ input.ms-variable-price-box{max-width:100%;min-width:80px;padding:2px 5px;overfl
 #ms-login-form input[type="password"]{height: 40px; padding: 5px; line-height: 20px; width: 100%; box-sizing: border-box;}
 #ms-login-form [type="submit"]{background: black; color: white; border: 0; padding: 10px 20px; border-radius: 5px; }
 #ms-login-form [type="submit"]:hover{ background: #333;	}
+
+/* wcmp-player-visualizer */
+.ms-player:has(.ms-player-visualizer){position:relative;}
+.music-store-song .ms-player.single.mejs-wmp:has(.ms-player-visualizer){height: 115px;}
+.music-store-song .ms-player.single.mejs-ted:has(.ms-player-visualizer){height: 115px;background:#eee;}
+.ms-player-visualizer {
+	width: 100%;
+	height: 50px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	position:relative;
+}
+
+.ms-player-visualizer-bars-container {
+	top: 0;
+	bottom: 0;
+	left:0;
+	right:0;
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-around;
+	align-items: flex-end;
+	gap: 4px;
+	background: transparent;
+	padding: 5px 0;
+	box-sizing: border-box;
+	overflow: hidden;
+	position:absolute;
+}
+
+.ms-player-visualizer-bar {
+	flex: 0 0 4px;
+	height: 0;
+	background: repeating-linear-gradient(
+		to top,
+		rgba(255, 255, 255, 0) 0px,
+		rgba(255, 255, 255, 0) 1px,
+		rgba(0, 115, 170, 1) 2px,
+		rgba(0, 115, 170, 1) 3px
+	  );
+	opacity: 0.85;
+	box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+	border-radius: 3px;
+	transition: height 0.08s ease-out, opacity 0.08s ease-out;
+}
+
+ .ms-player:has( .mejs-wmp ) .ms-player-visualizer{margin-left:10px; margin-right:10px; margin-top:10px;width:calc(100% - 20px);}
+ .ms-player:has( .mejs-ted ) .ms-player-visualizer{padding:10px 10px 5px 10px;height:50px;}
+ .ms-player:has( .mejs-ted ) .ms-player-visualizer-bar{
+	background: linear-gradient(to top, #606368, #a1a4a8);
+	background: repeating-linear-gradient(
+		to top,
+		rgba(255, 255, 255, 0) 0px,
+		rgba(255, 255, 255, 0) 1px,
+		rgba(0, 0, 0, 0.5) 2px,
+		rgba(0, 0, 0, 0.5) 3px
+	  );
+	box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+	opacity: 0.5 !important;
+}
+
+/* ==========================================================================
+ * DEFAULT STORE DESIGN
+ *
+ * These rules rebuild the store when no layout is selected, that is, when the
+ * plugin runs without its own layout stylesheet. The check is made on the
+ * root element:
+ *
+ *     html:not(:has(#ms-css-layout-css,#ms-js-layout-js))
+ *
+ * `ms-css-layout-css` is the id WordPress gives to the layout stylesheet
+ * (handle "ms-css-layout") and `ms-js-layout-js` the one of the layout script
+ * (handle "ms-js-layout"). While a layout is active one of them is in the
+ * document, the selector stops matching and the store is left entirely to the
+ * layout: the default design can never bleed into it. When no layout is
+ * active the selector matches and these rules, being the last ones in the
+ * file, take over from the legacy rules above.
+ *
+ * The palette is deliberately neutral: near black for the text, a hairline
+ * grey for the lines and the vendor amber for the pay button. No new hue is
+ * introduced, so the store keeps working with any theme.
+ * ========================================================================== */
+
+/* --- Palette and metrics ---------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)){
+	--msdef-ink:			#111111;
+	--msdef-ink-2:			#3D3D3D;
+	--msdef-muted:			#6B6B6B;
+	--msdef-line:			#E4E4E4;
+	--msdef-line-2:			#CFCFCF;
+	--msdef-soft:			#F6F6F6;
+	--msdef-surface:		#FFFFFF;
+	--msdef-accent:			#FFC439;
+	--msdef-accent-ink:		#111111;
+	--msdef-radius:			14px;
+	--msdef-radius-sm:		10px;
+	--msdef-shadow:			0 1px 2px rgba(17,17,17,.05), 0 12px 26px -22px rgba(17,17,17,.45);
+	--msdef-shadow-hover:	0 1px 2px rgba(17,17,17,.06), 0 18px 32px -22px rgba(17,17,17,.55);
+	--msdef-ease:			cubic-bezier(.2,.6,.3,1);
+}
+
+/* --- Store shell ------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.music-store,
+	.music-store-song,
+	.music-store-collection
+){
+	color: var(--msdef-ink);
+	letter-spacing: normal;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection){
+	width: 100%;
+	margin-left: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store{
+	padding-bottom: 48px;
+}
+
+/* --- Header: filters and ordering -------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 28px;
+	width: 100%;
+	margin: 0 0 0;
+	padding: 0 0 18px;
+	border-bottom: 1px solid var(--msdef-line);
+	position: static;
+	float: none;
+	clear: both;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-filters{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	float: none;
+	margin: 0;
+	min-width: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-ordering{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	float: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header :is(.music-store-filters,.music-store-ordering) span{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	float: none;
+	clear: none;
+	line-height: 20px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header :is(.music-store-filters,.music-store-ordering) span:first-child{
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 20px;
+	letter-spacing: .10em;
+	text-transform: uppercase;
+	color: var(--msdef-muted);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-filtering-result{
+	width: 100%;
+	margin: 0;
+	padding: 12px 0 0;
+	border: 0;
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--msdef-muted);
+}
+
+/* --- Selects ----------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.music-store select,
+	.music-store-song select,
+	.music-store-collection select,
+	.ms-shopping-cart-summary select
+){
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	display: inline-block;
+	min-height: 44px;
+	margin: 0;
+	padding: 11px 34px 11px 12px;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--msdef-ink);
+	background-color: var(--msdef-surface);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236B6B6B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.75 6 6.25 11 1.75'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 11px 8px;
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+	cursor: pointer;
+	transition: border-color .16s var(--msdef-ease), box-shadow .16s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.music-store select,
+	.music-store-song select,
+	.music-store-collection select,
+	.ms-shopping-cart-summary select
+):hover{
+	border-color: var(--msdef-line-2);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.music-store select,
+	.music-store-song select,
+	.music-store-collection select,
+	.ms-shopping-cart-summary select
+):focus-visible{
+	outline: none;
+	border-color: var(--msdef-ink);
+	box-shadow: 0 0 0 3px rgba(17,17,17,.08);
+}
+
+/* --- Items grid -------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+	gap: 26px 24px;
+	padding-top: 26px;
+	position: static;
+	clear: both;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items .clearer{
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-item{
+	display: flex;
+	float: none;
+	width: auto !important;
+	margin: 0;
+}
+
+/* The card fills the item, so every card of a row ends up the same height. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items .music-store-item > :is(.music-store-song,.music-store-collection){
+	flex: 1 1 auto;
+}
+
+/* --- Product card ------------------------------------------------------ */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.music-store-song,.music-store-collection){
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	margin: 0;
+	padding: 16px;
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius);
+	box-shadow: var(--msdef-shadow);
+	transition: border-color .18s var(--msdef-ease), box-shadow .18s var(--msdef-ease), transform .18s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.music-store-song,.music-store-collection):hover{
+	border-color: var(--msdef-line-2);
+	box-shadow: var(--msdef-shadow-hover);
+	transform: translateY(-2px);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-data,.collection-data){
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+/* --- Cover ------------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-cover,.collection-cover){
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-height: none;
+	height: auto;
+	margin: 0 0 14px;
+	overflow: hidden;
+	aspect-ratio: 1 / 1;
+	background: var(--msdef-soft);
+	border-radius: var(--msdef-radius-sm);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-cover a,.collection-cover a){
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-cover img,.collection-cover img){
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* --- Title, badges and metadata ---------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-title-player-row{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-title-player-row :is(.song-title,.collection-title){
+	display: block;
+	min-width: 0;
+	font-size: 17px;
+	line-height: 24px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-title-player-row :is(.song-title a,.collection-title a){
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+	color: var(--msdef-ink);
+	text-decoration: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-title-player-row :is(.song-title a,.collection-title a):hover{
+	text-decoration: underline;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-title-player-row :is(.song-title a,.collection-title a):focus-visible{
+	outline: 2px solid var(--msdef-ink);
+	outline-offset: 3px;
+	border-radius: 3px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-icon,.collection-icon){
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 7px;
+	margin-right: 8px;
+	border-radius: 6px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.song-artist,
+	.collection-artist,
+	.song-genre,
+	.collection-genre,
+	.song-album,
+	.collection-album,
+	.song-gender,
+	.collection-gender,
+	.song-tempo,
+	.collection-tempo
+){
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--msdef-muted);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.song-artist,
+	.collection-artist,
+	.song-genre,
+	.collection-genre,
+	.song-album,
+	.collection-album,
+	.song-gender,
+	.collection-gender,
+	.song-tempo,
+	.collection-tempo
+) ul{
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.song-artist,
+	.collection-artist,
+	.song-genre,
+	.collection-genre,
+	.song-album,
+	.collection-album,
+	.song-gender,
+	.collection-gender,
+	.song-tempo,
+	.collection-tempo
+) li{
+	display: inline-block;
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--msdef-muted);
+	margin: 0 10px 0 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.song-artist,
+	.collection-artist,
+	.song-genre,
+	.collection-genre,
+	.song-album,
+	.collection-album,
+	.song-gender,
+	.collection-gender,
+	.song-tempo,
+	.collection-tempo
+) li .arrow{
+	color: var(--msdef-line-2);
+	font-size: 14px;
+	font-weight: 400;
+	margin-right: .25em;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .label{
+	font-style: normal;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 20px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--msdef-muted);
+	margin-right: 6px;
+}
+
+/* --- Popularity -------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-popularity,.collection-popularity){
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 3px;
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--msdef-muted);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-popularity,.collection-popularity) .label{
+	margin-right: 2px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.star-active,.star-inactive){
+	display: inline-block;
+	width: 15px;
+	height: 14px;
+	margin: 0 1px;
+	vertical-align: middle;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-popularity,.collection-popularity) .votes{
+	font-size: 13px;
+	color: var(--msdef-muted);
+}
+
+/* --- Price ------------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-price,.collection-price){
+	color: var(--msdef-ink);
+	font-size: 19px;
+	line-height: 26px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-price,.collection-price).invalid{
+	color: var(--msdef-line-2);
+	text-decoration: line-through;
+}
+
+/* --- Payment block ----------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) form{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+/* The pay block sits at the bottom of the card, so the buttons of a row
+   share the same baseline even when a cover is missing. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-payment-buttons,.collection-payment-buttons){
+	margin-top: auto;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) form br{
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) .ms-payment-gateway-label{
+	display: block;
+	flex: 0 0 100%;
+	width: 100%;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 16px;
+	letter-spacing: .10em;
+	text-transform: uppercase;
+	color: var(--msdef-muted);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) .ms-payment-gateway{
+	display: block;
+	flex: 1 1 150px;
+	min-width: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) .ms-payment-gateway select{
+	width: 100%;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) input[name="ms_coupon_code"]{
+	flex: 0 1 auto;
+	min-width: 90px;
+	min-height: 44px;
+	max-width: 130px;
+	padding: 9px 10px;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--msdef-ink);
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+	transition: border-color .16s var(--msdef-ease), box-shadow .16s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.song-payment-buttons,.collection-payment-buttons) input[name="ms_coupon_code"]:focus-visible{
+	outline: none;
+	border-color: var(--msdef-ink);
+	box-shadow: 0 0 0 3px rgba(17,17,17,.08);
+}
+
+/* --- Pagination -------------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-pagination{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 34px 0 0;
+	padding: 0;
+	text-align: center;
+	position: static;
+	clear: both;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-pagination :is(a.page-link,span.page-selected){
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 12px;
+	margin: 0;
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+	color: var(--msdef-ink-2);
+	font-size: 14px;
+	line-height: 20px;
+	text-decoration: none;
+	transition: border-color .16s var(--msdef-ease), background-color .16s var(--msdef-ease), color .16s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-pagination a.page-link:hover{
+	border-color: var(--msdef-line-2);
+	background: var(--msdef-soft);
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-pagination a.page-link:focus-visible{
+	outline: 2px solid var(--msdef-ink);
+	outline-offset: 2px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-pagination span.page-selected{
+	background: var(--msdef-ink);
+	border-color: var(--msdef-ink);
+	color: var(--msdef-surface);
+	font-weight: 700;
+}
+
+/* --- Promotion note ---------------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+	.music-store-discount-promotion,
+	.collection-discount-promotion,
+	.song-discount-promotion
+){
+	margin: 18px 0 0;
+	padding: 14px 16px;
+	background: var(--msdef-soft);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+	color: var(--msdef-ink-2);
+	font-style: normal;
+	font-size: 14px;
+	line-height: 22px;
+}
+
+/* A pseudo element cannot be used inside :is(), so the quote marks of the
+   promotion note are set with one rule per pseudo element. They are the
+   frame of the promotional message, so they are kept. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-discount-promotion div:before,
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .collection-discount-promotion:before,
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .song-discount-promotion:before{
+	content: "\201C";
+	display: inline-block;
+	color: var(--msdef-ink);
+	font-size: 120%;
+	font-weight: 700;
+	line-height: 1;
+	position: relative;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-discount-promotion div:after{
+	content: "\201D";
+	display: inline-block;
+	color: var(--msdef-ink);
+	font-size: 120%;
+	font-weight: 700;
+	line-height: 1;
+	position: relative;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-discount-promotion h2{
+	margin: 0 0 4px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--msdef-ink);
+}
+
+/* --- Tabs (single product pages) --------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	list-style: none;
+	margin: 26px 0 18px;
+	padding: 0 0 0 0 !important;
+	border-bottom: 1px solid var(--msdef-line);
+	overflow: visible;
+	position: relative;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs:before{
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs li{
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 9px 14px;
+	color: var(--msdef-muted);
+	font-size: 14px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs li:after,
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs li:before{
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-tabs li.active-tab{
+	background: none;
+	border-bottom-color: var(--msdef-ink);
+	box-shadow: none;
+	color: var(--msdef-ink);
+	font-weight: 600;
+}
+
+/* --- Single product pages ---------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.left-column.single,.right-column.single){
+	float: left;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) .left-column.single{
+	width: 300px;
+	max-width: 100%;
+	margin: 0 32px 0 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) .right-column.single{
+	width: calc(100% - 332px);
+	min-width: 0;
+	max-width: 100%;
+	padding-left: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-cover.single,.collection-cover.single){
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-width: 100%;
+	max-height: none;
+	margin: 0 0 18px;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background: var(--msdef-soft);
+	border-radius: var(--msdef-radius);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-cover.single img,.collection-cover.single img){
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-title.single,.collection-title.single){
+	font-size: 28px;
+	line-height: 36px;
+	font-weight: 600;
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-price.single,.collection-price.single){
+	display: inline-block;
+	padding: 4px 14px;
+	background: var(--msdef-soft);
+	border-radius: 999px;
+	color: var(--msdef-ink);
+	font-size: 18px;
+	font-weight: 700;
+	text-shadow: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.song-price.single.invalid,.collection-price.single.invalid){
+	color: var(--msdef-line-2);
+	background: transparent;
+	text-decoration: line-through;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) .explain-text{
+	font-style: normal;
+	font-size: 14px;
+	line-height: 22px;
+	color: var(--msdef-muted);
+}
+
+/* --- Collection track list --------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .tracks{
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-collapse: collapse;
+	table-layout: auto;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track{
+	height: auto !important;
+	padding: 0;
+	margin: 0;
+	border-top: 0;
+	border-bottom: 1px solid var(--msdef-line);
+	background: transparent !important;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track:last-child{
+	border-bottom: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td{
+	padding: 12px 0;
+	margin: 0;
+	border: 0 !important;
+	background: transparent !important;
+	vertical-align: middle;
+	text-align: left !important;
+	font-size: 14px !important;
+	line-height: 20px !important;
+	font-weight: normal !important;
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-player{
+	width: 62px;
+	padding-right: 12px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-title{
+	width: auto;
+	padding-right: 16px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-title a{
+	color: var(--msdef-ink);
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-title a:hover{
+	text-decoration: underline;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-title a:focus-visible{
+	outline: 2px solid var(--msdef-ink);
+	outline-offset: 3px;
+	border-radius: 3px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-price{
+	width: 1%;
+	white-space: nowrap;
+	padding: 12px 20px 12px 0;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-align: right !important;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection td.track-button{
+	width: 1%;
+	white-space: nowrap;
+	padding: 12px 0;
+}
+
+/* A track row has no room for the coupon field - it squeezes the price and
+   the gateway select. The discount is applied from the product page or from
+   the cart, where the field is shown. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button form{
+	display: flex !important;
+	flex-wrap: nowrap;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	gap: 8px;
+	font-size: 0;
+	line-height: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button input[name="ms_coupon_code"]{
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button .ms-payment-gateway{
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button select{
+	margin: 0;
+	min-width: 128px;
+}
+
+/* --- Shopping cart ----------------------------------------------------- */
+
+/* The cart widget of the store header keeps the icon that ships with the
+   plugin: paypal_buttons/shopping_cart/button_g.png. That graphic is a 128x51
+   transparent PNG whose cart is drawn at x 14..44 and y 14..37, so the icon
+   is taken from the file with a negative background position that crops the
+   rest of the canvas away. The rest of the widget keeps the design of the
+   default store. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart{
+	display: inline-flex;
+	align-items: center;
+	width: auto;
+	height: auto;
+	padding: 6px 14px;
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: 999px;
+	color: var(--msdef-ink-2);
+	font-size: 13px;
+	line-height: 20px;
+	text-align: left;
+	text-decoration: none;
+	float: right;
+	margin: 0 0 12px;
+	transition: border-color .16s var(--msdef-ease), background-color .16s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart::before{
+	content: "";
+	display: block;
+	flex: 0 0 auto;
+	width: 31px;
+	height: 24px;
+	margin-right: 8px;
+	background-image: url(../paypal_buttons/shopping_cart/button_g.png);
+	background-repeat: no-repeat;
+	background-size: 128px 51px;
+	background-position: -14px -14px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart:hover{
+	border-color: var(--msdef-line-2);
+	background: var(--msdef-soft);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-text{
+	margin: 0;
+	padding: 0;
+	white-space: nowrap;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart .ms-sc-items-number{
+	font-weight: 700;
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-list{
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0 0 22px;
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius);
+	overflow: hidden;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-list > div:not(.ms-shopping-cart-row){
+	display: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row{
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 16px;
+	position: relative;
+	margin: 0;
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--msdef-line);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row:last-child{
+	border-bottom: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row div{
+	display: block;
+	width: auto;
+	padding: 0;
+	vertical-align: middle;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row img{
+	width: 56px;
+	height: 56px;
+	object-fit: contain;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row a{
+	color: var(--msdef-ink);
+}
+
+/* The product title is a title, not a link in a paragraph: it keeps the ink
+   colour and only underlines on hover. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row > div:nth-child(2) > a{
+	color: var(--msdef-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row > div:nth-child(2) > a:hover{
+	text-decoration: underline;
+}
+
+/* The legacy stylesheet forces `display:inline-block !important` on every
+   link of the list, so the button needs the same treatment to centre its
+   label vertically. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row a.button{
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	padding: 0 14px;
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+	background: var(--msdef-surface);
+	color: var(--msdef-ink-2);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	text-decoration: none;
+	transition: border-color .16s var(--msdef-ease), background-color .16s var(--msdef-ease);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row a.button:hover{
+	border-color: var(--msdef-line-2);
+	background: var(--msdef-soft);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row a.button:focus-visible{
+	outline: 2px solid var(--msdef-ink);
+	outline-offset: 2px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary{
+	box-sizing: border-box;
+	width: 100%;
+	color: var(--msdef-ink);
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius);
+	padding: 4px 18px 18px;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary > div:not(:last-child){
+	border-bottom: 1px solid var(--msdef-line);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary div{
+	padding: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary > div{
+	padding: 12px 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary .ms-shopping-cart-summary-title{
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 700;
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary form{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	background: none;
+	border-radius: 0;
+	padding: 0;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary input[name="ms_coupon_code"]{
+	min-height: 44px;
+	max-width: 160px;
+	padding: 9px 10px;
+	font-family: inherit;
+	font-size: 14px;
+	color: var(--msdef-ink);
+	background: var(--msdef-surface);
+	border: 1px solid var(--msdef-line);
+	border-radius: var(--msdef-radius-sm);
+}
+
+/* The payment caption of the summary uses the same uppercase caption as the
+   product cards, so the whole store speaks one language. */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary .ms-payment-gateway-label{
+	display: inline-block;
+	margin-right: 10px;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 16px;
+	letter-spacing: .10em;
+	text-transform: uppercase;
+	color: var(--msdef-muted);
+	vertical-align: middle;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary .ms-payment-gateway{
+	display: inline-block;
+	margin-right: 12px;
+	vertical-align: middle;
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-summary .ms-shopping-cart-summary-discount-note{
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	background: var(--msdef-soft);
+	border-radius: var(--msdef-radius-sm);
+	font-size: 14px;
+	line-height: 22px;
+	color: var(--msdef-ink-2);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-total{
+	font-weight: 700;
+	color: var(--msdef-ink);
+}
+
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-total.invalid{
+	color: var(--msdef-line-2);
+	text-decoration: line-through;
+	padding-right: 10px;
+}
+
+/* --- Purchased items page ---------------------------------------------- */
+html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-purchased-item{
+	border-bottom: 1px solid var(--msdef-line);
+	padding-bottom: 16px;
+	margin-bottom: 16px;
+}
+
+/* --- Narrow screens ---------------------------------------------------- */
+@media screen and (max-width: 900px){
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items{
+		gap: 20px;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.left-column.single,.right-column.single){
+		float: none;
+		width: 100%;
+		padding-left: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) .left-column.single{
+		margin: 0 0 22px;
+		max-width: 320px;
+	}
+}
+
+@media screen and (max-width: 600px){
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header{
+		align-items: flex-start;
+		gap: 12px;
+		padding-bottom: 14px;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header :is(.music-store-filters,.music-store-ordering){
+		width: 100%;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-header span{
+		display: inline-flex;
+		clear: none;
+		float: none;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-item{
+		clear: none;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.song-cover,.collection-cover){
+		width: 100%;
+		max-height: none;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) :is(.left-column.single,.right-column.single){
+		float: none;
+		width: 100%;
+		padding-left: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(.music-store-song,.music-store-collection) .left-column.single{
+		margin: 0 0 22px;
+		max-width: 100%;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row{
+		grid-template-columns: 44px minmax(0, 1fr);
+		row-gap: 8px;
+		padding: 12px;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .ms-shopping-cart-row img{
+		width: 44px;
+		height: 44px;
+	}
+
+	/* The four columns of a track row do not fit on a narrow screen, and a
+	   table row cannot wrap on its own. The row is turned into a flex box: the
+	   player, the title and the price share the first line and the buy
+	   controls move to a line of their own. */
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .tracks,
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .tracks tbody{
+		display: block;
+		width: 100%;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 10px;
+		padding: 12px 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td{
+		display: block;
+		width: auto;
+		padding: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td.track-player{
+		flex: 0 0 56px;
+		padding-right: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td.track-title{
+		flex: 1 1 auto;
+		min-width: 0;
+		padding-right: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td.track-price{
+		flex: 0 0 auto;
+		width: auto;
+		padding: 0;
+		text-align: right !important;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track td.track-button{
+		flex: 1 0 100%;
+		margin-top: 12px;
+		padding: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button form{
+		flex-wrap: wrap;
+		justify-content: flex-start !important;
+		gap: 8px;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button .ms-payment-gateway{
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-collection .track-button select{
+		width: 100%;
+	}
+}
+
+/* --- Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) :is(
+		.music-store select,
+		.music-store-song select,
+		.music-store-collection select,
+		.ms-shopping-cart-summary select,
+		.music-store-items :is(.music-store-song,.music-store-collection),
+		.music-store-pagination :is(a,.page-selected)
+	){
+		transition: none;
+	}
+
+	html:not(:has(#ms-css-layout-css,#ms-js-layout-js)) .music-store-items :is(.music-store-song,.music-store-collection):hover{
+		transform: none;
+	}
+}

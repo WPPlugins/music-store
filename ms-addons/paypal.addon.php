@@ -210,8 +210,8 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 				$tax            = ( ! empty( $_POST['tax'] ) && is_numeric( $_POST['tax'] ) ) ? floatval( $_POST['tax'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
 				$payment_amount  -= $tax;
 				$payment_currency = ( ! empty( $_POST['mc_currency'] ) ) ? sanitize_text_field( wp_unslash( $_POST['mc_currency'] ) ) : 'USD'; // phpcs:ignore WordPress.Security.NonceVerification
-				// $txn_id 			= (!empty($_POST['txn_id'])) ? $_POST['txn_id'] : '';
-				// $receiver_email 	= (!empty($_POST['receiver_email'])) ? $_POST['receiver_email'] : '';
+				$txn_id			= ( ! empty( $_POST['txn_id'] ) ) ? sanitize_text_field( wp_unslash( $_POST['txn_id'] ) ) : null;
+				$receiver_email = sanitize_email( wp_unslash( (!empty($_POST['receiver_email'])) ? $_POST['receiver_email'] : '' ) );
 				$payer_email  = ( ! empty( $_POST['payer_email'] ) ) ? sanitize_email( wp_unslash( $_POST['payer_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 				$payment_type = ( ! empty( $_POST['payment_type'] ) ) ? sanitize_text_field( wp_unslash( $_POST['payment_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 
@@ -219,6 +219,26 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 					exit;
 				}
 				if ( 'echeck' == $payment_type && 'Completed' == $payment_status ) {
+					exit;
+				}
+
+				// Reject IPN payments whose currency does not match the store currency.
+				$store_currency = strtoupper( sanitize_text_field( $music_store_settings['ms_paypal_currency'] ) );
+				if ( ! empty( $store_currency ) && strtoupper( $payment_currency ) !== $store_currency ) {
+					error_log( 'IPN: currency mismatch. Expected ' . $store_currency . ' got ' . strtoupper( $payment_currency ) );
+					exit;
+				}
+
+				// Prevents a genuine PayPal payment to a different merchant.
+				$merchant_email = sanitize_email( $music_store_settings['ms_paypal_email'] );
+				if (
+					empty( $merchant_email ) ||
+					empty( $receiver_email ) ||
+					strcasecmp( $merchant_email, $receiver_email ) !== 0
+				) {
+					$mismatch_actual = $receiver_email ? $receiver_email : '(empty)';
+					$mismatch_expected = $merchant_email ? $merchant_email  : '(empty)';
+					error_log( 'IPN: receiver_email mismatch. Expected ' . $mismatch_expected . ' got ' . $mismatch_actual );
 					exit;
 				}
 
@@ -308,6 +328,7 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 					}
 
 					$discount_note = strip_tags( $discount_note );
+					$processed_products = 0;
 					foreach ( $products as $key => $product ) {
 						if ( ! isset( $product->post_title ) ) {
 							$product->post_title = '';
@@ -322,9 +343,12 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 								$payer_email,
 								round( $product->final_price * ( 100 - $percent ) / 100, 2 ) + $tax,
 								$paypal_data,
-								$note
+								$note,
+								'',
+								$txn_id
 							)
 						) {
+							$processed_products++;
 							if (
 								isset( $product->price_type ) &&
 								'exclusive' == $product->price_type &&
@@ -348,6 +372,7 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 					if ( function_exists( 'music_store_removeCart' ) ) {
 						music_store_removeCart( $purchase_id );
 					}
+					if ( ! $processed_products ) exit;
 				} else { // The shopping cart is disabled
 					if ( isset( $ipn_parameters['pid'] ) ) {
 						$id = $ipn_parameters['pid'];
@@ -427,7 +452,9 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 							$payer_email,
 							$payment_amount + $tax,
 							$paypal_data,
-							$discount_note
+							$discount_note,
+							'',
+							$txn_id
 						)
 					) {
 						$obj->purchases++;
@@ -438,6 +465,8 @@ if ( ! class_exists( 'MUSIC_STORE_PAYPAL_ADDON' ) ) {
 								$wpdb->prepare( 'UPDATE ' . $wpdb->posts . " SET post_status='pexclusively' WHERE ID=%d", $obj->id )
 							);
 						}
+					} else {
+						exit;
 					}
 				}
 				do_action(

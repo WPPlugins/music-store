@@ -1,4 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
 @import url('stretch.css');
+
+/*
+ * Music Store - Layout 03 "Minimalist"
+ *
+ * This template is the odd one out of the three: the filters are hidden behind
+ * a handle in the store header and only open when the handle is pressed, the
+ * product list is a column of horizontal rows (cover on the left, details on
+ * the right) instead of a grid of cards, and the buttons carry the bttn.css
+ * "stretch" sweep. That identity is kept exactly as it is.
+ *
+ * The colour scale of the original template is preserved, because this layout
+ * also ships inside the plugin and stores already use it:
+ *
+ *   #0066C0                       links and product titles
+ *   #C45500                       link hover
+ *   #B12704                       prices
+ *   #F4F4F4                       filter panel
+ *   #EEEEEE                       pagination bar
+ *   #A9A9A9                       field borders
+ *   #757575                       the filter handle glyph
+ *   #FFC439                       call to action (vendor button colour)
+ *   #F7D046 / #D1D1D1             rating stars
+ *
+ * What changes is the craft: the filter handle becomes a real button that can
+ * be reached with the keyboard, the rows are laid out with flex instead of
+ * floats, the payment block stops wrapping its labels, the rating stars are
+ * vector instead of bitmap, and every interactive element gets a visible
+ * focus state, a 44px target and a reduced-motion fallback.
+ */
 
 /** AUXILIARY CLASSES **/
 /* ----------------------------------------------
@@ -15,111 +45,136 @@
 	animation: rotate-in-hor 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
 }
 
-/*** HEADER SECTION ***/
-.music-store-header
-{
-	z-index: 9999;
-	min-height:48px;
-}
-.music-store-header .header-handle{
-	background: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyBmaWxsPSIjNzU3NTc1IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxwYXRoIGQ9Ik00IDhoNFY0SDR2NHptNiAxMmg0di00aC00djR6bS02IDBoNHYtNEg0djR6bTAtNmg0di00SDR2NHptNiAwaDR2LTRoLTR2NHptNi0xMHY0aDRWNGgtNHptLTYgNGg0VjRoLTR2NHptNiA2aDR2LTRoLTR2NHptMCA2aDR2LTRoLTR2NHoiLz4KICAgIDxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KPC9zdmc+") no-repeat;
-	display:block;width:36px;height:36px;position:absolute;cursor:pointer;}
-.music-store-header .music-store-filters{
-	width: 25%;
-	position: absolute;
-	background: #f4f4f4;
-	border-radius:5px;
-	top: 40px;
-	display:none;
-}
-.music-store-header .music-store-filters span{
-	width: 100% !important;
-	display: block;
-	margin:5px 10px;
+/* ------------------------------------------------------------------ *
+ * 1. Design tokens
+ * ------------------------------------------------------------------ */
+
+/* The tokens also live on :root. The plugin renders the cart list straight
+   into the page content, outside its own wrapper, so a scope that only
+   covers the wrapper would leave those rules without a value. */
+:root,
+.music-store,
+.music-store-song,
+.music-store-collection,
+.ms-shopping-cart-wrapper,
+.ms-shopping-cart-summary{
+	--ms3-page:      #FFFFFF;
+
+	--ms3-ink:       #111111;
+	--ms3-ink-soft:  rgba(17, 17, 17, .64);
+	--ms3-ink-faint: rgba(17, 17, 17, .45);
+
+	--ms3-line:      rgba(17, 17, 17, .13);
+	--ms3-line-soft: rgba(17, 17, 17, .07);
+
+	--ms3-surface:   #F4F4F4;
+	--ms3-surface-2: #EEEEEE;
+	--ms3-field:     #A9A9A9;
+
+	--ms3-link:      #0066C0;
+	--ms3-link-2:    #C45500;
+	--ms3-price:     #B12704;
+
+	--ms3-cta:       #FFC439;
+	--ms3-cta-ink:   #111111;
+
+	--ms3-star-on:   #F7D046;
+	--ms3-star-off:  #D1D1D1;
+
+	--ms3-radius:      14px;
+	--ms3-radius-sm:   10px;
+
+	--ms3-shadow:      0 16px 34px -24px rgba(17, 17, 17, .45);
+	--ms3-shadow-lift: 0 22px 42px -22px rgba(17, 17, 17, .50);
+
+	--ms3-ease:        cubic-bezier(.2, .7, .3, 1);
+
+	--ms3-font-display: 'Space Grotesk', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	--ms3-font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.music-store-items input[type="text"],
-.ms-shopping-cart-resume input[type="text"]{
-	border-radius:5px;
-	padding:5px;
-	border: 1px solid rgb(169, 169, 169);
+/* ------------------------------------------------------------------ *
+ * 2. Typography
+ * ------------------------------------------------------------------ */
+
+.music-store,
+.music-store-song,
+.music-store-collection,
+.ms-shopping-cart-wrapper,
+.ms-shopping-cart-summary{
+	box-sizing: border-box;
+	color-scheme: light;
+	color: var(--ms3-ink);
+	font-family: var(--ms3-font-body);
+	font-size: 16px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-.music-store-item *{line-height:1.5;}
-
-.music-store-header select{
-	padding: 5px 10px;
-	-webkit-border-radius: 5px;
-	-moz-border-radius: 5px;
-	border-radius: 5px;
-	-moz-box-shadow: transparent !important;
-	-webkit-box-shadow: transparent !important;
-	box-shadow: transparent !important;
-	-webkit-appearance: none;
-	border: 1px solid rgb(169, 169, 169);
-}
-.music-store-header .music-store-filters select{
-	width: calc( 100% - 20px ) !important;
-	width: -webkit-calc( 100% - 20px ) !important;
-	width: -moz-calc( 100% - 20px ) !important;
-	width: -o-calc( 100% - 20px ) !important;
+.music-store *,
+.music-store-song *,
+.music-store-collection *,
+.ms-shopping-cart-wrapper *,
+.ms-shopping-cart-summary *,
+.ms-shopping-cart-list *,
+.ms-shopping-cart-text{
+	box-sizing: border-box;
 }
 
-/*** CONTENT SECTION ***/
-.music-store-collection .label, .music-store-song .label{font-style:normal;}
-.collection-icon,
-.song-icon{
-	display:none;
+/* ms-public.css pins the system font stack on every store descendant. The
+   layout stylesheet is enqueued last, so the same specificity is enough to
+   take the typographic identity back. */
+.music-store *,
+.music-store-song *,
+.music-store-collection *,
+.ms-shopping-cart-wrapper *,
+.ms-shopping-cart-summary *,
+.ms-shopping-cart-list *,
+.ms-shopping-cart-text{
+	font-family: var(--ms3-font-body);
 }
 
-.music-store-item{
-padding:10px 0;
+.ms-shopping-cart-text{
+	padding-left:5px;
 }
 
-.music-store-item .song-cover,
-.music-store-item .collection-cover{
-	width:30%;
-	float:left;
-	height: auto;
-	max-height:none;
-	opacity:0.8;
+/* The theme forces its own font on anchors - let them inherit the store's. */
+.music-store a,
+.music-store-song a,
+.music-store-collection a,
+.ms-shopping-cart-wrapper a,
+.ms-shopping-cart-summary a,
+.ms-shopping-cart-list a{
+	font-family: inherit;
 }
 
-.music-store-item .song-cover:hover,
-.music-store-item .collection-cover:hover{
-	opacity:1;
-}
-
-.music-store-item .song-data,
-.music-store-item .collection-data{
-float:right;
-width: calc( 70% - 20px );
-width: -webkit-calc( 70% - 20px );
-width: -moz-calc( 70% - 20px );
-width: -o-calc( 70% - 20px );
-}
-
-.ms-shopping-cart{
-	background: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyBmaWxsPSIjNzU3NTc1IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHptMTguMzEgNmwtMi43NiA1eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTExIDloMlY2aDNWNGgtM1YxaC0ydjNIOHYyaDN2M3ptLTQgOWMtMS4xIDAtMS45OS45LTEuOTkgMlM1LjkgMjIgNyAyMnMyLS45IDItMi0uOS0yLTItMnptMTAgMGMtMS4xIDAtMS45OS45LTEuOTkgMnMuODkgMiAxLjk5IDIgMi0uOSAyLTItLjktMi0yLTJ6bS05LjgzLTMuMjVsLjAzLS4xMi45LTEuNjNoNy40NWMuNzUgMCAxLjQxLS40MSAxLjc1LTEuMDNsMy44Ni03LjAxTDE5LjQyIDRoLS4wMWwtMS4xIDItMi43NiA1SDguNTNsLS4xMy0uMjdMNi4xNiA2bC0uOTUtMi0uOTQtMkgxdjJoMmwzLjYgNy41OS0xLjM1IDIuNDVjLS4xNi4yOC0uMjUuNjEtLjI1Ljk2IDAgMS4xLjkgMiAyIDJoMTJ2LTJINy40MmMtLjEzIDAtLjI1LS4xMS0uMjUtLjI1eiIvPgo8L3N2Zz4=") no-repeat;
-	height: 36px;
-	line-height:36px;
-}
-
-.ms-shopping-cart-row div:nth-child(2) span:first-child,
-.collection-title.single,
+.music-store-item .song-title,
+.music-store-item .collection-title,
+.music-store-item .song-title a,
+.music-store-item .collection-title a,
 .song-title.single,
-.track-title a,
+.collection-title.single,
+.song-title.single a,
+.collection-title.single a,
+.track-title a{
+	font-family: var(--ms3-font-display);
+}
+
+.song-title,
+.collection-title{
+	font-weight: 600 !important;
+	font-style: normal !important;
+	text-transform: none !important;
+	text-decoration: none !important;
+}
+
 .song-title a,
-.collection-title a{
-font-weight: 400!important;
-font-style: normal!important;
-text-transform: none!important;
-text-decoration: none!important;
-font-size: 22px!important;
-line-height: 28px!important;
-font-family: Arial,sans-serif;
-text-rendering: optimizeLegibility;
-color: #0066c0;
+.collection-title a,
+.track-title a{
+	color: var(--ms3-link) !important;
+	text-decoration: none;
+	transition: color .18s var(--ms3-ease);
 }
 
 .music-store-song a:hover,
@@ -127,76 +182,1497 @@ color: #0066c0;
 .track-title a:hover,
 .song-title a:hover,
 .collection-title a:hover{
-	color: #c45500;
+	color: var(--ms3-link-2) !important;
 }
 
-.music-store-item .price-selection [type="radio"]{margin:0;}
-.music-store-song .song-price.single,
-.music-store-collection .collection-price.single{background:none;padding:0;text-align:left;}
+/* ------------------------------------------------------------------ *
+ * 3. Store header and the filter handle
+ * ------------------------------------------------------------------ */
 
-.star-active{ display:inline-block; height: 14px; width: 15px; background: url(star_on.png) 0 0 no-repeat;}
-.star-inactive{ display:inline-block; height: 14px; width: 15px; background: url(star_off.png) 0 0 no-repeat;}
+.music-store-header{
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	margin: 0 0 24px;
+	padding: 0;
+	clear: both;
+}
 
-.ms-shopping-cart-row div:nth-child(3),
+/* The plugin clears the floats with an empty div - the flex row does not
+   need it and it would add a gap. */
+.music-store-header > div[style*="clear"]{
+	display: none;
+}
+
+/* The handle is the way in to the filters. It is a real control: 44px of
+   target, a caption that says what it does, a border that reacts, and a
+   visible focus ring. */
+.music-store-header .header-handle{
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	flex: 0 0 auto;
+	position: static;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 18px 0 13px;
+	background-color: var(--ms3-page);
+	border: 1px solid var(--ms3-line);
+	border-radius: 999px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 20px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--ms3-ink);
+	transition: border-color .18s var(--ms3-ease), background-color .18s var(--ms3-ease), transform .18s var(--ms3-ease), box-shadow .18s var(--ms3-ease);
+}
+
+.music-store-header .header-handle::before{
+	content: "";
+	display: block;
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+	background: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyBmaWxsPSIjNzU3NTc1IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxwYXRoIGQ9Ik00IDhoNFY0SDR2NHptNiAxMmg0di00aC00djR6bS02IDBoNHYtNEg0djR6bTAtNmg0di00SDR2NHptNiAwaDR2LTRoLTR2NHptNi0xMHY0aDRWNGgtNHptLTYgNGg0VjRoLTR2NHptNiA2aDR2LTRoLTR2NHptMCA2aDR2LTRoLTR2NHoiLz4KICAgIDxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KPC9zdmc+") no-repeat center / 20px 20px;
+}
+
+.music-store-header .header-handle:hover{
+	border-color: var(--ms3-link);
+	transform: translateY(-1px);
+	box-shadow: var(--ms3-shadow);
+}
+
+.music-store-header .header-handle:active{
+	transform: translateY(0);
+}
+
+.music-store-header .header-handle:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 3px;
+}
+
+.music-store-header .header-handle[aria-expanded="true"]{
+	background-color: var(--ms3-surface);
+	border-color: var(--ms3-link);
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Filter panel
+ * ------------------------------------------------------------------ */
+
+.music-store-header .music-store-filters{
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 0;
+	z-index: 30;
+	display: none;
+	flex-direction: column;
+	gap: 14px;
+	width: 300px;
+	max-width: 100%;
+	padding: 18px;
+	background: var(--ms3-surface);
+	border: 1px solid var(--ms3-line);
+	border-radius: var(--ms3-radius);
+	box-shadow: var(--ms3-shadow-lift);
+}
+
+.music-store-header .music-store-filters.open{
+	display: flex;
+	animation: ms3-panel-in .18s var(--ms3-ease) both;
+}
+
+@keyframes ms3-panel-in{
+	from{opacity: 0; transform: translateY(-6px);}
+	to{opacity: 1; transform: translateY(0);}
+}
+
+.music-store-header .music-store-filters span{
+	display: block;
+	width: 100% !important;
+	margin: 0;
+}
+
+.music-store-header .music-store-filters span:first-child{
+	margin-bottom: 2px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--ms3-ink-faint);
+}
+
+/* The field itself is styled once, further down. Here only the width of
+   the filter fields is decided. */
+.music-store-header .music-store-filters select{
+	width: 100% !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 5. Ordering
+ * ------------------------------------------------------------------ */
+
+.music-store-header .music-store-ordering{
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	float: none;
+	margin: 0;
+}
+
+.music-store-header .music-store-ordering span{
+	font-size: 13px;
+	color: var(--ms3-ink-soft);
+}
+
+/* ------------------------------------------------------------------ *
+ * 6. Fields
+ *
+ * Every select in the store is the same field: the native arrow is taken
+ * away and replaced by a single drawn one - without that the control shows
+ * two of them - and the height, the border and the radius are identical in
+ * the filter panel, in the ordering bar, in the payment rows and in the
+ * cart.
+ * ------------------------------------------------------------------ */
+
+.music-store select,
+.music-store-song select,
+.music-store-collection select,
+.ms-shopping-cart-summary select,
+.ms-shopping-cart-resume select{
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	min-height: 44px;
+	margin: 0;
+	padding: 9px 38px 9px 14px;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--ms3-ink);
+	background-color: var(--ms3-page);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	border: 1px solid var(--ms3-field);
+	border-radius: var(--ms3-radius-sm);
+	box-shadow: inset 0 1px 2px rgba(17, 17, 17, .04);
+	cursor: pointer;
+	transition: border-color .18s var(--ms3-ease), box-shadow .18s var(--ms3-ease);
+}
+
+.music-store select:hover,
+.music-store-song select:hover,
+.music-store-collection select:hover,
+.ms-shopping-cart-summary select:hover,
+.ms-shopping-cart-resume select:hover{
+	border-color: var(--ms3-ink-soft);
+}
+
+.music-store select:focus-visible,
+.music-store-song select:focus-visible,
+.music-store-collection select:focus-visible,
+.ms-shopping-cart-summary select:focus-visible,
+.ms-shopping-cart-resume select:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 2px;
+	border-color: var(--ms3-link);
+}
+
+.music-store option,
+.music-store-song option,
+.music-store-collection option{
+	background-color: var(--ms3-page);
+	color: var(--ms3-ink);
+}
+
+.music-store input[type="text"],
+.music-store input[type="email"],
+.music-store input[type="password"],
+.music-store input[type="number"],
+.music-store-song input[type="text"],
+.music-store-collection input[type="text"],
+.ms-shopping-cart-summary input[type="text"],
+.ms-shopping-cart-resume input[type="text"]{
+	min-height: 44px;
+	padding: 10px 14px;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--ms3-ink);
+	background-color: var(--ms3-page);
+	border: 1px solid var(--ms3-field);
+	border-radius: var(--ms3-radius-sm);
+	box-shadow: inset 0 1px 2px rgba(17, 17, 17, .04);
+	transition: border-color .18s var(--ms3-ease), box-shadow .18s var(--ms3-ease);
+}
+
+.music-store input[type="text"]:focus-visible,
+.music-store input[type="email"]:focus-visible,
+.music-store input[type="password"]:focus-visible,
+.music-store input[type="number"]:focus-visible,
+.music-store-song input[type="text"]:focus-visible,
+.music-store-collection input[type="text"]:focus-visible,
+.ms-shopping-cart-summary input[type="text"]:focus-visible,
+.ms-shopping-cart-resume input[type="text"]:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 2px;
+	border-color: var(--ms3-link);
+}
+
+/* ------------------------------------------------------------------ *
+ * 7. Product list
+ *
+ * The plugin writes an inline width (33.33%) and a data-width attribute on
+ * every item, plus a .clearer row break. Grid takes over the column layout
+ * so the rows can be controlled per breakpoint; the inline width is
+ * neutralised and the row breaks are dropped.
+ * ------------------------------------------------------------------ */
+
+.music-store-items{
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 34px 40px;
+	align-items: stretch;
+	clear: both;
+	position: relative;
+	min-width: 0 !important;
+	padding: 0;
+	background: transparent;
+}
+
+.music-store-items .clearer{
+	display: none;
+}
+
+.music-store-item{
+	float: none;
+	width: auto !important;
+	max-width: none;
+	height: auto !important;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+}
+
+/* The row: cover on the left, everything else on the right. The card
+   carries its own surface and border, so two products that sit in different
+   columns never read as one block. */
+.music-store-item .music-store-song,
+.music-store-item .music-store-collection{
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	gap: 18px;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	padding: 20px;
+	background: var(--ms3-page);
+	border: 1px solid var(--ms3-line);
+	border-radius: var(--ms3-radius);
+	box-shadow: var(--ms3-shadow);
+	transition: border-color .2s var(--ms3-ease), transform .2s var(--ms3-ease), box-shadow .2s var(--ms3-ease);
+}
+
+.music-store-item:hover .music-store-song,
+.music-store-item:hover .music-store-collection{
+	border-color: var(--ms3-field);
+	transform: translateY(-2px);
+	box-shadow: var(--ms3-shadow-lift);
+}
+
+.music-store-item .song-cover,
+.music-store-item .collection-cover{
+	float: none;
+	flex: 0 0 150px;
+	max-width: 150px;
+	width: auto;
+	height: auto;
+	max-height: none;
+	margin: 0;
+	overflow: visible;
+	border-radius: var(--ms3-radius-sm);
+	opacity: .8;
+	transition: opacity .2s var(--ms3-ease);
+}
+
+.music-store-item:hover .song-cover,
+.music-store-item:hover .collection-cover{
+	opacity: 1;
+}
+
+.music-store-item .song-cover img,
+.music-store-item .collection-cover img{
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+	border-radius: var(--ms3-radius-sm);
+}
+
+.music-store-item .song-data,
+.music-store-item .collection-data{
+	float: none;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. Row internals
+ * ------------------------------------------------------------------ */
+
+.ms-title-player-row{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+/* The small player, the badge and the title share one optical centre. The
+   spacing belongs to the row, not to the title, or the play button hangs
+   below the badge. */
+.music-store .ms-title-player-row .song-title,
+.music-store .ms-title-player-row .collection-title,
+.music-store-song .ms-title-player-row .song-title,
+.music-store-song .ms-title-player-row .collection-title,
+.music-store-collection .ms-title-player-row .song-title,
+.music-store-collection .ms-title-player-row .collection-title{
+	margin-bottom: 0;
+}
+
+/* Layout 03 does not show the vendor's S / C badge. */
+.collection-icon,
+.song-icon{
+	display: none;
+}
+
+.music-store-item .song-title,
+.music-store-item .collection-title{
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 4px;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 26px;
+}
+
+.music-store-item .song-title a,
+.music-store-item .collection-title a{
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 26px;
+}
+
+.music-store-item .song-artist ul,
+.music-store-item .collection-artist ul,
+.music-store-item .song-genre ul,
+.music-store-item .collection-genre ul,
+.music-store-item .song-album ul,
+.music-store-item .collection-album ul{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.music-store-item .song-artist li,
+.music-store-item .collection-artist li,
+.music-store-item .song-genre li,
+.music-store-item .collection-genre li,
+.music-store-item .song-album li,
+.music-store-item .collection-album li{
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.music-store-item .song-artist a,
+.music-store-item .collection-artist a,
+.music-store-item .song-genre a,
+.music-store-item .collection-genre a,
+.music-store-item .song-album a,
+.music-store-item .collection-album a{
+	color: var(--ms3-ink);
+	text-decoration: none;
+	transition: color .18s var(--ms3-ease);
+}
+
+.music-store-item .song-artist a:hover,
+.music-store-item .collection-artist a:hover,
+.music-store-item .song-genre a:hover,
+.music-store-item .collection-genre a:hover,
+.music-store-item .song-album a:hover,
+.music-store-item .collection-album a:hover{
+	color: var(--ms3-link-2);
+}
+
+.music-store-item .arrow,
+.music-store-item .label{
+	font-style: normal;
+}
+
+.music-store-item .arrow{
+	color: var(--ms3-link);
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------------ *
+ * 9. Rating
+ * ------------------------------------------------------------------ */
+
+.song-popularity{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 3px;
+	clear: both;
+	margin: 0 0 10px;
+}
+
+.star-active,
+.star-inactive{
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	background-image: none !important;
+	background-repeat: no-repeat;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	cursor: pointer;
+}
+
+.star-active{
+	background-color: var(--ms3-star-on) !important;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.45 6.1 20.57l1.13-6.57L2.45 9.34l6.6-.96L12 2.4z' fill='%23000'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.45 6.1 20.57l1.13-6.57L2.45 9.34l6.6-.96L12 2.4z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+.star-inactive{
+	background-color: var(--ms3-star-off) !important;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.45 6.1 20.57l1.13-6.57L2.45 9.34l6.6-.96L12 2.4z' fill='%23000'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.45 6.1 20.57l1.13-6.57L2.45 9.34l6.6-.96L12 2.4z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+.votes{
+	margin-left: 6px;
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--ms3-ink-soft);
+}
+
+/* ------------------------------------------------------------------ *
+ * 10. Price
+ * ------------------------------------------------------------------ */
+
+.music-store-item .label{
+	display: inline-block;
+	margin: 0 6px 0 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--ms3-ink-faint);
+}
+
+.music-store-item .price-selection [type="radio"]{
+	margin: 0;
+}
+
 .song-price,
 .collection-price,
 .track-price,
 .ms-store-total{
-	line-height: 24px!important;
-	font-size: 18px!important;
-	font-weight: 600!important;
-	color: #b12704!important;
+	font-family: var(--ms3-font-display);
+	font-weight: 700 !important;
+	color: var(--ms3-price) !important;
+	font-variant-numeric: tabular-nums;
+}
+
+.music-store-item .song-price,
+.music-store-item .collection-price{
+	font-size: 19px !important;
+	line-height: 26px !important;
 }
 
 .collection-price.invalid,
 .song-price.invalid{
-	display:none !important;
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 11. Payment block
+ *
+ * The controls sit on wrapping flex lines: the coupon field on the first
+ * one, the payment method caption on the second and the gateway with the
+ * call to action on the third. A flex line that does not fit wraps, it
+ * never overflows the card.
+ *
+ * The plugin writes "Coupon code:" as a bare text node, so it becomes an
+ * anonymous flex item and lands right before the coupon field.
+ *
+ * The gateway caption takes a whole line of its own, so it can never end
+ * up separated from the select it belongs to.
+ * ------------------------------------------------------------------ */
+
+.music-store .song-payment-buttons form,
+.music-store .collection-payment-buttons form,
+.music-store-song .song-payment-buttons form,
+.music-store-song .collection-payment-buttons form,
+.music-store-collection .song-payment-buttons form,
+.music-store-collection .collection-payment-buttons form{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	margin: 12px 0 0;
+	font-size: 12px;
+	line-height: 18px;
+	color: var(--ms3-ink-faint);
+}
+
+.music-store .song-payment-buttons form br,
+.music-store .collection-payment-buttons form br,
+.music-store-song .song-payment-buttons form br,
+.music-store-song .collection-payment-buttons form br,
+.music-store-collection .song-payment-buttons form br,
+.music-store-collection .collection-payment-buttons form br{
+	display: none;
+}
+
+.music-store .song-payment-buttons .ms-payment-gateway-label,
+.music-store .collection-payment-buttons .ms-payment-gateway-label,
+.music-store-song .song-payment-buttons .ms-payment-gateway-label,
+.music-store-song .collection-payment-buttons .ms-payment-gateway-label,
+.music-store-collection .song-payment-buttons .ms-payment-gateway-label,
+.music-store-collection .collection-payment-buttons .ms-payment-gateway-label{
+	flex: 0 0 100%;
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	font-style: normal;
+	line-height: 16px;
+	white-space: nowrap;
+	color: var(--ms3-ink-faint);
+}
+
+.music-store .song-payment-buttons .ms-payment-gateway,
+.music-store .collection-payment-buttons .ms-payment-gateway,
+.music-store-song .song-payment-buttons .ms-payment-gateway,
+.music-store-song .collection-payment-buttons .ms-payment-gateway,
+.music-store-collection .song-payment-buttons .ms-payment-gateway,
+.music-store-collection .collection-payment-buttons .ms-payment-gateway{
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0;
+}
+
+.music-store .song-payment-buttons select,
+.music-store .collection-payment-buttons select,
+.music-store-song .song-payment-buttons select,
+.music-store-song .collection-payment-buttons select,
+.music-store-collection .song-payment-buttons select,
+.music-store-collection .collection-payment-buttons select{
+	width: 100%;
+}
+
+.music-store .song-payment-buttons input[name="ms_coupon_code"],
+.music-store .collection-payment-buttons input[name="ms_coupon_code"],
+.music-store-song .song-payment-buttons input[name="ms_coupon_code"],
+.music-store-song .collection-payment-buttons input[name="ms_coupon_code"],
+.music-store-collection .song-payment-buttons input[name="ms_coupon_code"],
+.music-store-collection .collection-payment-buttons input[name="ms_coupon_code"]{
+	flex: 0 1 110px;
+	min-width: 80px;
+	min-height: 44px;
+	font-size: 14px;
+}
+
+/* The call to action sits at the end of the line, next to the gateway. */
+.music-store .song-payment-buttons .ms-payment-button-container,
+.music-store .collection-payment-buttons .ms-payment-button-container,
+.music-store-song .song-payment-buttons .ms-payment-button-container,
+.music-store-song .collection-payment-buttons .ms-payment-button-container,
+.music-store-collection .song-payment-buttons .ms-payment-button-container,
+.music-store-collection .collection-payment-buttons .ms-payment-button-container{
+	flex: 0 0 auto;
+	width: auto !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 12. Buttons
+ * ------------------------------------------------------------------ */
+
+/* The amber call to action is the vendor's button colour and stays. Only its
+   shape, spacing and states are modernised. */
+.music-store .ms-payment-button,
+.music-store-collection .ms-payment-button,
+.music-store-song .ms-payment-button,
+.ms-shopping-cart-summary .ms-purchase-button,
+.music-store .ms-purchased-button{
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 100% !important;
+	min-height: 46px;
+	padding: 12px 20px !important;
+	font-family: inherit;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	line-height: 20px !important;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	text-decoration: none;
+	text-shadow: none !important;
+	color: var(--ms3-cta-ink) !important;
+	background: var(--ms3-cta) !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--ms3-radius-sm) !important;
+	box-shadow: 0 10px 22px -14px rgba(17, 17, 17, .70) !important;
+	cursor: pointer;
+	transition: transform .18s var(--ms3-ease), box-shadow .18s var(--ms3-ease), filter .18s var(--ms3-ease);
+}
+
+.music-store .ms-payment-button:hover,
+.music-store-collection .ms-payment-button:hover,
+.music-store-song .ms-payment-button:hover,
+.ms-shopping-cart-summary .ms-purchase-button:hover,
+.music-store .ms-purchased-button:hover{
+	transform: translateY(-1px);
+	filter: brightness(.97);
+	box-shadow: 0 14px 26px -14px rgba(17, 17, 17, .75) !important;
+}
+
+.music-store .ms-payment-button:active,
+.music-store-collection .ms-payment-button:active,
+.music-store-song .ms-payment-button:active,
+.ms-shopping-cart-summary .ms-purchase-button:active,
+.music-store .ms-purchased-button:active{
+	transform: translateY(0);
+}
+
+.music-store .ms-payment-button:focus-visible,
+.music-store-collection .ms-payment-button:focus-visible,
+.music-store-song .ms-payment-button:focus-visible,
+.ms-shopping-cart-summary .ms-purchase-button:focus-visible,
+.music-store .ms-purchased-button:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 3px;
+}
+
+/* The vendor keeps the card logos under the button. */
+.music-store .ms-payment-button-cards-container{
+	display: flex !important;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.music-store .ms-payment-button-card{
+	height: 14px !important;
+	width: 22% !important;
+	max-width: 34px !important;
+	margin: 0 !important;
+	opacity: .85;
+}
+
+.music-store .ms-payment-button-container{
+	flex: 0 0 auto;
+	width: auto !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 13. Single product page
+ * ------------------------------------------------------------------ */
+
+body.single-ms_song h1.wp-block-post-title,
+body.single-ms_collection h1.wp-block-post-title{
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+body.single-ms_song h1.wp-block-post-title ~ .wp-block-group,
+body.single-ms_collection h1.wp-block-post-title ~ .wp-block-group{
+	display: none;
+}
+
+/* Two-column card.
+   The song template wraps the media column and the details column in a plain
+   div; the collection template puts them straight inside the card's .ms-clear.
+   Each wrapper is targeted precisely: a loose ".ms-clear > div" rule also
+   catches .bottom-content and lays the tab strip out as a row. */
+.music-store-song div:has(>div.left-column.single),
+.music-store-collection > .ms-clear{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 26px;
+}
+
+/* The legacy clearing divs are empty - drop them. */
+.music-store-song > .ms-clear > .ms-clear,
+.music-store-collection > .ms-clear > .ms-clear{
+	display: none;
+}
+
+/* The tab strip always sits on its own row, under the card header. */
+.music-store-collection > .ms-clear > .bottom-content{
+	flex: 1 0 100%;
+}
+
+.music-store-song .left-column.single,
+.music-store-collection .left-column.single{
+	float: none;
+	display: block;
+	width: auto;
+	flex: 0 1 280px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.music-store-song .left-column.single:empty,
+.music-store-collection .left-column.single:empty{
+	display: none;
+}
+
+.music-store-song .right-column.single,
+.music-store-collection .right-column.single{
+	float: none;
+	width: auto;
+	flex: 1 1 320px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+/* The player is shared by every layout and is styled in a later phase. The
+   layout only reserves the room for it. */
+.music-store-song .ms-player.single,
+.music-store-collection .ms-player.single{
+	width: 100%;
+	max-width: 280px;
+	margin: 0 0 16px;
+}
+
+.music-store-song .song-cover.single,
+.music-store-collection .collection-cover.single{
+	float: none;
+	width: 100%;
+	max-width: 280px;
+	height: auto;
+	max-height: none;
+	margin: 0 0 16px;
+	overflow: visible;
+	border-radius: var(--ms3-radius);
+}
+
+.music-store-song .song-cover.single img,
+.music-store-collection .collection-cover.single img{
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+	border-radius: var(--ms3-radius);
+}
+
+.song-title.single,
+.collection-title.single{
+	margin: 0 0 8px;
+	font-size: 30px !important;
+	font-weight: 600 !important;
+	line-height: 38px !important;
+}
+
+.song-title.single a,
+.collection-title.single a{
+	font-size: 30px !important;
+	font-weight: 600 !important;
+	line-height: 38px !important;
+}
+
+.music-store-song .song-price.single,
+.music-store-collection .collection-price.single{
+	display: block;
+	background: none;
+	padding: 0;
+	text-align: left;
+	font-size: 24px !important;
+	line-height: 32px !important;
+}
+
+.music-store-song .song-artist ul,
+.music-store-song .song-genre ul,
+.music-store-song .song-album ul,
+.music-store-collection .collection-artist ul,
+.music-store-collection .collection-genre ul,
+.music-store-collection .collection-album ul{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 14px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.music-store-song .song-artist li,
+.music-store-song .song-genre li,
+.music-store-song .song-album li,
+.music-store-collection .collection-artist li,
+.music-store-collection .collection-genre li,
+.music-store-collection .collection-album li{
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 22px;
+}
+
+.music-store-song .song-artist a,
+.music-store-song .song-genre a,
+.music-store-song .song-album a,
+.music-store-collection .collection-artist a,
+.music-store-collection .collection-genre a,
+.music-store-collection .collection-album a{
+	color: var(--ms3-ink);
+	text-decoration: none;
+}
+
+.music-store-song .song-artist a:hover,
+.music-store-song .song-genre a:hover,
+.music-store-song .song-album a:hover,
+.music-store-collection .collection-artist a:hover,
+.music-store-collection .collection-genre a:hover,
+.music-store-collection .collection-album a:hover{
+	color: var(--ms3-link-2);
+}
+
+.music-store-song .label,
+.music-store-collection .label{
+	display: inline-block;
+	margin: 0 6px 0 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--ms3-ink-faint);
+}
+
+.music-store-link{
+	margin: 16px 0 0;
+}
+
+.music-store-link a{
+	color: var(--ms3-ink-soft) !important;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 1px solid var(--ms3-line);
+	transition: border-color .18s var(--ms3-ease), color .18s var(--ms3-ease);
+}
+
+.music-store-link a:hover{
+	color: var(--ms3-link-2) !important;
+	border-bottom-color: var(--ms3-link-2);
+}
+
+/* ------------------------------------------------------------------ *
+ * 14. Tabs and track table
+ * ------------------------------------------------------------------ */
+
+/* The theme gives the list items a border and the list an indent - both are
+   dropped here so the tab strip lines up with the content under it. */
+.music-store-tabs{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	margin: 0 0 20px;
+	padding: 0 0 0 0 !important;
+	border-bottom: 1px solid var(--ms3-line);
+	list-style: none;
+}
+
+.music-store-tabs li{
+	margin: 0 0 -1px;
+	padding: 0 0 11px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--ms3-ink-faint);
+	background:transparent;
+	box-shadow:none;
+}
+
+.music-store-tabs li.active-tab{
+	color: var(--ms3-link);
+	border-bottom-color: var(--ms3-link);
+}
+
+.music-store-collection .tracks{
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: auto;
+}
+
+.music-store-collection .track{
+	height: auto;
+	padding: 0;
+	background: transparent !important;
+	border: 0;
+	border-bottom: 1px solid var(--ms3-line) !important;
+}
+
+/* Layout 03 does not stripe the track rows. */
+.ms-shopping-cart-list tr:nth-child(odd),
+tr.track:nth-child(odd){
+	background: none;
+}
+
+.music-store-collection .track td{
+	padding: 12px 8px;
+	margin: 0;
+	border: 0 !important;
+	vertical-align: middle;
+	background: transparent !important;
+	font-size: 15px !important;
+	line-height: 22px !important;
+	font-weight: 400 !important;
+	color: var(--ms3-ink);
+}
+
+.music-store-collection .track:last-child{
+	border-bottom: 0 !important;
+}
+
+.music-store-collection .track .track-title a{
+	color: var(--ms3-link) !important;
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.music-store-collection .track .track-title a:hover{
+	color: var(--ms3-link-2) !important;
+}
+
+.music-store-collection td.track-price{
+	width: 1%;
+	white-space: nowrap;
+	padding: 12px 14px;
+	color: var(--ms3-price) !important;
+	font-size: 17px !important;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.music-store-collection .track-button{
+	width: 1%;
+	white-space: nowrap;
+}
+
+.music-store-collection .track-button select{
+	margin: 0 8px 0 0;
+}
+
+.music-store-collection .track-button .ms-payment-gateway-label{
+	display: none;
+}
+
+.music-store-collection .track-button .ms-payment-button-container{
+	flex: 0 0 auto;
+	width: auto !important;
+}
+
+.music-store-collection .track-button .ms-payment-button{
+	width: auto !important;
+	padding: 9px 14px !important;
+	font-size: 11px !important;
+}
+
+/* A track row has no room for the coupon field - it squeezes the price and
+   the gateway select. The discount is applied from the product page or from
+   the cart, where the field is shown. */
+.music-store-collection .track-button form{
+	font-size: 0;
+	line-height: 0;
+}
+
+.music-store-collection .track-button input[name="ms_coupon_code"]{
+	display: none;
+}
+
+.music-store-collection .collection-description{
+	font-size: 15px;
+	line-height: 24px;
+	color: var(--ms3-ink-soft);
+}
+
+/* ------------------------------------------------------------------ *
+ * 15. Pagination and counter
+ * ------------------------------------------------------------------ */
+
+.music-store-filtering-result{
+	margin: 0 0 22px;
+	font-size: 13px;
+	color: var(--ms3-ink-soft);
+	text-align: center;
 }
 
 .music-store-pagination{
-background-color: #eee;
-height: 36px;
-line-height: 36px;
-text-align: center;
-font-size: 16px;
-color:#000;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: auto;
+	min-height: 0;
+	min-width: 0 !important;
+	margin: 28px 0 0;
+	padding: 10px 14px;
+	line-height: 1;
+	background: var(--ms3-surface-2);
+	border-radius: var(--ms3-radius-sm);
+	font-size: 14px;
+	color: var(--ms3-ink);
+	text-align: center;
 }
+
 .music-store-pagination .page-link{
-    color: #0066c0;
-    white-space: nowrap;
-	text-decoration:none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	min-height: 38px;
+	padding: 0 10px;
+	border-radius: 8px;
+	color: var(--ms3-link);
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color .18s var(--ms3-ease), color .18s var(--ms3-ease);
+}
+
+.music-store-pagination .page-link:hover{
+	background: rgba(17, 17, 17, .06);
+	color: var(--ms3-link-2);
+}
+
+.music-store-pagination .page-link:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 2px;
+}
+
+.music-store-pagination .page-selected{
+	color: var(--ms3-ink);
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ *
+ * 16. Store promotions
+ * ------------------------------------------------------------------ */
+
+.music-store-discount-promotion{
+	margin: 30px 0 0;
+	padding: 22px 24px;
+	background: var(--ms3-surface);
+	border-radius: var(--ms3-radius);
+	text-align: center;
+}
+
+.music-store-discount-promotion h2{
+	margin: 0 0 8px;
+	font-family: var(--ms3-font-display);
+	font-size: 18px;
+	font-weight: 600;
+	font-style: normal;
+	color: var(--ms3-ink);
+}
+
+.music-store-discount-promotion > div{
+	font-size: 14px;
+	line-height: 22px;
+	color: var(--ms3-ink-soft);
+}
+
+/* ------------------------------------------------------------------ *
+ * 17. Shopping cart
+ * ------------------------------------------------------------------ */
+
+.ms-shopping-cart{
+	display: inline-flex;
+	align-items: center;
+	height: 44px;
+	line-height: 44px;
+	padding-left: 42px;
+	background: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyBmaWxsPSIjNzU3NTc1IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHptMTguMzEgNmwtMi43NiA1eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTExIDloMlY2aDNWNGgtM1YxaC0ydjNIOHYyaDN2M3ptLTQgOWMtMS4xIDAtMS45OS45LTEuOTkgMlM1LjkgMjIgNyAyMnMyLS45IDItMi0uOS0yLTItMnptMTAgMGMtMS4xIDAtMS45OS45LTEuOTkgMnMuODkgMiAxLjk5IDIgMi0uOSAyLTItLjktMi0yLTJ6bS05LjgzLTMuMjVsLjAzLS4xMi45LTEuNjNoNy40NWMuNzUgMCAxLjQxLS40MSAxLjc1LTEuMDNsMy44Ni03LjAxTDE5LjQyIDRoLS4wMWwtMS4xIDItMi43NiA1SDguNTNsLS4xMy0uMjdMNi4xNiA2bC0uOTUtMi0uOTQtMkgxdjJoMmwzLjYgNy41OS0xLjM1IDIuNDVjLS4xNi4yOC0uMjUuNjEtLjI1Ljk2IDAgMS4xLjkgMiAyIDJoMTJ2LTJINy40MmMtLjEzIDAtLjI1LS4xMS0uMjUtLjI1eiIvPgo8L3N2Zz4=") no-repeat left center / 32px 32px;
+	color: var(--ms3-ink);
+	text-decoration: none;
+	transition: color .18s var(--ms3-ease);
+}
+
+.ms-shopping-cart:hover{
+	color: var(--ms3-link-2);
+}
+
+.ms-shopping-cart-row div:nth-child(2) span:first-child,
+.ms-shopping-cart-row div:nth-child(2) a{
+	color: var(--ms3-link) !important;
+	text-decoration: none;
+}
+
+.ms-shopping-cart-row div:nth-child(2) a:hover{
+	color: var(--ms3-link-2) !important;
+}
+
+.ms-shopping-cart-row div:nth-child(3),
+.ms-shopping-cart-row div:nth-child(4){
+	font-size: 15px;
+	line-height: 24px;
+}
+
+.ms-shopping-cart-row div:nth-child(3){
+	color: var(--ms3-price) !important;
+	font-weight: 700;
 }
 
 .ms-shopping-cart-resume,
 .ms-shopping-cart-resume table{
-margin:0;
+	margin: 0;
 }
-.ms-shopping-cart-resume input[ type=text ]{margin-left:10px;}
 
-/** TRACKS **/
-tr.track td{padding-top:5px !important;padding-bottom:5px !important;}
-.ms-shopping-cart-list tr:nth-child(odd),
-tr.track:nth-child(odd){ background:none; }
+.ms-shopping-cart-resume input[type="text"]{
+	margin-left: 10px;
+}
 
-/** SHOPPING CART **/
-#ms-shopping-cart-thumbnail {margin:0;}
-.ms-shopping-cart-row>div{ vertical-align:middle; }
+.ms-shopping-cart-list tr{
+	border-bottom: 1px solid var(--ms3-line);
+}
 
-.music-store-filtering-result{ text-align: center; }
+.ms-shopping-cart-list td{
+	padding: 12px 8px !important;
+	vertical-align: middle;
+}
 
-@media screen and (max-width: 600px)
-{
-	.music-store-item {margin-bottom:0px;}
-	.music-store-ordering{float:right;}
-	.music-store-header .music-store-filters{width:60%;}
-	.music-store-item .song-cover, .music-store-item .collection-cover,
-	.music-store-song .song-cover.single,
-	.music-store-collection .collection-cover.single{width:100%;}
-	.music-store-item .song-data, .music-store-item .collection-data{width:100%;float:none;}
+.ms-shopping-cart-summary{
+	padding: 20px 22px;
+	background: var(--ms3-surface);
+	border-radius: var(--ms3-radius);
+}
+
+.ms-shopping-cart-summary .ms-payment-gateway-label{
+	display: block;
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	font-style: normal;
+	color: var(--ms3-ink-faint);
+}
+
+.ms-shopping-cart-summary .ms-payment-gateway{
+	display: block;
+	margin: 0 0 14px;
+}
+
+.ms-shopping-cart-summary .ms-payment-gateway select{
+	width: 100%;
+}
+
+.ms-shopping-cart-summary input[name="ms_coupon_code"]{
+	max-width: 240px;
+}
+
+.ms-shopping-cart-summary .ms-store-total{
+	font-size: 18px !important;
+}
+
+/* The cart buttons keep the bttn.css stretch sweep of this template - that
+   sweep is the signature of this layout. The script swaps the "button" class
+   for the bttn ones, so they are styled here. The sweep animates the letter
+   spacing, which is disabled together with the other motion further down. */
+.ms-shopping-cart-list .bttn-stretch,
+.ms-shopping-cart-resume .bttn-stretch{
+	display: inline-flex !important;
+	min-height: 44px;
+	padding: 0 12px !important;
+	font-size: 14px !important;
+	align-items: center;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.ms-shopping-cart-list .bttn-stretch.bttn-stretch,
+.ms-shopping-cart-resume .bttn-stretch.bttn-stretch{
+	color: var(--ms3-link) !important;
+	text-decoration: none;
+}
+
+.ms-shopping-cart-list .bttn-stretch.bttn-stretch:hover,
+.ms-shopping-cart-resume .bttn-stretch.bttn-stretch:hover,
+.ms-shopping-cart-list .bttn-stretch.bttn-stretch:focus,
+.ms-shopping-cart-resume .bttn-stretch.bttn-stretch:focus{
+	color: var(--ms3-link-2) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 18. Focus and motion
+ * ------------------------------------------------------------------ */
+
+.music-store a:focus-visible,
+.music-store button:focus-visible,
+.music-store select:focus-visible,
+.music-store input:focus-visible,
+.music-store-song a:focus-visible,
+.music-store-song button:focus-visible,
+.music-store-collection a:focus-visible,
+.music-store-collection button:focus-visible,
+.ms-shopping-cart-wrapper a:focus-visible,
+.ms-shopping-cart-wrapper button:focus-visible,
+.ms-shopping-cart-summary a:focus-visible,
+.ms-shopping-cart-summary button:focus-visible{
+	outline: 2px solid var(--ms3-link);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+	.rotate-in-hor{
+		-webkit-animation: none !important;
+		-moz-animation: none !important;
+		animation: none !important;
+	}
+
+	.music-store *,
+	.music-store-song *,
+	.music-store-collection *,
+	.ms-shopping-cart-wrapper *,
+	.ms-shopping-cart-summary *,
+	.music-store-items *,
+	.ms-shopping-cart-list *{
+		animation-duration: .001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .001ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.bttn-stretch:hover,
+	.bttn-stretch:focus{
+		letter-spacing: 0 !important;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * 19. Responsive
+ * ------------------------------------------------------------------ */
+
+@media screen and (max-width: 1200px){
+	.music-store-items{
+		gap: 30px 32px;
+	}
+}
+
+@media screen and (max-width: 900px){
+	.music-store-items{
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+	}
+}
+
+@media screen and (max-width: 600px){
+	.music-store-header{
+		flex-wrap: wrap;
+		margin-bottom: 18px;
+	}
+
+	.music-store-header .music-store-filters{
+		width: 100%;
+	}
+
+	.music-store-item{
+		margin-bottom: 0;
+	}
+
+	.music-store-item .music-store-song,
+	.music-store-item .music-store-collection{
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.music-store-item .song-cover,
+	.music-store-item .collection-cover{
+		flex: 0 0 auto;
+		width: 100%;
+		max-width: 260px;
+	}
+
+	/* On a phone the payment block has room for one control per line, so the
+	   call to action takes the whole width and stays an easy thumb target. */
+	.music-store .song-payment-buttons .ms-payment-button-container,
+	.music-store .collection-payment-buttons .ms-payment-button-container,
+	.music-store-song .song-payment-buttons .ms-payment-button-container,
+	.music-store-song .collection-payment-buttons .ms-payment-button-container,
+	.music-store-collection .song-payment-buttons .ms-payment-button-container,
+	.music-store-collection .collection-payment-buttons .ms-payment-button-container{
+		flex: 1 1 100%;
+		width: 100% !important;
+	}
+
+	.music-store-item .song-data,
+	.music-store-item .collection-data{
+		width: 100%;
+	}
+
 	.music-store-song .left-column.single,
 	.music-store-collection .left-column.single,
 	.music-store-song .right-column.single,
-	.music-store-collection .right-column.single{width:80%;margin-left:10%;}
-	.collection-description,
-	.collection-tracks{width:90%;margin-left:5%;}
+	.music-store-collection .right-column.single{
+		width: 100%;
+		flex: 1 1 100%;
+	}
+
+	.music-store-song .song-cover.single,
+	.music-store-collection .collection-cover.single{
+		max-width: 100%;
+	}
+
+	.song-title.single,
+	.collection-title.single{
+		font-size: 26px !important;
+		line-height: 34px !important;
+	}
+
+	.song-title.single a,
+	.collection-title.single a{
+		font-size: 26px !important;
+		line-height: 34px !important;
+	}
+
+	/* The track table cannot keep four columns on a narrow screen, and a
+	   table row cannot wrap on its own. The row is turned into a flex box:
+	   the player, the title and the price share the first line, and the buy
+	   controls move to a line of their own. The table and its row group have
+	   to be blockified too, or the row keeps the height of a single line and
+	   the wrapped line spills out of it. */
+	.music-store-collection .tracks,
+	.music-store-collection .tracks tbody,
+	.music-store-collection .tracks thead{
+		display: block;
+	}
+
+	.music-store-collection .track{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 10px;
+		padding: 12px 0;
+		/* ms-public.css pins a 28px height on the rows that carry the
+		   player style class. On a table row that is only a minimum, but on a
+		   flex container it becomes a definite height and the wrapped line
+		   spills out of the row. */
+		height: auto !important;
+	}
+
+	.music-store-collection .track td{
+		display: block;
+		width: auto;
+		padding: 0;
+	}
+
+	.music-store-collection .track td.track-player{
+		flex: 0 0 30px;
+	}
+
+	.music-store-collection td.track-player .ms-player{
+		float: none;
+		margin-right: 0;
+	}
+
+	.music-store-collection .track td.track-title{
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.music-store-collection .track td.track-price{
+		flex: 0 0 auto;
+		width: auto;
+		padding: 0;
+	}
+
+	.music-store-collection .track td.track-button{
+		flex: 1 0 100%;
+		margin-top: 10px;
+	}
+
+	.music-store-collection .track-button form{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.music-store-collection .track-button .ms-payment-gateway{
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.music-store-collection .track-button select{
+		margin: 0;
+		width: 100%;
+	}
+
+	.music-store-collection .track-button .ms-payment-button-container{
+		flex: 0 0 auto;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.music-store-collection .track-button .ms-payment-button-cards-container{
+		margin-top: 6px;
+	}
+
+	#ms-shopping-cart-thumbnail{
+		width: 56px !important;
+	}
+
+	.ms-shopping-cart-row div:nth-child(2) a{
+		white-space: normal !important;
+	}
 }
